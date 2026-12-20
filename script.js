@@ -2242,6 +2242,931 @@ const products = [
         category: '教育工具',
         difficulty: '进阶'
     },
+    {
+        id: 'whiteboard-teacher-video',
+        name: '想让讲解稿变成手绘动画视频',
+        description: '把手绘白板讲解变成一条能反复改、反复渲染的视频。图形由代码逐笔绘出，文字逐字写出，讲到哪画到哪；本地 Chrome 渲染，不靠生图接口。',
+        icon: '🎬',
+        tags: ['视频与动画类', 'Claude Skill', 'AI Agent', 'whiteboard-teacher-video'],
+        githubUrl: 'https://github.com/liangdabiao/whiteboard-teacher-video',
+        pageUrl: './whiteboard-teacher-video.html',
+        features: [
+            '能力 1：输入讲解稿，输出带配音、逐笔生长图形和字幕的讲解视频',
+            '能力 2：五套风格可选，改一句稿子可秒级重渲，不用重新生成整片',
+            '能力 3：本地渲染，零生图 API 成本，适合反复改的教学内容',
+            '适合谁：老师、培训师、知识博主',
+            '适合谁：做科普/课程视频但不想每次都重画的人',
+            '小提示：这不是双击打开的 App，是给 Agent 用的 Skill；需要本机 Chrome，渲染在本地完成。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '视频与动画类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '视频与动画类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'seedance-storyboard-generator-realman',
+        name: '想让故事变成真人实拍质感的短剧',
+        description: '给一个故事或大纲，产出真人质感、电影感的 AI 视频分镜。走「文→资→视→剪」全流程：剧本、角色/场景/道具资产提示词、带精确时间轴和逐字对白的 Seedance 分镜提示词。',
+        icon: '🎬',
+        tags: ['视频与动画类', 'Claude Skill', 'AI Agent', 'seedance-storyboard-generator-realman'],
+        githubUrl: 'https://github.com/liangdabiao/seedance-storyboard-generator-realman',
+        pageUrl: './seedance-storyboard-generator-realman.html',
+        features: [
+            '能力 1：把故事拆成短剧剧本和角色、场景、道具资产提示词',
+            '能力 2：分镜提示词带时间轴、逐字对白和口型要求',
+            '能力 3：默认写实真人质感，也可点名二维动画、水墨、广告等风格',
+            '适合谁：AI 短剧创作者、小说改编作者',
+            '适合谁：想要写实电影感而不是卡通感的视频作者',
+            '小提示：它是给 Agent 用的 Skill，产出的是可执行的制作文档；最终出片还依赖你使用的视频模型。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '视频与动画类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '视频与动画类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'glm-image-skills',
+        name: '想让 AI 看懂一张照片、复刻一种画风',
+        description: '给 GLM 等视觉大模型用的两个看图技能：照片视觉身份证，把一张图变成 16:9 可视化分析板；图片风格蒸馏，把参考图变成可复用的中文提示词清单与风格档案。',
+        icon: '🛠️',
+        tags: ['工具与杂项类', 'Claude Skill', 'AI Agent', 'glm-image-skills'],
+        githubUrl: 'https://github.com/liangdabiao/glm-image-skills',
+        pageUrl: './glm-image-skills.html',
+        features: [
+            '能力 1：一张照片 → 结构化视觉分析板，人物、色彩、构图一目了然',
+            '能力 2：参考图 → 可复用的中文提示词清单和风格档案',
+            '能力 3：模型看图、脚本画板，产出是可直接拿去用的文档',
+            '适合谁：需要用 AI 复刻图片风格的设计师',
+            '适合谁：做电商图、海报、角色设定的创作者',
+            '小提示：它是给 Agent 用的看图 Skill，不是修图软件；效果取决于所用视觉模型的能力。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '工具与杂项类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '工具与杂项类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'opc-ops-skill',
+        name: '一个人接私活总被坑',
+        description: '一人公司（OPC）和接私活的「经营操作系统」。不教你写代码，管的是在正确的时点做正确的动作、留下正确的书面痕迹：线索筛选、报价分期、合同、定金、需求文档、验收、售后边界和经营复盘。',
+        icon: '🛠️',
+        tags: ['工具与杂项类', 'Claude Skill', 'AI Agent', 'opc-ops-skill'],
+        githubUrl: 'https://github.com/liangdabiao/opc-ops-skill',
+        pageUrl: './opc-ops-skill.html',
+        features: [
+            '能力 1：按阶段给出接单交付动作清单，附可套用的文档模板',
+            '能力 2：报价、定金、尾款、合同节点都有明确规则',
+            '能力 3：客户压价、白嫖、售后越界等风险有扫描脚本',
+            '适合谁：自由职业者、接私活的程序员',
+            '适合谁：一人公司、小工作室',
+            '小提示：它是给 Agent 用的 Skill，不是法律或财务顾问；合同细节仍建议自己确认。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '工具与杂项类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '工具与杂项类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'comic-story-video',
+        name: '想做那种边画边讲的漫画短视频',
+        description: '把任意选题做成 60–90 秒竖屏漫画短视频。线稿被一笔笔描出来，台词气泡逐个弹入，配音和大字幕一起到位；图片在讲故事，不是给旁白配插图。',
+        icon: '🎬',
+        tags: ['视频与动画类', 'Claude Skill', 'AI Agent', 'comic-story-video'],
+        githubUrl: 'https://github.com/liangdabiao/comic-story-video',
+        pageUrl: './comic-story-video.html',
+        features: [
+            '能力 1：输入故事，产出 story.json 和逐镜图片',
+            '能力 2：自动生成配音、字幕和最终 MP4',
+            '能力 3：内置十条硬规则，控制画面叙事节奏和验收标准',
+            '适合谁：做知识短片的创作者',
+            '适合谁：想做漫画解说但不会画画的人',
+            '小提示：它是给 Agent 用的 Skill，产出依赖出站的图片/视频/配音能力。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '视频与动画类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '视频与动画类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'realistic-portrait-video',
+        name: '给一张人物照片，怎么让 AI 拍出真人感',
+        description: '真人质感 AI 视频的提示词和管线。两条路：单张人物图生视频——不换脸、有真人质感的中文提示词和防崩负面词；多镜头短片——文→资→视→剪全流程，连对白口型一起做。',
+        icon: '🎬',
+        tags: ['视频与动画类', 'Claude Skill', 'AI Agent', 'realistic-portrait-video'],
+        githubUrl: 'https://github.com/liangdabiao/realistic-portrait-video',
+        pageUrl: './realistic-portrait-video.html',
+        features: [
+            '能力 1：人物照片 → 图生视频提示词，专门规避换脸、AI 味、机械眨眼',
+            '能力 2：多镜头短片产出角色/场景资产提示词和分镜提示词',
+            '能力 3：按平台事实和成本规格给出执行管线，不乱用模型',
+            '适合谁：做人物视频、AI 达人内容的创作者',
+            '适合谁：被换脸和塑料感困扰的视频作者',
+            '小提示：它是给 Agent 用的 Skill，不是视频模型本身；出片质量取决于参考图和模型。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '视频与动画类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '视频与动画类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'whiteboard-teacher-video-motion',
+        name: '手绘讲解还想加微动效',
+        description: '独立可用的手绘讲解视频 Skill。AI 原生 SVG 矢量图解逐笔生长，叠加 GIF 拆帧微动效，接进确定性时间轴；自带安装器、文档和离线样板。',
+        icon: '🎬',
+        tags: ['视频与动画类', 'Claude Skill', 'AI Agent', 'whiteboard-teacher-video-motion'],
+        githubUrl: 'https://github.com/liangdabiao/whiteboard-teacher-video-motion',
+        pageUrl: './whiteboard-teacher-video-motion.html',
+        features: [
+            '能力 1：矢量图解逐笔绘制，任意放大不糊',
+            '能力 2：GIF 拆帧微动效接到确定性时间轴，节奏可控',
+            '能力 3：自带安装器与离线样板，可独立使用',
+            '适合谁：老师、科普作者',
+            '适合谁：要可控画面与确定性时间轴的视频制作者',
+            '小提示：它是给 Agent 用的 Skill，和 whiteboard-teacher-video 是两条不同路线：这条偏 SVG 矢量 + GIF 动效。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '视频与动画类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '视频与动画类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'xhs-tool-sidehustle',
+        name: '想靠小红书找副业机会',
+        description: '程序员副业小红书版 SOP。从平台生态数据里发现暗藏的工具类需求（AI 工具为主力），再选品、做笔记矩阵或工具站引流变现。走「发现→挖掘→清洗→筛选→验证→做内容→转化→变现」八阶段。',
+        icon: '🔍',
+        tags: ['市场与选题调研类', 'Claude Skill', 'AI Agent', 'xhs-tool-sidehustle'],
+        githubUrl: 'https://github.com/liangdabiao/xhs-tool-sidehustle',
+        pageUrl: './xhs-tool-sidehustle.html',
+        features: [
+            '能力 1：按小红书生态挖机会词和工具类需求',
+            '能力 2：含实测过的浏览器自动化指令和账号清单',
+            '能力 3：每阶段都有合规红线，先发现后验证',
+            '适合谁：想做小红书副业的程序员',
+            '适合谁：做工具站、笔记矩阵的内容创业者',
+            '小提示：它是给 Agent 用的 Skill，不是自动赚钱机器；平台和账号规则以实际为准。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '市场与选题调研类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '市场与选题调研类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'image-prompt-studio',
+        name: '生图提示词老写不好',
+        description: '结构化 JSON 提示词生成与修改 Skill。一句话生成完整 JSON 绘图提示词，也能对已有提示词做最小化修改、从参考图反推提示词；内置字段规范、下拉词库、9 套预设和 apiz-cli 生图手册。',
+        icon: '🛠️',
+        tags: ['工具与杂项类', 'Claude Skill', 'AI Agent', 'image-prompt-studio'],
+        githubUrl: 'https://github.com/liangdabiao/image-prompt-studio',
+        pageUrl: './image-prompt-studio.html',
+        features: [
+            '能力 1：一句话 → 完整结构化 JSON 提示词',
+            '能力 2：已有提示词精准最小化修改，不动其他字段',
+            '能力 3：兼容 Nano Banana / GPT-Image 双模型家族，走 apiz-cli 生图',
+            '适合谁：用 AI 生图的设计师和创作者',
+            '适合谁：想要系列作品风格一致的人',
+            '小提示：它是给 Agent 用的 Skill，不是绘图工具；实际生图依赖 apiz-cli 和对应模型账号。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '工具与杂项类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '工具与杂项类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'xianyu-assistant',
+        name: '闲鱼卖家想省点事',
+        description: '闲鱼卖家辅助助手。通过 browserSkill 操作你自己已登录的 Chrome：网页版上架商品（预填表单、人工确认后提交）、定时巡检消息与交易通知生成待办清单、记录订单和交付账本。',
+        icon: '🛒',
+        tags: ['电商与广告类', 'Claude Skill', 'AI Agent', 'xianyu-assistant'],
+        githubUrl: 'https://github.com/liangdabiao/xianyu-assistant',
+        pageUrl: './xianyu-assistant.html',
+        features: [
+            '能力 1：网页版上架商品，表单预填，人工确认后才提交',
+            '能力 2：定时巡检消息和交易通知，生成待办清单',
+            '能力 3：订单、交付账本留在本地，便于对账',
+            '适合谁：闲鱼卖家、个人二手交易者',
+            '适合谁：要管多个商品和订单的小卖家',
+            '小提示：它是给 Agent 用的 Skill，不是全自动机器人；对外发送和提交默认人工确认。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '电商与广告类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '电商与广告类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'redfox_api_skill',
+        name: '想让 AI 调用红狐数据',
+        description: 'RedFoxHub（红狐数据）API 助手。覆盖抖音、小红书、公众号、B站、快手、视频号、TikTok、YouTube、X、Instagram、微博、知乎、汽车与电商平台、全网热点榜、AI 搜索、图片/视频生成等 28 类共 201 个端点。',
+        icon: '🛠️',
+        tags: ['工具与杂项类', 'Claude Skill', 'AI Agent', 'redfox_api_skill'],
+        githubUrl: 'https://github.com/liangdabiao/redfox_api_skill',
+        pageUrl: './redfox_api_skill.html',
+        features: [
+            '能力 1：按需求检索接口，列出路径和参数',
+            '能力 2：查接口详情、调用约定和状态码',
+            '能力 3：拿到 Key 后可直接请求并整理返回结果',
+            '适合谁：社媒数据调研人员',
+            '适合谁：需要红狐数据接口的开发者',
+            '小提示：它是给 Agent 用的 Skill，不是数据平台本身；正式调用需要 RedFoxHub 的 API Key。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '工具与杂项类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '工具与杂项类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'douyin-business-validator',
+        name: '有个生意点子想先在抖音验证',
+        description: '抖音商业创意验证器。用 douyin-open-cli（扫码登录，无需 API Key）搜相关视频、读全文稿和高赞评论，摸清竞争格局，输出 0–100 评分和 HTML 报告。',
+        icon: '🔍',
+        tags: ['市场与选题调研类', 'Claude Skill', 'AI Agent', 'douyin-business-validator'],
+        githubUrl: 'https://github.com/liangdabiao/douyin-business-validator',
+        pageUrl: './douyin-business-validator.html',
+        features: [
+            '能力 1：关键词扩展后批量拉视频和评论',
+            '能力 2：AI 分析真实用户反馈和竞争格局',
+            '能力 3：给出评分和可直接看的报告',
+            '适合谁：想验证商业想法的创业者',
+            '适合谁：做抖音内容选品和调研的运营',
+            '小提示：它是给 Agent 用的 Skill；数据来自公开视频和评论，评分只是参考。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '市场与选题调研类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '市场与选题调研类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'stem-explainer-video',
+        name: '想做一条结构准确的 STEM 科普视频',
+        description: 'STEM 科普视频生成 Skill。先生成结构严格的中文示意图，再用 MiniMax H3 以图为首帧驱动动画，最后由 Remotion 确定性叠加字幕、术语卡和标注，输出竖屏或横屏成片。',
+        icon: '🎬',
+        tags: ['视频与动画类', 'Claude Skill', 'AI Agent', 'stem-explainer-video'],
+        githubUrl: 'https://github.com/liangdabiao/stem-explainer-video',
+        pageUrl: './stem-explainer-video.html',
+        features: [
+            '能力 1：四层解耦：讲稿、plan、示意图、动画各自独立',
+            '能力 2：示意图要求结构严格，不做随手乱画的插图',
+            '能力 3：字幕和术语卡由 Remotion 叠上去，可控可改',
+            '适合谁：老师、科普作者',
+            '适合谁：做知识视频但怕画面不严谨的人',
+            '小提示：它是给 Agent 用的 Skill，不是视频生成模型；成片依赖对应的生图、视频和渲染后端。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '视频与动画类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '视频与动画类',
+        difficulty: '进阶'
+    },
+    {
+        id: '3d-courseware',
+        name: '想做能转着看的 3D 实验课件',
+        description: '3D 交互科学课件制作 Skill。从 54 门「铜匠实验室」课件逆向出方法论：教学设计、单文件 HTML 架构契约、可运行 starter 模板和视觉规范，做高中物理/化学/生物/地理的实验室风格课件。',
+        icon: '🎓',
+        tags: ['教育科普与数学类', 'Claude Skill', 'AI Agent', '3d-courseware'],
+        githubUrl: 'https://github.com/liangdabiao/3d-courseware',
+        pageUrl: './3d-courseware.html',
+        features: [
+            '能力 1：教学设计先行，产出内容对象草稿再写代码',
+            '能力 2：单文件 HTML + three.js，无外部依赖，方便分发',
+            '能力 3：内置验收红线自查和运行时验证',
+            '适合谁：中学理科老师',
+            '适合谁：做微课、公开课交互演示的人',
+            '小提示：它是给 Agent 用的 Skill，不是课件软件；产出是一个可直接在浏览器打开的 HTML 文件。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '教育科普与数学类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '教育科普与数学类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'hiring-signal-leadgen',
+        name: '不知道去哪找客户',
+        description: '国内市场找客户的 Skill。说清卖什么、卖给谁、要几条、覆盖哪个城市，它用两条路径出潜客名单：从招聘岗位 JD 反推企业采购需求；从腾讯/高德地图 POI 找线下经销商、门店、代理商、工程商。',
+        icon: '🔍',
+        tags: ['市场与选题调研类', 'Claude Skill', 'AI Agent', 'hiring-signal-leadgen'],
+        githubUrl: 'https://github.com/liangdabiao/hiring-signal-leadgen',
+        pageUrl: './hiring-signal-leadgen.html',
+        features: [
+            '能力 1：招聘 JD 反推采购需求，捞出公司名和证据句',
+            '能力 2：地图 POI 找线下渠道，带电话、地址和层级',
+            '能力 3：产出可直接拨打的潜客名单，不是泛泛的公司库',
+            '适合谁：做 B2B 销售、BD、电销的团队',
+            '适合谁：找经销商、门店和工程商的渠道经理',
+            '小提示：它是给 Agent 用的 Skill；名单来自公开信息，联系前请自行核验并保持合规。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '市场与选题调研类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '市场与选题调研类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'tool-sidehustle',
+        name: '程序员想做能变现的小工具',
+        description: '程序员副业 SOP。从搜索长尾词挖需求，做一款能变现的在线小工具网站：工具站选品 → 开发 → SEO 引流 → 变现。走「挖掘→清洗→筛选→验证→开发→引流」的完整流程。',
+        icon: '🛠️',
+        tags: ['工具与杂项类', 'Claude Skill', 'AI Agent', 'tool-sidehustle'],
+        githubUrl: 'https://github.com/liangdabiao/tool-sidehustle',
+        pageUrl: './tool-sidehustle.html',
+        features: [
+            '能力 1：长尾词挖掘和清洗，筛出真有搜索需求的方向',
+            '能力 2：含已验证的浏览器自动化指令和账号清单',
+            '能力 3：开发、SEO、变现各阶段都有可照做的动作',
+            '适合谁：想做副业的程序员',
+            '适合谁：做工具站、SEO 流量变现的人',
+            '小提示：它是给 Agent 用的 Skill，不是自动赚钱机器；变现结果取决于选题、执行和市场。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '工具与杂项类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '工具与杂项类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'han-gongbi-seedance-storyboard',
+        name: '想把故事做成汉风工笔动画',
+        description: '汉风工笔（绢本工笔重彩）风格的 AI 动画短剧生成器。给一个故事，产出能直接拿去出图、出视频的分镜文档；生图按类型挂画风参考图，视频提示词声音五层齐全，还带《刮骨疗毒》端到端实测案例。',
+        icon: '🎬',
+        tags: ['视频与动画类', 'Claude Skill', 'AI Agent', 'han-gongbi-seedance-storyboard'],
+        githubUrl: 'https://github.com/liangdabiao/han-gongbi-seedance-storyboard',
+        pageUrl: './han-gongbi-seedance-storyboard.html',
+        features: [
+            '能力 1：文→资→视→剪四段式，产出剧本文档和分镜提示词',
+            '能力 2：按镜头类型挂对应画风参考图，风格不飘',
+            '能力 3：声音五层齐全，含真实跑通的案例',
+            '适合谁：做国风短剧、动画短片的创作者',
+            '适合谁：需要风格一致性的 AI 视频作者',
+            '小提示：它是给 Agent 用的 Skill，产出的是制作文档；实际出片依赖你用的生图和视频模型。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '视频与动画类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '视频与动画类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'tvc-ad',
+        name: '一张产品照能拍成 15 秒品牌 TVC',
+        description: '把一张产品照片做成 15 秒品牌 TVC 的 Skill。从 brief 判断、三条差异化创意路线，到 0–3 秒钩子、逐镜关键帧、用户逐张审图，最后用 MiniMax-H3 一条出片。',
+        icon: '🎬',
+        tags: ['视频与动画类', 'Claude Skill', 'AI Agent', 'tvc-ad'],
+        githubUrl: 'https://github.com/liangdabiao/tvc-ad',
+        pageUrl: './tvc-ad.html',
+        features: [
+            '能力 1：三条差异化创意路线，先定钩子再分镜',
+            '能力 2：产品多视图资产锁定外观，逐镜关键帧人工审图',
+            '能力 3：动作和运镜写进时间轴，一条视频任务合成成片',
+            '适合谁：品牌方、电商卖家',
+            '适合谁：想低成本做产品广告片的创作者',
+            '小提示：它是给 Agent 用的 Skill；每步产物先报批再花钱，实际生图生视频依赖对应后端。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '视频与动画类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '视频与动画类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'kling-extreme-performance',
+        name: '想用可灵写一条 45 秒古风打斗',
+        description: '可灵 Kling 4.5 Preview 的极端表演导演级提示词 Skill。把一句话创意、首帧/首尾帧参考图或粗糙脚本，变成 3–45 秒带完整演出系统的提示词：高概念反差、碰撞分级、色彩铁律、状态时间表、五层微表情、战损记忆。',
+        icon: '🎬',
+        tags: ['视频与动画类', 'Claude Skill', 'AI Agent', 'kling-extreme-performance'],
+        githubUrl: 'https://github.com/liangdabiao/kling-extreme-performance',
+        pageUrl: './kling-extreme-performance.html',
+        features: [
+            '能力 1：五步出词法，从高概念到时间轴逐层搭起演出系统',
+            '能力 2：碰撞分级、色彩铁律、帧率分层，减少画面翻车',
+            '能力 3：附 480p 样片到 1080p 正片工作流和 14 项交付自检',
+            '适合谁：用可灵做短片的创作者',
+            '适合谁：写打斗、极端表演类视频提示词的人',
+            '小提示：它是给 Agent 用的 Skill，不是视频模型；出片仍需可灵对应版本和额度。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '视频与动画类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '视频与动画类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'liang-ugc-video',
+        name: '想做一条真人口播感的 UGC 视频',
+        description: 'AI UGC 真人视频生成工作流：台词脚本 → 找参考 → 定妆母图 → 分镜 → 每段首帧 → 批量生成 → 审片 → 剪辑成片。视频走秘塔 MiniMax-H3 / HappyWan，生图走即梦 Seedream 5.5 / apiz。',
+        icon: '🎬',
+        tags: ['视频与动画类', 'Claude Skill', 'AI Agent', 'liang-ugc-video'],
+        githubUrl: 'https://github.com/liangdabiao/liang-ugc-video',
+        pageUrl: './liang-ugc-video.html',
+        features: [
+            '能力 1：先做定妆母图，保住人物脸和商品款式',
+            '能力 2：每段首帧先审，再批量生成视频，减少浪费',
+            '能力 3：含首尾帧串联展示、真实跑通案例与避坑复盘',
+            '适合谁：做带货视频、社媒起号的创作者',
+            '适合谁：要批量出真人感视频的团队',
+            '小提示：它是给 Agent 用的 Skill；生成前会报预算，视频和生图走外部服务。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '视频与动画类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '视频与动画类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'amazon-ecom-agent',
+        name: '想在自己电脑上养一个亚马逊运营助手',
+        description: '跑在你自己电脑上的亚马逊运营 AI 助手。打开浏览器、像聊天一样下任务，它自己调工具查数据、写文案、做图、诊断广告，把结果交给你。基于 OpenAI Agents SDK，可换 DeepSeek / GLM / Kimi / OpenAI 等模型。',
+        icon: '🛒',
+        tags: ['电商与广告类', 'Claude Skill', 'AI Agent', 'amazon-ecom-agent'],
+        githubUrl: 'https://github.com/liangdabiao/amazon-ecom-agent',
+        pageUrl: './amazon-ecom-agent.html',
+        features: [
+            '能力 1：聊天式下任务，不用记复杂操作路径',
+            '能力 2：自己调工具查数据、写 Listing、做图、诊断广告',
+            '能力 3：模型可配置，改一行配置就切换',
+            '适合谁：亚马逊卖家、运营团队',
+            '适合谁：想私有化部署运营助手的人',
+            '小提示：这是完整 Web 应用仓库（约 2600 行代码），不只是 Skill 文档；需要自己运行服务。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '电商与广告类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '电商与广告类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'ai-ad-film',
+        name: '想用 AI 做一支商业广告片',
+        description: 'AI 商业广告片制作 Skill。覆盖产品理解、片型与剧本、角色场景资产、生图生视频、Motion、一致性、预算授权与成片审片，强调「AI 执行、人判断」。',
+        icon: '🎬',
+        tags: ['视频与动画类', 'Claude Skill', 'AI Agent', 'ai-ad-film'],
+        githubUrl: 'https://github.com/liangdabiao/ai-ad-film',
+        pageUrl: './ai-ad-film.html',
+        features: [
+            '能力 1：先理解品牌和产品，再选片型和构思广告概念',
+            '能力 2：角色、场景资产和提示词统一管，保证一致性',
+            '能力 3：有预算授权和成片审片环节，不乱花钱',
+            '适合谁：品牌方、广告从业者',
+            '适合谁：想用 AI 做产品宣传片的创作者',
+            '小提示：它是给 Agent 用的 Skill，不是视频生成工具；成片依赖外部生图生视频后端。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '视频与动画类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '视频与动画类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'r36s-godot-dev',
+        name: '想在 R36S 掌机上开发游戏',
+        description: 'R36S × Godot 3.5 的最小可运行游戏模板：在真实掌机上显示地图和角色，用十字键或左摇杆移动，作为后续游戏开发的起点。',
+        icon: '🎮',
+        tags: ['硬件与掌机类', 'Claude Skill', 'AI Agent', 'r36s-godot-dev'],
+        githubUrl: 'https://github.com/liangdabiao/r36s-godot-dev',
+        pageUrl: './r36s-godot-dev.html',
+        features: [
+            '能力 1：最小可运行工程，先跑起来再加功能',
+            '能力 2：支持 R36S 实体按键和摇杆输入',
+            '能力 3：可直接作为后续掌机游戏开发模板',
+            '适合谁：掌机玩家、嵌入式游戏爱好者',
+            '适合谁：想在 R36S 上做游戏的开发者',
+            '小提示：这是掌机应用/固件仓库，含给 Agent 用的说明；不是双击打开的电脑软件。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '硬件与掌机类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '硬件与掌机类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'esp-mosaico-HachimoDock',
+        name: '想让 AI 编码助手的工作状态变成桌面宠',
+        description: 'HachimoDock（哈基米机）在 ESP-Mosaico（ESP32-S31、480×480 触摸屏）上的移植版：把 PC 上 AI Agent 的工作状态变成桌宠的表情、会话气泡和提醒。',
+        icon: '🎮',
+        tags: ['硬件与掌机类', 'Claude Skill', 'AI Agent', 'esp-mosaico-HachimoDock'],
+        githubUrl: 'https://github.com/liangdabiao/esp-mosaico-HachimoDock',
+        pageUrl: './esp-mosaico-HachimoDock.html',
+        features: [
+            '能力 1：把 Agent 状态映射到桌宠表情和气泡',
+            '能力 2：适配 480×480 方形触摸屏',
+            '能力 3：带会话提醒，一眼看到 AI 在干什么',
+            '适合谁：喜欢桌宠的开发者',
+            '适合谁：ESP-Mosaico 玩家',
+            '小提示：这是硬件应用仓库，含给 Agent 用的开发说明；需要对应硬件。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '硬件与掌机类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '硬件与掌机类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'ai-passport-music-radio',
+        name: '三键小机器也能听网络电台',
+        description: '装在 FoloToy AI Passport 上的纯音乐网络收音机。台源来自蜻蜓 FM 的 18 个精选音乐台，按流行、经典、亚洲、省市四个分组循环。',
+        icon: '🎮',
+        tags: ['硬件与掌机类', 'Claude Skill', 'AI Agent', 'ai-passport-music-radio'],
+        githubUrl: 'https://github.com/liangdabiao/ai-passport-music-radio',
+        pageUrl: './ai-passport-music-radio.html',
+        features: [
+            '能力 1：18 个精选纯音乐台，分组清晰',
+            '能力 2：适配三键 240×320 小屏',
+            '能力 3：网络电台播放，离线设备也能听在线内容',
+            '适合谁：AI Passport 玩家',
+            '适合谁：喜欢折腾小设备音频功能的人',
+            '小提示：这是硬件应用仓库，含给 Agent 用的开发说明；需要对应设备和网络。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '硬件与掌机类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '硬件与掌机类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'ai-passport-cnr-radio',
+        name: '小机器上想听央广',
+        description: 'AI Passport 上的央广播音机：接 radio.cn 官方电台，在设备端完成 HLS/AAC 流媒体播放。',
+        icon: '🎮',
+        tags: ['硬件与掌机类', 'Claude Skill', 'AI Agent', 'ai-passport-cnr-radio'],
+        githubUrl: 'https://github.com/liangdabiao/ai-passport-cnr-radio',
+        pageUrl: './ai-passport-cnr-radio.html',
+        features: [
+            '能力 1：接央广官方电台源',
+            '能力 2：设备端直接解 HLS/AAC 流',
+            '能力 3：适配 AI Passport 的操作方式',
+            '适合谁：AI Passport 玩家',
+            '适合谁：喜欢听广播的小设备用户',
+            '小提示：这是硬件应用仓库，含给 Agent 用的开发说明；需要对应硬件和网络。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '硬件与掌机类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '硬件与掌机类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'ai-passport-radio-browser',
+        name: '把全球 4 万多个电台装进口袋',
+        description: 'AI Passport 上的全球电台浏览器：接 radio-browser.info 的 4 万多个电台直播流地址，无需注册，搜索即可播放。',
+        icon: '🎮',
+        tags: ['硬件与掌机类', 'Claude Skill', 'AI Agent', 'ai-passport-radio-browser'],
+        githubUrl: 'https://github.com/liangdabiao/ai-passport-radio-browser',
+        pageUrl: './ai-passport-radio-browser.html',
+        features: [
+            '能力 1：接入全球最大电台直播数据库之一',
+            '能力 2：无需注册即可搜索试听',
+            '能力 3：适配小屏设备的交互方式',
+            '适合谁：AI Passport 玩家',
+            '适合谁：想听全球电台的用户',
+            '小提示：这是硬件应用仓库，含给 Agent 用的开发说明；电台可用性取决于外部数据源。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '硬件与掌机类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '硬件与掌机类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'esp-mosaico-app-development-skill',
+        name: '给 ESP-Mosaico 写应用总踩坑',
+        description: '给 AI 编码助手用的开发经验包。沉淀 ESP-Mosaico 平台上开发应用和固件时实际跑通的工作流、平台能力与踩坑记录，先用模拟器、单测等便宜检查拦住问题，再做十几分钟起步的固件构建和上机验证。',
+        icon: '🎮',
+        tags: ['硬件与掌机类', 'Claude Skill', 'AI Agent', 'esp-mosaico-app-development-skill'],
+        githubUrl: 'https://github.com/liangdabiao/esp-mosaico-app-development-skill',
+        pageUrl: './esp-mosaico-app-development-skill.html',
+        features: [
+            '能力 1：把实际跑通的开发流程写成 Agent 可照做的步骤',
+            '能力 2：先便宜检查再上机，减少反复烧录',
+            '能力 3：记录真实踩过的坑和平台能力边界',
+            '适合谁：在 ESP-Mosaico 上做开发的工程师',
+            '适合谁：用 Agent 写嵌入式应用的开发者',
+            '小提示：这是给 Agent 用的 Skill，不是手机 App；实际开发仍需要硬件与工具链。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '硬件与掌机类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '硬件与掌机类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'hermes-passport',
+        name: '把 AI Passport 接到 Her',
+        description: 'Hermes agent 在 AI Passport 上的适配仓库：把三键小设备接进 Hermes 智能体生态，作为语音/文本交互的端侧入口。',
+        icon: '🎮',
+        tags: ['硬件与掌机类', 'Claude Skill', 'AI Agent', 'hermes-passport'],
+        githubUrl: 'https://github.com/liangdabiao/hermes-passport',
+        pageUrl: './hermes-passport.html',
+        features: [
+            '能力 1：AI Passport 与 Hermes agent 的连接层',
+            '能力 2：端侧交互适配，设备可作为智能体入口',
+            '能力 3：便于继续扩展自己的设备端应用',
+            '适合谁：AI Passport 玩家',
+            '适合谁：自建 Hermes 智能体的开发者',
+            '小提示：这是硬件适配仓库，含给 Agent 用的说明；需要对应设备与 Hermes 服务。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '硬件与掌机类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '硬件与掌机类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'octop-passport',
+        name: '想把 AI Passport 变成自己的',
+        description: '把 AI Passport 变成口袋语音终端：按住 OK 说话，录音上传做语音转写，再送给自托管的 Octop 智能体处理，结果回到小屏上显示。',
+        icon: '🎮',
+        tags: ['硬件与掌机类', 'Claude Skill', 'AI Agent', 'octop-passport'],
+        githubUrl: 'https://github.com/liangdabiao/octop-passport',
+        pageUrl: './octop-passport.html',
+        features: [
+            '能力 1：按住说话、松开发送的语音交互',
+            '能力 2：接自托管 Octop，不走第三方托管',
+            '能力 3：转写与回答结果在设备端呈现',
+            '适合谁：自托管 Octop 的用户',
+            '适合谁：AI Passport 硬件玩家',
+            '小提示：这是硬件应用仓库，含给 Agent 用的说明；需要对应设备和自建服务。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '硬件与掌机类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '硬件与掌机类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'claudesdk-geo-chat',
+        name: '给个网址就知道怎么改才容易被 AI 推荐',
+        description: '基于 Claude Agent SDK 的 GEO（生成式引擎优化）内容优化 Web 应用。输入 URL，系统自动调用 geo-content-optimizer 技能，跑 6 阶段分析流水线，生成中文内容优化建议报告。',
+        icon: '🤖',
+        tags: ['研究与智能体框架类', 'Claude Skill', 'AI Agent', 'claudesdk-geo-chat'],
+        githubUrl: 'https://github.com/liangdabiao/claudesdk-geo-chat',
+        pageUrl: './claudesdk-geo-chat.html',
+        features: [
+            '能力 1：网页输入 URL，不用自己配复杂流程',
+            '能力 2：自动跑 6 阶段 GEO 分析',
+            '能力 3：产出中文优化建议报告',
+            '适合谁：做 GEO、SEO 的运营',
+            '适合谁：想让内容被 AI 引用的站点作者',
+            '小提示：这是完整 Web 应用仓库，不只是 Skill 文档；需要运行服务。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '研究与智能体框架类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '研究与智能体框架类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'claudesdk-research-chat',
+        name: '想在网页里让 5 个 AI 研究员一起干',
+        description: '基于 Claude Agent SDK 的 AI 深度研究助手 Web 应用。输入研究问题后，调度 5 个专业研究技能，走问题细化、多路并行调研、综合验证到报告生成的全流程。',
+        icon: '🤖',
+        tags: ['研究与智能体框架类', 'Claude Skill', 'AI Agent', 'claudesdk-research-chat'],
+        githubUrl: 'https://github.com/liangdabiao/claudesdk-research-chat',
+        pageUrl: './claudesdk-research-chat.html',
+        features: [
+            '能力 1：5 个研究技能并行协作',
+            '能力 2：问题细化、多路调研、交叉验证一条龙',
+            '能力 3：结果直接成报告，带来源',
+            '适合谁：需要快速做行业调研的人',
+            '适合谁：研究员、分析师',
+            '小提示：这是完整 Web 应用仓库，不只是 Skill 文档；需要运行服务。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '研究与智能体框架类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '研究与智能体框架类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'claudesdk-review-chat',
+        name: '一堆电商评论看不过来',
+        description: '基于 Claude Agent SDK 的电商评论分析 Web 应用。上传 CSV/Excel 评论文件，自动调用 simple-review-analyzer 技能，做 22 维度智能标签、用户画像识别、VOC 洞察和可视化看板。',
+        icon: '🤖',
+        tags: ['研究与智能体框架类', 'Claude Skill', 'AI Agent', 'claudesdk-review-chat'],
+        githubUrl: 'https://github.com/liangdabiao/claudesdk-review-chat',
+        pageUrl: './claudesdk-review-chat.html',
+        features: [
+            '能力 1：上传 CSV/Excel 即可开始分析',
+            '能力 2：22 维度标签和用户画像',
+            '能力 3：可直接看的 VOC 洞察与可视化看板',
+            '适合谁：电商运营、产品经理',
+            '适合谁：做用户研究和 VOC 分析的人',
+            '小提示：这是完整 Web 应用仓库，不只是 Skill 文档；需要运行服务。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '研究与智能体框架类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '研究与智能体框架类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'claudesdk-social-chat',
+        name: '想跨平台研究社媒话题',
+        description: '基于 Claude Agent SDK + TikHub API 的社交媒体深度研究 Web 应用。集成 14 个社媒平台数据访问能力和 Web 深度研究技能，支持多 Agent 并行研究、自动引用标注，生成结构化报告。',
+        icon: '🤖',
+        tags: ['研究与智能体框架类', 'Claude Skill', 'AI Agent', 'claudesdk-social-chat'],
+        githubUrl: 'https://github.com/liangdabiao/claudesdk-social-chat',
+        pageUrl: './claudesdk-social-chat.html',
+        features: [
+            '能力 1：14 个平台数据接入，跨平台查话题和账号',
+            '能力 2：多 Agent 并行研究，自动标注引用',
+            '能力 3：输出结构化研究报告',
+            '适合谁：社媒研究员、舆情分析师',
+            '适合谁：做跨平台内容调研的运营',
+            '小提示：这是完整 Web 应用仓库，不只是 Skill 文档；调用平台数据需要对应令牌。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '研究与智能体框架类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '研究与智能体框架类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'claudesdk-stock-chat',
+        name: '想让 AI 按 8 阶段给你做股票尽调',
+        description: '基于 Claude Agent SDK 构建的 AI 股票投资调研 Web 应用。输入股票名称或代码，AI 自动触发 7 个专业投资研究技能，执行 8 阶段深度尽调，生成结构化研报。',
+        icon: '🤖',
+        tags: ['研究与智能体框架类', 'Claude Skill', 'AI Agent', 'claudesdk-stock-chat'],
+        githubUrl: 'https://github.com/liangdabiao/claudesdk-stock-chat',
+        pageUrl: './claudesdk-stock-chat.html',
+        features: [
+            '能力 1：输入股票名或代码即可启动',
+            '能力 2：7 个专业研究技能 + 8 阶段尽调流程',
+            '能力 3：产出结构化研报',
+            '适合谁：投资者、投研爱好者',
+            '适合谁：想快速做股票初筛的人',
+            '小提示：这是完整 Web 应用仓库，不只是 Skill 文档；研究结论仅供参考，不构成投资建议。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '研究与智能体框架类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '研究与智能体框架类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'claudesdk-deep-research-chat',
+        name: '一个问题派 10 个 AI 去查',
+        description: '基于 Claude Agent SDK 的多 Agent 并行深度研究平台。输入问题后，调度 deep-research 主 Agent，部署 1–10 个并行研究子 Agent，用 web_search、web_fetch、Playwright 独立研究，最后综合撰写报告并自动加来源引用。',
+        icon: '🤖',
+        tags: ['研究与智能体框架类', 'Claude Skill', 'AI Agent', 'claudesdk-deep-research-chat'],
+        githubUrl: 'https://github.com/liangdabiao/claudesdk-deep-research-chat',
+        pageUrl: './claudesdk-deep-research-chat.html',
+        features: [
+            '能力 1：1–10 个子 Agent 并行调研',
+            '能力 2：搜索、抓网页、浏览器操作三件套齐备',
+            '能力 3：报告自动带来源引用',
+            '适合谁：研究员、分析师',
+            '适合谁：需要多源交叉验证的调研人员',
+            '小提示：这是完整 Web 应用仓库，不只是 Skill 文档；需要运行服务。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '研究与智能体框架类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '研究与智能体框架类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'claudesdk-data-chat',
+        name: '不会写代码也能分析表格',
+        description: '通过自然语言对话完成数据分析的 Web 应用。基于 Claude Agent SDK，内置 19 个数据分析技能，支持上传 CSV/Excel 文件，AI 自己编写并执行 Python 代码，输出图表和分析报告。',
+        icon: '🤖',
+        tags: ['研究与智能体框架类', 'Claude Skill', 'AI Agent', 'claudesdk-data-chat'],
+        githubUrl: 'https://github.com/liangdabiao/claudesdk-data-chat',
+        pageUrl: './claudesdk-data-chat.html',
+        features: [
+            '能力 1：上传表格，用大白话提问题',
+            '能力 2：内置 19 个数据分析技能',
+            '能力 3：AI 写代码、跑代码、出图和报告',
+            '适合谁：运营、销售、分析师',
+            '适合谁：不会写 Python 但要分析表格的人',
+            '小提示：这是完整 Web 应用仓库，不只是 Skill 文档；执行代码在服务端完成。'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '研究与智能体框架类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '研究与智能体框架类',
+        difficulty: '进阶'
+    },
 ];
 
 // DOM元素
@@ -2477,6 +3402,43 @@ function getProductPageUrl(productId) {
         'reddit-research': './reddit-research.html',
         'nce-flow': './nce-flow.html',
         'stemviz': './stemviz.html',
+        'whiteboard-teacher-video': './whiteboard-teacher-video.html',
+        'seedance-storyboard-generator-realman': './seedance-storyboard-generator-realman.html',
+        'glm-image-skills': './glm-image-skills.html',
+        'opc-ops-skill': './opc-ops-skill.html',
+        'comic-story-video': './comic-story-video.html',
+        'realistic-portrait-video': './realistic-portrait-video.html',
+        'whiteboard-teacher-video-motion': './whiteboard-teacher-video-motion.html',
+        'xhs-tool-sidehustle': './xhs-tool-sidehustle.html',
+        'image-prompt-studio': './image-prompt-studio.html',
+        'xianyu-assistant': './xianyu-assistant.html',
+        'redfox_api_skill': './redfox_api_skill.html',
+        'douyin-business-validator': './douyin-business-validator.html',
+        'stem-explainer-video': './stem-explainer-video.html',
+        '3d-courseware': './3d-courseware.html',
+        'hiring-signal-leadgen': './hiring-signal-leadgen.html',
+        'tool-sidehustle': './tool-sidehustle.html',
+        'han-gongbi-seedance-storyboard': './han-gongbi-seedance-storyboard.html',
+        'tvc-ad': './tvc-ad.html',
+        'kling-extreme-performance': './kling-extreme-performance.html',
+        'liang-ugc-video': './liang-ugc-video.html',
+        'amazon-ecom-agent': './amazon-ecom-agent.html',
+        'ai-ad-film': './ai-ad-film.html',
+        'r36s-godot-dev': './r36s-godot-dev.html',
+        'esp-mosaico-HachimoDock': './esp-mosaico-HachimoDock.html',
+        'ai-passport-music-radio': './ai-passport-music-radio.html',
+        'ai-passport-cnr-radio': './ai-passport-cnr-radio.html',
+        'ai-passport-radio-browser': './ai-passport-radio-browser.html',
+        'esp-mosaico-app-development-skill': './esp-mosaico-app-development-skill.html',
+        'hermes-passport': './hermes-passport.html',
+        'octop-passport': './octop-passport.html',
+        'claudesdk-geo-chat': './claudesdk-geo-chat.html',
+        'claudesdk-research-chat': './claudesdk-research-chat.html',
+        'claudesdk-review-chat': './claudesdk-review-chat.html',
+        'claudesdk-social-chat': './claudesdk-social-chat.html',
+        'claudesdk-stock-chat': './claudesdk-stock-chat.html',
+        'claudesdk-deep-research-chat': './claudesdk-deep-research-chat.html',
+        'claudesdk-data-chat': './claudesdk-data-chat.html',
     };
     return productPages[productId] || `./${productId}.html`;
 }
