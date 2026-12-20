@@ -1,0 +1,45 @@
+# AGENT.md — liangdabiao-toolsets-page 项目维护说明
+
+## 项目定位
+
+- **站点**：https://agents.liangdabiao.com/ —— 工具集聚合展示页（与 skill-intros 的逐个介绍互补）。
+- **本地根目录**：`D:/liangdabiao-toolsets-page`。
+- **GitHub**：`git@github.com:liangdabiao/liangdabiao-toolsets-page.git`（`main`）。
+- **部署**：Cloudflare Pages（详见 `DEPLOYMENT.md`），push 后自动部署。
+- **规模**：162 款产品卡片，165 个 html 页面，每个新页配 `assets/<slug>/01.png` 封面。
+
+## 关键文件
+
+| 文件 | 作用 |
+|---|---|
+| `index.html` | 首页；标题/description 里的「N 款」计数需与 `script.js` 产品数保持同步。 |
+| `script.js` | `const products` 数组是唯一数据源；`productPages` 映射 id→详情页。 |
+| `*.html` | 每个产品一个详情页，由模板渲染。 |
+| `styles.css` / `script.js` 尾部 | 全局样式、导航、悬浮二维码挂件。 |
+| `tools/generate_new_pages.py` | 页面生成器：渲染详情 html、追加 products 数组与映射。 |
+| `tools/new_projects_data_1.py`、`_2.py`、`_3.py` | 分批的产品数据（slug/id/repo/features/tech/faq 等字段）。 |
+| `PROJECTS.md` | 全部项目汇总文档，由 `tools/build_projects_md.py` 生成。 |
+| `assets/<slug>/01.png` | 新页封面，从 skill-intros 的封面复制。 |
+
+## 新增产品标准流程
+
+1. 数据源：`https://github.com/liangdabiao` 自有仓库；优先收录 star ≥ 3 的新 skill，以及硬件/掌机线、`claudesdk-*-chat` 家族。
+2. 数据准备：在 `tools/new_projects_data_N.py` 写 `PROJECTS_N` 列表，字段说明见 `new_projects_data_1.py` 顶部注释。
+3. 生成：在 `generate_new_pages.py` 顶部 import 新的 `PROJECTS_N`，加入 `PROJECTS = ...`，再 `python tools/generate_new_pages.py`。
+4. 更新首页计数：`index.html` 中所有「N 款 / N 款」改为新总数。
+5. 校验：product id 无重复；`productPages` 里每个页面文件存在；本地链接 0 死链；无 `@@` 占位符残留。
+
+## 提交与推送
+
+```bash
+cd D:/liangdabiao-toolsets-page
+git add -A
+git commit -m "docs: 说明"
+git push origin main
+```
+
+## 注意事项
+
+- 旧 README 里「展示 10 个开源项目」已过时，以 `index.html` 与 `script.js` 的实际数量为准。
+- `worker.js`、`wrangler.toml` 属于 Cloudflare Workers 表单服务，改联系表单时再动。
+- 两个站的分工：本站是「聚合入口」，skill-intros 是「逐篇介绍」；新 skill 优先更新 skill-intros，再同步本站卡片。
