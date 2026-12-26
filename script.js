@@ -3167,6 +3167,106 @@ const products = [
         category: '研究与智能体框架类',
         difficulty: '进阶'
     },
+    {
+        id: 'anime-action-sakuga',
+        name: '动作片提示词专家',
+        description: '给可灵 Kling 4.5 Preview 用的动作片提示词 Skill：一句话创意或首帧图，产出带流派、帧率节奏、色彩铁律、碰撞分级和分镜时间轴的 15–45 秒动作短片提示词。2D 手绘 8 大流派与 3D/CG 武侠全收。',
+        icon: '🎬',
+        tags: ['视频与动画类', 'Claude Skill', 'AI Agent', 'anime-action-sakuga'],
+        githubUrl: 'https://github.com/liangdabiao/anime-action-sakuga',
+        pageUrl: './anime-action-sakuga.html',
+        features: [
+            '能力 1：2D 手绘 8 大流派：硬核赛璐璐、剧场版日漫、90 年代 OVA 一镜到底、Web 表现派等',
+            '能力 2：3D/CG 4 大流派 + 导演语法（胡金铨/张艺谋/徐克）+ 三级碰撞配方',
+            '能力 3：反崩坏 6 条 + 战损账本 + 10 个 45 秒完整范例可直接抄骨架',
+            '适合谁：动漫/动作短片创作者',
+            '适合谁：用可灵做动作片的导演与剪辑',
+            '小提示：依赖可灵 Kling 4.5 Preview；2D 走手绘流派，3D 走渲染流派。（GitHub 当前 3 star，最近推送 2026-12-26。）'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '视频与动画类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '视频与动画类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'fight-design-engine',
+        name: '打斗设计引擎',
+        description: '把一句打斗构想编译成战斗剧情、动作编排、空间调度与八栏动作分镜表。规律和数值全部内建，不查外部资料库也能独立运行，质量靠出口自检保证；不出模型提示词，专管拍什么。',
+        icon: '🎬',
+        tags: ['视频与动画类', 'Claude Skill', 'AI Agent', 'fight-design-engine'],
+        githubUrl: 'https://github.com/liangdabiao/fight-design-engine',
+        pageUrl: './fight-design-engine.html',
+        features: [
+            '能力 1：六步链路：创作卡 → 戏剧任务 → 结构骨架 → 逐拍动作链 → 空间调度 → 八栏分镜表',
+            '能力 2：铁律、能力机制、节奏数值内建，断网也能跑',
+            '能力 3：出口自检：每一拍都写清谁发起、接触还是落空、位置怎么变',
+            '适合谁：短剧/动漫/游戏过场导演',
+            '适合谁：要快速定动作戏的编剧与分镜师',
+            '小提示：只做设计不做生成，分镜定稿后自己接生成工具。（GitHub 当前 1 star，最近推送 2026-12-13。）'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '视频与动画类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '视频与动画类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'overseas-social-research',
+        name: '海外社媒调研',
+        description: '海外社媒调研 / 出海市场验证器：基于 Monid 数据接口，一次采集 TikTok、Instagram、YouTube、Reddit、X 的公开帖子与评论，提炼需求、痛点、竞品方案与情绪，给出 0-100 综合评分并生成自包含 HTML 调研报告。',
+        icon: '🔍',
+        tags: ['市场与选题调研类', 'Claude Skill', 'AI Agent', 'overseas-social-research-skill'],
+        githubUrl: 'https://github.com/liangdabiao/overseas-social-research-skill',
+        pageUrl: './overseas-social-research.html',
+        features: [
+            '能力 1：五平台一次采集：搜索、评论、去重、归一化全封装在脚本里',
+            '能力 2：AI 分析给出痛点、信号、情绪与 0-100 分，最后出可分享的 HTML 报告',
+            '能力 3：成本透明：快速模式约 $0.001–0.005/次，余额不足会先提示充值',
+            '适合谁：做出海选品/独立站的卖家',
+            '适合谁：海外市场与社媒运营',
+            '小提示：需要 Monid CLI 与 MONID_API_KEY，数据按次扣费。（GitHub 当前 23 star，最近推送 2026-12-23。）'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '市场与选题调研类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '市场与选题调研类',
+        difficulty: '进阶'
+    },
+    {
+        id: 'seedance-storyboard-generator-retro-watercolor',
+        name: '复古水彩分镜器',
+        description: '把故事/文章/大纲做成复古欧风水彩绘本味的 Seedance 分镜：短剧剧本、角色/场景/道具资产提示词、带精确时间轴和逐字台词的 Seedance 分镜提示词，默认走文→资→视→剪全流程。',
+        icon: '🎬',
+        tags: ['视频与动画类', 'Claude Skill', 'AI Agent', 'seedance-storyboard-generator-retro-watercolor'],
+        githubUrl: 'https://github.com/liangdabiao/seedance-storyboard-generator-retro-watercolor',
+        pageUrl: './seedance-storyboard-generator-retro-watercolor.html',
+        features: [
+            '能力 1：默认风格钉死：橙青互补剧组色盘，每镜必须答出「光从哪来」',
+            '能力 2：台词逐字写在说话那一刻 + 同期声口型同步，避免片子变成哑剧',
+            '能力 3：一致性靠挂参考图不靠文字禁令；含广州小北端到端案例',
+            '适合谁：绘本风/怀旧题材短视频创作者',
+            '适合谁：用 Seedance 做短剧的导演',
+            '小提示：生图默认 Seedream 5.5、生视频默认 Seedance 2.5 flash，按积分计费。（GitHub 当前 1 star，最近推送 2026-12-05。）'
+        ],
+        techStack: [
+            'Claude Code / Codex / Workbuddy',
+            '视频与动画类',
+            'AI Skill',
+            '开源'
+        ],
+        category: '视频与动画类',
+        difficulty: '进阶'
+    },
 ];
 
 // DOM元素
@@ -3439,6 +3539,10 @@ function getProductPageUrl(productId) {
         'claudesdk-stock-chat': './claudesdk-stock-chat.html',
         'claudesdk-deep-research-chat': './claudesdk-deep-research-chat.html',
         'claudesdk-data-chat': './claudesdk-data-chat.html',
+        'anime-action-sakuga': './anime-action-sakuga.html',
+        'fight-design-engine': './fight-design-engine.html',
+        'overseas-social-research': './overseas-social-research.html',
+        'seedance-storyboard-generator-retro-watercolor': './seedance-storyboard-generator-retro-watercolor.html',
     };
     return productPages[productId] || `./${productId}.html`;
 }
