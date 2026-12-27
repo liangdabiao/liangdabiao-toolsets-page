@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深度研究报告生成器 · 使用文档 | AI 工具集</title>
+<meta name="description" content="深度研究报告生成器">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">深度研究报告生成器</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>深度研究报告生成器</h1>
+      <p class="lead">深度研究报告生成器</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/deep-research-agent-skill" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/I6b3bUkKooeUXLxuKj3cfpWsn1g" target="_blank" rel="noopener">📦 国内下载压缩包（22 KB）</a><a class="btn" href="../../deep-research-agent.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/deep-research-agent/01.png" alt="深度研究报告生成器">
+    
+
+    <article class="readme" id="content">
+      
+<blockquote>
+<p><strong>一句话介绍</strong>：丢一个研究主题进来，自动给你吐出一份带引用的完整研究报告。</p>
+</blockquote>
+<hr />
+<h2>这是什么？</h2>
+<p><strong>Deep Research Agent</strong> 是一个 Codex / workbuddy /Claude Code 的 Skill（技能插件），它能帮你自动完成<strong>深度研究</strong>这件事。</p>
+<p>你只需要说一句"帮我研究一下 XXX"，它就会：</p>
+<ol>
+<li>🤔 <strong>问清楚</strong>你要什么（范围、格式、时间等）</li>
+<li>📋 <strong>做计划</strong>（拆成几个子话题，安排搜索策略）</li>
+<li>🔍 <strong>同时派多个研究助手去查资料</strong>（并行搜索，速度快）</li>
+<li>🧩 <strong>把所有资料整合成一篇报告</strong>（解决矛盾、提炼共识）</li>
+<li>✅ <strong>检查引用是否准确</strong>（确保每个数据都有来源）</li>
+<li>📝 <strong>输出完整的报告文件夹</strong>（摘要、全文、数据、来源清单）</li>
+</ol>
+<hr />
+<h2>快速上手</h2>
+<h3>最简单的用法</h3>
+<p>在 Claude Code 中直接说：</p>
+<pre><code>帮我深度研究一下 XXX 主题
+</code></pre>
+<p>比如：</p>
+<pre><code>帮我深度研究一下 2025年AI Agent的产业趋势
+</code></pre>
+<h3>更精确的用法</h3>
+<p>你也可以直接告诉它具体要求：</p>
+<pre><code>研究一下量子计算的产业现状，输出中文报告，30页左右，重点关注IBM和Google的技术路线
+</code></pre>
+<p>这样它会跳过提问环节，直接按你的要求执行。</p>
+<hr />
+<h2>它能做什么？</h2>
+<h3>示例场景</h3>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>示例指令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>市场研究</strong></td>
+<td>"研究一下2025年全球半导体市场，重点看AI芯片"</td>
+</tr>
+<tr>
+<td><strong>技术调研</strong></td>
+<td>"帮我深入了解MCP协议和A2A协议的区别"</td>
+</tr>
+<tr>
+<td><strong>学术综述</strong></td>
+<td>"Transformer架构的注意力机制优化方法有哪些？"</td>
+</tr>
+<tr>
+<td><strong>竞品分析</strong></td>
+<td>"对比一下Claude Code Skills和OpenAI GPT Actions"</td>
+</tr>
+<tr>
+<td><strong>政策研究</strong></td>
+<td>"欧盟AI法案对开源模型有什么影响？"</td>
+</tr>
+</tbody>
+</table>
+<h3>输出什么？</h3>
+<p>每次研究完成后，会在 <code>RESEARCH/[主题名]/</code> 目录下生成：</p>
+<pre><code>RESEARCH/你的主题/
+├── README.md                    # 导航页
+├── executive_summary.md         # 执行摘要（1-2页，快速了解）
+├── full_report.md               # 完整报告（带引用的详细分析）
+├── data/
+│   └── statistics.md            # 关键数据表格
+├── sources/
+│   ├── bibliography.md          # 所有参考文献
+│   ├── source_quality_table.md  # 来源质量评级（A-E）
+│   └── citation_validation_report.md  # 引用验证报告
+├── research_notes/
+│   └── agent_findings_summary.md # 各研究助手的发现汇总
+└── appendices/
+    └── methodology.md           # 研究方法说明
+</code></pre>
+<hr />
+<h2>工作流程详解</h2>
+<h3>8 个步骤，全自动完成</h3>
+<pre><code>你输入研究主题
+    │
+    ▼
+Step 1 ── 问清楚需求
+    │      （问5类问题：范围、格式、时间、来源、受众）
+    │
+    ▼
+Step 2 ── 做研究计划
+    │      （拆成3-7个子话题，生成搜索关键词）
+    │
+    ▼
+Step 3 ── 派出多个研究助手
+    │      （3-5个网络搜索 + 1-2个学术搜索 + 1个交叉验证）
+    │      所有助手同时工作，互不等待
+    │
+    ▼
+Step 4 ── 交叉验证
+    │      （比对不同来源的数据，判断可信度）
+    │
+    ▼
+Step 5 ── 整合成报告
+    │      （提炼共识、解决矛盾、组织成文）
+    │
+    ▼
+Step 6 ── 检查引用
+    │      （确保每个数据都有来源，质量评级A-E）
+    │
+    ▼
+Step 7 ── 输出版本
+    │      （概要版 + 完整版，带引用标注）
+    │
+    ▼
+Step 8 ── 生成文件夹
+           （标准结构，直接可用）
+</code></pre>
+<hr />
+<h2>核心能力一览</h2>
+<h3>1. 问题细化 — 搞清楚你到底要什么</h3>
+<p>不会你说"研究AI"它就真的去搜"AI"。它会问你：
+- 具体关注哪个方面？（技术、市场、政策？）
+- 要什么格式？（报告、摘要、演示文稿？）
+- 关注什么时间段？（当前、历史、未来预测？）
+- 要什么质量的来源？（学术论文、行业报告、新闻？）</p>
+<h3>2. 多智能体并行 — 同时派出多个研究助手</h3>
+<p>不像人工一个一个查，它会<strong>同时派出多个智能体</strong>：
+- 3-5 个网络研究助手（搜新闻、行业报告、技术博客）
+- 1-2 个学术研究助手（搜论文、技术规范）
+- 1 个交叉验证助手（核对数据是否一致）</p>
+<h3>3. GoT 控制 — 智能化的研究路径管理</h3>
+<p>对于复杂主题，它会像下棋一样规划研究路径：
+- <strong>广度优先</strong>：先广泛覆盖，再深入关键点
+- <strong>深度优先</strong>：盯住一个点深挖到底
+- <strong>平衡模式</strong>：日常使用，兼顾广度和深度</p>
+<p>每个研究发现都会打分（0-10分），低分的果断放弃，高分的深入挖掘。</p>
+<h3>4. 知识综合 — 从信息到报告的升华</h3>
+<p>多个研究助手返回的数据可能有矛盾，它能：
+- 识别<strong>共识</strong>（多个来源都这么说 → 可信度高）
+- 解决<strong>矛盾</strong>（数据不一样 → 分析原因，呈现范围）
+- 组织<strong>结构</strong>（从背景到结论，逻辑清晰）</p>
+<h3>5. 引用验证 — 每个数据都有来源</h3>
+<ul>
+<li>检查每个声明是否有引用</li>
+<li>评估来源质量（A-E 五级）</li>
+<li>检测幻觉（编造的数据）</li>
+<li>生成引用验证报告（质量评分 0-10 分）</li>
+</ul>
+<hr />
+<h2>引用质量标准</h2>
+<p>报告中每个数据都会标注来源质量：</p>
+<table>
+<thead>
+<tr>
+<th>等级</th>
+<th>含义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong> 🔵</td>
+<td>权威可靠</td>
+<td>顶级期刊、政府报告、官方数据</td>
+</tr>
+<tr>
+<td><strong>B</strong> 🟢</td>
+<td>良好可信</td>
+<td>行业报告、知名分析师、政府网站</td>
+</tr>
+<tr>
+<td><strong>C</strong> 🟡</td>
+<td>可参考</td>
+<td>专家意见、新闻媒体、公司白皮书</td>
+</tr>
+<tr>
+<td><strong>D</strong> 🟠</td>
+<td>仅供参考</td>
+<td>预印本、博客、未经验证数据</td>
+</tr>
+<tr>
+<td><strong>E</strong> 🔴</td>
+<td>不可靠</td>
+<td>匿名来源、明显偏见、过期信息</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>和普通问 Claude 有什么区别？</h2>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>普通对话</th>
+<th>Deep Research Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>信息来源</strong></td>
+<td>模型自身的知识（可能过时）</td>
+<td>实时搜索 + 多来源验证</td>
+</tr>
+<tr>
+<td><strong>引用</strong></td>
+<td>可能没有引用</td>
+<td>每个数据都有来源链接</td>
+</tr>
+<tr>
+<td><strong>深度</strong></td>
+<td>一次回答，几百字</td>
+<td>多轮搜索，完整报告</td>
+</tr>
+<tr>
+<td><strong>覆盖面</strong></td>
+<td>单一角度</td>
+<td>3-7个子话题，多个角度</td>
+</tr>
+<tr>
+<td><strong>质量</strong></td>
+<td>看运气</td>
+<td>系统化验证流程</td>
+</tr>
+<tr>
+<td><strong>输出</strong></td>
+<td>聊天文字</td>
+<td>结构化文件夹，可直接使用</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>安装方式</h2>
+<p>这个 Skill 放在 <code>.agent/skills/deep-research-agent/</code> 目录下，Claude Code 会自动识别加载。</p>
+<hr />
+<h2>小贴士</h2>
+<ul>
+<li><strong>研究越具体，效果越好</strong>：与其说"研究AI"，不如说"研究2025年AI在医疗影像诊断中的应用现状和市场前景"</li>
+<li><strong>复杂主题会自动启用GoT优化</strong>：对于多方面的复杂问题，它会自动采用图优化策略</li>
+<li><strong>研究时间一般5-20分钟</strong>：取决于主题的广度和深度</li>
+<li><strong>可以随时打断</strong>：研究中途可以提问或调整方向</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>版本</strong>：1.0.0
+<strong>最后更新</strong>：2026-08-17
+<strong>一句话总结</strong>：输入主题，输出报告，中间全自动。</p>
+</blockquote>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

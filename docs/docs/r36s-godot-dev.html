@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>想在 R36S 掌机上开发游戏？这套 Godot 3.5 模板能直接跑 · 使用文档 | AI 工具集</title>
+<meta name="description" content="想在 R36S 掌机上开发游戏？这套 Godot 3.5 模板能直接跑">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">想在 R36S 掌机上开发游戏？这套 Godot 3.5 模板能直接跑</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>想在 R36S 掌机上开发游戏？这套 Godot 3.5 模板能直接跑</h1>
+      <p class="lead">想在 R36S 掌机上开发游戏？这套 Godot 3.5 模板能直接跑</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/r36s-godot-dev" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/PnIlbYWg3ofXdXxiVpzcHrLdnSh" target="_blank" rel="noopener">📦 国内下载精简版（4.8 MB）</a><a class="btn" href="../../r36s-godot-dev.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/r36s-godot-dev/01.png" alt="想在 R36S 掌机上开发游戏？这套 Godot 3.5 模板能直接跑">
+    <div class="shots"><img src="../../assets/readme/r36s-godot-dev/02.png" alt="想在 R36S 掌机上开发游戏？这套 Godot 3.5 模板能直接跑 截图" loading="lazy"><img src="../../assets/readme/r36s-godot-dev/03.png" alt="想在 R36S 掌机上开发游戏？这套 Godot 3.5 模板能直接跑 截图" loading="lazy"><img src="../../assets/readme/r36s-godot-dev/04.png" alt="想在 R36S 掌机上开发游戏？这套 Godot 3.5 模板能直接跑 截图" loading="lazy"><img src="../../assets/readme/r36s-godot-dev/05.png" alt="想在 R36S 掌机上开发游戏？这套 Godot 3.5 模板能直接跑 截图" loading="lazy"></div>
+
+    <article class="readme" id="content">
+      
+<blockquote>
+<p>本工程已经从"只能走路的移动演示"扩展成一个<strong>完整可玩的 2D 动作守卫小游戏</strong>：五波敌人、三种小怪、最终 Boss、剑击 / 闪避 / 范围技能、波间三选一升级、连击计分、掉落回血、暂停 / 胜负结算、最高分存档和合成音效。</p>
+<p>目标设备是 <strong>R36S</strong>（640×480 屏，PortMaster / FRT 运行时）。电脑端用 <strong>Godot 3.5.3</strong> 开发，掌机用 <code>frt_3.5.2</code> 运行，同属 3.5.x。</p>
+<p>2026-11-25 状态：玩法回归 <strong>32 项全部通过</strong>，新 PCK 已导出并通过 <code>--main-pack</code> 独立加载验证；标题 / 战斗 / 升级 / Boss / 结算截图已核对。掌机部署与验收流程见第 7、10 节。</p>
+</blockquote>
+<h2>目录</h2>
+<ol>
+<li><a href="#1-游戏是什么">游戏是什么</a></li>
+<li><a href="#2-快速开始">快速开始</a></li>
+<li><a href="#3-目录结构与文件职责">目录结构与文件职责</a></li>
+<li><a href="#4-玩法与数值">玩法与数值</a></li>
+<li><a href="#5-场景素材与音效">场景、素材与音效</a></li>
+<li><a href="#6-输入映射">输入映射</a></li>
+<li><a href="#7-r36s--portmaster-部署">R36S / PortMaster 部署</a></li>
+<li><a href="#8-已知限制">已知限制</a></li>
+<li><a href="#9-skill-与素材生成">Skill 与素材生成</a></li>
+<li><a href="#10-从开发到上机的完整流程">从开发到上机的完整流程</a></li>
+<li><a href="#11-发布到-github">发布到 GitHub</a></li>
+<li><a href="#附录-a数值速查">附录 A：数值速查</a></li>
+<li><a href="#附录-b术语">附录 B：术语</a></li>
+</ol>
+<hr />
+<h2>1. 游戏是什么</h2>
+<p><strong>Spring Guard（清泉守卫）</strong> 是一个俯视角单屏动作游戏：你扮演守卫，在草地竞技场上挡住五波进攻，最后击败 Boss <strong>Moss King</strong>。</p>
+<p>一局游戏的完整循环：</p>
+<ol>
+<li>标题界面显示操作说明和历史最高分，按攻击键或 START RUN 开始；</li>
+<li>进入第 1 波，敌人从场地边缘生成并追向你；</li>
+<li>用剑击清怪，闪避躲冲锋，范围技能清场；</li>
+<li>击杀掉宝石（加分）和心（回血），连续击杀叠连击倍率；</li>
+<li>清完一波弹出<strong>三选一升级</strong>，选完进入下一波；</li>
+<li>第 5 波出现 Boss，半血狂暴并召唤小怪；</li>
+<li>击败 Boss 胜利，或血量归零失败，结算界面显示分数 / 击杀 / 波次 / 用时 / 最高分；</li>
+<li>最高分写入本地存档，下次启动仍在。</li>
+</ol>
+<h3>实际运行截图</h3>
+<p>以下截图均由 <code>.build/capture_game.gd</code> 在 Godot 3.5.3 真实渲染后导出，不是示意图。</p>
+<table>
+<thead>
+<tr>
+<th>标题界面</th>
+<th>战斗 / HUD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>波间升级</th>
+<th>Boss 战</th>
+<th>胜利结算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>项目速览</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工程名</td>
+<td><code>Spring Guard</code></td>
+<td><code>project.godot</code></td>
+</tr>
+<tr>
+<td>引擎</td>
+<td>Godot <strong>3.5.3</strong></td>
+<td>本机验证</td>
+</tr>
+<tr>
+<td>掌机运行时</td>
+<td><code>frt_3.5.2</code></td>
+<td><code>.build/demo.sh</code></td>
+</tr>
+<tr>
+<td>脚本语言</td>
+<td>GDScript（Godot 3 语法）</td>
+<td><code>game/*.gd</code>、<code>character/scripts/Player.gd</code></td>
+</tr>
+<tr>
+<td>渲染后端</td>
+<td>GLES2，ETC1 开 / ETC2 关</td>
+<td><code>project.godot</code></td>
+</tr>
+<tr>
+<td>设计分辨率</td>
+<td>640×480，拉伸模式 <code>2d</code></td>
+<td><code>project.godot</code></td>
+</tr>
+<tr>
+<td>主场景</td>
+<td><code>res://scenes/Game.tscn</code></td>
+<td><code>project.godot</code></td>
+</tr>
+<tr>
+<td>玩法脚本</td>
+<td><code>Game.gd</code>、<code>Player.gd</code>、<code>Enemy.gd</code>、<code>Pickup.gd</code>、<code>EffectsLayer.gd</code>、<code>HUD.gd</code></td>
+<td><code>game/</code>、<code>character/scripts/</code></td>
+</tr>
+<tr>
+<td>音频</td>
+<td>9 个本地合成 WAV</td>
+<td><code>assets/audio/</code></td>
+</tr>
+<tr>
+<td>存档</td>
+<td><code>user://spring_guard.cfg</code></td>
+<td><code>game/Game.gd</code></td>
+</tr>
+<tr>
+<td>导出预设</td>
+<td>Linux/X11、HTML5</td>
+<td><code>export_presets.cfg</code></td>
+</tr>
+<tr>
+<td>掌机产物</td>
+<td><code>demo.pck</code> 751,328 字节（约 734 KiB）</td>
+<td><code>.build/demo/demo.pck</code></td>
+</tr>
+<tr>
+<td>PCK SHA-256</td>
+<td><code>2e14103cd78431ffbbc36b7dba8afa3b2c6cf404e1827109a2d11f5f4828c41d</code></td>
+<td><code>sha256sum</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. 快速开始</h2>
+<h3>2.1 在电脑上运行</h3>
+<ol>
+<li>安装 <strong>Godot 3.5.x</strong>（推荐 3.5.3）。<strong>不要用 Godot 4.x</strong>：工程用的是 <code>KinematicBody2D</code>、<code>onready</code>、<code>yield</code>、<code>PoolVector2Array</code>、<code>update()</code> 等 Godot 3 API。</li>
+<li>项目管理器导入本目录 <code>project.godot</code>，等资源导入完成。</li>
+<li>按 <strong>F5</strong> 运行，主场景 <code>scenes/Game.tscn</code>。</li>
+</ol>
+<p>命令行验证（Git Bash，按本机实际路径改 <code>GODOT</code>）：</p>
+<pre><code class="language-bash">GODOT=&quot;/c/Users/49707/AppData/Local/Temp/godot-3.5.3/Godot_v3.5.3-stable_win64.exe&quot;
+
+# 启动检查：日志里不能有 SCRIPT ERROR
+&quot;$GODOT&quot; --headless --path . --no-window --quit
+
+# 玩法回归：32 项检查，退出码 0 表示全过
+&quot;$GODOT&quot; --headless --path . --script res://.build/test_game.gd
+
+# 截图：会短暂弹窗，输出到 docs/images/game_*.png
+&quot;$GODOT&quot; --path . --script res://.build/capture_game.gd
+
+# 导出掌机 PCK（不需要二进制导出模板）
+&quot;$GODOT&quot; --headless --path . --export-pack &quot;Linux/X11&quot; .build/demo/demo.pck
+</code></pre>
+<blockquote>
+<p>Godot 3 的某些运行时错误只写日志、退出码仍为 0，所以<strong>必须看日志</strong>，不能只看退出码。</p>
+</blockquote>
+<h3>2.2 操作方式</h3>
+<table>
+<thead>
+<tr>
+<th>动作</th>
+<th>电脑键盘 / 鼠标</th>
+<th>掌机按键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>移动</td>
+<td>W / A / S / D</td>
+<td>十字键或左摇杆</td>
+</tr>
+<tr>
+<td>剑击</td>
+<td>J / 空格 / 鼠标左键</td>
+<td>A 或 Y（R1 备用）</td>
+</tr>
+<tr>
+<td>闪避</td>
+<td>K</td>
+<td>B（R2 / L2 备用）</td>
+</tr>
+<tr>
+<td>范围技能 Spring Burst</td>
+<td>L / E</td>
+<td>X（L1 备用）</td>
+</tr>
+<tr>
+<td>暂停 / 恢复</td>
+<td>P</td>
+<td>Select</td>
+</tr>
+<tr>
+<td>确认 / 开始 / 重开</td>
+<td>攻击键或 Enter</td>
+<td>A</td>
+</tr>
+<tr>
+<td>升级界面选择</td>
+<td>左右方向键 + 攻击确认，或 1 / 2 / 3 直选</td>
+<td>十字键左右 + A</td>
+</tr>
+<tr>
+<td>退出游戏</td>
+<td>Esc</td>
+<td>Start</td>
+</tr>
+</tbody>
+</table>
+<p>移动为四方向：松开方向后会沿当前道路继续，撞墙停止；在路口按新方向即可转弯，不会斜穿墙块。</p>
+<p>暂停界面里按闪避键可以直接重开一局。胜负结算后按攻击键再来一局。</p>
+<h3>2.3 重新生成角色图集和音效</h3>
+<p>角色大图集和音效都由入库脚本生成，不依赖临时目录：</p>
+<pre><code class="language-bash">python tools/build_game_assets.py
+</code></pre>
+<p>它会从 <code>character/sprites/Character0_*.png</code> 裁缩出 48px 横向图集到 <code>assets/sprites/</code>，并合成 9 个 22050Hz 单声道 WAV 到 <code>assets/audio/</code>。改完素材后让 Godot 重新导入再导出 PCK。</p>
+<hr />
+<h2>3. 目录结构与文件职责</h2>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>内容</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project.godot</code></td>
+<td>工程配置</td>
+<td>主场景、640×480、GLES2、输入映射</td>
+</tr>
+<tr>
+<td><code>export_presets.cfg</code></td>
+<td>导出预设</td>
+<td>Linux/X11 输出 <code>.build/demo/demo.pck</code>；排除旧大图集 / addons / tools / docs / .agent / .build</td>
+</tr>
+<tr>
+<td><code>scenes/Game.tscn</code></td>
+<td>主场景</td>
+<td>游戏总管 + 玩家 + 相机 + 碰撞盒</td>
+</tr>
+<tr>
+<td><code>game/Game.gd</code></td>
+<td>游戏总管</td>
+<td>状态机、波次、生成、计分、升级、存档、音效、震屏</td>
+</tr>
+<tr>
+<td><code>game/Enemy.gd</code></td>
+<td>敌人</td>
+<td>slime / bat / brute / boss 的 AI、冲锋、狂暴、程序化绘制</td>
+</tr>
+<tr>
+<td><code>game/Pickup.gd</code></td>
+<td>掉落物</td>
+<td>宝石 / 心，吸附、收集、过期闪烁</td>
+</tr>
+<tr>
+<td><code>game/EffectsLayer.gd</code></td>
+<td>特效层</td>
+<td>打击火花、伤害数字、剑光、范围环</td>
+</tr>
+<tr>
+<td><code>game/HUD.gd</code></td>
+<td>界面</td>
+<td>血条 / 波次 / 分数 / 连击 / 冷却 / Boss 条 / 标题 / 升级 / 暂停 / 结算</td>
+</tr>
+<tr>
+<td><code>game/GameFont.tres</code></td>
+<td>字体资源</td>
+<td>JetBrains Mono DynamicFont</td>
+</tr>
+<tr>
+<td><code>character/scripts/Player.gd</code></td>
+<td>玩家</td>
+<td>移动、剑击、闪避、技能、受伤、升级、动画</td>
+</tr>
+<tr>
+<td><code>assets/sprites/</code></td>
+<td>5 张 48px 玩家图集</td>
+<td>idle / run / attack / hurt / die，各 3 方向</td>
+</tr>
+<tr>
+<td><code>assets/audio/</code></td>
+<td>9 个 WAV</td>
+<td>swing / hit / hurt / dash / pickup / special / wave / win / lose</td>
+</tr>
+<tr>
+<td><code>map/tileset/</code></td>
+<td>瓦片图</td>
+<td>运行时用 <code>Grass.png</code>、<code>Water.png</code> 建 TileSet</td>
+</tr>
+<tr>
+<td><code>fonts/</code></td>
+<td>JetBrains Mono</td>
+<td>HUD 与特效文字</td>
+</tr>
+<tr>
+<td><code>tools/build_game_assets.py</code></td>
+<td>素材生成脚本</td>
+<td>裁缩图集 + 合成音效，路径按 <code>__file__</code> 推导</td>
+</tr>
+<tr>
+<td><code>.build/test_game.gd</code></td>
+<td>玩法回归</td>
+<td>32 项检查，覆盖完整一局</td>
+</tr>
+<tr>
+<td><code>.build/capture_game.gd</code></td>
+<td>截图脚本</td>
+<td>顺序导出 5 个状态截图</td>
+</tr>
+<tr>
+<td><code>.build/demo.sh</code></td>
+<td>PortMaster 启动器</td>
+<td>找运行时、挂 squashfs、起 gptokeyb、跑 PCK</td>
+</tr>
+<tr>
+<td><code>.build/demo/demo.pck</code></td>
+<td>掌机资源包</td>
+<td>751,328 字节</td>
+</tr>
+<tr>
+<td><code>.build/demo/demo.gptk</code></td>
+<td>掌机按键映射</td>
+<td>十字键 / 摇杆 → WASD，A/B/X/Y → J/K/L</td>
+</tr>
+<tr>
+<td><code>.agent/skills/engine-guide/</code></td>
+<td>Godot 3.5 / R36S / FRT Skill</td>
+<td>版本识别、构建验证、部署</td>
+</tr>
+<tr>
+<td><code>.agent/skills/asset-gen/</code></td>
+<td>apiz 素材生成 Skill</td>
+<td>Flare 图像、H3 视频、语音 / 音乐</td>
+</tr>
+<tr>
+<td><code>docs/FRT整合说明.md</code></td>
+<td>FRT 深入说明</td>
+<td>运行时、输入、退出、排障</td>
+</tr>
+<tr>
+<td><code>docs/images/</code></td>
+<td>实际截图</td>
+<td>README 展示与验收证据</td>
+</tr>
+<tr>
+<td><code>r36s.md</code></td>
+<td>脱敏连接备忘</td>
+<td>不保存密码或 API Key</td>
+</tr>
+<tr>
+<td><code>character/sprites/</code></td>
+<td>原始 78 张角色 PNG</td>
+<td>只作为生成脚本输入，<strong>不进 PCK</strong></td>
+</tr>
+<tr>
+<td><code>addons/godot-git-plugin/</code></td>
+<td>编辑器 Git 插件</td>
+<td>不参与玩法，不进 PCK</td>
+</tr>
+</tbody>
+</table>
+<p><code>import/</code>、<code>.import/</code> 是 Godot 生成缓存，已被 <code>.gitignore</code> 忽略；删掉后重新打开编辑器会重建。</p>
+<hr />
+<h2>4. 玩法与数值</h2>
+<p>以下数值均按当前源码核对。</p>
+<h3>4.1 玩家基础属性</h3>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>值</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>移动速度</td>
+<td>108 像素/秒</td>
+<td><code>Player.gd</code></td>
+</tr>
+<tr>
+<td>最大生命</td>
+<td>100</td>
+<td><code>Player.gd</code></td>
+</tr>
+<tr>
+<td>剑击伤害</td>
+<td>24</td>
+<td><code>Player.gd</code></td>
+</tr>
+<tr>
+<td>攻击间隔</td>
+<td>0.38 秒</td>
+<td><code>Player.gd</code></td>
+</tr>
+<tr>
+<td>攻击范围</td>
+<td>50 像素（加敌人半径）</td>
+<td><code>Player.gd</code> / <code>Game.gd</code></td>
+</tr>
+<tr>
+<td>闪避冷却</td>
+<td>1.15 秒</td>
+<td><code>Player.gd</code></td>
+</tr>
+<tr>
+<td>闪避速度 / 持续</td>
+<td>340 / 0.16 秒</td>
+<td><code>Player.gd</code></td>
+</tr>
+<tr>
+<td>技能冷却</td>
+<td>6 秒</td>
+<td><code>Player.gd</code></td>
+</tr>
+<tr>
+<td>技能伤害 / 半径</td>
+<td>46 / 112 像素</td>
+<td><code>Player.gd</code> / <code>Game.gd</code></td>
+</tr>
+<tr>
+<td>受击无敌</td>
+<td>0.72 秒</td>
+<td><code>Player.gd</code></td>
+</tr>
+<tr>
+<td>护甲减伤</td>
+<td>每次受击减 armor，至少保留 1 点伤害</td>
+<td><code>Player.gd</code></td>
+</tr>
+</tbody>
+</table>
+<p>剑击是前方扇形判定：距离 ≤ 攻击范围 + 敌人半径，且方向点积 &gt; 0.18。闪避期间短暂无敌。范围技能以玩家为中心 112 像素内全体受伤。</p>
+<h3>4.2 敌人</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>生命</th>
+<th>速度</th>
+<th>接触伤害</th>
+<th>击杀分</th>
+<th>半径</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>slime</td>
+<td>26 + 波次×4</td>
+<td>48 + 波次×2</td>
+<td>7 + 波次</td>
+<td>80 + 波次×10</td>
+<td>11</td>
+<td>直线追踪</td>
+</tr>
+<tr>
+<td>bat</td>
+<td>20 + 波次×3</td>
+<td>72 + 波次×3</td>
+<td>6 + 波次</td>
+<td>100 + 波次×12</td>
+<td>9</td>
+<td>高速追踪</td>
+</tr>
+<tr>
+<td>brute</td>
+<td>52 + 波次×6</td>
+<td>36 + 波次×1.5</td>
+<td>12 + 波次</td>
+<td>160 + 波次×18</td>
+<td>15</td>
+<td>蓄力冲锋</td>
+</tr>
+<tr>
+<td>boss</td>
+<td>460</td>
+<td>42</td>
+<td>18</td>
+<td>1800</td>
+<td>25</td>
+<td>追踪 + 冲锋 + 狂暴召唤</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>第 2 波起有 42% 概率出 bat；第 3 波起有 22% 概率出 brute；其余为 slime。</li>
+<li>brute 冲锋：触发距离 145，蓄力 0.65 秒，冲锋 0.40 秒 / 速度 245，冷却 2.4 秒。蓄力时有红圈预警。</li>
+<li>Boss 半血（≤230）狂暴：伤害 +3、速度 ×1.12、冲锋更快，并召唤 2 只 bat。致死伤害不会同时触发狂暴。</li>
+<li>敌人出生有 0.35 秒缩放保护，期间不可被攻击；接触伤害冷却 0.85 秒。</li>
+<li>同屏活跃敌人上限 <strong>16</strong>。</li>
+</ul>
+<h3>4.3 波次</h3>
+<table>
+<thead>
+<tr>
+<th>波次</th>
+<th>数量</th>
+<th>名称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>5</td>
+<td>SLIMES IN THE GRASS</td>
+</tr>
+<tr>
+<td>2</td>
+<td>8</td>
+<td>QUICK WINGS</td>
+</tr>
+<tr>
+<td>3</td>
+<td>11</td>
+<td>HEAVY FOOTSTEPS</td>
+</tr>
+<tr>
+<td>4</td>
+<td>14</td>
+<td>THE LAST DEFENSE</td>
+</tr>
+<tr>
+<td>5</td>
+<td>5（含 Boss）</td>
+<td>MOSS KING</td>
+</tr>
+</tbody>
+</table>
+<p>生成间隔：前 4 波 0.62 秒，第 5 波 0.85 秒。清完一波后等 0.75 秒进入升级 / 胜利。敌人从场地边缘生成，尽量离玩家 &gt;135 像素。</p>
+<h3>4.4 升级（8 选 3）</h3>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>名称</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>damage</td>
+<td>KEEN EDGE</td>
+<td>剑击伤害 +7</td>
+</tr>
+<tr>
+<td>attack_speed</td>
+<td>QUICK HANDS</td>
+<td>攻击间隔 ×0.86（最低 0.18）</td>
+</tr>
+<tr>
+<td>move_speed</td>
+<td>LIGHT STEP</td>
+<td>移速 +13</td>
+</tr>
+<tr>
+<td>max_hp</td>
+<td>STRONG HEART</td>
+<td>最大生命 +22，并回复 30</td>
+</tr>
+<tr>
+<td>dash</td>
+<td>WIND STEP</td>
+<td>闪避冷却 ×0.82（最低 0.45），持续 +0.015</td>
+</tr>
+<tr>
+<td>special</td>
+<td>SPRING POWER</td>
+<td>技能冷却 ×0.80（最低 2.4），伤害 +10</td>
+</tr>
+<tr>
+<td>armor</td>
+<td>BARK ARMOR</td>
+<td>每次受击减 2</td>
+</tr>
+<tr>
+<td>leech</td>
+<td>LIFE DEW</td>
+<td>每次击杀回复 1.5</td>
+</tr>
+</tbody>
+</table>
+<p>每波结束固定回复 10 点生命。升级可叠加，次数记录在 <code>player.upgrades</code>。</p>
+<h3>4.5 连击、掉落与计分</h3>
+<ul>
+<li>连击窗口 <strong>3.2 秒</strong>，窗口内连续击杀倍率 +1，最高 <strong>x5</strong>；超时归零。</li>
+<li>击杀掉落宝石：加 <code>12 × 当前连击</code> 分；拾取宝石会刷新连击窗口。</li>
+<li>18% 概率或 brute 必掉心：回复 18。</li>
+<li>Boss 死亡额外 +500 分，掉 2 个心各回复 30。</li>
+<li>胜利额外 +1000 分。</li>
+<li>最高分存 <code>user://spring_guard.cfg</code> 的 <code>records/best_score</code>。</li>
+</ul>
+<hr />
+<h2>5. 场景、素材与音效</h2>
+<h3>5.1 竞技场</h3>
+<ul>
+<li>固定 30×22 迷宫网格，16px 瓦片；浅色格是道路，深色树墙和水池不可通行。</li>
+<li>所有道路连通；玩家只在路口转向并沿道路中心移动，不会斜穿墙角的捷径。</li>
+<li>敌人出生在道路上，通过网格寻路绕墙追击；碰撞体收窄到道路宽度内，视觉体型保持不变。</li>
+<li>相机挂在玩家下，<code>zoom = 0.5</code>（Godot 3 语义 = 放大 2 倍），平滑跟随，限制 <code>±240 / ±176</code>。</li>
+<li>受击 / 技能 / Boss 死亡触发屏幕震动，强度随时间衰减。</li>
+</ul>
+<h3>5.2 玩家图集</h3>
+<p>原始 460×460 角色帧由 <code>tools/build_game_assets.py</code> 裁缩为 <strong>48×48</strong>，每方向 3 行拼成横向图集：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>帧数/方向</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>player_idle.png</code></td>
+<td>8</td>
+<td>待机</td>
+</tr>
+<tr>
+<td><code>player_run.png</code></td>
+<td>4</td>
+<td>跑动</td>
+</tr>
+<tr>
+<td><code>player_attack.png</code></td>
+<td>6</td>
+<td>剑击 / 技能</td>
+</tr>
+<tr>
+<td><code>player_hurt.png</code></td>
+<td>2</td>
+<td>受伤</td>
+</tr>
+<tr>
+<td><code>player_die.png</code></td>
+<td>6</td>
+<td>死亡</td>
+</tr>
+</tbody>
+</table>
+<p>向右没有独立素材，靠 <code>flip_h</code> 复用左方向。敌人、掉落、特效用轻量程序化绘制，不占贴图内存。</p>
+<h3>5.3 音效</h3>
+<p>9 个本地合成 WAV（22050Hz 单声道）：swing、hit、hurt、dash、pickup、special、wave、win、lose。游戏用 8 个 <code>AudioStreamPlayer</code> 轮询播放，避免同帧音效互相打断。没有背景音乐。</p>
+<hr />
+<h2>6. 输入映射</h2>
+<h3>6.1 Godot InputMap</h3>
+<table>
+<thead>
+<tr>
+<th>动作</th>
+<th>键盘</th>
+<th>手柄</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>move_left/right/up/down</td>
+<td>A/D/W/S</td>
+<td>轴 0/1 + D-pad 按钮 14/15/12/13</td>
+</tr>
+<tr>
+<td>attack</td>
+<td>J / 空格 / 鼠标左键</td>
+<td>按钮 0</td>
+</tr>
+<tr>
+<td>dash</td>
+<td>K</td>
+<td>按钮 1</td>
+</tr>
+<tr>
+<td>special</td>
+<td>L / E</td>
+<td>按钮 2</td>
+</tr>
+<tr>
+<td>pause</td>
+<td>P</td>
+<td>按钮 9</td>
+</tr>
+</tbody>
+</table>
+<p>摇杆死区 0.5。键盘和手柄统一由 <code>Input.get_axis()</code> / <code>Input.is_action_just_pressed()</code> 读取。</p>
+<h3>6.2 掌机 gptokeyb（<code>demo.gptk</code>）</h3>
+<table>
+<thead>
+<tr>
+<th>掌机按键</th>
+<th>映射成</th>
+<th>游戏效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>十字键 / 左摇杆</td>
+<td>W/S/A/D</td>
+<td>移动</td>
+</tr>
+<tr>
+<td>A / Y / R1</td>
+<td>J</td>
+<td>剑击</td>
+</tr>
+<tr>
+<td>B / R2 / L2</td>
+<td>K</td>
+<td>闪避</td>
+</tr>
+<tr>
+<td>X / L1</td>
+<td>L</td>
+<td>范围技能</td>
+</tr>
+<tr>
+<td>Select / back</td>
+<td>P / Enter</td>
+<td>暂停 / 确认</td>
+</tr>
+<tr>
+<td>Start</td>
+<td>Esc</td>
+<td>退出（FRT 退出快捷键）</td>
+</tr>
+</tbody>
+</table>
+<p>启动器同时设 <code>FRT_NO_EXIT_SHORTCUTS=1</code> 和 <code>FRT_EXIT_SHORTCUT=esc</code>，兼容 FRT 2.0.x / 2.1.0+。<strong>暂停用 Select，不用 Start</strong>，避免和退出冲突。</p>
+<hr />
+<h2>7. R36S / PortMaster 部署</h2>
+<h3>7.1 放文件</h3>
+<pre><code class="language-text">/roms/ports/
+├── demo.sh                 ← .build/demo.sh
+└── demo/
+    ├── demo.pck            ← .build/demo/demo.pck
+    ├── demo.gptk           ← .build/demo/demo.gptk
+    └── log.txt             ← 运行时自动生成
+</code></pre>
+<h3>7.2 启动脚本做了什么</h3>
+<ol>
+<li>在 4 个常见位置找 PortMaster，加载 <code>control.txt</code> / <code>device_info.txt</code> / CFW mod。</li>
+<li><code>get_controls</code> 准备 SDL 手柄配置；<code>GAMEDIR=/roms/ports/demo</code>，配置目录指到 <code>conf</code>。</li>
+<li>stdout/stderr 写入 <code>log.txt</code>。</li>
+<li>运行时 <code>frt_3.5.2</code>；缺 squashfs 时调 <code>harbourmaster</code> 下载。</li>
+<li>挂载 squashfs 到 <code>~/godot</code>，加入 PATH。</li>
+<li>设 FRT 退出变量，追加 <code>--video-driver GLES2</code>。</li>
+<li>开放 <code>/dev/uinput</code>，起 <code>gptokeyb -c ./demo.gptk</code>，执行 <code>frt_3.5.2 $GODOT_OPTS --main-pack demo.pck</code>。</li>
+<li>退出后卸载运行时、杀 gptokeyb、重启 oga_events、清屏。</li>
+</ol>
+<h3>7.3 PCK 信息</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大小</td>
+<td>751,328 字节（约 734 KiB）</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td><code>2e14103cd78431ffbbc36b7dba8afa3b2c6cf404e1827109a2d11f5f4828c41d</code></td>
+</tr>
+<tr>
+<td>引擎</td>
+<td>3.5.3 导出 / frt_3.5.2 运行</td>
+</tr>
+<tr>
+<td>主场景</td>
+<td><code>res://scenes/Game.tscn</code></td>
+</tr>
+<tr>
+<td>脚本</td>
+<td>编译为 <code>.gdc</code> + <code>.remap</code></td>
+</tr>
+</tbody>
+</table>
+<p>旧移动演示 PCK 约 25.67 MiB，因为 <code>all_resources</code> 把 76 张未用大图集也打进去了。现在导出预设排除了 <code>character/sprites/Character0_*</code>、<code>addons/*</code>、<code>tools/*</code>、<code>docs/*</code>、<code>.agent/*</code>、<code>.build/*</code>，只带实际用到的 48px 图集、瓦片、字体、音效和脚本，包体降到约 734 KiB。</p>
+<h3>7.4 更新游戏</h3>
+<ol>
+<li>电脑端改代码 / 素材，跑回归和启动检查；</li>
+<li>重新 <code>--export-pack "Linux/X11" .build/demo/demo.pck</code>；</li>
+<li>替换掌机 <code>/roms/ports/demo/demo.pck</code>（映射或启动器改了也要一起替换）；</li>
+<li>重启端口；出问题先看 <code>/roms/ports/demo/log.txt</code>。</li>
+</ol>
+<h3>7.5 上机验收清单</h3>
+<ul>
+<li>标题界面、操作说明、最高分正常显示；</li>
+<li>十字键和左摇杆都能移动，A 剑击、B 闪避、X 技能、Select 暂停、Start 退出；</li>
+<li>五波推进、升级三选一、Boss 狂暴、胜负结算正常；</li>
+<li>血条 / 分数 / 连击 / 冷却 / Boss 条刷新正确；</li>
+<li>帧率流畅、无明显卡顿，日志无 SCRIPT ERROR / 资源缺失。</li>
+</ul>
+<hr />
+<h2>8. 已知限制</h2>
+<ol>
+<li><strong>游戏内 UI 是英文</strong>：当前 JetBrains Mono 字体不含中文字形；README 和文档仍中文。要中文 UI 需换含 CJK 的字体。</li>
+<li><strong>没有背景音乐</strong>：只有 9 个合成音效。</li>
+<li><strong>敌人 / 掉落 / 特效是程序化绘制</strong>：风格统一但不是手绘素材；要更精细可接 asset-gen 生成贴图。</li>
+<li><strong>单屏竞技场</strong>：没有关卡切换、剧情、NPC、商店。</li>
+<li><strong>向右动画复用左方向</strong>：靠 <code>flip_h</code>，没有独立右向素材。</li>
+<li><strong>水是静态的</strong>：<code>Water.png</code> 有多帧但只用第 1 帧。</li>
+<li><strong>HTML5 预设没有产物</strong>：仓库只导出掌机 PCK；网页版需自行用 Godot 3.5 Web 模板导出。</li>
+<li><strong>字体有重复副本</strong>：<code>fonts/</code> 和 <code>scenes/</code> 各一份相同字体，场景只引用 <code>fonts/</code>。</li>
+<li><strong>真机验收待完成</strong>：桌面回归与 PCK 加载已验证；R36S 实机按键 / 帧率 / 内存需按第 7.5 节逐项确认。</li>
+</ol>
+<hr />
+<h2>9. Skill 与素材生成</h2>
+<p>本仓库把 <code>.agent/skills/</code> 一并开源。它们不是游戏运行依赖，而是后续开发时给 AI 助手用的操作手册和工具。</p>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>负责什么</th>
+<th>什么时候用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>engine-guide</code></td>
+<td>Godot 3.5 / GDScript / R36S / FRT 规则，构建、截图、PCK 导出、PortMaster 部署</td>
+<td>改场景、脚本、输入、渲染或部署时</td>
+</tr>
+<tr>
+<td><code>asset-gen</code></td>
+<td>本机 apiz CLI 生成图像 / 视频 / 语音 / 音乐 / 声音设计；保留本地 Blender、Tripo、godogen_assets</td>
+<td>补角色、地图、动画、音效或音乐时</td>
+</tr>
+</tbody>
+</table>
+<h3>9.1 当前素材默认路线</h3>
+<ul>
+<li>图像：<code>apiz/gpt-image-2.6-flare</code>。普通图像优先 Flare，不主动推荐 Sunburst。透明 GIF 按 Flare 真实 schema：透明 PNG 关键帧本地组装，不发不支持的 transparent-GIF 参数。</li>
+<li>视频：<code>minimax/h3</code>（MiniMax-H3）默认；<code>st-ai/super-seed2</code>（Seedance）仍可显式选择。H3 支持文生视频、首尾帧、图片/视频/音频混合参考。</li>
+<li>语音：<code>speech-2.8-hd</code>；声音设计：<code>minimax/voice-design</code>；音乐：<code>minimax/music-gen</code>。</li>
+<li>免费/本地路线：<code>godogen_assets</code>、Blender、Tripo、自定义动画工具仍保留。</li>
+</ul>
+<h3>9.2 使用 asset-gen</h3>
+<pre><code class="language-bash">ASSET_SKILL=&quot;.agent/skills/asset-gen&quot;
+APIZ=&quot;$ASSET_SKILL/scripts/apiz_asset.py&quot;
+
+python &quot;$APIZ&quot; doctor
+python &quot;$APIZ&quot; models --category video --search h3
+python &quot;$APIZ&quot; docs minimax/h3
+</code></pre>
+<p>API Key 只在本机 apiz profile 或环境变量，不提交 Git。每次付费生成写 <code>&lt;输出文件&gt;.apiz.json</code> 记录任务号、参数、真实费用；相同命令续查原任务，<code>--force</code> 才重新付费提交。</p>
+<p>H3 文生视频示例：</p>
+<pre><code class="language-bash">python &quot;$APIZ&quot; video \
+  --prompt &quot;A tiny guardian defends a spring, fixed camera, clean game-cinematic style&quot; \
+  --duration 4 --resolution 480p --aspect-ratio 16:9 \
+  -o .build/guardian.mp4
+</code></pre>
+<p>需要 Seedance 时显式指定 <code>--model st-ai/super-seed2</code>，并按 Seedance schema 传参；不要把 H3 的 <code>content</code> 和 Seedance 的 <code>functionMode</code> / <code>filePaths</code> 混用。</p>
+<p>包装器回归：</p>
+<pre><code class="language-bash">python .build/test_apiz_wrapper.py
+</code></pre>
+<p>覆盖 H3 默认值、原生 content 数组、首尾帧与混合参考上传、参数边界、Seedance 兼容、续跑请求哈希、媒体下载和批次失败退出码。</p>
+<hr />
+<h2>10. 从开发到上机的完整流程</h2>
+<h3>10.1 电脑端开发与验证</h3>
+<ol>
+<li>Godot 3.5.3 打开 <code>project.godot</code>，不要用 Godot 4。</li>
+<li>改 <code>game/*.gd</code>、<code>character/scripts/Player.gd</code>、<code>scenes/Game.tscn</code> 或素材。</li>
+<li>素材改了先跑 <code>python tools/build_game_assets.py</code>，再让 Godot 重新导入。</li>
+<li>启动检查 + 玩法回归：</li>
+</ol>
+<pre><code class="language-bash">GODOT=&quot;/c/Users/49707/AppData/Local/Temp/godot-3.5.3/Godot_v3.5.3-stable_win64.exe&quot;
+&quot;$GODOT&quot; --headless --path . --no-window --quit
+&quot;$GODOT&quot; --headless --path . --script res://.build/test_game.gd
+</code></pre>
+<p>回归覆盖：标题、开始、第一波生成、正面剑击、玩家受伤、闪避冷却、技能冷却、清波升级、三选一、升级生效、暂停/恢复、推进到第五波、Boss 生成、半血狂暴、击败 Boss 胜利、分数/击杀/最高分。</p>
+<ol start="5">
+<li>需要看画面时跑截图脚本，检查 <code>docs/images/game_*.png</code>：</li>
+</ol>
+<pre><code class="language-bash">&quot;$GODOT&quot; --path . --script res://.build/capture_game.gd
+</code></pre>
+<h3>10.2 导出掌机 PCK</h3>
+<pre><code class="language-bash">&quot;$GODOT&quot; --headless --path . --export-pack &quot;Linux/X11&quot; .build/demo/demo.pck
+sha256sum .build/demo/demo.pck
+</code></pre>
+<p><code>--export-pack</code> 不需要二进制导出模板。导出后建议再用 <code>--main-pack .build/demo/demo.pck --quit</code> 验证包能独立加载。</p>
+<h3>10.3 推送到 R36S</h3>
+<p>先查掌机当前 IP，SSH 用已记录主机密钥核对，<strong>不要</strong>盲目 <code>StrictHostKeyChecking=no</code>。密码不写进命令、仓库或日志：</p>
+<pre><code class="language-bash">export R36S_HOST=&quot;ark@&lt;R36S_IP&gt;&quot;
+
+scp .build/demo.sh &quot;$R36S_HOST:/roms/ports/demo.sh&quot;
+scp .build/demo/demo.pck .build/demo/demo.gptk &quot;$R36S_HOST:/roms/ports/demo/&quot;
+ssh &quot;$R36S_HOST&quot; 'chmod +x /roms/ports/demo.sh &amp;&amp; ls -lh /roms/ports/demo/demo.pck'
+</code></pre>
+<p>没有 <code>scp</code> 可用 PuTTY <code>pscp</code>。设备路径、SSH 注意事项见 <a href="../../r36s.md">r36s.md</a>。</p>
+<h3>10.4 上机验收</h3>
+<p>从 EmulationStation 启动 <code>demo</code>，按第 7.5 节清单逐项确认，并看日志：</p>
+<pre><code class="language-bash">ssh &quot;$R36S_HOST&quot; 'tail -n 80 /roms/ports/demo/log.txt'
+</code></pre>
+<p>更完整的版本对应、输入链路和排障见 <a href="../../docs/FRT整合说明.md">docs/FRT整合说明.md</a>。</p>
+<hr />
+<h2>11. 发布到 GitHub</h2>
+<p>仓库地址：</p>
+<pre><code class="language-text">https://github.com/liangdabiao/r36s-godot-dev.git
+</code></pre>
+<p>首次配置并推送：</p>
+<pre><code class="language-bash">git remote add origin https://github.com/liangdabiao/r36s-godot-dev.git
+git branch -M main
+git push -u origin main
+</code></pre>
+<p>提交前确认没有密码、API Key、私钥或本机敏感路径；<code>import/</code>、<code>.import/</code>、Python 字节码、API 冒烟任务和临时日志已被 <code>.gitignore</code> 排除。<code>.agent/</code>、README、FRT/R36S 文档、验证脚本和掌机 PCK 会保留在仓库中。</p>
+<hr />
+<h2>附录 A：数值速查</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>设计分辨率</td>
+<td>640×480</td>
+</tr>
+<tr>
+<td>拉伸模式</td>
+<td>2d</td>
+</tr>
+<tr>
+<td>相机 zoom</td>
+<td>0.5（Godot 3 = 放大 2 倍）</td>
+</tr>
+<tr>
+<td>相机限制</td>
+<td>±256 / ±192</td>
+</tr>
+<tr>
+<td>草地</td>
+<td>30×22 格，16px 瓦片</td>
+</tr>
+<tr>
+<td>场地边界</td>
+<td>Rect2(-232, -168, 464, 336)</td>
+</tr>
+<tr>
+<td>玩家速度 / 生命 / 伤害</td>
+<td>108 / 100 / 24</td>
+</tr>
+<tr>
+<td>攻击间隔 / 范围</td>
+<td>0.38 秒 / 50</td>
+</tr>
+<tr>
+<td>闪避冷却 / 速度 / 持续</td>
+<td>1.15 秒 / 340 / 0.16 秒</td>
+</tr>
+<tr>
+<td>技能冷却 / 伤害 / 半径</td>
+<td>6 秒 / 46 / 112</td>
+</tr>
+<tr>
+<td>波次数量</td>
+<td>5 / 8 / 11 / 14 / 5</td>
+</tr>
+<tr>
+<td>同屏敌人上限</td>
+<td>16</td>
+</tr>
+<tr>
+<td>连击窗口 / 上限</td>
+<td>3.2 秒 / x5</td>
+</tr>
+<tr>
+<td>Boss 生命 / 狂暴阈值</td>
+<td>460 / ≤50%</td>
+</tr>
+<tr>
+<td>玩家图集帧</td>
+<td>48×48</td>
+</tr>
+<tr>
+<td>音效</td>
+<td>9 个 WAV，22050Hz 单声道</td>
+</tr>
+<tr>
+<td>PCK 大小</td>
+<td>751,328 字节（约 734 KiB）</td>
+</tr>
+<tr>
+<td>PCK SHA-256</td>
+<td><code>2e14103cd78431ffbbc36b7dba8afa3b2c6cf404e1827109a2d11f5f4828c41d</code></td>
+</tr>
+<tr>
+<td>引擎</td>
+<td>3.5.3 导出 / frt_3.5.2 运行</td>
+</tr>
+</tbody>
+</table>
+<h2>附录 B：术语</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>在这里指什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Godot 3.5</td>
+<td>本工程引擎大版本；场景格式、GDScript、相机 zoom 语义都按 3.x</td>
+</tr>
+<tr>
+<td>GLES2</td>
+<td>兼容性更好的渲染后端，适合低功耗掌机</td>
+</tr>
+<tr>
+<td>ETC1 / ETC2</td>
+<td>移动端纹理压缩格式；本工程只开 ETC1</td>
+</tr>
+<tr>
+<td>TileMap / TileSet</td>
+<td>瓦片地图节点 / 瓦片图集资源</td>
+</tr>
+<tr>
+<td>KinematicBody2D</td>
+<td>Godot 3 的 2D 运动体；玩家按迷宫道路网格移动，敌人用 <code>move_and_slide(velocity)</code> 沿路追击</td>
+</tr>
+<tr>
+<td>AnimatedSprite</td>
+<td>逐帧动画节点，用 <code>SpriteFrames</code> 管理</td>
+</tr>
+<tr>
+<td>PCK</td>
+<td>Godot 资源包，运行时 <code>--main-pack</code> 加载</td>
+</tr>
+<tr>
+<td>FRT</td>
+<td>掌机 Godot 运行时（<code>frt_3.5.2</code>）</td>
+</tr>
+<tr>
+<td>PortMaster</td>
+<td>掌机端口管理工具，负责运行时、手柄映射、启动脚本</td>
+</tr>
+<tr>
+<td>gptokeyb</td>
+<td>把掌机手柄事件转成键盘/鼠标事件的工具</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>特别致谢</h2>
+<p>https://linux.do 社区支持</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

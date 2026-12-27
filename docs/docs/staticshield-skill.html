@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StaticShield 静态加密Skill · 使用文档 | AI 工具集</title>
+<meta name="description" content="StaticShield 静态加密Skill">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">StaticShield 静态加密Skill</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>StaticShield 静态加密Skill</h1>
+      <p class="lead">StaticShield 静态加密Skill</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/staticshield-skill" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/Dy82blfGRo1cOLxZIgEcs4tCn6c" target="_blank" rel="noopener">📦 国内下载压缩包（14.2 MB）</a><a class="btn" href="../../staticshield-skill.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/staticshield-skill/01.gif" alt="StaticShield 静态加密Skill">
+    
+
+    <article class="readme" id="content">
+      
+<blockquote>
+<p>一句话加密你的 网页 HTML 文件：只需对 Claude，Codex,Workbuddy等 说出你的需求，即可用 AES-256 密码保护任何网页。</p>
+</blockquote>
+<h2>简介</h2>
+<p>StaticShield Skill 是一个集成到 Claude Code，Codex,Workbuddy 中的 Agent Skill，让你通过<strong>自然语言一句话</strong>完成静态网页加密。底层使用 <a href="https://github.com/wangshengithub/staticshield" target="_blank" rel="noopener">StaticShield</a> 引擎，采用 AES-256-CBC + PBKDF2（100 万次迭代）+ HMAC-SHA256 工业级加密标准，把任意 HTML 文件变成自解密的密码保护页面——<strong>零后端、零依赖、部署即用</strong>。</p>
+<p>加密产物是一个完全自包含的 <code>.html</code> 文件：
+- 没有密码时，只显示美观的密码输入卡片
+- 输入正确密码后，在<strong>浏览器端</strong>用 WebCrypto API 实时解密还原原始页面
+- 可部署到任意静态托管：GitHub Pages、Netlify、Vercel、对象存储（S3/OSS/COS）、CDN、Nginx，甚至直接双击本地打开</p>
+<h2>功能特性</h2>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔐 单文件加密</td>
+<td>直接加密任意 HTML 文件</td>
+</tr>
+<tr>
+<td>📦 多文件打包加密</td>
+<td><code>--bundle</code> 把 HTML + CSS/JS/图片内联成单文件再加密</td>
+</tr>
+<tr>
+<td>📁 整站批量加密</td>
+<td>指定目录，自动扫描所有 HTML 分别加密并打包 ZIP</td>
+</tr>
+<tr>
+<td>🎲 强密码自动生成</td>
+<td>CSPRNG 生成随机密码（默认 16 位，含数字+大小写字母+符号）</td>
+</tr>
+<tr>
+<td>🔗 分享链接</td>
+<td>密码置于 URL hash（不随请求发到服务器），打开即自动解密</td>
+</tr>
+<tr>
+<td>💡 密码提示</td>
+<td>可选添加提示文案显示在解密页面</td>
+</tr>
+<tr>
+<td>🛡️ 记住我</td>
+<td>支持"记住我"功能（N 天或永久），本机免重复输入密码</td>
+</tr>
+<tr>
+<td>🎨 自定义 Logo</td>
+<td>解密页 Logo 默认取原网页 favicon，可自定义</td>
+</tr>
+<tr>
+<td>🔄 重叠加密</td>
+<td>对已加密产物再加密，多层密码逐层剥解</td>
+</tr>
+<tr>
+<td>⚡ SHA-512 可选</td>
+<td>可切换到 PBKDF2-SHA512 密钥派生</td>
+</tr>
+</tbody>
+</table>
+<h2>加密规格</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对称加密</td>
+<td>AES-256-CBC（PKCS#7 填充）</td>
+</tr>
+<tr>
+<td>密钥派生</td>
+<td>PBKDF2-SHA256（默认）/ SHA-512，迭代 <strong>1,000,000</strong> 次</td>
+</tr>
+<tr>
+<td>完整性保护</td>
+<td>HMAC-SHA256（Encrypt-then-MAC，先验签后解密，防篡改）</td>
+</tr>
+<tr>
+<td>随机源</td>
+<td>crypto.getRandomValues（salt / IV / 密码）</td>
+</tr>
+<tr>
+<td>加密/签名密钥隔离</td>
+<td>PBKDF2 派生 64 字节：前 32 为加密密钥，后 32 为 MAC 密钥</td>
+</tr>
+<tr>
+<td>运行依赖</td>
+<td>Node.js ≥ 18（内置 WebCrypto，<strong>零 npm 依赖</strong>）</td>
+</tr>
+<tr>
+<td>解密环境</td>
+<td>现代浏览器 WebCrypto（HTTPS / localhost / file://）</td>
+</tr>
+</tbody>
+</table>
+<h2>安装</h2>
+<p>在你的 codex ,claude code, workbuddy 等 直接命令：</p>
+<p>从 github: https://github.com/liangdabiao/staticshield-skill 下载 和安装 staticshield-skill</p>
+<h2>如何使用</h2>
+<p><strong>直接用自然语言对 Claude 说话即可</strong>，Skill 会自动识别意图并执行加密。</p>
+<h3>基础用法</h3>
+<pre><code>&quot;帮我加密 index.html&quot;
+</code></pre>
+<p>Claude 会自动生成 16 位强密码并完成加密，然后告诉你密码和输出文件路径。</p>
+<h3>指定密码</h3>
+<pre><code>&quot;加密 secret.html，密码是 mypass123&quot;
+&quot;用密码 Hello2024! 加密这些 HTML 文件&quot;
+</code></pre>
+<h3>批量加密</h3>
+<pre><code>&quot;把整个 mysite 目录打包加密&quot;
+&quot;加密 ./docs 文件夹下所有 HTML，打包成 ZIP&quot;
+</code></pre>
+<h3>高级选项</h3>
+<pre><code>&quot;加密 index.html 并生成分享链接&quot;
+&quot;用 SHA-512 加密，记住我 7 天&quot;
+&quot;加密 report.html，密码提示是'公司成立日期'&quot;
+&quot;加密 index.html 并自定义 logo.png&quot;
+&quot;生成一个 20 位的随机密码&quot;
+</code></pre>
+<h3>自然语言示例（全部可用）</h3>
+<table>
+<thead>
+<tr>
+<th>你说</th>
+<th>Claude 做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"帮我加密 index.html"</td>
+<td>自动生成 16 位密码，加密 index.html</td>
+</tr>
+<tr>
+<td>"加密 a.html b.html，密码是 abc123"</td>
+<td>用指定密码加密多个文件</td>
+</tr>
+<tr>
+<td>"把 mysite 目录整体加密"</td>
+<td>批量加密目录内所有 HTML 并打包 ZIP</td>
+</tr>
+<tr>
+<td>"加密这个页面，记住我 30 天"</td>
+<td>添加记住我功能（30 天免密）</td>
+</tr>
+<tr>
+<td>"加密 secret.html 并生成分享链接"</td>
+<td>加密后输出可自动解密的分享链接</td>
+</tr>
+<tr>
+<td>"加密 report.html，提示是'我的生日'"</td>
+<td>添加密码提示文案到解密页</td>
+</tr>
+<tr>
+<td>"用 SHA-512 加密，更强安全性"</td>
+<td>使用 PBKDF2-SHA512 派生密钥</td>
+</tr>
+<tr>
+<td>"生成一个强密码"</td>
+<td>仅生成随机密码，不加密文件</td>
+</tr>
+</tbody>
+</table>
+<h2>CLI 参数参考（了解底层）</h2>
+<p>以下是 Skill 底层调用的 CLI 参数，通常你不需要关心，但有助于理解：</p>
+<pre><code class="language-bash">node encrypt.js &lt;文件...&gt; [选项]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+<th>默认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;filename&gt;</code></td>
+<td>待加密的 HTML 文件（支持多个）</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>-p, --password &lt;pwd&gt;</code></td>
+<td>加密密码</td>
+<td>自动生成</td>
+</tr>
+<tr>
+<td><code>-d, --directory &lt;dir&gt;</code></td>
+<td>输出目录</td>
+<td>当前目录</td>
+</tr>
+<tr>
+<td><code>--bundle</code></td>
+<td>内联 CSS/JS/图片后加密（单文件或整站）</td>
+<td>关闭</td>
+</tr>
+<tr>
+<td><code>--sha512</code></td>
+<td>使用 PBKDF2-SHA512</td>
+<td>PBKDF2-SHA256</td>
+</tr>
+<tr>
+<td><code>--remember &lt;days&gt;</code></td>
+<td>记住我（0 = 永不过期）</td>
+<td>不启用</td>
+</tr>
+<tr>
+<td><code>--share</code></td>
+<td>生成分享链接（密码在 URL hash）</td>
+<td>关闭</td>
+</tr>
+<tr>
+<td><code>--hint &lt;text&gt;</code></td>
+<td>密码提示文案</td>
+<td>空</td>
+</tr>
+<tr>
+<td><code>--logo &lt;path&gt;</code></td>
+<td>自定义解密页 Logo</td>
+<td>原网页 favicon</td>
+</tr>
+<tr>
+<td><code>--gen-pwd [n]</code></td>
+<td>生成 n 位随机密码用于加密</td>
+<td>8（Skill 默认 16）</td>
+</tr>
+<tr>
+<td><code>--gui</code></td>
+<td>启动本地 Web GUI</td>
+<td>关闭</td>
+</tr>
+</tbody>
+</table>
+<h2>解密使用</h2>
+<p>加密后的 <code>.html</code> 文件分发给目标用户后：</p>
+<ol>
+<li>
+<p><strong>打开方式</strong>：
+   - 上传到任何 HTTPS 静态托管后访问分享链接
+   - 本地直接双击打开（<code>file://</code> 协议也支持）
+   - 通过 <code>localhost</code> 本地服务打开</p>
+</li>
+<li>
+<p><strong>解密流程</strong>：
+   - 打开后看到密码输入卡片
+   - 输入密码 → 点击"解锁" → 浏览器端解密还原原始页面
+   - 如有"分享链接"（含 <code>#pwd=</code> hash），自动填入密码解密并清除地址栏 hash
+   - 如勾选"记住我"，过期前重新打开免输入</p>
+</li>
+<li>
+<p><strong>密码错误</strong>：卡片内红色提示 + 抖动反馈（非原生 alert）</p>
+</li>
+</ol>
+<h2>安全说明</h2>
+<ol>
+<li><strong>PBKDF2 百万次迭代 + 随机 salt</strong>，显著提升暴力破解成本</li>
+<li><strong>HMAC 先验后解</strong>：密文被篡改即验签失败，避免 padding oracle 攻击</li>
+<li><strong>加密/签名密钥隔离</strong>：PBKDF2 派生 64 字节分两组使用</li>
+<li><strong>随机 IV/salt</strong>：相同文件 + 密码每次加密结果完全不同</li>
+<li><strong>分享链接走 URL Hash</strong>：密码不随 HTTP 请求发送到服务器</li>
+<li><strong>记住我仅存派生密钥</strong>（非原始密码）于 localStorage，过期自动清除</li>
+<li><strong>CSP 安全策略</strong>：加密页面内嵌严格的 Content-Security-Policy</li>
+</ol>
+<blockquote>
+<p>⚠️ 浏览器端解密意味着密文会下发到客户端。StaticShield 适用于"门禁式"访问控制（防直接查看/抓取），不构成对资深逆向者的绝对防护。绝密内容请配合服务端鉴权使用。</p>
+</blockquote>
+<h2>常见问题</h2>
+<p><strong>Q：StaticShield是什么？</strong>
+A：StaticShield 把单个 HTML（或整站打包后）用 AES-256 加密成一份自包含的 <code>.html</code>：没有密码时只显示加密保护页，输入正确密码才在浏览器端还原原始内容。适合<strong>内部文档、付费内容预览、临时私密页面</strong>等「门禁式」访问控制。 <a href="https://github.com/wangshengithub/staticshield" target="_blank" rel="noopener">StaticShield</a> </p>
+<p><strong>Q：忘记密码能找回吗？</strong>
+A：不能。工具无后端，密码不存储于任何服务器，PBKDF2 为单向派生。丢失密码即内容无法恢复。建议让 Skill 自动生成强密码并妥善保存。</p>
+<p><strong>Q：加密后文件能在纯 HTTP 下解密吗？</strong>
+A：不能。浏览器 WebCrypto 仅在安全上下文（HTTPS、localhost、file://）可用，纯 HTTP 部署会提示需要 HTTPS。</p>
+<p><strong>Q：支持多大文件？</strong>
+A：理论无硬性限制，但产物是单 HTML（图片 base64 膨胀约 33%），适合单页或中小型站点。超大站点建议拆分。</p>
+<p><strong>Q：加密后的文件可以再次加密吗？</strong>
+A：可以。对已加密产物再加密，多层密码需逐层输入，称为"重叠加密"。</p>
+<p><strong>Q：CSS/JS 会暴露吗？</strong>
+A：使用 <code>--bundle</code> 时，CSS/JS 会被内联进加密 HTML 中一并加密，不会在输出目录单独保留。图片/PDF/Word/视频等非代码文件原样保留（批量目录模式下）。</p>
+<p><strong>Q：支持哪些部署平台？</strong>
+A：任何能托管静态文件的位置：GitHub Pages、GitLab Pages、Vercel/Netlify 静态、对象存储（S3/OSS/COS）、Nginx/Apache，甚至直接双击本地打开（<code>file://</code>）。</p>
+<p><strong>Q：多文件网页（带 css/js/图片）怎么办？</strong>
+A：单个 HTML 用 <code>--bundle</code>（内联它引用的 css/js/图片）；整个站点（多个 HTML 互链）用 <code>--bundle</code> 接目录，每页分别加密并打包成 zip。目录里的图片 / PDF / Word 等非代码文件会<strong>原样保留</strong>进 zip（css/js 已内联，不重复保留）。Web GUI「整个文件夹」模式同理。</p>
+<h2>许可证</h2>
+<p>MIT — 底层引擎来自 <a href="https://github.com/wangshengithub/staticshield" target="_blank" rel="noopener">wangshengithub/staticshield</a></p>
+<p>感谢 ：  https://linux.do 大佬支持</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>多模态RAG系统 · 使用文档 | AI 工具集</title>
+<meta name="description" content="多模态RAG系统">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">多模态RAG系统</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>多模态RAG系统</h1>
+      <p class="lead">多模态RAG系统</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/Multimodal-RAG" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/TUfZbEQ1Xo3bz5xAIn4cOV7dnmf" target="_blank" rel="noopener">📦 国内下载压缩包（2.1 MB）</a><a class="btn" href="../../multimodal-rag.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/multimodal-rag/01.png" alt="多模态RAG系统">
+    <div class="shots"><img src="../../assets/readme/multimodal-rag/02.jpg" alt="多模态RAG系统 截图" loading="lazy"></div>
+
+    <article class="readme" id="content">
+      
+<p>基于多模态 Embedding + Zilliz + Qwen 视觉理解的多模态 RAG 系统。支持 <strong>Cohere / DashScope Embedding</strong> 和 <strong>DashScope / OpenRouter LLM</strong> 双引擎切换。上传 PDF，用自然语言提问，系统自动检索最相关的页面并由 AI 生成回答。</p>
+<p>与传统 RAG 不同，本系统<strong>不做文本提取和 OCR</strong>，而是直接将 PDF 页面当作图片处理，通过视觉 Embedding 模型编码，完整保留表格、图表、排版、手写批注等所有视觉信息。</p>
+<h2>工作原理</h2>
+<pre><code>PDF 文档
+  │
+  ▼ (PyMuPDF, 150 DPI)
+页面图片（不做任何文本提取）
+  │
+  ▼ (Embedding API, 云端调用)
+  │   ├─ Cohere embed-v4.0 → 1 个 1024 维向量
+  │   └─ DashScope tongyi-embedding-vision-plus → 1 个 1152 维向量
+每页图片 → 1 个向量
+  │
+  ▼ (写入 Zilliz Serverless 云向量数据库)
+doc_name + page_idx + vector
+  │
+  ══════════════ 用户提问时 ══════════════
+  │
+  ▼ (Embedding API 编码查询文本)
+查询 → 1 个向量
+  │
+  ▼ (Zilliz 内积相似度搜索)
+Top-K 最相关页面
+  │
+  ▼ (页面原始图片 + 问题 → 视觉大模型生成回答)
+  │   ├─ DashScope: qwen3.5-flash / qwen3.5-plus / qwen3-vl-plus（国内推荐）
+  │   └─ OpenRouter: qwen/qwen3.5-397b-a17b（海外可用）
+AI 直接&quot;看图&quot;回答问题
+</code></pre>
+<h3>实际演示：</h3>
+<p><strong>核心优势</strong>：
+- 无需本地 GPU，无需安装 PyTorch 或 poppler
+- 所有 AI 计算通过云端 API 完成（Embedding + LLM 均支持 DashScope 和 OpenRouter）
+- Embedding 和 LLM 引擎均可独立切换，国内用户推荐全部使用 DashScope（无需代理）
+- 安装依赖只需几秒钟，9 个轻量 Python 包
+- 面对扫描件 PDF、图文混排文档、含公式与表格的专业资料，都能完整保留所有视觉信息</p>
+<h2>技术栈</h2>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>技术</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDF → 图片</td>
+<td>PyMuPDF (fitz)</td>
+<td>纯 Python，无需 poppler，跨平台直接可用</td>
+</tr>
+<tr>
+<td>图片/文本编码</td>
+<td><a href="https://docs.cohere.com/docs/embeddings" target="_blank" rel="noopener">Cohere embed-v4.0</a> / <a href="https://dashscope.aliyun.com" target="_blank" rel="noopener">DashScope</a></td>
+<td>云端多模态 Embedding，通过 <code>EMBED_PROVIDER</code> 切换引擎</td>
+</tr>
+<tr>
+<td>向量数据库</td>
+<td><a href="https://cloud.zilliz.com" target="_blank" rel="noopener">Zilliz Serverless</a> (云 Milvus)</td>
+<td>IVF_FLAT 索引，内积相似度，零运维</td>
+</tr>
+<tr>
+<td>生成模型</td>
+<td><a href="https://dashscope.console.aliyun.com" target="_blank" rel="noopener">DashScope Qwen</a> / <a href="https://openrouter.ai" target="_blank" rel="noopener">OpenRouter</a></td>
+<td>多模态视觉大模型，通过 <code>LLM_PROVIDER</code> 切换</td>
+</tr>
+<tr>
+<td>Web 界面</td>
+<td>Flask + 原生 HTML/JS</td>
+<td>轻量无框架依赖，无 telemetry，本地运行</td>
+</tr>
+</tbody>
+</table>
+<h3>Embed 4：更懂企业数据的“大力士”</h3>
+<p>这Embed 4可不是简单的升级，它在前代Embed 3的基础上，狠狠地提升了一把。特别是在处理那些乱七八糟的非结构化数据时，简直就是一把好手。更厉害的是，它拥有高达128,000个token的超长上下文窗口，简单来说，就是能记住更多东西，理论上能给大概200页的文档生成嵌入！</p>
+<p>Cohere自己也说了，之前的嵌入模型在理解企业那些复杂、多格式的数据时，总是差口气，导致企业得花大量时间做数据预处理，效果还不咋地。Embed 4就是为了解决这个问题而生的，帮助企业员工从一大堆乱七八糟的信息里，快速找到关键信息。</p>
+<h2>项目结构</h2>
+<pre><code>D:/PDF-AI/
+├── .env                    # 密钥和连接配置（不入库）
+├── .env.example            # 配置模板
+├── .gitignore
+├── requirements.txt        # Python 依赖（9 个包，无 PyTorch）
+├── config.py               # 配置中心，从 .env 加载
+├── app.py                  # Flask Web 服务 + API 路由（端口 7860）
+├── api_server.py           # 独立 API 问答服务（端口 7861，供外部调用）
+├── static/
+│   └── index.html          # 前端页面
+│
+├── core/
+│   ├── embedder.py         # 双引擎 Embedding（Cohere / DashScope）+ 工厂函数
+│   ├── vector_store.py     # Zilliz 向量库：集合管理、插入、搜索
+│   ├── retriever.py        # 单向量检索：编码查询 → 搜索 Zilliz → Top-K 页面
+│   └── generator.py        # 双引擎 LLM 生成（DashScope / OpenRouter）
+│
+└── utils/
+    ├── pdf_processor.py    # PDF 转图片（PyMuPDF 封装，无需 poppler）
+    └── image_utils.py      # 图片转 base64（data URI 供 Cohere，纯 base64 供 DashScope）
+</code></pre>
+<h2>API 接口</h2>
+<h3>Web 服务（端口 7860）</h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>说明</th>
+<th>请求体</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/docs</code></td>
+<td>获取所有已上传的文档列表</td>
+<td>无</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/upload</code></td>
+<td>上传 PDF 文件</td>
+<td><code>multipart/form-data</code>，字段 <code>file</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/encode</code></td>
+<td>编码已上传的 PDF 并写入向量库</td>
+<td><code>{"doc_name": "xxx.pdf"}</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/search</code></td>
+<td>检索相关页面并生成回答</td>
+<td><code>{"question": "...", "doc_name": "xxx.pdf"}</code></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/clear</code></td>
+<td>清空所有数据（Zilliz + 本地文件）</td>
+<td>无</td>
+</tr>
+</tbody>
+</table>
+<p>搜索接口返回示例：</p>
+<pre><code class="language-json">{
+  &quot;pages&quot;: [
+    {&quot;label&quot;: &quot;report.pdf - 第5页 (相似度: 0.8234)&quot;, &quot;doc_name&quot;: &quot;report.pdf&quot;, &quot;page_idx&quot;: 4},
+    {&quot;label&quot;: &quot;report.pdf - 第12页 (相似度: 0.7891)&quot;, &quot;doc_name&quot;: &quot;report.pdf&quot;, &quot;page_idx&quot;: 11}
+  ],
+  &quot;answer&quot;: &quot;根据文档内容，该系统的核心区别在于...&quot;
+}
+</code></pre>
+<h3>独立 API 问答服务（端口 7861）</h3>
+<p><code>api_server.py</code> 提供轻量级问答接口，供外部程序集成调用，与 Web 服务共享相同的 Embedding、Zilliz、LLM 流程。</p>
+<p><strong>启动</strong>：</p>
+<pre><code class="language-bash">python api_server.py
+</code></pre>
+<p><strong>查询接口</strong>：</p>
+<pre><code>POST http://127.0.0.1:7861/api/query
+Content-Type: application/json
+
+{
+    &quot;question&quot;: &quot;什么是积木？&quot;,
+    &quot;doc_name&quot;: &quot;LEGO.pdf&quot;
+}
+</code></pre>
+<ul>
+<li><code>question</code>（必需）：要问的问题</li>
+<li><code>doc_name</code>（可选）：限定搜索的文档，不传则搜索全部文档</li>
+</ul>
+<p><strong>返回示例</strong>：</p>
+<pre><code class="language-json">{
+    &quot;answer&quot;: &quot;积木是一种可拼接的玩具组件...&quot;,
+    &quot;pages&quot;: [
+        {&quot;doc_name&quot;: &quot;LEGO.pdf&quot;, &quot;page_idx&quot;: 5, &quot;score&quot;: 0.82},
+        {&quot;doc_name&quot;: &quot;LEGO.pdf&quot;, &quot;page_idx&quot;: 12, &quot;score&quot;: 0.75}
+    ]
+}
+</code></pre>
+<p><strong>文档列表接口</strong>：</p>
+<pre><code>GET http://127.0.0.1:7861/api/docs
+</code></pre>
+<p><strong>调用示例（curl）</strong>：</p>
+<pre><code class="language-bash">curl -X POST http://127.0.0.1:7861/api/query \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;question&quot;: &quot;文档的主要内容是什么？&quot;}'
+</code></pre>
+<h2>功能流程详解</h2>
+<h3>数据存储架构</h3>
+<p>系统有三级存储，各司其职：</p>
+<pre><code>┌─────────────────────────────────────────────────────┐
+│  data/uploads/  (本地磁盘)                            │
+│  ├── report.pdf          原始 PDF 文件，持久保存        │
+│  ├── paper.pdf           服务重启/页面刷新后仍在        │
+│  └── ...                                             │
+├─────────────────────────────────────────────────────┤
+│  Zilliz Cloud  (云端向量库)                           │
+│  集合: pdf_rag_cohere / pdf_rag_dashscope（按引擎自动选择）│
+│  每条记录: doc_name + page_idx + vector(由引擎决定维度)│
+│  已 encode 的文档向量永久保存，不受重启影响             │
+├─────────────────────────────────────────────────────┤
+│  内存 (_image_cache)  (进程级缓存)                     │
+│  doc_name → [PIL.Image, PIL.Image, ...]              │
+│  加速图片访问，按需从 PDF 重新加载                      │
+└─────────────────────────────────────────────────────┘
+</code></pre>
+<p><strong>为什么刷新页面后仍可搜索</strong>：
+- PDF 文件保存在 <code>data/uploads/</code>，不是临时文件
+- 向量数据存在 Zilliz 云端，不在本地内存
+- 页面加载时，前端调用 <code>GET /api/docs</code> 扫描 <code>data/uploads/</code> 获取文档列表
+- 搜索时，如果图片不在内存缓存，自动从 PDF 文件按需加载</p>
+<h3>Zilliz 集合 Schema</h3>
+<pre><code>集合名: pdf_rag_cohere (Cohere) / pdf_rag_dashscope (DashScope)
+  (可通过 .env 的 COHERE_COLLECTION_NAME / DASHSCOPE_COLLECTION_NAME 配置)
+
+字段:
+  id       INT64       自增主键
+  doc_name VARCHAR(256) PDF 文件名，用于区分不同文档
+  page_idx INT64       页码（从 0 开始）
+  vector   FLOAT_VECTOR(N)     N 由引擎决定：Cohere 1024 / DashScope 1152
+
+索引:
+  字段: vector
+  类型: IVF_FLAT
+  相似度: IP (内积)
+  参数: nlist=128, nprobe=10
+</code></pre>
+<h3>流程一：文档入库（Upload → Encode → Index）</h3>
+<pre><code>用户选择 PDF 文件
+  │
+  ▼ POST /api/upload
+Flask 接收文件，保存到 data/uploads/{filename}.pdf
+  ├── 同名文件会被覆盖
+  └── 清除该文档的内存图片缓存
+  │
+  ▼ 前端下拉框显示文档名
+  │
+用户点击 &quot;Encode &amp; Index&quot;
+  │
+  ▼ POST /api/encode {doc_name: &quot;xxx.pdf&quot;}
+  │
+  ├── Step 1: PDF → 图片
+  │   PyMuPDF (fitz) 打开 PDF，逐页渲染为 RGB 图片
+  │   DPI 由 config.pdf_dpi 控制（默认 150）
+  │   图片缓存在内存 _image_cache[doc_name]
+  │
+  ├── Step 2: 图片 → 向量 (Embedding API)
+  │   将每张图片缩放到 max_image_size (默认 1200px)
+  │   ├─ DashScope: 转为 JPEG base64，按 8 张/批调用 MultiModalEmbedding.call()
+  │   │   模型: tongyi-embedding-vision-plus，产出 1152 维向量
+  │   └─ Cohere: 转为 JPEG base64 data URI，按 96 张/批调用 embed()
+  │       模型: embed-v4.0，input_type=search_document，产出 1024 维向量
+  │   每页产出 1 个向量（维度由引擎决定）
+  │
+  └── Step 3: 写入 Zilliz
+      每页一条记录: {doc_name, page_idx, vector}
+      如果该文档之前已 encode 过，向量会重复插入
+      （建议 clear 后重新 encode，或后续优化为 upsert）
+</code></pre>
+<h3>流程二：提问检索（Search → Retrieve → Generate）</h3>
+<pre><code>用户输入问题，点击 &quot;Search &amp; Answer&quot;
+  │
+  ▼ POST /api/search {question: &quot;...&quot;, doc_name: &quot;xxx.pdf&quot; | &quot;__all__&quot;}
+  │
+  ├── Step 1: 查询编码 (Embedding API)
+  │   ├─ DashScope: MultiModalEmbedding.call(input=[{text: ...}]) → 1152 维
+  │   └─ Cohere: embed(texts=[...], input_type=&quot;search_query&quot;) → 1024 维
+  │   问题文本 → 1 个向量
+  │
+  ├── Step 2: 向量搜索 (Zilliz)
+  │   用查询向量在 Zilliz 中做内积相似度搜索
+  │   如果指定了 doc_name，添加过滤条件 filter='doc_name == &quot;xxx&quot;'
+  │   如果选 &quot;All Documents&quot;，不加过滤，跨文档搜索
+  │   返回 Top-K (默认 3) 条结果，每条包含 doc_name + page_idx + score
+  │
+  ├── Step 3: 页面扩展 ±2
+  │   图书内容通常是连续的，一个主题可能跨越多页
+  │   对每个命中页，取其前后各 2 页（即 ±2，共 5 页）
+  │   自动去重：如果两个命中页距离 ≤4 页，交集部分不重复
+  │   自动边界检查：不会超出 PDF 实际页数
+  │   示例：命中第 18 页 → 展开为第 16、17、18、19、20 页
+  │
+  ├── Step 4: 加载页面图片
+  │   根据 (doc_name, page_idx) 获取页面图片:
+  │   优先从内存缓存 _image_cache 读取
+  │   缓存未命中时，从 data/uploads/{doc_name} 用 PyMuPDF 按需加载
+  │   图片转 PNG base64，返回给前端展示
+  │
+  └── Step 5: LLM 生成回答
+      构建多模态消息:
+      content = [
+        {type: &quot;image_url&quot;, image_url: {url: &quot;data:image/png;base64,...&quot;}},
+        ...每张检索到的页面图片...
+        {type: &quot;text&quot;, text: &quot;Above are N retrieved document pages. Question: ...&quot;}
+      ]
+      ├─ DashScope (默认): 调用 dashscope.aliyuncs.com OpenAI 兼容接口
+      │   模型: qwen3.5-flash / qwen3.5-plus / qwen3-vl-plus 等
+      └─ OpenRouter: 调用 openrouter.ai
+          模型: qwen/qwen3.5-397b-a17b
+      超时: 120 秒
+      LLM 直接&quot;看&quot;页面图片生成回答
+</code></pre>
+<h3>流程三：清空数据（Clear）</h3>
+<pre><code>用户点击 &quot;Clear All&quot;
+  │
+  ▼ POST /api/clear
+  │
+  ├── 删除 Zilliz 集合并重建空集合
+  ├── 删除 data/uploads/ 下所有 PDF 文件
+  └── 清空内存图片缓存
+</code></pre>
+<h2>快速开始</h2>
+<h3>1. 环境要求</h3>
+<ul>
+<li>Python 3.10+</li>
+<li>无需 GPU、无需 poppler、无需 CUDA</li>
+<li>网络能访问 DashScope API、Zilliz Cloud（国内用户推荐全选 DashScope，只需一个 API Key）</li>
+</ul>
+<h3>2. 安装依赖</h3>
+<pre><code class="language-bash">pip install -r requirements.txt
+</code></pre>
+<p>共 9 个轻量包（cohere、dashscope、pymilvus、openai、PyMuPDF、pillow、flask、numpy、python-dotenv），安装通常在 1 分钟内完成。</p>
+<h3>3. 获取 API Key</h3>
+<p><strong>DashScope</strong>（Embedding + LLM，默认引擎，国内推荐）：前往 <a href="https://dashscope.console.aliyun.com" target="_blank" rel="noopener">https://dashscope.console.aliyun.com</a> 获取 API Key。一个 Key 同时用于 Embedding 和视觉理解。</p>
+<p><strong>Cohere</strong>（Embedding，可选引擎）：前往 <a href="https://dashboard.cohere.com/api-keys" target="_blank" rel="noopener">https://dashboard.cohere.com/api-keys</a> 注册获取，有免费额度。</p>
+<p><strong>OpenRouter</strong>（LLM，可选引擎）：前往 <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">https://openrouter.ai/settings/keys</a> 注册获取。</p>
+<p><strong>Zilliz Cloud</strong>（向量数据库，必需）：前往 <a href="https://cloud.zilliz.com" target="_blank" rel="noopener">https://cloud.zilliz.com</a> 创建 Serverless 集群，获取连接地址和 Token。</p>
+<h3>4. 配置 .env</h3>
+<p>复制 <code>.env.example</code> 为 <code>.env</code>，填入实际值：</p>
+<pre><code class="language-env"># Embedding 引擎（dashscope 或 cohere）
+EMBED_PROVIDER=dashscope
+
+# DashScope API Key（Embedding + LLM 共用，国内推荐）
+DASHSCOPE_API_KEY=your-dashscope-api-key
+
+# Cohere API Key（使用 Cohere Embedding 时必需）
+COHERE_API_KEY=your-cohere-api-key
+
+# LLM 引擎（dashscope 或 openrouter）
+LLM_PROVIDER=dashscope
+
+# DashScope 视觉模型（qwen3.5-flash / qwen3.5-plus / qwen3-vl-plus）
+DASHSCOPE_VL_MODEL=qwen3.5-flash
+
+# OpenRouter API Key（使用 OpenRouter LLM 时必需）
+OPENROUTER_API_KEY=sk-or-v1-your-key-here
+
+# Zilliz Serverless 连接信息（必需）
+MILVUS_HOST=https://your-cluster-id.serverless.ali-cn-hangzhou.cloud.zilliz.com.cn
+MILVUS_TOKEN=your-zilliz-token-here
+
+# 向量集合名（每个引擎独立，不会冲突）
+COHERE_COLLECTION_NAME=pdf_rag_cohere
+DASHSCOPE_COLLECTION_NAME=pdf_rag_dashscope
+
+# 索引类型
+INDEX=IVF_FLAT
+</code></pre>
+<h3>5. 启动</h3>
+<pre><code class="language-bash">python app.py
+</code></pre>
+<p>浏览器访问 <code>http://127.0.0.1:7860</code>。</p>
+<h2>使用方法</h2>
+<h3>第一步：上传并编码 PDF</h3>
+<ol>
+<li>在 <strong>文档管理</strong> 区域选择 PDF 文件</li>
+<li>点击 <strong>索引入库</strong> 按钮（自动编码刚上传的文件）</li>
+<li>等待状态栏显示完成（编码速度取决于 API 引擎和网络）</li>
+</ol>
+<h3>第二步：提问</h3>
+<ol>
+<li>在 <strong>提问</strong> 区域输入问题</li>
+<li>通过下拉框选择搜索范围（特定文档或 <strong>全部文档</strong> 跨文档搜索）</li>
+<li>点击 <strong>搜索回答</strong> 按钮</li>
+<li>查看下方 <strong>检索到的页面</strong>（页面图片及相似度分数）和 <strong>回答</strong>（AI 生成）</li>
+</ol>
+<h2>配置参数</h2>
+<p>所有参数在 <code>config.py</code> 中定义，可通过 <code>.env</code> 覆盖：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>.env 变量</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>embed_provider</code></td>
+<td><code>EMBED_PROVIDER</code></td>
+<td><code>dashscope</code></td>
+<td>Embedding 引擎：<code>dashscope</code>（国内推荐）或 <code>cohere</code></td>
+</tr>
+<tr>
+<td><code>dashscope_api_key</code></td>
+<td><code>DASHSCOPE_API_KEY</code></td>
+<td>—</td>
+<td>DashScope API 密钥（Embedding + LLM 共用）</td>
+</tr>
+<tr>
+<td><code>cohere_api_key</code></td>
+<td><code>COHERE_API_KEY</code></td>
+<td>—</td>
+<td>Cohere API 密钥（使用 Cohere 时必需）</td>
+</tr>
+<tr>
+<td><code>embed_model</code></td>
+<td>—</td>
+<td>由 provider 决定</td>
+<td>DashScope: <code>tongyi-embedding-vision-plus</code> / Cohere: <code>embed-v4.0</code></td>
+</tr>
+<tr>
+<td><code>embed_dim</code></td>
+<td>—</td>
+<td>由 provider 决定</td>
+<td>DashScope: 1152 / Cohere: 1024</td>
+</tr>
+<tr>
+<td><code>cohere_batch_size</code></td>
+<td>—</td>
+<td><code>96</code></td>
+<td>Cohere 每批编码页数（DashScope 固定 8 张/次）</td>
+</tr>
+<tr>
+<td><code>llm_provider</code></td>
+<td><code>LLM_PROVIDER</code></td>
+<td><code>dashscope</code></td>
+<td>LLM 引擎：<code>dashscope</code>（国内推荐）或 <code>openrouter</code></td>
+</tr>
+<tr>
+<td><code>dashscope_vl_model</code></td>
+<td><code>DASHSCOPE_VL_MODEL</code></td>
+<td><code>qwen3.5-flash</code></td>
+<td>DashScope 视觉模型（<code>qwen3.5-flash</code> / <code>qwen3.5-plus</code> / <code>qwen3-vl-plus</code>）</td>
+</tr>
+<tr>
+<td><code>openrouter_api_key</code></td>
+<td><code>OPENROUTER_API_KEY</code></td>
+<td>—</td>
+<td>OpenRouter API 密钥（使用 OpenRouter 时必需）</td>
+</tr>
+<tr>
+<td><code>generation_model</code></td>
+<td>—</td>
+<td>由 provider 决定</td>
+<td>DashScope: <code>qwen3.5-flash</code> / OpenRouter: <code>qwen/qwen3.5-397b-a17b</code></td>
+</tr>
+<tr>
+<td><code>top_k</code></td>
+<td>—</td>
+<td><code>3</code></td>
+<td>检索返回的页面数</td>
+</tr>
+<tr>
+<td><code>llm_max_tokens</code></td>
+<td>—</td>
+<td><code>1024</code></td>
+<td>LLM 最大输出 token 数</td>
+</tr>
+<tr>
+<td><code>llm_temperature</code></td>
+<td>—</td>
+<td><code>0.7</code></td>
+<td>LLM 生成温度</td>
+</tr>
+<tr>
+<td><code>pdf_dpi</code></td>
+<td>—</td>
+<td><code>150</code></td>
+<td>PDF 渲染 DPI</td>
+</tr>
+<tr>
+<td><code>max_image_size</code></td>
+<td>—</td>
+<td><code>1200</code></td>
+<td>图片最大边长 px</td>
+</tr>
+<tr>
+<td><code>milvus_uri</code></td>
+<td><code>MILVUS_HOST</code></td>
+<td>—</td>
+<td>Zilliz 连接地址（必需）</td>
+</tr>
+<tr>
+<td><code>milvus_token</code></td>
+<td><code>MILVUS_TOKEN</code></td>
+<td>—</td>
+<td>Zilliz 认证 Token（必需）</td>
+</tr>
+<tr>
+<td><code>cohere_collection_name</code></td>
+<td><code>COHERE_COLLECTION_NAME</code></td>
+<td><code>pdf_rag_cohere</code></td>
+<td>Cohere 引擎的向量集合名</td>
+</tr>
+<tr>
+<td><code>dashscope_collection_name</code></td>
+<td><code>DASHSCOPE_COLLECTION_NAME</code></td>
+<td><code>pdf_rag_dashscope</code></td>
+<td>DashScope 引擎的向量集合名</td>
+</tr>
+<tr>
+<td><code>index_type</code></td>
+<td><code>INDEX</code></td>
+<td><code>IVF_FLAT</code></td>
+<td>向量索引类型</td>
+</tr>
+</tbody>
+</table>
+<h2>常见问题</h2>
+<h3>Q: 启动报错 <code>No module named 'cohere'</code> / <code>No module named 'fitz'</code></h3>
+<pre><code class="language-bash">pip install -r requirements.txt
+</code></pre>
+<p>确保使用 Python 3.10+ 并在正确的虚拟环境中安装。</p>
+<h3>Q: 编码成功但搜索无结果 / 显示 0 vectors</h3>
+<p>检查集合名是否正确，切换 Embedding 引擎后需重新编码文档。</p>
+<h3>Q: Cohere API 报错 401 / 429</h3>
+<ul>
+<li>401：API Key 无效，检查 <code>COHERE_API_KEY</code> 是否正确</li>
+<li>429：超出免费额度，前往 <a href="https://dashboard.cohere.com" target="_blank" rel="noopener">Cohere 控制台</a> 查看用量</li>
+<li>403：网络被拦截（国内常见），切换为 DashScope 引擎：<code>EMBED_PROVIDER=dashscope</code></li>
+</ul>
+<h3>Q: DashScope API 报错</h3>
+<ul>
+<li>检查 <code>DASHSCOPE_API_KEY</code> 是否正确</li>
+<li>前往 <a href="https://dashscope.console.aliyun.com" target="_blank" rel="noopener">DashScope 控制台</a> 查看用量和余额</li>
+</ul>
+<h3>Q: 切换 Embedding 引擎后搜索报错维度不匹配</h3>
+<p>不会发生。每个引擎使用独立的集合（<code>pdf_rag_cohere</code> / <code>pdf_rag_dashscope</code>），切换引擎后自动连接对应集合，数据互不干扰。但每个集合的文档需要独立 encode。</p>
+<h3>Q: Zilliz 连接失败</h3>
+<p>检查 <code>.env</code> 中的 <code>MILVUS_HOST</code> 和 <code>MILVUS_TOKEN</code>。确认 Zilliz Serverless 集群已创建且处于运行状态。</p>
+<h3>Q: Zilliz 报错 <code>Insert missed a field</code></h3>
+<p>集合 schema 与代码不匹配（可能是旧集合）。在 <code>.env</code> 中更换 <code>COHERE_COLLECTION_NAME</code> 或 <code>DASHSCOPE_COLLECTION_NAME</code> 为一个新名称即可。</p>
+<h3>Q: OpenRouter 返回错误</h3>
+<p>检查 <code>OPENROUTER_API_KEY</code> 是否有效，账户是否有余额。如国内访问不稳定，可切换 <code>LLM_PROVIDER=dashscope</code>。</p>
+<h3>Q: DashScope 视觉模型返回错误</h3>
+<ul>
+<li>检查 <code>DASHSCOPE_API_KEY</code> 是否正确（与 Embedding 共用同一个 Key）</li>
+<li>确认 <code>DASHSCOPE_VL_MODEL</code> 模型名称有效（<code>qwen3.5-flash</code> / <code>qwen3.5-plus</code> / <code>qwen3-vl-plus</code>）</li>
+</ul>
+<h3>Q: 图片太大导致 Cohere 报错</h3>
+<p>Cohere 限制单张图片最大 5MB。系统默认将图片缩放到 1200px，如仍超出可调小 <code>config.py</code> 中的 <code>max_image_size</code>。</p>
+<h3>Q: 检索结果不准确</h3>
+<ul>
+<li>尝试增大 <code>top_k</code>（如改为 5）</li>
+<li>确保问题语言与 PDF 内容语言匹配</li>
+<li>对于扫描件，适当提高 <code>pdf_dpi</code>（如 200 或 300）</li>
+</ul>
+<h2>开发指南</h2>
+<h3>模块依赖关系</h3>
+<pre><code>app.py (Flask Web 服务:7860, 5 个 API 路由 — 文档管理 + 问答)
+api_server.py (独立 API 服务:7861, 2 个 API 路由 — 问答接口，供外部调用)
+  ├── config.py (配置中心, 从 .env 加载变量)
+  ├── utils/pdf_processor.py (PDF → 图片, PyMuPDF)
+  ├── core/vector_store.py (Zilliz 操作)
+  ├── core/embedder.py (双引擎 Embedding: Cohere / DashScope, create_embedder() 工厂)
+  │     ├── utils/image_utils.py (图片 → base64, data URI / 纯 base64 两种格式)
+  │     └── config.py
+  ├── core/retriever.py (单向量检索)
+  │     ├── core/embedder.py
+  │     └── core/vector_store.py
+  └── core/generator.py (双引擎 LLM: DashScope / OpenRouter)
+        ├── utils/image_utils.py
+        └── config.py
+</code></pre>
+<h3>各模块职责</h3>
+<p><strong><code>config.py</code></strong> — 配置中心。<code>Settings</code> dataclass 定义所有参数，<code>_load_env()</code> 从 <code>.env</code> 读取变量覆盖默认值，<code>_resolve_provider()</code> 根据 <code>EMBED_PROVIDER</code> 和 <code>LLM_PROVIDER</code> 分别解析 Embedding 和 LLM 的活跃配置。全局单例 <code>settings</code> 供所有模块导入。</p>
+<p><strong><code>utils/pdf_processor.py</code></strong> — <code>pdf_to_images(pdf_path, dpi)</code> 用 PyMuPDF 将 PDF 逐页渲染为 PIL Image 列表。<code>get_page_count(pdf_path)</code> 快速获取 PDF 总页数（不加载图片），用于页面扩展的边界检查。无需 poppler。</p>
+<p><strong><code>utils/image_utils.py</code></strong> — <code>image_to_data_uri(img, max_size, fmt)</code> 将 PIL Image 缩放后转为 base64 data URI（Cohere 使用）。<code>pil_to_base64(img, max_size, fmt)</code> 返回纯 base64 字符串（DashScope 使用）。</p>
+<p><strong><code>core/embedder.py</code></strong> — 双引擎 Embedding 封装。<code>BaseEmbedder</code> 定义接口，<code>CohereEmbedder</code> 封装 Cohere embed-v4.0 API，<code>DashScopeEmbedder</code> 封装 DashScope tongyi-embedding-vision-plus API。<code>create_embedder()</code> 工厂函数根据 <code>settings.embed_provider</code> 返回对应实例。两个引擎均实现 <code>encode_images()</code> 和 <code>encode_query()</code>，并内置速率限制。</p>
+<p><strong><code>core/vector_store.py</code></strong> — <code>VectorStore</code> 封装 Zilliz 操作。首次连接自动创建集合。<code>insert_pages()</code> 按页插入向量，<code>search()</code> 支持按 doc_name 过滤。用 MilvusClient 的 search 方法做内积搜索。</p>
+<p><strong><code>core/retriever.py</code></strong> — <code>Retriever</code> 组合 embedder + vector_store。<code>retrieve()</code> 依次调用编码查询 → 搜索 Zilliz → 返回 <code>RetrievalResult</code> 列表。<code>expand_pages()</code> 对命中结果做 ±2 页扩展，自动去重和边界检查，让 LLM 获得更完整的上下文。</p>
+<p><strong><code>core/generator.py</code></strong> — 双引擎 LLM 生成。<code>AnswerGenerator</code> 根据 <code>settings.llm_provider</code> 初始化 OpenAI 兼容客户端：DashScope 走 <code>dashscope.aliyuncs.com/compatible-mode/v1</code>，OpenRouter 走 <code>openrouter.ai/api/v1</code>。两者消息格式完全相同，<code>generate()</code> 构建多模态消息（图片 base64 + 文本 prompt），发给视觉大模型生成回答。</p>
+<p><strong><code>app.py</code></strong> — Flask Web 服务（端口 7860）。<code>data/uploads/</code> 持久化 PDF 文件，<code>_image_cache</code> 内存缓存页面图片（按需从 PDF 加载）。5 个 API 路由，每个都有 try/except + logging。组件懒加载（首次使用时初始化）。</p>
+<p><strong><code>api_server.py</code></strong> — 独立 API 问答服务（端口 7861）。提供 <code>/api/query</code> 和 <code>/api/docs</code> 两个接口，供外部程序集成调用。与 <code>app.py</code> 共享相同的 Embedding、Zilliz、LLM 流程和 <code>data/uploads/</code> 数据目录，但不包含文档管理和前端。两个服务可同时运行，互不冲突。</p>
+<h3>扩展方向</h3>
+<ul>
+<li><strong>添加新 LLM 后端</strong>：在 <code>core/generator.py</code> 中添加新的 <code>base_url</code> 分支，支持 OpenAI / Azure / 本地模型</li>
+<li><strong>添加新 Embedding 引擎</strong>：在 <code>core/embedder.py</code> 中继承 <code>BaseEmbedder</code>，实现 <code>encode_images()</code> 和 <code>encode_query()</code>，并在 <code>create_embedder()</code> 工厂中注册</li>
+<li><strong>本地 Embedding 回退</strong>：如需离线使用，可继承 <code>BaseEmbedder</code> 接入 ColQwen2 本地模型（需安装 PyTorch）</li>
+<li><strong>添加对话历史</strong>：在 <code>app.py</code> 中增加会话管理，维护多轮对话上下文</li>
+<li><strong>前端升级</strong>：<code>static/index.html</code> 为纯原生 HTML/JS，可按需引入 Vue/React 或替换为其他前端框架</li>
+</ul>
+<h3>参考和致谢</h3>
+<p>本项目参考了：https://mp.weixin.qq.com/s/qf_u3eAseYNyMlyTpXk51Q ，但是技术选型和功能都不同，可以看看文章内容。
+致谢： https://linux.do ，感谢佬友一直支持</p>
+<h2>License</h2>
+<p>MIT</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

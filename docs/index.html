@@ -1,116 +1,851 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI工具产品使用指南 - 文档中心</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文档中心 · 梁大壮 AI 工具集</title>
+<meta name="description" content="AI 工具集全部开源项目的使用文档：163 篇文档，支持搜索。">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    <div class="container">
-        <!-- 侧边栏 -->
-        <aside class="sidebar">
-            <div class="logo">
-                <h2>📚 AI工具文档中心</h2>
-            </div>
-            <nav class="main-nav">
-                <h3>快速导航</h3>
-                <ul>
-                    <li><a href="../">🏠 返回主站</a></li>
-                </ul>
-                <h3>全部AI工具</h3>
-                <ul id="project-list">
-                    <!-- 项目列表将通过JavaScript动态生成 -->
-                </ul>
-            </nav>
-        </aside>
+<body class="index-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><span class="cur">文档中心</span></nav>
+    <a class="home-btn" href="../">← 返回主站</a>
+  </div>
+</header>
 
-        <!-- 主内容区域 -->
-        <main class="main-content">
-            <header class="top-bar">
-                <div class="search-box">
-                    <input type="text" id="search-input" placeholder="搜索文档...">
-                    <button id="search-button">🔍</button>
-                </div>
-            </header>
-
-            <section class="welcome-section">
-                <h1>欢迎来到AI工具产品使用指南</h1>
-                <p>这里汇集了27个精选AI工具的详细使用指南，帮助您快速上手并充分利用这些强大的AI产品。</p>
-
-                <div class="quick-links">
-                    <h3>快速导航</h3>
-                    <div class="categories">
-                        <div class="category">
-                            <h4>📊 数据分析类</h4>
-                            <ul>
-                                <li><a href="#" data-project="claude-data-analysis">Claude数据分析助手</a></li>
-                                <li><a href="#" data-project="claude-data-analysis-ultra">Claude数据分析终极版</a></li>
-                                <li><a href="#" data-project="facebook-ads-analyzer">Facebook广告分析器</a></li>
-                            </ul>
-                        </div>
-                        <div class="category">
-                            <h4>💼 商业工具类</h4>
-                            <ul>
-                                <li><a href="#" data-project="seekmoney-ai">SeekMoney AI - 全网找商机</a></li>
-                                <li><a href="#" data-project="business-idea-validator">商业创意验证器</a></li>
-                                <li><a href="#" data-project="easy-amazon-voc">Amazon商品评论分析系统</a></li>
-                                <li><a href="#" data-project="xhs-business-idea-validator">小红书商业创意验证器</a></li>
-                            </ul>
-                        </div>
-                        <div class="category">
-                            <h4>🤖 AI助手类</h4>
-                            <ul>
-                                <li><a href="#" data-project="ai-stop-motion">AI定格动画生成器</a></li>
-                                <li><a href="#" data-project="ai-generated-english-podcast-videos">AI生成英语播客视频</a></li>
-                                <li><a href="#" data-project="langgraph-multi-agent-rag-customer-support">LangGraph多智能体RAG客服系统</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="featured-products">
-                <h2>精选AI工具</h2>
-                <div class="products-grid" id="featured-products">
-                    <!-- 特色产品将通过JavaScript动态生成 -->
-                </div>
-            </section>
-        </main>
+<main class="index-main">
+  <section class="index-hero">
+    <h1>📚 文档中心</h1>
+    <p>收录 <strong>163</strong> 个开源项目的使用文档，内容来自各项目的 GitHub README，可按名称、关键词直接搜索。</p>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="搜索文档，例如：视频、数据分析、亚马逊、Remotion…" autocomplete="off">
+      <span id="count" class="count"></span>
     </div>
+  </section>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>AI工具文档中心</h3>
-                    <p>提供详细的AI工具使用指南，帮助您快速上手并充分利用这些强大的AI产品。</p>
-                </div>
-                <div class="footer-section">
-                    <h4>快速链接</h4>
-                    <ul>
-                        <li><a href="../">主站点</a></li>
-                        <li><a href="./">文档首页</a></li>
-                        <li><a href="../#products">产品中心</a></li>
-                        <li><a href="../#contact">联系我们</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>文档分类</h4>
-                    <ul>
-                        <li><a href="#">数据分析类</a></li>
-                        <li><a href="#">商业工具类</a></li>
-                        <li><a href="#">AI助手类</a></li>
-                        <li><a href="#">其他工具类</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 AI工具文档中心. 保留所有权利.</p>
-            </div>
-        </div>
-    </footer>
+  <div id="grid" class="grid">
+    <a class="card" href="docs/3d-courseware.html" data-search="想做能转着看的 3d 实验课件？它给你一套可运行的模板  ">
+      <div class="card-title">想做能转着看的 3D 实验课件？它给你一套可运行的模板</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/a-stock-analysis.html" data-search="a股智能分析系统 基于akshare和crewai的专业a股投资分析平台，通过多agent协作提供智能化的投资决策支持。 专为a股市场打造，集成实时行情、财务分析、资金流向等全方位数据。 a股分析 crewai akshare 多agent协作 金融科技">
+      <div class="card-title">A股智能分析系统</div>
+      <div class="card-desc">基于AKShare和CrewAI的专业A股投资分析平台，通过多Agent协作提供智能化的投资决策支持。 专为A股市场打造，集成实时行情、财务分析、资金流向等全方位数据。</div>
+      <div class="card-meta"><span>A股分析</span><span>CrewAI</span><span>AKShare</span></div>
+    </a>
+    <a class="card" href="docs/ai-ad-film.html" data-search="想用 ai 做一支商业广告片？它从 brief 一路管到审片  ">
+      <div class="card-title">想用 AI 做一支商业广告片？它从 Brief 一路管到审片</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/ai-data-hub.html" data-search="ai数据枢纽 ai项目适用的数据中心框架，提供数据摄取、转换、探索和检索的完整解决方案。 集成多种数据库、ai工具和数据功能，为ai项目开发提供统一的数据基础设施。 数据中心 ai工具集成 多数据库支持 rag框架 fastapi">
+      <div class="card-title">AI数据枢纽</div>
+      <div class="card-desc">AI项目适用的数据中心框架，提供数据摄取、转换、探索和检索的完整解决方案。 集成多种数据库、AI工具和数据功能，为AI项目开发提供统一的数据基础设施。</div>
+      <div class="card-meta"><span>数据中心</span><span>AI工具集成</span><span>多数据库支持</span></div>
+    </a>
+    <a class="card" href="docs/ai-engineering-from-scratch.html" data-search="ai 工程从零学教程  ">
+      <div class="card-title">AI 工程从零学教程</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/ai-generated-english-podcast-videos.html" data-search="ai生成英语播客视频 只需提供一篇文章，全自动生成播客视频对话文案、视频素材、字幕和背景音乐，合成高清播客短视频。支持web界面和api，多种ai模型接入。 ">
+      <div class="card-title">AI生成英语播客视频</div>
+      <div class="card-desc">只需提供一篇文章，全自动生成播客视频对话文案、视频素材、字幕和背景音乐，合成高清播客短视频。支持Web界面和API，多种AI模型接入。</div>
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/ai-investor.html" data-search="ai investor  ">
+      <div class="card-title">AI Investor</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/ai-passport-cnr-radio.html" data-search="小机器上想听央广？它把 radio.cn 官方流搬了进来  ">
+      <div class="card-title">小机器上想听央广？它把 radio.cn 官方流搬了进来</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/ai-passport-music-radio.html" data-search="三键小机器也能听网络电台？它塞进了 18 个纯音乐台  ">
+      <div class="card-title">三键小机器也能听网络电台？它塞进了 18 个纯音乐台</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/ai-passport-radio-browser.html" data-search="把全球 4 万多个电台装进口袋？它接了 radio-browser 数据库  ">
+      <div class="card-title">把全球 4 万多个电台装进口袋？它接了 radio-browser 数据库</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/ai-stop-motion.html" data-search="ai 定格动画生成器 一个令人惊艳的定格动画生成器，基于单张图片创建流畅的动画效果！ 使用 gemini nano ai 技术生成姿势序列和动画帧，让你的照片动起来。 ai工具 定格动画 gemini nano next.js 开源项目">
+      <div class="card-title">AI 定格动画生成器</div>
+      <div class="card-desc">一个令人惊艳的定格动画生成器，基于单张图片创建流畅的动画效果！ 使用 Gemini Nano AI 技术生成姿势序列和动画帧，让你的照片动起来。</div>
+      <div class="card-meta"><span>AI工具</span><span>定格动画</span><span>Gemini Nano</span></div>
+    </a>
+    <a class="card" href="docs/amazon-ecom-agent.html" data-search="想在自己电脑上养一个亚马逊运营助手？它打开浏览器就能干活  ">
+      <div class="card-title">想在自己电脑上养一个亚马逊运营助手？它打开浏览器就能干活</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/amazon-listing-alexa-optimizer.html" data-search="amazon listing alexa 优化检查器  ">
+      <div class="card-title">Amazon Listing Alexa 优化检查器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/amazon-skills-liang.html" data-search="🛍️ amazon深度分析skill  ">
+      <div class="card-title">🛍️ Amazon深度分析Skill</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/amazon-sorftime-research.html" data-search="亚马逊选品全维度分析工具  ">
+      <div class="card-title">亚马逊选品全维度分析工具</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/anime-action-sakuga.html" data-search="动漫打斗总差一口气？它把 8 大流派写成提示词骨架 —— anime-action-sakuga 介绍  ">
+      <div class="card-title">动漫打斗总差一口气？它把 8 大流派写成提示词骨架 —— anime-action-sakuga 介绍</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/apiz-skill.html" data-search="apiz 多模型创作skill  ">
+      <div class="card-title">APIZ 多模型创作Skill</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/autogen-financial-analysis.html" data-search="autogen 企业级金融分析系统  ">
+      <div class="card-title">AutoGen 企业级金融分析系统</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/bailian-ai-chatbox.html" data-search="百炼ai聊天框 基于阿里云百炼的轻量级聊天客服系统，只需2个文件实现完整功能，支持流式响应、markdown渲染和多轮对话。 ">
+      <div class="card-title">百炼AI聊天框</div>
+      <div class="card-desc">基于阿里云百炼的轻量级聊天客服系统，只需2个文件实现完整功能，支持流式响应、Markdown渲染和多轮对话。</div>
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/boardgame-io-skill.html" data-search="boardgame.io 开发技能  ">
+      <div class="card-title">boardgame.io 开发技能</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/brick-mosaic.html" data-search="🧩 乐高积木马赛克生成器  ">
+      <div class="card-title">🧩 乐高积木马赛克生成器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/bright-data-mcp-research.html" data-search="bright data 深度调研工具  ">
+      <div class="card-title">Bright Data 深度调研工具</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/business-idea-validator.html" data-search="商业创意验证器 ai驱动的市场调研应用，输入商业创意自动分析小红书、reddit等平台用户评论。 通过智能分析识别用户痛点、市场信号和竞争情况，评估商业可行性。 商业调研 ai分析 数据抓取 市场验证 创业工具">
+      <div class="card-title">商业创意验证器</div>
+      <div class="card-desc">AI驱动的市场调研应用，输入商业创意自动分析小红书、Reddit等平台用户评论。 通过智能分析识别用户痛点、市场信号和竞争情况，评估商业可行性。</div>
+      <div class="card-meta"><span>商业调研</span><span>AI分析</span><span>数据抓取</span></div>
+    </a>
+    <a class="card" href="docs/claude-code-deep-research.html" data-search="claude code/codex/workbuddy  deep research  ">
+      <div class="card-title">Claude Code/Codex/Workbuddy  Deep Research</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claude-code-stock-deep-research-agent.html" data-search="股票深度研究代理 基于 claude code/codex/workbuddy  的专业股票投资尽调系统，采用8阶段研究框架和28个并行智能体，支持a股、港股、美股的全面基本面分析。 ">
+      <div class="card-title">股票深度研究代理</div>
+      <div class="card-desc">基于 Claude Code/Codex/Workbuddy  的专业股票投资尽调系统，采用8阶段研究框架和28个并行智能体，支持A股、港股、美股的全面基本面分析。</div>
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claude-data-analysis-ultra.html" data-search="claude 数据分析终极版 基于 claude code/codex/workbuddy  skills 的互联网数据分析全自动化智能体，专注拉新、留存、促活、推荐、转化、a/b测试等互联网场景，一键完成多技能分析。 ">
+      <div class="card-title">Claude 数据分析终极版</div>
+      <div class="card-desc">基于 Claude Code/Codex/Workbuddy  Skills 的互联网数据分析全自动化智能体，专注拉新、留存、促活、推荐、转化、A/B测试等互联网场景，一键完成多技能分析。</div>
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claude-data-analysis.html" data-search="claude 数据分析助手 基于 claude code/codex/workbuddy 构建的智能数据分析平台，使用 ai 子代理、斜杠命令和自动化钩子， 革新你的数据分析工作流程。让 ai 助你从数据中发现洞察！ 数据分析 claude code/codex/workbuddy ai子代理 自动化 开源项目">
+      <div class="card-title">Claude 数据分析助手</div>
+      <div class="card-desc">基于 Claude Code/Codex/Workbuddy 构建的智能数据分析平台，使用 AI 子代理、斜杠命令和自动化钩子， 革新你的数据分析工作流程。让 AI 助你从数据中发现洞察！</div>
+      <div class="card-meta"><span>数据分析</span><span>Claude Code/Codex/Workbuddy</span><span>AI子代理</span></div>
+    </a>
+    <a class="card" href="docs/claudesdk-amazon-chat.html" data-search="亚马逊竞品 listing 穿透分析  ">
+      <div class="card-title">亚马逊竞品 Listing 穿透分析</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claudesdk-amazon-skills-chat.html" data-search="亚马逊 54 技能 ai 助手  ">
+      <div class="card-title">亚马逊 54 技能 AI 助手</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claudesdk-data-chat.html" data-search="不会写代码也能分析表格？上传 csv 让它自己写 python 出图  ">
+      <div class="card-title">不会写代码也能分析表格？上传 CSV 让它自己写 Python 出图</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claudesdk-deep-research-chat.html" data-search="一个问题派 10 个 ai 去查？它把深度研究做成了并行流水线  ">
+      <div class="card-title">一个问题派 10 个 AI 去查？它把深度研究做成了并行流水线</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claudesdk-ecom-image-chat.html" data-search="ecomimagechat  ">
+      <div class="card-title">EcomImageChat</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claudesdk-exa-chat.html" data-search="exa 对话式调研平台  ">
+      <div class="card-title">Exa 对话式调研平台</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claudesdk-financial-chart-chat.html" data-search="a 股财经图表对话助手  ">
+      <div class="card-title">A 股财经图表对话助手</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claudesdk-geo-chat.html" data-search="给个网址就知道怎么改才容易被 ai 推荐？它做成对话工具了  ">
+      <div class="card-title">给个网址就知道怎么改才容易被 AI 推荐？它做成对话工具了</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claudesdk-market-insight-chat.html" data-search="用户需求洞察对话平台  ">
+      <div class="card-title">用户需求洞察对话平台</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claudesdk-research-chat.html" data-search="想在网页里让 5 个 ai 研究员一起干活？它把流程做成了对话  ">
+      <div class="card-title">想在网页里让 5 个 AI 研究员一起干活？它把流程做成了对话</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claudesdk-review-chat.html" data-search="一堆电商评论看不过来？上传表格它给你画像和看板  ">
+      <div class="card-title">一堆电商评论看不过来？上传表格它给你画像和看板</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claudesdk-seedance-chat.html" data-search="seedance 脚本分镜对话应用  ">
+      <div class="card-title">Seedance 脚本分镜对话应用</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claudesdk-skill.html" data-search="claudesdk skill  ">
+      <div class="card-title">ClaudeSDK Skill</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claudesdk-social-chat.html" data-search="想跨平台研究社媒话题？它把 14 个平台的数据接进对话  ">
+      <div class="card-title">想跨平台研究社媒话题？它把 14 个平台的数据接进对话</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/claudesdk-stock-chat.html" data-search="想让 ai 按 8 阶段给你做股票尽调？它做成网页对话了  ">
+      <div class="card-title">想让 AI 按 8 阶段给你做股票尽调？它做成网页对话了</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/comic-story-video.html" data-search="想做那种边画边讲的漫画短视频？它把故事拆成分镜直接出片  ">
+      <div class="card-title">想做那种边画边讲的漫画短视频？它把故事拆成分镜直接出片</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/course-site-skill.html" data-search="course site 课程网站skill  ">
+      <div class="card-title">Course Site 课程网站Skill</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/crewai-stock-analysis-system.html" data-search="crewai 智能股票分析系统  ">
+      <div class="card-title">CrewAI 智能股票分析系统</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/datalogic.html" data-search="咖哥数据分析实战教程  ">
+      <div class="card-title">咖哥数据分析实战教程</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/deep-research-agent.html" data-search="深度研究报告生成器  ">
+      <div class="card-title">深度研究报告生成器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/deep-search-write.html" data-search="双智能体写作方案  ">
+      <div class="card-title">双智能体写作方案</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/deepseek-v4-flash-vision-rag.html" data-search="deepseek v4-flash 视觉rag问答系统  ">
+      <div class="card-title">DeepSeek V4-Flash 视觉RAG问答系统</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/deepseek-v4-flash-vision-video-rag.html" data-search="deepseek 视频视觉问答 rag  ">
+      <div class="card-title">DeepSeek 视频视觉问答 RAG</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/dingtalk-workflow.html" data-search="钉钉ai效率系统  ">
+      <div class="card-title">钉钉AI效率系统</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/directing-xiaohei-videos.html" data-search="小黑动画视频导演  ">
+      <div class="card-title">小黑动画视频导演</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/do-deepagents-skill.html" data-search="deepagents framework skill  ">
+      <div class="card-title">DeepAgents Framework Skill</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/douyin-business-validator.html" data-search="有个生意点子想先在抖音验证？它替你读评论、打分出报告  ">
+      <div class="card-title">有个生意点子想先在抖音验证？它替你读评论、打分出报告</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/dsh-plugin-developer-skill.html" data-search="deepseek harness 插件开发 skill  ">
+      <div class="card-title">DeepSeek Harness 插件开发 Skill</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/easy-amazon-voc.html" data-search="amazon商品评论分析系统 ai驱动的客户之声分析工具，针对amazon商品评论进行多维度智能分析。 用户只需上传csv文件，系统自动分析用户画像、产品反馈、服务评价等维度。 voc分析 amazon评论 ai分析 用户画像 市场调研">
+      <div class="card-title">Amazon商品评论分析系统</div>
+      <div class="card-desc">AI驱动的客户之声分析工具，针对Amazon商品评论进行多维度智能分析。 用户只需上传CSV文件，系统自动分析用户画像、产品反馈、服务评价等维度。</div>
+      <div class="card-meta"><span>VOC分析</span><span>Amazon评论</span><span>AI分析</span></div>
+    </a>
+    <a class="card" href="docs/ecom-details-image-plugin.html" data-search="deepseek harness 电商图插件  ">
+      <div class="card-title">DeepSeek Harness 电商图插件</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/ecom-details-image-ui.html" data-search="ecom details image ui  ">
+      <div class="card-title">Ecom Details Image UI</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/ecom-details-image.html" data-search="电商视觉创作 skill  ">
+      <div class="card-title">电商视觉创作 Skill</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/ecom-video-seedance-prompt.html" data-search="带货爆款视频复刻器  ">
+      <div class="card-title">带货爆款视频复刻器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/edulab.html" data-search="edulab 互动教学skill套件  ">
+      <div class="card-title">EduLab 互动教学Skill套件</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/esp-mosaico-HachimoDock.html" data-search="想让 ai 编码助手的工作状态变成桌面宠物？它搬到小方块屏上了  ">
+      <div class="card-title">想让 AI 编码助手的工作状态变成桌面宠物？它搬到小方块屏上了</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/esp-mosaico-app-development-skill.html" data-search="给 esp-mosaico 写应用总踩坑？这份经验包让 agent 少走弯路  ">
+      <div class="card-title">给 ESP-Mosaico 写应用总踩坑？这份经验包让 Agent 少走弯路</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/exa-research-mcp-skill.html" data-search="exa企业与市场研究工具  ">
+      <div class="card-title">Exa企业与市场研究工具</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/facebook-ads-analyzer.html" data-search="facebook 广告分析器 智能 facebook 广告数据分析工具，基于不同广告目标自动评估广告表现，识别优秀和差广告，提供数据驱动的优化建议和投放策略方案。 ">
+      <div class="card-title">Facebook 广告分析器</div>
+      <div class="card-desc">智能 Facebook 广告数据分析工具，基于不同广告目标自动评估广告表现，识别优秀和差广告，提供数据驱动的优化建议和投放策略方案。</div>
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/fashion-ai.html" data-search="电商ai生图爆款流水线  ">
+      <div class="card-title">电商AI生图爆款流水线</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/fastmoss-rpa-skills.html" data-search="fastmoss-rpa-skills  ">
+      <div class="card-title">fastmoss-rpa-skills</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/fetch-everything.html" data-search="🔧 fetch everything skills工具箱  ">
+      <div class="card-title">🔧 Fetch Everything Skills工具箱</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/fight-design-engine.html" data-search="一句「雨夜巷战一打三」就能开拍？它把打斗构想编译成分镜表 —— fight-design-engine 介绍  ">
+      <div class="card-title">一句「雨夜巷战一打三」就能开拍？它把打斗构想编译成分镜表 —— fight-design-engine 介绍</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/flue-framework-skill.html" data-search="flue framework skill  ">
+      <div class="card-title">Flue Framework Skill</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/geo-content-optimizer.html" data-search="geo内容优化分析工具  ">
+      <div class="card-title">GEO内容优化分析工具</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/geogebra-webchat.html" data-search="geogebra webchat  ">
+      <div class="card-title">GeoGebra WebChat</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/geolook.html" data-search="geolook geo全流程平台  ">
+      <div class="card-title">GeoLook GEO全流程平台</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/geometry-math-proof-remotion.html" data-search="数学证明动画生成器  ">
+      <div class="card-title">数学证明动画生成器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/glm-5.3-flash-vision-rag.html" data-search="glm-5.3-flash 视觉rag技能集  ">
+      <div class="card-title">GLM-5.3-Flash 视觉RAG技能集</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/glm-image-skills.html" data-search="想让 ai 看懂一张照片、复刻一种画风？这两个看图 skill 很实用  ">
+      <div class="card-title">想让 AI 看懂一张照片、复刻一种画风？这两个看图 Skill 很实用</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/godogen.html" data-search="🎯 godogen - ai游戏开发助手  ">
+      <div class="card-title">🎯 Godogen - AI游戏开发助手</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/han-gongbi-seedance-storyboard.html" data-search="想把故事做成汉风工笔动画？它连画风参考和声音都给你配齐  ">
+      <div class="card-title">想把故事做成汉风工笔动画？它连画风参考和声音都给你配齐</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/hermes-passport.html" data-search="把 ai passport 接到 hermes 智能体？这个仓库做了适配  ">
+      <div class="card-title">把 AI Passport 接到 Hermes 智能体？这个仓库做了适配</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/hiring-signal-leadgen.html" data-search="不知道去哪找客户？招聘信息和地图上的门店能告诉你  ">
+      <div class="card-title">不知道去哪找客户？招聘信息和地图上的门店能告诉你</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/hstech-2026-ai-summary.html" data-search="恒生科技 2026 ai 全景报告  ">
+      <div class="card-title">恒生科技 2026 AI 全景报告</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/hyperframes-fix.html" data-search="hyperframes-fix  ">
+      <div class="card-title">HyperFrames-fix</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/i18n-helper-skills.html" data-search="i18n-helper-skills  ">
+      <div class="card-title">i18n-helper-skills</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/image-prompt-studio.html" data-search="生图提示词老写不好？它用 json 结构化地生成和修改  ">
+      <div class="card-title">生图提示词老写不好？它用 JSON 结构化地生成和修改</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/investment-agent-langgraph-crewai.html" data-search="crewai 多智能体 a 股投研系统  ">
+      <div class="card-title">CrewAI 多智能体 A 股投研系统</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/kj-llm-wiki.html" data-search="📖 跨境电商ai wiki  ">
+      <div class="card-title">📖 跨境电商AI Wiki</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/kling-extreme-performance.html" data-search="想用可灵写一条 45 秒古风打斗？它把导演级提示词拆给你  ">
+      <div class="card-title">想用可灵写一条 45 秒古风打斗？它把导演级提示词拆给你</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/langgraph-multi-agent-rag-customer-support.html" data-search="langgraph多智能体rag客服系统 基于多智能体和rag技术的企业级客服系统，支持航班预订、酒店预订、租车、行程推荐、woocommerce电商集成等功能，具备安全护栏和人工审核机制。 ">
+      <div class="card-title">LangGraph多智能体RAG客服系统</div>
+      <div class="card-desc">基于多智能体和RAG技术的企业级客服系统，支持航班预订、酒店预订、租车、行程推荐、WooCommerce电商集成等功能，具备安全护栏和人工审核机制。</div>
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/langgraph-runtime-skill-agent.html" data-search="skill 转 http api 运行时  ">
+      <div class="card-title">Skill 转 HTTP API 运行时</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/lark-crm-feishu-cli.html" data-search="飞书多维表格 crm  ">
+      <div class="card-title">飞书多维表格 CRM</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/lark-workflow.html" data-search="飞书ai效率系统  ">
+      <div class="card-title">飞书AI效率系统</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/lego-ai-handbook.html" data-search="ai乐高积木拼搭手册  ">
+      <div class="card-title">AI乐高积木拼搭手册</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/lego-cinematic-remix.html" data-search="乐高积木动画制片 skill  ">
+      <div class="card-title">乐高积木动画制片 Skill</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/legowiki.html" data-search="🧱 lego wiki  ">
+      <div class="card-title">🧱 Lego Wiki</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/liang-ugc-video.html" data-search="想做一条真人口播感的 ugc 视频？它把选素材到审片全串起来  ">
+      <div class="card-title">想做一条真人口播感的 UGC 视频？它把选素材到审片全串起来</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/liangdabiao-github-io.html" data-search="agent 技术教学站  ">
+      <div class="card-title">Agent 技术教学站</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/liurun-bookwriter-skills.html" data-search="liurun-bookwriter-skills  ">
+      <div class="card-title">liurun-bookwriter-skills</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/llm-agent-resume.html" data-search="智能简历筛选系统 基于大型语言模型的智能简历筛选系统，通过自然语言交互、智能信息提取、量化匹配算法等功能，提高招聘流程中简历筛选的效率和准确性。 ">
+      <div class="card-title">智能简历筛选系统</div>
+      <div class="card-desc">基于大型语言模型的智能简历筛选系统，通过自然语言交互、智能信息提取、量化匹配算法等功能，提高招聘流程中简历筛选的效率和准确性。</div>
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/llm-wiki-agentic-rag.html" data-search="llm-wiki agentic rag  ">
+      <div class="card-title">LLM-Wiki Agentic RAG</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/llm-wiki.html" data-search="llm wiki  ">
+      <div class="card-title">LLM Wiki</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/make-prompt-seedance2.html" data-search="seedance 2.0 分镜提示词助手  ">
+      <div class="card-title">Seedance 2.0 分镜提示词助手</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/market-insight-claude-skill.html" data-search="市场洞察 claude 技能  ">
+      <div class="card-title">市场洞察 Claude 技能</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/math-concept-film.html" data-search="数学概念短片生成器  ">
+      <div class="card-title">数学概念短片生成器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/monica-crm-claude-skill.html" data-search="monica crm claude 技能  ">
+      <div class="card-title">Monica CRM Claude 技能</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/multimodal-rag.html" data-search="多模态rag系统  ">
+      <div class="card-title">多模态RAG系统</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/nce-flow.html" data-search="新概念英语在线点读  ">
+      <div class="card-title">新概念英语在线点读</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/octop-passport.html" data-search="想把 ai passport 变成自己的语音终端？它接的是自托管 octop  ">
+      <div class="card-title">想把 AI Passport 变成自己的语音终端？它接的是自托管 Octop</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/opc-ops-skill.html" data-search="一个人接私活总被坑？它把报价、定金、验收全管起来  ">
+      <div class="card-title">一个人接私活总被坑？它把报价、定金、验收全管起来</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/overseas-social-research.html" data-search="想验证一个出海想法？它扫完五平台再给 0-100 分 —— overseas-social-research 介绍  ">
+      <div class="card-title">想验证一个出海想法？它扫完五平台再给 0-100 分 —— overseas-social-research 介绍</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/paper-cutout-remotion.html" data-search="剪纸分层动画生成器  ">
+      <div class="card-title">剪纸分层动画生成器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/perler-beads-ai.html" data-search="ai拼豆底稿生成器  ">
+      <div class="card-title">AI拼豆底稿生成器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/perler-beads-applet.html" data-search="🎨 拼豆像素画小程序  ">
+      <div class="card-title">🎨 拼豆像素画小程序</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/perler-beads-skill.html" data-search="拼豆图纸生成器 skill  ">
+      <div class="card-title">拼豆图纸生成器 Skill</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/podcast-shorts-remotion.html" data-search="播客短视频生成器  ">
+      <div class="card-title">播客短视频生成器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/product-motion-gif.html" data-search="产品动图 gif 生成器  ">
+      <div class="card-title">产品动图 GIF 生成器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/r36s-godot-dev.html" data-search="想在 r36s 掌机上开发游戏？这套 godot 3.5 模板能直接跑  ">
+      <div class="card-title">想在 R36S 掌机上开发游戏？这套 Godot 3.5 模板能直接跑</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/realistic-portrait-video.html" data-search="给一张人物照片，怎么让 ai 拍出真人感视频而不是塑料脸？  ">
+      <div class="card-title">给一张人物照片，怎么让 AI 拍出真人感视频而不是塑料脸？</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/reddit-business-idea-validator.html" data-search="reddit business idea validator  ">
+      <div class="card-title">Reddit Business Idea Validator</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/reddit-research.html" data-search="reddit 免认证调研方法论  ">
+      <div class="card-title">Reddit 免认证调研方法论</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/redfox_api_skill.html" data-search="想让 ai 调用红狐数据？28 类 201 个接口一次查清  ">
+      <div class="card-title">想让 AI 调用红狐数据？28 类 201 个接口一次查清</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/resume-matcher-agent-cn.html" data-search="简历匹配器 ai驱动的简历优化平台，通过逆向工程招聘算法，帮助求职者精准定制简历，提供关键词匹配、格式优化和ats筛选建议，提高简历通过率。 ">
+      <div class="card-title">简历匹配器</div>
+      <div class="card-desc">AI驱动的简历优化平台，通过逆向工程招聘算法，帮助求职者精准定制简历，提供关键词匹配、格式优化和ATS筛选建议，提高简历通过率。</div>
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/resume-matcher-skill.html" data-search="简历批评家  ">
+      <div class="card-title">简历批评家</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/seedance-storyboard-generator-realman.html" data-search="想让故事变成真人实拍质感的短剧？它把剧本到分镜一次走完  ">
+      <div class="card-title">想让故事变成真人实拍质感的短剧？它把剧本到分镜一次走完</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/seedance-storyboard-generator-retro-watercolor.html" data-search="市井故事想做成复古水彩 ai 视频？它给出文-资-视-剪全流程 —— seedance 复古水彩分镜器介绍  ">
+      <div class="card-title">市井故事想做成复古水彩 AI 视频？它给出文-资-视-剪全流程 —— seedance 复古水彩分镜器介绍</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/seedance2-storyboard-generator.html" data-search="seedance 2.0 故事转视频工作流  ">
+      <div class="card-title">Seedance 2.0 故事转视频工作流</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/seekmoney-ai.html" data-search="seekmoney ai - 全网找商机  ">
+      <div class="card-title">SeekMoney AI - 全网找商机</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/seekword.html" data-search="捕获生词 seekword  ">
+      <div class="card-title">捕获生词 SeekWord</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/sellersprite-rpa-skills.html" data-search="sellersprite-rpa-skills  ">
+      <div class="card-title">sellersprite-rpa-skills</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/sif-amazon-research.html" data-search="sif amazon research platform  ">
+      <div class="card-title">Sif Amazon Research Platform</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/simple-agentic-stack.html" data-search="simple agentic stack  ">
+      <div class="card-title">Simple Agentic Stack</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/simple-ai-toolset.html" data-search="后端程序员轻量 coze 框架  ">
+      <div class="card-title">后端程序员轻量 Coze 框架</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/simple-claude-deep-research-agent.html" data-search="simple claude deep research agent  ">
+      <div class="card-title">Simple Claude Deep Research Agent</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/simple-review-analyzer.html" data-search="电商评论 voc 分析工具  ">
+      <div class="card-title">电商评论 VOC 分析工具</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/skill-kefu.html" data-search="skill智能客服系统  ">
+      <div class="card-title">SKILL智能客服系统</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/skill-ten-prompt-generator.html" data-search="skill ten - prompt generator  ">
+      <div class="card-title">Skill Ten - Prompt Generator</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/smy-seedance-storyboard.html" data-search="上美影风格短剧生成器  ">
+      <div class="card-title">上美影风格短剧生成器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/social-research-agent.html" data-search="社媒调研智能体  ">
+      <div class="card-title">社媒调研智能体</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/sorftime-rpa-skills.html" data-search="sorftime-rpa-skills  ">
+      <div class="card-title">sorftime-rpa-skills</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/sprite-generator.html" data-search="🎮 ai精灵图生成器  ">
+      <div class="card-title">🎮 AI精灵图生成器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/staticshield-skill.html" data-search="staticshield 静态加密skill  ">
+      <div class="card-title">StaticShield 静态加密Skill</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/stem-explainer-video.html" data-search="想做一条结构准确的 stem 科普视频？它把图和字幕分开管  ">
+      <div class="card-title">想做一条结构准确的 STEM 科普视频？它把图和字幕分开管</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/stem-illustration-skill.html" data-search="stem插图生成skill  ">
+      <div class="card-title">STEM插图生成Skill</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/stemviz.html" data-search="stem 概念动画生成器  ">
+      <div class="card-title">STEM 概念动画生成器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/stock-deep-research.html" data-search="股票尽调一体化引擎  ">
+      <div class="card-title">股票尽调一体化引擎</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/story-handdrawn-remotion.html" data-search="手绘日记漫画视频生成器  ">
+      <div class="card-title">手绘日记漫画视频生成器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/story-handdrawn-video.html" data-search="故事手绘视频生成器  ">
+      <div class="card-title">故事手绘视频生成器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/textbooks.html" data-search="mathigon 互动教科书  ">
+      <div class="card-title">Mathigon 互动教科书</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/tikhub-api-skill.html" data-search="tikhub api helper  ">
+      <div class="card-title">TikHub API Helper</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/tool-sidehustle.html" data-search="程序员想做能变现的小工具？它把选品到引流串成一条路  ">
+      <div class="card-title">程序员想做能变现的小工具？它把选品到引流串成一条路</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/tvc-ad.html" data-search="一张产品照能拍成 15 秒品牌 tvc？它按五镜骨架逐帧给你审  ">
+      <div class="card-title">一张产品照能拍成 15 秒品牌 TVC？它按五镜骨架逐帧给你审</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/video-clone-lite.html" data-search="轻量视频复刻工具  ">
+      <div class="card-title">轻量视频复刻工具</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/video-skills-toolkit.html" data-search="视频skill工具包  ">
+      <div class="card-title">视频Skill工具包</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/wechat-article-remotion.html" data-search="公众号文章视频生成器  ">
+      <div class="card-title">公众号文章视频生成器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/wecomcli-crm.html" data-search="企业微信agent工作台  ">
+      <div class="card-title">企业微信Agent工作台</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/weekend-city-trip.html" data-search="weekend city trip  ">
+      <div class="card-title">Weekend City Trip</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/whiteboard-explainer.html" data-search="白板讲解动画  ">
+      <div class="card-title">白板讲解动画</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/whiteboard-teacher-video-motion.html" data-search="手绘讲解还想加微动效？它把矢量图解逐笔生长做成视频  ">
+      <div class="card-title">手绘讲解还想加微动效？它把矢量图解逐笔生长做成视频</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/whiteboard-teacher-video.html" data-search="想让讲解稿变成手绘动画视频？它把图形一笔笔画出来  ">
+      <div class="card-title">想让讲解稿变成手绘动画视频？它把图形一笔笔画出来</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/wordpress-kefu-ai-agent.html" data-search="wordpress ai 智能客服  ">
+      <div class="card-title">WordPress AI 智能客服</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/xhs-business-idea-validator.html" data-search="小红书商业创意验证器 基于小红书数据的智能市场验证系统，通过数据抓取和 ai 分析来解析市场需求、用户痛点及竞争格局，生成专业市场验证报告。 ">
+      <div class="card-title">小红书商业创意验证器</div>
+      <div class="card-desc">基于小红书数据的智能市场验证系统，通过数据抓取和 AI 分析来解析市场需求、用户痛点及竞争格局，生成专业市场验证报告。</div>
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/xhs-business-validator-skill.html" data-search="小红书业务创意验证器  ">
+      <div class="card-title">小红书业务创意验证器</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/xhs-tool-sidehustle.html" data-search="想靠小红书找副业机会？它帮你从平台生态里挖工具需求  ">
+      <div class="card-title">想靠小红书找副业机会？它帮你从平台生态里挖工具需求</div>
+      
+      <div class="card-meta"></div>
+    </a>
+    <a class="card" href="docs/xianyu-assistant.html" data-search="闲鱼卖家想省点事？它帮你预填上架、巡检消息和记账  ">
+      <div class="card-title">闲鱼卖家想省点事？它帮你预填上架、巡检消息和记账</div>
+      
+      <div class="card-meta"></div>
+    </a>
+  </div>
+  <p id="empty" class="empty" hidden>没有匹配的文档，换个关键词试试。</p>
+</main>
 
-    <script src="script.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

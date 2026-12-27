@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekend City Trip · 使用文档 | AI 工具集</title>
+<meta name="description" content="Weekend City Trip">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">Weekend City Trip</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>Weekend City Trip</h1>
+      <p class="lead">Weekend City Trip</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/weekend-city-trip" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/JLjLbeEBEoD5vdxWpxOc1gtQn6r" target="_blank" rel="noopener">📦 国内下载压缩包（268 KB）</a><a class="btn" href="../../weekend-city-trip.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/weekend-city-trip/01.png" alt="Weekend City Trip">
+    
+
+    <article class="readme" id="content">
+      
+<p>一个仓库，两套互补的 AI Skill：把「周末去哪玩」变成一句话的事，并输出可执行的路线报告与可视化地图。</p>
+<ul>
+<li>在线演示：https://weekend-city-trip-agent.liangdabiao.com/</li>
+<li>适用 Agent：Claude Code / Codex / WorkBuddy 等支持 Skill 目录的 AI 编码助手</li>
+<li>适用地区：中国大陆城市</li>
+</ul>
+<hr />
+<h2>目录</h2>
+<ul>
+<li><a href="#两个-skill-怎么选">两个 Skill 怎么选</a></li>
+<li><a href="#能力总览">能力总览</a></li>
+<li><a href="#安装">安装</a></li>
+<li><a href="#快速开始">快速开始</a></li>
+<li><a href="#api-key-配置">API Key 配置</a></li>
+<li><a href="#仓库结构">仓库结构</a></li>
+<li><a href="#案例展示">案例展示</a></li>
+<li><a href="#成本与耗时">成本与耗时</a></li>
+<li><a href="#地图合规说明">地图合规说明</a></li>
+<li><a href="#许可与致谢">许可与致谢</a></li>
+</ul>
+<hr />
+<h2>两个 Skill 怎么选</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th><code>weekend-city-trip</code></th>
+<th><code>weekend-newplay-map</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定位</td>
+<td><strong>全量深度调研</strong>：吃喝玩乐行住 11 个方向全覆盖</td>
+<td><strong>只追新活动</strong>：首展、首届、快闪、限定市集、演出、手作</td>
+</tr>
+<tr>
+<td>适合谁</td>
+<td>第一次去某城市、需要完整攻略的人</td>
+<td>常规景区早就逛遍、只要新鲜玩法的人</td>
+</tr>
+<tr>
+<td>搜索后端</td>
+<td>anysearch WebSearch API（JSON-RPC 2.0）</td>
+<td>腾讯元宝搜索 WSA（SearchPro）</td>
+</tr>
+<tr>
+<td>输出物</td>
+<td>10 节 Markdown 报告 + 可选 HTML 报告 + 可选高德地图面板</td>
+<td>分日路线表 + 腾讯地图 GL JS 交互地图（单文件 HTML）</td>
+</tr>
+<tr>
+<td>地图底图</td>
+<td>高德 JS API 2.0（需自备高德 Key）</td>
+<td>腾讯地图 GL JS（WorkBuddy 本地代理模式，前端免 Key）</td>
+</tr>
+<tr>
+<td>质量机制</td>
+<td>5 维度自动质检 + 最多 2 轮补查询迭代</td>
+<td>时限标签高亮 + 坐标逐点核对 + 脚本/占位符校验</td>
+</tr>
+<tr>
+<td>单次调用</td>
+<td>11–15 次 query</td>
+<td>2–3 组 query（带自动重试）</td>
+</tr>
+<tr>
+<td>详细文档</td>
+<td><a href="../../skills/weekend-city-trip/README.md"><code>skills/weekend-city-trip/README.md</code></a></td>
+<td><a href="../../skills/weekend-newplay-map/README.md"><code>skills/weekend-newplay-map/README.md</code></a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>组合用法</strong>：先用 <code>weekend-city-trip</code> 摸清城市全貌（交通、美食、景点、住宿），再用 <code>weekend-newplay-map</code> 锁定本周末独有的新展与限时活动，最后按新活动排线。</p>
+<hr />
+<h2>能力总览</h2>
+<h3>Skill 1 · <code>weekend-city-trip</code>（全量城市周末调研）</h3>
+<ul>
+<li>一次覆盖 11 个方向：小红书近期活动、演唱会、集市、球赛、博物馆、优惠门票、喜茶门店、美食街、city walk、5A 景区、地铁路线</li>
+<li>3 路并行批次查询（5+4+2），整合为 10 节标准 Markdown 攻略</li>
+<li><strong>质量闭环</strong>：完整性 / 准确性 / 丰富度 / 可执行性 / 信源多样性 5 维度检查，不达标自动补查询（最多 2 轮）</li>
+<li>可选输出单文件 HTML 报告（GFM 完整支持、打印友好）</li>
+<li>可选输出高德地图面板：11 类分类标记、搜索、分类筛选、卡片与标记双向联动，坐标预编码、无需 HTTP 服务</li>
+</ul>
+<h3>Skill 2 · <code>weekend-newplay-map</code>（新活动路线 + 可视化地图）</h3>
+<ul>
+<li>严格排除常规景区，只收录首展 / 巡展首站 / 首届艺术周 / 快闪 / 限定市集 / 演出 / 非遗手作 / 新开艺术空间</li>
+<li>按「今天 / 明天」分层编排主线、备选线与平行单点，突出 <code>今天最后一天</code> / <code>首届</code> / <code>需预约</code> / <code>周日闭馆</code> 等时限标签</li>
+<li>单文件 HTML 地图：多路线分色、SVG 编号水滴标记、路线连线、日期切换、卡片与标记双向定位、信息窗详情、窄屏自适应</li>
+<li>元宝搜索偶发「服务未开通」自动重试；坐标使用 GCJ-02 并逐点核对</li>
+</ul>
+<hr />
+<h2>安装</h2>
+<h3>方式 A：安装整套（两个 Skill 都要）</h3>
+<pre><code class="language-bash"># Claude Code / Codex 项目级
+cd your-project/
+mkdir -p .claude/skills/
+git clone https://github.com/liangdabiao/weekend-city-trip.git .claude/skills/weekend-city-trip-suite
+</code></pre>
+<p>然后把 <code>skills/weekend-city-trip/</code> 与 <code>skills/weekend-newplay-map/</code> 两个目录复制到 <code>.claude/skills/</code>（或建立软链接）即可。</p>
+<h3>方式 B：只装其中一个</h3>
+<pre><code class="language-bash"># 克隆后仅复制需要的子目录
+cp -r weekend-city-trip/skills/weekend-newplay-map/ your-project/.workbuddy/skills/
+# 或
+cp -r weekend-city-trip/skills/weekend-city-trip/ your-project/.claude/skills/
+</code></pre>
+<p>也可以用 GitHub Sparse Checkout 只拉取单个子目录：</p>
+<pre><code class="language-bash">git clone --filter=blob:none --sparse https://github.com/liangdabiao/weekend-city-trip.git
+cd weekend-city-trip
+git sparse-checkout set skills/weekend-newplay-map
+</code></pre>
+<h3>验证安装</h3>
+<p>在 Agent 中输入 <code>/skills</code>，应能看到 <code>weekend-city-trip</code> 和 <code>weekend-newplay-map</code>。</p>
+<hr />
+<h2>快速开始</h2>
+<h3>全量调研（Skill 1）</h3>
+<blockquote>
+<p>"利用 city skill 调研下周末广州有什么好玩的，要 HTML 报告"</p>
+<p>"调研上海 7 月 4–5 日，带娃亲子向，并生成地图"</p>
+</blockquote>
+<p>详见 <a href="../../skills/weekend-city-trip/README.md"><code>skills/weekend-city-trip/README.md</code></a>。</p>
+<h3>只追新活动 + 地图（Skill 2）</h3>
+<blockquote>
+<p>"文艺青年本周末想去佛山，普通景区早就去过了，只玩新活动和新玩法，给我路线和可视化地图"</p>
+</blockquote>
+<p>直接执行检索：</p>
+<pre><code class="language-bash">python &quot;skills/weekend-newplay-map/scripts/wsa_search.py&quot; \
+  --query=&quot;佛山 本周末 活动 市集 演出 展览&quot; \
+  --cnt=20 --switch=&quot;open_summary&quot; --out=&quot;wsa_weekend.md&quot;
+</code></pre>
+<p>详见 <a href="../../skills/weekend-newplay-map/README.md"><code>skills/weekend-newplay-map/README.md</code></a>。</p>
+<hr />
+<h2>API Key 配置</h2>
+<p>两个 Skill 均<strong>不内置任何 Key</strong>，需自行申请并写入项目根目录 <code>.env</code>（或环境变量）。</p>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>变量名</th>
+<th>申请入口</th>
+<th>用途</th>
+<th>是否必需</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>weekend-city-trip</code></td>
+<td><code>ANYSEARCH_API_KEY</code></td>
+<td>https://anysearch.com/console/api-keys</td>
+<td>网页搜索（支持 anonymous 低 QPS）</td>
+<td>可选</td>
+</tr>
+<tr>
+<td><code>weekend-city-trip</code></td>
+<td><code>AMAP_KEY</code></td>
+<td>https://console.amap.com/dev/key/app</td>
+<td>Web 服务地理编码</td>
+<td>仅地图生成</td>
+</tr>
+<tr>
+<td><code>weekend-city-trip</code></td>
+<td><code>AMAP_JS_KEY</code></td>
+<td>同上，Web 端（JS API）</td>
+<td>浏览器加载高德底图</td>
+<td>仅地图生成</td>
+</tr>
+<tr>
+<td><code>weekend-city-trip</code></td>
+<td><code>AMAP_SECURITY</code></td>
+<td>同上，Key 详情页</td>
+<td>JS API 安全密钥</td>
+<td>仅地图生成</td>
+</tr>
+<tr>
+<td><code>weekend-newplay-map</code></td>
+<td><code>TENCENTCLOUD_WSA_APIKEY</code></td>
+<td>https://console.cloud.tencent.com/wsapi/index?tab=apikey</td>
+<td>腾讯元宝搜索</td>
+<td>必需</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-dotenv"># 项目根目录 .env（按实际使用的 Skill 填写）
+ANYSEARCH_API_KEY=as_sk-xxx
+AMAP_KEY=...
+AMAP_JS_KEY=...
+AMAP_SECURITY=...
+TENCENTCLOUD_WSA_APIKEY=...
+</code></pre>
+<blockquote>
+<p>高德「Web 端（JS API）Key」与「Web 服务 Key」不能互通；<code>AMAP_SECURITY</code> 会出现在生成的高德地图 HTML 中，属高德常规用法，商用请通过后端代理隐藏。</p>
+</blockquote>
+<hr />
+<h2>仓库结构</h2>
+<pre><code>weekend-city-trip/
+├── README.md                          # 本文件：合集总览
+├── skills/
+│   ├── weekend-city-trip/             # Skill 1：全量城市周末调研
+│   │   ├── README.md                  # 原版详细 README
+│   │   ├── SKILL.md                   # 10 步法主流程
+│   │   ├── .env.example / requirements.txt
+│   │   ├── references/                # query 模板、报告模板、质检规则、地图生成
+│   │   ├── scripts/                   # anysearch CLI、MD→HTML、geocode、inject、validate
+│   │   ├── templates/                 # 高德地图面板模板
+│   │   └── example/                   # 广州完整产出（报告 MD/HTML、地图、places.json）
+│   └── weekend-newplay-map/           # Skill 2：新活动路线 + 腾讯地图可视化
+│       ├── README.md                  # 原版 README
+│       ├── SKILL.md                   # 4 步主流程 + 验收清单
+│       ├── scripts/wsa_search.py      # 元宝搜索自包含带重试封装
+│       ├── references/                # WSA 检索细则、地图规范
+│       ├── assets/map-template.html   # 可复用地图模板
+│       └── examples/                  # 佛山完整案例（路线表 + 地图 + 检索原始结果）
+</code></pre>
+<hr />
+<h2>案例展示</h2>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>所属 Skill</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../skills/weekend-city-trip/example/广州本周末调查报告_Anysearch版.md">广州本周末调查报告</a></td>
+<td><code>weekend-city-trip</code></td>
+<td>11 方向 10 节完整调研报告</td>
+</tr>
+<tr>
+<td><a href="../../skills/weekend-city-trip/example/广州地图_Anysearch版.html">广州地图 HTML</a></td>
+<td><code>weekend-city-trip</code></td>
+<td>高德 11 类分类地图面板</td>
+</tr>
+<tr>
+<td><a href="../../skills/weekend-newplay-map/examples/foshan-weekend-route.md">佛山周末新玩法路线</a></td>
+<td><code>weekend-newplay-map</code></td>
+<td>今天/明天分层 + 时限标签 + 速查表</td>
+</tr>
+<tr>
+<td><a href="../../skills/weekend-newplay-map/examples/foshan-weekend-map.html">佛山周末新玩法地图</a></td>
+<td><code>weekend-newplay-map</code></td>
+<td>4 条路线、15+ 点位、腾讯地图交互</td>
+</tr>
+<tr>
+<td><a href="../../skills/weekend-newplay-map/examples/wsa_weekend.md">佛山元宝检索原始结果</a></td>
+<td><code>weekend-newplay-map</code></td>
+<td>WSA 查询词与召回内容样本</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>成本与耗时</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th><code>weekend-city-trip</code></th>
+<th><code>weekend-newplay-map</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>耗时</td>
+<td>7–15 分钟（含质检与可选地图）</td>
+<td>3–8 分钟</td>
+</tr>
+<tr>
+<td>搜索调用</td>
+<td>anysearch 11–15 次 query</td>
+<td>WSA 2–3 组 query</td>
+</tr>
+<tr>
+<td>地图服务</td>
+<td>高德地理编码 30–70 次/城市 + JS 底图（个人免费额度充足）</td>
+<td>腾讯地图 WorkBuddy 本地代理，前端免 Key</td>
+</tr>
+<tr>
+<td>本地依赖</td>
+<td>Python 3.7+；可选 <code>markdown</code>、<code>pymdown-extensions</code></td>
+<td>Python 3、Node.js（仅语法校验）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>地图合规说明</h2>
+<ul>
+<li>底图仅使用国内合规地图服务：<code>weekend-city-trip</code> 使用高德，<code>weekend-newplay-map</code> 使用腾讯地图。</li>
+<li>腾讯地图默认走 WorkBuddy 本地代理模式（<code>_TMapSecurityConfig</code> + 无 <code>key</code> 的 SDK URL），前端不暴露任何 Key；坐标为 GCJ-02。</li>
+<li>生成地图后须用 <code>present_files</code> 打开预览，不依赖自建 HTTP 服务。</li>
+</ul>
+<hr />
+<h2>许可与致谢</h2>
+<p>MIT License。报告与地图内容来自公开网页，仅供个人参考，商用请自行核实版权。</p>
+<p>特别感谢：<a href="https://linux.do" target="_blank" rel="noopener">linux.do</a> 社区、<a href="https://anysearch.com/" target="_blank" rel="noopener">anysearch</a>、腾讯云元宝搜索（WSA）、高德开放平台、腾讯位置服务。</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

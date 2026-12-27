@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一堆电商评论看不过来？上传表格它给你画像和看板 · 使用文档 | AI 工具集</title>
+<meta name="description" content="一堆电商评论看不过来？上传表格它给你画像和看板">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">一堆电商评论看不过来？上传表格它给你画像和看板</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>一堆电商评论看不过来？上传表格它给你画像和看板</h1>
+      <p class="lead">一堆电商评论看不过来？上传表格它给你画像和看板</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/claudesdk-review-chat" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/YtUBbwhByoxuUaxnb2BcN7S9nBg" target="_blank" rel="noopener">📦 国内下载压缩包（244 KB）</a><a class="btn" href="../../claudesdk-review-chat.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/claudesdk-review-chat/01.png" alt="一堆电商评论看不过来？上传表格它给你画像和看板">
+    
+
+    <article class="readme" id="content">
+      
+<p>基于 <strong>Claude Agent SDK</strong> 的电商评论深度分析平台。用户上传 CSV/Excel 评论文件，系统自动调用 <code>simple-review-analyzer</code> 技能，执行 22 维度智能标签、用户画像识别、VOC 洞察和可视化看板生成。</p>
+<h2>架构</h2>
+<pre><code>用户浏览器 ←WebSocket→ Express Server ←→ Claude Agent SDK ←→ simple-review-analyzer
+                          ↓                              ↓
+                   review_reports/              Python/Bash 脚本工具链
+                   (分析报告)                   (22维度标签+洞察+看板)
+</code></pre>
+<h2>核心技能：simple-review-analyzer</h2>
+<h3>22 维度标签体系（8 大类）</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>标签</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人群</td>
+<td>user_persona</td>
+<td>用户画像（宝妈/学生/上班族等）</td>
+</tr>
+<tr>
+<td>场景</td>
+<td>usage_scenario, purchase_channel</td>
+<td>使用场景、购买渠道</td>
+</tr>
+<tr>
+<td>功能</td>
+<td>core_function, highlighted_feature</td>
+<td>核心功能、亮点功能</td>
+</tr>
+<tr>
+<td>质量</td>
+<td>quality_perception, durability</td>
+<td>质量感知、耐用性</td>
+</tr>
+<tr>
+<td>服务</td>
+<td>service_satisfaction, logistics</td>
+<td>服务满意度、物流体验</td>
+</tr>
+<tr>
+<td>体验</td>
+<td>ease_of_use, design_preference, packaging</td>
+<td>易用性、设计偏好、包装</td>
+</tr>
+<tr>
+<td>市场</td>
+<td>value_for_money, repurchase_intent, recommendation</td>
+<td>性价比、复购意愿、推荐度</td>
+</tr>
+<tr>
+<td>情感</td>
+<td>sentiment, emotion_intensity, info_score</td>
+<td>情感极性、情感强度、信息量</td>
+</tr>
+</tbody>
+</table>
+<h3>工作流程</h3>
+<pre><code>上传CSV/Excel → 智能列检测（AI识别评分/标题/内容列）
+  → 分批标签（每批≤30条）→ 合并标签到原始数据
+  → 统计+洞察生成 → HTML可视化看板
+  → 输出：tagged CSV + insights.md + report.html
+</code></pre>
+<h2>产出物结构</h2>
+<pre><code>review_reports/[产品名_日期]/
+├── tagged_reviews.csv     # 带22维度标签的评论数据
+├── insights.md            # 深度洞察报告
+└── report.html            # 可视化分析看板（Chart.js 黑金风）
+</code></pre>
+<h2>快速开始</h2>
+<h3>1. 环境要求</h3>
+<ul>
+<li>Node.js &gt;= 18</li>
+<li>Python 3（评论分析脚本依赖）</li>
+<li>jq（JSON 处理工具）</li>
+<li>openpyxl（Excel 支持）</li>
+</ul>
+<h3>2. 配置环境变量</h3>
+<pre><code class="language-env">ANTHROPIC_API_KEY=your-key
+ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+MODEL=deepseek-v4-flash
+PORT=3012
+</code></pre>
+<h3>3. 安装依赖</h3>
+<pre><code class="language-bash">npm install
+</code></pre>
+<h3>4. 启动开发模式</h3>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<p>访问 <code>http://localhost:5173</code>。</p>
+<h3>5. 生产构建</h3>
+<pre><code class="language-bash">npm run build
+npm start
+</code></pre>
+<p>访问 <code>http://localhost:3012</code>。</p>
+<h2>使用方式</h2>
+<ol>
+<li><strong>评论分析</strong> — 上传 CSV/Excel 评论文件，"帮我分析这份评论数据"</li>
+<li><strong>标签提取</strong> — "帮我给这些评论打22维度标签"</li>
+<li><strong>VOC 洞察</strong> — "帮我做 VOC 洞察分析"</li>
+<li><strong>竞品对比</strong> — "帮我做竞品评论对比分析"</li>
+<li><strong>上传文件</strong> — 点击 📎 上传 CSV/Excel 评论文件</li>
+<li><strong>查看报告</strong> — 左侧「分析报告」面板实时展示</li>
+</ol>
+<h2>技术栈</h2>
+<ul>
+<li><strong>Claude Agent SDK</strong> — AI Agent 调度、技能系统</li>
+<li><strong>Python 3 + Bash</strong> — 评论分析脚本工具链</li>
+<li><strong>Express</strong> — HTTP + WebSocket 服务器</li>
+<li><strong>React 18</strong> — 前端 UI（三栏橙色主题）</li>
+<li><strong>Tailwind CSS 4</strong> — 样式</li>
+<li><strong>Vite 6</strong> — 构建工具</li>
+<li><strong>TypeScript</strong> — 类型安全</li>
+</ul>
+<h2>感谢和参考</h2>
+<p>https://linux.do/  感谢佬友，</p>
+<p>https://github.com/liangdabiao/claudesdk-skill  AI生成claude-agent-sdk 项目</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

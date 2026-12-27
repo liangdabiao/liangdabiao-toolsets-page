@@ -1,242 +1,531 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>百炼AI聊天框 - 使用指南</title>
-    <link rel="stylesheet" href="../styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>百炼AI聊天框 · 使用文档 | AI 工具集</title>
+<meta name="description" content="基于阿里云百炼的轻量级聊天客服系统，只需2个文件实现完整功能，支持流式响应、Markdown渲染和多轮对话。">
+<link rel="stylesheet" href="../styles.css">
 </head>
-<body>
-    <div class="container">
-        <!-- 侧边栏 -->
-        <aside class="sidebar">
-            <div class="logo">
-                <h2>📚 AI工具文档中心</h2>
-            </div>
-            <nav class="main-nav">
-                <h3>全部AI工具</h3>
-                <ul id="project-list">
-                    <!-- 项目列表将通过JavaScript动态生成 -->
-                </ul>
-            </nav>
-        </aside>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">百炼AI聊天框</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
 
-        <!-- 主内容区域 -->
-        <main class="main-content">
-            <header class="top-bar">
-                <div class="nav-buttons">
-                    <a href="../index.html" class="back-button">← 文档首页</a>
-                    <a href="../../" class="back-button" style="margin-left: 10px;">🏠 主站</a>
-                </div>
-                <div class="search-box">
-                    <input type="text" id="search-input" placeholder="搜索文档...">
-                    <button id="search-button">🔍</button>
-                </div>
-            </header>
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
 
-            <article class="doc-content">
-                <h1>百炼AI聊天框</h1>
-                
-                <div class="product-info">
-                    <p>基于阿里云百炼的轻量级聊天客服系统，只需2个文件实现完整功能！深度集成阿里云百炼AI服务，采用通义千问大模型，提供基于Server-Sent Events(SSE)的实时流式对话体验。支持Markdown渲染、多轮对话、智能回退机制，功能完整且易于部署。</p>
-                    
-                    <div class="product-tags">
-                        <span class="product-tag">阿里云百炼</span>
-                        <span class="product-tag">聊天机器人</span>
-                        <span class="product-tag">Flask</span>
-                        <span class="product-tag">通义千问</span>
-                        <span class="product-tag">流式响应</span>
-                        <span class="product-tag">客服系统</span>
-                        <span class="product-tag">聊天框</span>
-                    </div>
-                    
-                    <div class="difficulty-level">
-                        <strong>难度等级：</strong>初级
-                    </div>
-                    
-                    <div class="github-link">
-                        <a href="https://github.com/liangdabiao/bailian_ai_chatbox" target="_blank">📁 访问GitHub项目页面</a>
-                        <a href="https://gitee.com/liangdabiao/bailian_ai_chatbox" target="_blank">📁 访问Gitee项目页面</a>
-                    </div>
-                </div>
-                
-                <h2>目录</h2>
-                <ul>
-                    <li><a href="#introduction">1. 项目介绍</a></li>
-                    <li><a href="#installation">2. 安装配置</a></li>
-                    <li><a href="#usage">3. 使用方法</a></li>
-                    <li><a href="#features">4. 功能详解</a></li>
-                    <li><a href="#examples">5. 使用示例</a></li>
-                    <li><a href="#troubleshooting">6. 常见问题</a></li>
-                    <li><a href="#resources">7. 相关资源</a></li>
-                </ul>
-                
-                <h2 id="introduction">1. 项目介绍</h2>
-                <p>百炼AI聊天框是一款基于阿里云百炼的轻量级聊天客服系统，旨在通过极简的设计实现完整的聊天功能。该项目利用Python 3.7+、Flask 2.3.3、阿里云百炼、通义千问、DashScope API、SSE流式响应、JavaScript、HTML5、CSS3等技术，为用户提供从后端服务到前端界面的完整解决方案。</p>
-                
-                <h3>核心特性</h3>
-                <ul>
-                    <li>📄 极简设计：只需 backend/app.py 和 frontend/index.html 两个文件即可实现完整功能</li>
-                    <li>⚡ 流式响应：基于 Server-Sent Events (SSE) 的实时对话体验，模拟真实打字效果</li>
-                    <li>🔄 智能回退：流式失败时自动切换至非流式模式，确保服务始终可用</li>
-                    <li>🤖 百炼集成：深度集成阿里云百炼 AI 服务，采用通义千问大模型</li>
-                    <li>💾 会话管理：支持云端和本地两种会话历史管理方式，支持多轮对话</li>
-                    <li>📝 Markdown 支持：前端自动渲染 AI 回复中的 Markdown 格式，支持代码高亮</li>
-                </ul>
-                
-                <h2 id="installation">2. 安装配置</h2>
-                <p>在开始使用 百炼AI聊天框 之前，您需要完成以下准备工作：</p>
-                
-                <h3>系统要求</h3>
-                <ul>
-                    <li>操作系统：Windows, macOS 或 Linux</li>
-                    <li>内存：至少 2GB RAM（推荐 4GB 或以上）</li>
-                    <li>存储空间：至少 500MB 可用空间</li>
-                    <li>其他：Python 3.7+, Conda, FFmpeg, ImageMagick, 阿里云百炼服务</li>
-                </ul>
-                
-                <h3>安装步骤</h3>
-                <ol>
-                    <li>克隆项目仓库：
-                        <pre><code>git clone https://github.com/liangdabiao/bailian_ai_chatbox.git
-cd bailian_ai_chatbox/backend</code></pre>
-                    </li>
-                    <li>创建虚拟环境：
-                        <pre><code># Windows
-python -m venv venv
-venv\Scripts\activate
-
-# Linux/macOS
-python3 -m venv venv
-source venv/bin/activate</code></pre>
-                    </li>
-                    <li>安装依赖：
-                        <pre><code>pip install -r requirements.txt</code></pre>
-                    </li>
-                    <li>配置环境变量：
-                        <pre><code>cp .env.example .env
-# 编辑 .env 文件，填入阿里云凭证
-API_KEY=sk-your-dashscope-api-key
-APP_ID=your-bailian-app-id</code></pre>
-                    </li>
-                </ol>
-                
-                <h2 id="usage">3. 使用方法</h2>
-                <p>百炼AI聊天框 提供了多种使用方式，您可以根据需求选择最适合的方法：</p>
-                
-                <h3>基本使用</h3>
-                <p>启动服务并开始使用：</p>
-                <pre><code># Windows
-start.bat
-
-# Linux/macOS
-chmod +x start.sh
-./start.sh</code></pre>
-                <p>后端服务将在 http://localhost:8000 启动</p>
-                
-                <h3>高级功能</h3>
-                <p>对于更复杂的使用场景，您可以：</p>
-                <ul>
-                    <li>自定义聊天机器人配置</li>
-                    <li>调整AI模型参数以优化回复质量</li>
-                    <li>扩展支持更多的对话功能</li>
-                    <li>集成到现有的客服系统中</li>
-                </ul>
-                
-                <h2 id="features">4. 功能详解</h2>
-                <p>百炼AI聊天框 包含以下核心功能模块：</p>
-                
-                <h3>项目架构</h3>
-                <ul>
-                    <li><strong>前端层</strong>：HTML5/CSS3, JavaScript (Vanilla), SSE 流式接收, Markdown 渲染, 响应式设计</li>
-                    <li><strong>后端层</strong>：Python 3.7+, Flask 2.3.3, RESTful API, CORS 支持, 环境变量配置</li>
-                    <li><strong>AI 服务层</strong>：阿里云百炼, 通义千问大模型, DashScope API, 多轮对话, 智能回退</li>
-                </ul>
-                
-                <h3>API 接口</h3>
-                <ul>
-                    <li><strong>GET /health</strong>：健康检查端点</li>
-                    <li><strong>GET /myapi/v1/chat-bot-config</strong>：获取聊天机器人配置</li>
-                    <li><strong>POST /myapi/v1/chat-bot/stream</strong>：流式聊天接口（SSE）</li>
-                    <li><strong>POST /myapi/v1/chat-bot</strong>：非流式聊天接口（备用）</li>
-                </ul>
-                
-                <h3>技术亮点</h3>
-                <ul>
-                    <li><strong>开发特性</strong>：
-                        <ul>
-                            <li>RESTful API - 标准化接口设计，易于集成</li>
-                            <li>CORS 支持 - 完善的跨域请求处理</li>
-                            <li>错误处理 - 详细的错误日志和友好提示</li>
-                            <li>配置化 - 通过环境变量灵活配置</li>
-                            <li>健康检查 - 内置服务状态监控端点</li>
-                        </ul>
-                    </li>
-                    <li><strong>用户体验</strong>：
-                        <ul>
-                            <li>实时打字动画 - 模拟真实对话体验</li>
-                            <li>消息复制 - 一键复制 AI 回复内容</li>
-                            <li>快捷按钮 - 预设常用问题快捷入口</li>
-                            <li>响应式设计 - 支持桌面和移动设备</li>
-                            <li>反馈系统 - 内置用户反馈收集功能</li>
-                        </ul>
-                    </li>
-                </ul>
-                
-                <h2 id="examples">5. 使用示例</h2>
-                <p>以下是一些典型的使用场景和示例：</p>
-                
-                <h3>示例 1：流式响应示例</h3>
-                <p>通过API进行流式对话</p>
-                <pre><code>// 请求体
-{
-    "last_prompt": "你好",
-    "conversation_history": [],
-    "session_id": "optional-session-id"
-}
-
-// SSE 响应
-data: {"success": true, "content": "你", "finished": false}
-data: {"success": true, "content": "好", "finished": false}
-data: {"success": true, "content": "！", "finished": true, "message": "Stream completed"}</code></pre>
-                
-                <h3>示例 2：电商客服场景</h3>
-                <p>为电商平台提供智能客服，解答产品咨询、订单查询等问题</p>
-                <pre><code>用户：请问这款手机的价格是多少？
-AI：这款手机的售价是2999元，目前有优惠活动，可以享受200元折扣...</code></pre>
-                
-                <h3>示例 3：教育培训场景</h3>
-                <p>作为在线教育平台的助教，回答学员问题，提供学习指导</p>
-                <pre><code>用户：如何学习Python编程？
-AI：学习Python编程的建议步骤：
-1. 掌握基础语法
-2. 学习数据结构
-3. 实践项目开发
-...</code></pre>
-                
-                <h2 id="troubleshooting">6. 常见问题</h2>
-                <h3>Q: 如何开始使用 百炼AI聊天框？</h3>
-                <p>A: 首先确保已开通阿里云百炼服务并获取API Key，然后克隆项目并配置环境变量，安装依赖后启动服务即可开始使用。</p>
-                
-                <h3>Q: 支持哪些AI模型？</h3>
-                <p>A: 系统深度集成阿里云百炼服务，采用通义千问大模型，支持多轮对话和智能回退机制。</p>
-                
-                <h3>Q: 如何处理流式响应失败？</h3>
-                <p>A: 系统具有智能回退机制，当流式响应失败时会自动切换至非流式模式，确保服务始终可用。</p>
-                
-                <h2 id="resources">7. 相关资源</h2>
-                <ul>
-                    <li><a href="https://github.com/liangdabiao/bailian_ai_chatbox" target="_blank">GitHub 项目页面</a></li>
-                    <li><a href="https://gitee.com/liangdabiao/bailian_ai_chatbox" target="_blank">Gitee 项目页面</a></li>
-                    <li><a href="https://github.com/liangdabiao/bailian_ai_chatbox/issues" target="_blank">问题反馈</a></li>
-                    <li><a href="https://github.com/liangdabiao/bailian_ai_chatbox/pulls" target="_blank">贡献代码</a></li>
-                    <li><a href="https://help.aliyun.com/product/182239.htm" target="_blank">阿里云百炼官方文档</a></li>
-                    <li><a href="https://flask.palletsprojects.com/" target="_blank">Flask 官方文档</a></li>
-                </ul>
-            </article>
-        </main>
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>百炼AI聊天框</h1>
+      <p class="lead">基于阿里云百炼的轻量级聊天客服系统，只需2个文件实现完整功能，支持流式响应、Markdown渲染和多轮对话。</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/bailian_ai_chatbox" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="../../bailian-ai-chatbox.html">🔍 在主站查看项目页</a>
+      </div>
     </div>
 
-    <script src="../script.js"></script>
+    <img class="hero-shot" src="../../assets/readme/bailian-ai-chatbox/01.png" alt="百炼AI聊天框">
+    
+
+    <article class="readme" id="content">
+      
+<p>这是一个基于  智能客服聊天机器人系统，基于python，并深度集成阿里云百炼 AI 服务，提供实时流式对话体验。</p>
+<h2>✨ 核心特性</h2>
+<h3>🚀 技术亮点</h3>
+<ul>
+<li><strong>流式响应</strong> - 基于 Server-Sent Events (SSE) 的实时对话体验</li>
+<li><strong>智能回退</strong> - 流式失败时自动切换至非流式模式</li>
+<li><strong>阿里云百炼集成</strong> - 采用通义千问大模型，支持多轮对话</li>
+<li><strong>会话管理</strong> - 支持云端和本地两种会话历史管理方式</li>
+<li><strong>Markdown 支持</strong> - 前端自动渲染 AI 回复中的 Markdown 格式</li>
+</ul>
+<h3>🛠️ 开发特性</h3>
+<ul>
+<li><strong>RESTful API</strong> - 标准化的接口设计，易于集成</li>
+<li><strong>CORS 支持</strong> - 完善的跨域请求处理</li>
+<li><strong>错误处理</strong> - 详细的错误日志和用户友好的错误提示</li>
+<li><strong>配置化</strong> - 通过环境变量灵活配置各项参数</li>
+<li><strong>健康检查</strong> - 内置服务状态监控端点</li>
+</ul>
+<h3>💬 用户体验</h3>
+<ul>
+<li><strong>实时打字动画</strong> - 模拟真实对话体验</li>
+<li><strong>消息复制</strong> - 一键复制 AI 回复内容</li>
+<li><strong>快捷按钮</strong> - 预设常用问题快捷入口</li>
+<li><strong>响应式设计</strong> - 支持桌面和移动设备</li>
+<li><strong>反馈系统</strong> - 内置用户反馈收集功能</li>
+</ul>
+<h2>📋 系统要求</h2>
+<h3>基础环境</h3>
+<ul>
+<li><strong>Python</strong>: 3.7 或更高版本</li>
+<li><strong>操作系统</strong>: Windows 10+, macOS 10.14+, Ubuntu 18.04+</li>
+</ul>
+<h3>云服务要求</h3>
+<ul>
+<li><strong>阿里云账号</strong>: 已开通阿里云百炼服务</li>
+<li><strong>DashScope API Key</strong>: 有效的 API 访问密钥</li>
+<li><strong>百炼应用 ID</strong>: 已创建的智能体应用</li>
+</ul>
+<h2>🚀 快速开始</h2>
+<h3>1️⃣ 环境准备</h3>
+<pre><code class="language-bash"># 克隆项目
+git clone &lt;repository-url&gt;
+cd bailian_ai_chatbox/backend
+
+# 检查 Python 版本
+python --version  # 确保 &gt;= 3.7
+</code></pre>
+<h3>2️⃣ 虚拟环境设置</h3>
+<p><strong>Windows 用户：</strong></p>
+<pre><code class="language-cmd"># 创建虚拟环境
+python -m venv venv
+
+# 激活虚拟环境
+venv\Scripts\activate
+</code></pre>
+<p><strong>Linux/macOS 用户：</strong></p>
+<pre><code class="language-bash"># 创建虚拟环境
+python3 -m venv venv
+
+# 激活虚拟环境
+source venv/bin/activate
+</code></pre>
+<h3>3️⃣ 依赖安装</h3>
+<pre><code class="language-bash"># 安装 Python 依赖包
+pip install -r requirements.txt
+</code></pre>
+<h3>4️⃣ 配置阿里云百炼</h3>
+<h4>4.1 获取阿里云百炼凭证</h4>
+<ol>
+<li>登录 <a href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener">阿里云百炼控制台</a></li>
+<li><strong>获取 API Key</strong>：在「密钥管理」页面创建并复制 API Key</li>
+<li><strong>获取应用 ID</strong>：在「应用管理」页面创建智能体应用并复制 APP_ID</li>
+</ol>
+<h4>4.2 配置环境变量</h4>
+<pre><code class="language-bash"># 复制配置模板
+cp .env.example .env
+
+# 编辑配置文件
+</code></pre>
+<p>编辑 <code>.env</code> 文件：</p>
+<pre><code class="language-env"># 阿里云百炼配置（必填）
+API_KEY=sk-your-dashscope-api-key-here
+APP_ID=your-bailian-app-id-here
+
+# 服务器配置（可选）
+HOST=0.0.0.0
+PORT=8000
+DEBUG=True
+
+# AI 行为配置（可选）
+SYSTEM_PROMPT=Answer questions only related to digital marketing, otherwise, say I dont know
+TEMPERATURE=0.7
+</code></pre>
+<h3>5️⃣ 配置验证</h3>
+<pre><code class="language-bash"># 运行配置测试脚本
+python test_config.py
+</code></pre>
+<p>如果看到 <code>🎉 所有测试通过！可以启动服务了</code> 提示，说明配置正确。</p>
+<h3>6️⃣ 启动服务</h3>
+<h4>方式一：使用启动脚本（推荐）</h4>
+<p><strong>Windows：</strong></p>
+<pre><code class="language-cmd">start.bat
+</code></pre>
+<p><strong>Linux/macOS：</strong></p>
+<pre><code class="language-bash">chmod +x start.sh
+./start.sh
+</code></pre>
+<h4>方式二：手动启动</h4>
+<pre><code class="language-bash">python run.py
+</code></pre>
+<h3>7️⃣ 验证服务</h3>
+<p>访问健康检查端点：</p>
+<pre><code class="language-bash">curl http://localhost:8000/health
+</code></pre>
+<p>预期响应：</p>
+<pre><code class="language-json">{
+    &quot;status&quot;: &quot;healthy&quot;,
+    &quot;service&quot;: &quot;Bailian-chatbot-backend&quot;,
+    &quot;version&quot;: &quot;1.0.0&quot;
+}
+</code></pre>
+<h2>📡 API 接口文档</h2>
+<h3>1. 健康检查</h3>
+<p><strong>端点</strong>: <code>GET /health</code></p>
+<p><strong>响应示例</strong>:</p>
+<pre><code class="language-json">{
+    &quot;status&quot;: &quot;healthy&quot;,
+    &quot;service&quot;: &quot;Bailian-chatbot-backend&quot;,
+    &quot;version&quot;: &quot;1.0.0&quot;
+}
+</code></pre>
+<h3>2. 获取聊天机器人配置</h3>
+<p><strong>端点</strong>: <code>GET /myapi/v1/chat-bot-config</code></p>
+<p><strong>响应示例</strong>:</p>
+<pre><code class="language-json">{
+    &quot;botStatus&quot;: 0,
+    &quot;StartUpMessage&quot;: &quot;Hi, How are you?&quot;,
+    &quot;fontSize&quot;: &quot;16&quot;,
+    &quot;userAvatarURL&quot;: &quot;https://liangdabiao.com/wp-content/uploads/2025/06/a8a894b8b3e9259bb02ab0a7832372bb.png&quot;,
+    &quot;botImageURL&quot;: &quot;https://liangdabiao.com/wp-content/uploads/2025/06/c892d890243984bb66f17f138412d5f4.png&quot;,
+    &quot;commonButtons&quot;: [
+        {
+            &quot;buttonText&quot;: &quot;I want your help!!!&quot;,
+            &quot;buttonPrompt&quot;: &quot;I have a question about your courses&quot;
+        },
+        {
+            &quot;buttonText&quot;: &quot;I want a Discount&quot;,
+            &quot;buttonPrompt&quot;: &quot;I want a discount&quot;
+        }
+    ]
+}
+</code></pre>
+<h3>3. 流式聊天接口（主要使用）</h3>
+<p><strong>端点</strong>: <code>POST /myapi/v1/chat-bot/stream</code></p>
+<p><strong>请求头</strong>:</p>
+<pre><code class="language-http">Content-Type: application/json
+</code></pre>
+<p><strong>请求体</strong>:</p>
+<pre><code class="language-json">{
+    &quot;last_prompt&quot;: &quot;用户输入的最新消息&quot;,
+    &quot;conversation_history&quot;: [
+        {
+            &quot;role&quot;: &quot;user&quot;,
+            &quot;content&quot;: &quot;历史用户消息&quot;
+        },
+        {
+            &quot;role&quot;: &quot;assistant&quot;,
+            &quot;content&quot;: &quot;历史AI回复&quot;
+        }
+    ],
+    &quot;session_id&quot;: &quot;optional-session-id&quot;
+}
+</code></pre>
+<p><strong>响应</strong>: Server-Sent Events 流式数据</p>
+<pre><code class="language-http">Content-Type: text/event-stream
+Cache-Control: no-cache
+Connection: keep-alive
+
+data: {&quot;success&quot;: true, &quot;content&quot;: &quot;我是&quot;, &quot;finished&quot;: false}
+
+data: {&quot;success&quot;: true, &quot;content&quot;: &quot;阿里云&quot;, &quot;finished&quot;: false}
+
+data: {&quot;success&quot;: true, &quot;content&quot;: &quot;开发&quot;, &quot;finished&quot;: true, &quot;message&quot;: &quot;Stream completed&quot;}
+</code></pre>
+<h3>4. 非流式聊天接口（备用回退）</h3>
+<p><strong>端点</strong>: <code>POST /myapi/v1/chat-bot</code></p>
+<p><strong>请求体</strong>: 与流式接口相同</p>
+<p><strong>响应示例</strong>:</p>
+<pre><code class="language-json">{
+    &quot;success&quot;: true,
+    &quot;message&quot;: &quot;Response Generated&quot;,
+    &quot;result&quot;: &quot;我是阿里云开发的大语言模型...&quot;,
+    &quot;session_id&quot;: &quot;98ceb3ca0c4e4b05a20a00f913050b42&quot;
+}
+</code></pre>
+<h2>🎨 前端集成</h2>
+<h3>基础集成</h3>
+<p>将 <code>frontend/index.html</code> 部署到你的网站中，文件包含了完整的聊天界面。</p>
+<h3>API 地址配置</h3>
+<p>在 <code>frontend/index.html</code> 中找到以下配置并修改：</p>
+<pre><code class="language-javascript">// 更新为你的后端服务地址
+const apiUrl = 'http://your-domain.com:8000/myapi/v1/chat-bot/stream';
+const botConfigurationUrl = 'http://your-domain.com:8000/myapi/v1/chat-bot-config';
+const nonStreamApiUrl = 'http://your-domain.com:8000/myapi/v1/chat-bot';
+</code></pre>
+<h3>自定义样式</h3>
+<p>聊天界面的样式可以通过修改 CSS 变量来自定义：</p>
+<pre><code class="language-css">:root {
+    --chatbot-width: 350px;
+    --chatbot-primary-color: #2B2A66;
+    --chatbot-bg-color: #F1F1F1;
+    /* 更多样式变量... */
+}
+</code></pre>
+<h2>🏗️ 项目架构</h2>
+<pre><code>base-chatbot/
+├── backend/                    # Python 后端
+│   ├── app.py                 # Flask 主应用
+│   ├── run.py                 # 应用启动入口
+│   ├── test_config.py         # 配置测试脚本
+│   ├── requirements.txt       # Python 依赖
+│   ├── .env.example          # 环境变量模板
+│   ├── .env                  # 环境变量配置（需创建）
+│   ├── start.bat             # Windows 启动脚本
+│   ├── start.sh              # Unix/Linux 启动脚本
+│   └── README.md             # 后端详细文档
+├── frontend/                  # 前端界面
+│   ├── index.html            # 完整的聊天界面（单文件）
+│   └── 阿里云百炼api文档.txt  # API 参考文档
+├── CLAUDE.md                  # Claude Code 助手指南
+└── README.md                  # 本文档
+</code></pre>
+<h2>🔧 高级配置</h2>
+<h3>环境变量详解</h3>
+<table>
+<thead>
+<tr>
+<th>变量名</th>
+<th>类型</th>
+<th>必填</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>API_KEY</code></td>
+<td>String</td>
+<td>✅</td>
+<td>-</td>
+<td>阿里云 DashScope API Key</td>
+</tr>
+<tr>
+<td><code>APP_ID</code></td>
+<td>String</td>
+<td>✅</td>
+<td>-</td>
+<td>百炼智能体应用 ID</td>
+</tr>
+<tr>
+<td><code>HOST</code></td>
+<td>String</td>
+<td>❌</td>
+<td>0.0.0.0</td>
+<td>服务器绑定地址</td>
+</tr>
+<tr>
+<td><code>PORT</code></td>
+<td>Integer</td>
+<td>❌</td>
+<td>8000</td>
+<td>服务器端口</td>
+</tr>
+<tr>
+<td><code>DEBUG</code></td>
+<td>Boolean</td>
+<td>❌</td>
+<td>True</td>
+<td>调试模式开关</td>
+</tr>
+<tr>
+<td><code>SYSTEM_PROMPT</code></td>
+<td>String</td>
+<td>❌</td>
+<td>数字营销限制</td>
+<td>AI 系统提示词</td>
+</tr>
+<tr>
+<td><code>TEMPERATURE</code></td>
+<td>Float</td>
+<td>❌</td>
+<td>0.7</td>
+<td>AI 回复创造性 (0-1)</td>
+</tr>
+</tbody>
+</table>
+<h3>自定义系统提示词</h3>
+<p>修改 <code>.env</code> 文件中的 <code>SYSTEM_PROMPT</code> 来定制 AI 的行为：</p>
+<pre><code class="language-env"># 示例：专业的客服助手
+SYSTEM_PROMPT=你是一个专业的客服助手，请友好、耐心地回答用户问题，遇到无法回答的问题时建议联系人工客服。
+
+# 示例：技术支持专家
+SYSTEM_PROMPT=你是技术支持专家，专注于解决技术问题，提供准确的技术指导和解决方案。
+</code></pre>
+<h3>AI 创造性调节</h3>
+<p>通过 <code>TEMPERATURE</code> 参数控制 AI 回复的创造性：</p>
+<ul>
+<li><code>0.0-0.3</code>: 更保守、准确的回复</li>
+<li><code>0.4-0.7</code>: 平衡的回复（推荐）</li>
+<li><code>0.8-1.0</code>: 更有创造性的回复</li>
+</ul>
+<h2>🚨 故障排除</h2>
+<h3>常见问题及解决方案</h3>
+<h4>1. API 认证失败</h4>
+<p><strong>错误信息</strong>: <code>Authentication failed</code>
+<strong>解决方案</strong>:</p>
+<pre><code class="language-bash"># 检查 API Key 是否正确
+python -c &quot;import os; print('API Key:', os.getenv('API_KEY', 'Not set')[:20] + '...')&quot;
+
+# 确认使用的是 DashScope API Key，而不是其他阿里云服务的 Key
+</code></pre>
+<h4>2. 应用 ID 错误</h4>
+<p><strong>错误信息</strong>: <code>App not found</code>
+<strong>解决方案</strong>:
+- 确认在百炼控制台中已创建应用
+- 检查 <code>.env</code> 文件中的 <code>APP_ID</code> 是否正确复制</p>
+<h4>3. 网络连接问题</h4>
+<p><strong>错误信息</strong>: <code>Connection timeout</code>
+<strong>解决方案</strong>:</p>
+<pre><code class="language-bash"># 测试网络连接
+ping bailian.console.aliyun.com
+
+# 检查防火墙设置，确保 8000 端口可访问
+</code></pre>
+<h4>4. 依赖安装失败</h4>
+<p><strong>解决方案</strong>:</p>
+<pre><code class="language-bash"># 升级 pip
+python -m pip install --upgrade pip
+
+# 清除 pip 缓存
+pip cache purge
+
+# 重新安装
+pip install -r requirements.txt
+</code></pre>
+<h4>5. 前端连接失败</h4>
+<p><strong>现象</strong>: 前端无法连接后端服务
+<strong>解决方案</strong>:
+1. 检查后端服务是否正常启动
+2. 确认前端代码中的 API 地址配置正确
+3. 检查浏览器控制台的 CORS 错误信息</p>
+<h3>调试模式</h3>
+<p>启用调试模式获取更详细的日志信息：</p>
+<pre><code class="language-env">DEBUG=True
+</code></pre>
+<p>启动后将看到：
+- 详细的请求/响应日志
+- 错误堆栈信息
+- API 调用详情</p>
+<h2>🔄 开发指南</h2>
+<h3>添加新的 API 端点</h3>
+<ol>
+<li>在 <code>app.py</code> 中添加新路由：</li>
+</ol>
+<pre><code class="language-python">@app.route('/api/new-endpoint', methods=['POST'])
+def new_endpoint():
+    try:
+        # 业务逻辑
+        return jsonify({'success': True, 'data': result})
+    except Exception as e:
+        logger.error(f&quot;新端点错误: {str(e)}&quot;)
+        return jsonify({'success': False, 'message': str(e)}), 500
+</code></pre>
+<ol start="2">
+<li>遵循现有的错误处理模式</li>
+<li>添加适当的日志记录</li>
+<li>更新 API 文档</li>
+</ol>
+<h3>自定义前端界面</h3>
+<ol>
+<li>修改 <code>frontend/index.html</code> 中的样式变量</li>
+<li>添加新的 JavaScript 功能</li>
+<li>更新 API 调用逻辑</li>
+<li>测试在不同设备上的显示效果</li>
+</ol>
+<h3>部署到生产环境</h3>
+<ol>
+<li>
+<p><strong>安全配置</strong>:
+   <code>env
+   DEBUG=False
+   API_KEY=your-production-api-key</code></p>
+</li>
+<li>
+<p><strong>使用 WSGI 服务器</strong>:
+   <code>bash
+   pip install gunicorn
+   gunicorn -w 4 -b 0.0.0.0:8000 app:app</code></p>
+</li>
+<li>
+<p><strong>配置反向代理</strong> (Nginx):
+   <code>nginx
+   location / {
+       proxy_pass http://127.0.0.1:8000;
+       proxy_set_header Host $host;
+       proxy_set_header X-Real-IP $remote_addr;
+   }</code></p>
+</li>
+</ol>
+<h2>📊 性能优化</h2>
+<h3>后端优化</h3>
+<ul>
+<li>使用 Gunicorn 或 uWSGI 部署生产环境</li>
+<li>启用 Redis 缓存存储会话信息</li>
+<li>配置适当的超时和重试机制</li>
+</ul>
+<h3>前端优化</h3>
+<ul>
+<li>启用 gzip 压缩</li>
+<li>配置适当的缓存策略</li>
+<li>优化图片和静态资源加载</li>
+</ul>
+<h2>📝 更新日志</h2>
+<h3>v1.0.0 (当前版本)</h3>
+<ul>
+<li>✅ 完成从 PHP 到 Python 的后端迁移</li>
+<li>✅ 集成阿里云百炼 AI 服务</li>
+<li>✅ 实现流式响应功能</li>
+<li>✅ 添加自动回退机制</li>
+<li>✅ 完善的错误处理和日志</li>
+<li>✅ 提供完整的前端聊天界面</li>
+<li>✅ 支持自定义配置和环境变量</li>
+</ul>
+<h3>计划中的功能</h3>
+<ul>
+<li>🔄 多语言支持</li>
+<li>🔄 对话历史持久化</li>
+<li>🔄 用户认证和权限管理</li>
+<li>🔄 插件系统支持</li>
+<li>🔄 高级分析面板</li>
+</ul>
+<h2>🤝 贡献指南</h2>
+<p>欢迎为项目做出贡献！</p>
+<h3>贡献流程</h3>
+<ol>
+<li>Fork 本项目</li>
+<li>创建特性分支 (<code>git checkout -b feature/amazing-feature</code>)</li>
+<li>提交更改 (<code>git commit -m 'Add some amazing feature'</code>)</li>
+<li>推送到分支 (<code>git push origin feature/amazing-feature</code>)</li>
+<li>开启 Pull Request</li>
+</ol>
+<h3>开发规范</h3>
+<ul>
+<li>遵循 PEP 8 Python 代码规范</li>
+<li>添加适当的注释和文档字符串</li>
+<li>确保所有测试通过</li>
+<li>更新相关文档</li>
+</ul>
+<h2>📄 许可证</h2>
+<p>本项目采用 MIT 许可证 - 查看 <a href="../../LICENSE">LICENSE</a> 文件了解详情。</p>
+<h2>🙋‍♂️ 支持与反馈</h2>
+<h3>获取帮助</h3>
+<ul>
+<li>📧 邮箱支持：[your-email@example.com]</li>
+<li>💬 问题反馈：<a href="https://github.com/your-username/your-repo/issues" target="_blank" rel="noopener">GitHub Issues</a></li>
+<li>📖 文档：<a href="https://github.com/your-username/your-repo/wiki" target="_blank" rel="noopener">项目 Wiki</a></li>
+</ul>
+<h3>常用链接</h3>
+<ul>
+<li><a href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener">阿里云百炼控制台</a></li>
+<li><a href="https://help.aliyun.com/zh/model-studio/developer-reference/" target="_blank" rel="noopener">DashScope API 文档</a></li>
+<li><a href="https://flask.palletsprojects.com/" target="_blank" rel="noopener">Flask 官方文档</a></li>
+<li><a href="https://linux.do/" target="_blank" rel="noopener">linuxdo</a></li>
+</ul>
+<hr />
+<p>⭐ 如果这个项目对你有帮助，请给它一个星标！</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
 </body>
 </html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>把 AI Passport 接到 Hermes 智能体？这个仓库做了适配 · 使用文档 | AI 工具集</title>
+<meta name="description" content="把 AI Passport 接到 Hermes 智能体？这个仓库做了适配">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">把 AI Passport 接到 Hermes 智能体？这个仓库做了适配</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>把 AI Passport 接到 Hermes 智能体？这个仓库做了适配</h1>
+      <p class="lead">把 AI Passport 接到 Hermes 智能体？这个仓库做了适配</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/hermes-passport" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/BUg7bUkxQoZmWQxlikocqTmvnjg" target="_blank" rel="noopener">📦 国内下载压缩包（12.1 MB）</a><a class="btn" href="../../hermes-passport.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/hermes-passport/01.jpg" alt="把 AI Passport 接到 Hermes 智能体？这个仓库做了适配">
+    <div class="shots"><img src="../../assets/readme/hermes-passport/02.jpg" alt="把 AI Passport 接到 Hermes 智能体？这个仓库做了适配 截图" loading="lazy"><img src="../../assets/readme/hermes-passport/03.jpg" alt="把 AI Passport 接到 Hermes 智能体？这个仓库做了适配 截图" loading="lazy"><img src="../../assets/readme/hermes-passport/04.jpg" alt="把 AI Passport 接到 Hermes 智能体？这个仓库做了适配 截图" loading="lazy"><img src="../../assets/readme/hermes-passport/05.jpg" alt="把 AI Passport 接到 Hermes 智能体？这个仓库做了适配 截图" loading="lazy"><img src="../../assets/readme/hermes-passport/06.jpg" alt="把 AI Passport 接到 Hermes 智能体？这个仓库做了适配 截图" loading="lazy"><img src="../../assets/readme/hermes-passport/07.jpg" alt="把 AI Passport 接到 Hermes 智能体？这个仓库做了适配 截图" loading="lazy"></div>
+
+    <article class="readme" id="content">
+      
+<p><strong>English</strong> · <a href="../../README.zh_CN.md">简体中文</a></p>
+<p>A voice remote for your own <strong><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">Hermes Agent</a></strong>,
+running on the <strong>FoloToy AI Passport</strong> wearable (ESP32-C3). Hold a button, ask
+your Hermes, read the answer on the screen. It speaks the community
+<a href="https://github.com/Adolanium/hermes-gadget-sdk" target="_blank" rel="noopener">hermes-gadget</a> protocol v1, so
+the Hermes side is the unmodified gadget plugin: your agent's tools, memory,
+skills, sessions, approvals, and <code>/new</code> / <code>/stop</code> all come along.</p>
+<p>This is a <strong>half-duplex, text-reply</strong> companion by design: the device records
+while you hold OK, sends the audio to Hermes, and renders the transcription and
+the streamed reply as text. There is no speaker path and no TTS — your Hermes
+answers on screen.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project name</td>
+<td><code>Hermes-Passport</code></td>
+</tr>
+<tr>
+<td>Current version</td>
+<td><strong>v0.1.0</strong></td>
+</tr>
+<tr>
+<td>Target hardware</td>
+<td>FoloToy AI Passport (ESP32-C3, 8 MB Flash, no PSRAM)</td>
+</tr>
+<tr>
+<td>Toolchain</td>
+<td>ESP-IDF <strong>v5.5.3</strong>, target <code>esp32c3</code></td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>Hermes gateway with the <code>hermes-gadget</code> platform plugin (protocol v1)</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td><code>ws://&lt;hermes-host&gt;:8765/gadget</code>, subprotocol <code>hermes-gadget.v1</code></td>
+</tr>
+<tr>
+<td>License</td>
+<td>MIT (derived from <a href="https://github.com/FoloToy/ai-passport" target="_blank" rel="noopener">FoloToy/ai-passport</a>)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!NOTE]
+This repository is a derivative application built on the FoloToy AI Passport
+open hardware platform. The board support package under <code>components/bsp</code>, the
+hardware documentation under <code>docs/hardware-design/</code>, and the build gate under
+<code>tools/</code> come from upstream and are retained under the original MIT license and
+copyright notice in <a href="../../LICENSE">LICENSE</a>. The application in <code>main/</code> — chat
+screen, pairing panel, provisioning portal, the protocol client, and the
+half-duplex audio path — is original work for this project.</p>
+</blockquote>
+<hr />
+<h2>What it does</h2>
+<ol>
+<li>Boots, joins the saved 2.4 GHz network, and connects to the Hermes gadget
+   endpoint you configured.</li>
+<li>On first use, shows an <strong>8-digit pairing code</strong>; approve it on the Hermes host
+   with <code>hermes gadget pair</code> (or <code>hermes pairing approve gadget &lt;CODE&gt;</code>).</li>
+<li><strong>Hold OK</strong> to speak, release to send. Hermes transcribes, thinks, and streams
+   its reply onto the screen as text.</li>
+<li><code>▲</code> opens a fresh Hermes session (<code>/new</code>), <code>▼</code> or an OK click while replying
+   stops the current turn (<code>/stop</code>), and <code>OK</code> long-press opens device settings.</li>
+<li>Battery level is reported to the agent as a sensor, and shown top-right.</li>
+</ol>
+<p>Wi-Fi credentials, the Hermes server URL, and an optional access token are
+entered on the device's own captive portal at <code>192.168.4.1</code>. Nothing secret is
+compiled into the firmware; the 32-byte device key is generated on first boot and
+never leaves the device except as HMAC proofs (plus the one-time enrollment that
+the owner initiates by approving the pairing code).</p>
+<h2>Quick start</h2>
+<h3>On the Hermes host</h3>
+<pre><code class="language-bash"># Hermes Agent &gt;= 0.21.6, gateway running
+hermes plugins install https://github.com/Adolanium/hermes-gadget-sdk/tree/main/plugin --enable
+hermes gateway setup          # pick &quot;Hermes Gadget&quot;
+hermes gadget info            # prints ws://&lt;host&gt;:8765/gadget
+</code></pre>
+<p>Configure STT for your Hermes (<code>faster-whisper</code> locally, or a cloud provider).
+TTS is irrelevant to this device.</p>
+<p>For development without a real Hermes, <code>hermes-gadget devserver --pairing</code> runs
+the same <code>DeviceHub</code> code with a scripted echo brain: identical handshake,
+pairing, and audio behavior.</p>
+<h3>On the device</h3>
+<p>Build and flash:</p>
+<pre><code class="language-bash">source &lt;path-to-esp-idf-v5.5.3&gt;/export.sh
+./tools/validate.sh --firmware
+python -m esptool --chip esp32c3 -p &lt;PORT&gt; -b 460800 \
+  write_flash 0x0 build/Hermes-Passport-full.bin
+</code></pre>
+<p>Then connect to the device's <code>Hermes-Passport-XXXX</code> hotspot, open
+<code>http://192.168.4.1</code>, choose your Wi-Fi, and enter the URL printed by
+<code>hermes gadget info</code>.</p>
+<h2>Buttons</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Chat page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hold OK</td>
+<td>record; release sends</td>
+</tr>
+<tr>
+<td>tap OK</td>
+<td>answer a yes/no question; while replying, stop the turn</td>
+</tr>
+<tr>
+<td><code>▲</code> click</td>
+<td>start a new Hermes session</td>
+</tr>
+<tr>
+<td><code>▼</code> click</td>
+<td>stop the current turn; on a question, answer "no"</td>
+</tr>
+<tr>
+<td><code>▲</code> long press</td>
+<td>leave the session</td>
+</tr>
+<tr>
+<td>OK long press</td>
+<td>device settings (reconnect, re-provision, factory reset)</td>
+</tr>
+</tbody>
+</table>
+<h2>How it works</h2>
+<pre><code class="language-text"> AI Passport (ESP32-C3)                     Your LAN                     Hermes host
+┌──────────────────────────────┐                                ┌──────────────────────────────┐
+│ components/bsp               │                                │ Hermes gateway               │
+│   display · ES8311 · buttons │                                │  + hermes-gadget plugin      │
+│ main/app_ui.c   chat screen  │        ws://:8765/gadget       │    (unmodified, protocol v1) │
+│ main/hermes_voice.c  ────────┼──────── JSON + binary ────────▶│                              │
+│   hold OK → PCM16 @16 kHz    │                                │  STT → agent → tools/memory  │
+│ main/hermes_proto.c          │◀──── transcript, reply, ───────│         → text reply         │
+│   handshake · HMAC · parse   │       status, prompt, cards    │                              │
+└──────────────────────────────┘                                └──────────────────────────────┘
+</code></pre>
+<p>The device is deliberately thin: it captures audio, speaks protocol v1, and
+renders text. Speech-to-text, the agent, tools, memory, and session state all
+live on your Hermes host, so firmware updates are never needed to change how
+your assistant behaves.</p>
+<h2>Status</h2>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repository checks + host tests</td>
+<td>Passing</td>
+</tr>
+<tr>
+<td>ESP-IDF v5.5.3 firmware build, merged image, layout validation</td>
+<td>Passing</td>
+</tr>
+<tr>
+<td>Protocol probe against the real <code>DeviceHub</code></td>
+<td>33/33 checks</td>
+</tr>
+<tr>
+<td>On-device acceptance</td>
+<td><strong>Not run yet</strong> — checklist in <a href="../../docs/development/handoff.md">handoff.md</a></td>
+</tr>
+<tr>
+<td>Real Hermes end to end</td>
+<td><strong>Not run yet</strong></td>
+</tr>
+</tbody>
+</table>
+<p>This is an early release: the protocol path is verified against the production
+hub, but no physical device has run this firmware yet. Treat the on-device
+checklist as the source of truth for readiness.</p>
+<h2>Repository layout</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main/</code></td>
+<td>Application: chat UI, provisioning portal, gadget client, capture</td>
+</tr>
+<tr>
+<td><code>main/hermes_proto.c</code>, <code>main/hermes_crypto.c</code></td>
+<td>Protocol v1 codec and the minimal SHA-256/HMAC it needs (host-testable)</td>
+</tr>
+<tr>
+<td><code>components/bsp/</code></td>
+<td>Upstream board support package: display, audio, buttons, battery</td>
+</tr>
+<tr>
+<td><code>tools/</code></td>
+<td>Validation gate, firmware verification, protocol probe, Windows IDF wrapper</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>Host C tests plus Python source-contract tests</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>Usage guide, hardware/software stack, handoff checklist, release notes</td>
+</tr>
+</tbody>
+</table>
+<h2>Hardware</h2>
+<p>FoloToy AI Passport: 60 × 95 × 8.5 mm wearable, ESP32-C3 with 8 MB Flash and no
+PSRAM, 240 × 320 ST7789 panel, ES8311 codec, CW2017 fuel gauge, one ADC resistor
+ladder behind three buttons. Details, pins and the two hardware constraints that
+shape the firmware are in the
+<a href="../../docs/development/engineering/hermes-passport-stack.md">hardware and software stack</a>.</p>
+<h2>Contributing</h2>
+<p>Issues and pull requests are welcome. Before changing code, read
+<a href="../../AGENTS.md">AGENTS.md</a> (the repository's engineering rules) and run
+<code>./tools/validate.sh --static</code>. Keep board-specific logic in <code>components/bsp</code>,
+keep pure logic host-testable, and never log credentials, tokens, or keys.</p>
+<h2>Credits and trademarks</h2>
+<ul>
+<li>Board support, hardware documentation, and the build gate derive from
+  <a href="https://github.com/FoloToy/ai-passport" target="_blank" rel="noopener">FoloToy/ai-passport</a> (MIT).</li>
+<li>The application started as a fork of Qoder-Passport, a Qoder Cloud Agents
+  companion built on the same hardware; the protocol client, chat UI, and
+  half-duplex audio path here are new.</li>
+<li>The protocol, host plugin, and devserver come from
+  <a href="https://github.com/Adolanium/hermes-gadget-sdk" target="_blank" rel="noopener">hermes-gadget-sdk</a> (MIT).</li>
+<li>This is an independent, community-made project. It is not affiliated with,
+  endorsed by, or supported by Nous Research. "Hermes", "Hermes Agent", and
+  "Nous Research" are trademarks of Nous Research and appear here only to
+  describe compatibility.</li>
+</ul>
+<h2>License</h2>
+<p>MIT. See <a href="../../LICENSE">LICENSE</a>; third-party components keep their own licenses.</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

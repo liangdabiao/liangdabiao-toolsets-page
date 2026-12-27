@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧩 乐高积木马赛克生成器 · 使用文档 | AI 工具集</title>
+<meta name="description" content="🧩 乐高积木马赛克生成器">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">🧩 乐高积木马赛克生成器</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>🧩 乐高积木马赛克生成器</h1>
+      <p class="lead">🧩 乐高积木马赛克生成器</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/brickMosaic" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/AZDVbo9J8ofv96xF2cucmEmDnNh" target="_blank" rel="noopener">📦 国内下载压缩包（18.0 MB）</a><a class="btn" href="../../brick-mosaic.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/brick-mosaic/01.jpg" alt="🧩 乐高积木马赛克生成器">
+    <div class="shots"><img src="../../assets/readme/brick-mosaic/02.jpg" alt="🧩 乐高积木马赛克生成器 截图" loading="lazy"><img src="../../assets/readme/brick-mosaic/03.jpg" alt="🧩 乐高积木马赛克生成器 截图" loading="lazy"><img src="../../assets/readme/brick-mosaic/04.jpg" alt="🧩 乐高积木马赛克生成器 截图" loading="lazy"></div>
+
+    <article class="readme" id="content">
+      
+<p><a href="../../README.md">English</a> | 中文</p>
+<h2>项目简介</h2>
+<p>这是一个<strong>100%客户端运行</strong>的开源网络应用，可以将你自己的图片转换成乐高(LEGO)积木马赛克拼贴图，并生成可下载的PDF拼搭说明书或长图说明书。你可以使用现有的乐高Art系列套装来拼搭出完全自定义的马赛克作品。
+ 本应用参考了Christoph Fritzsch开源项目 custombrickmosaic.github.io 进行大量深度定制开发，目前已经达到适应大部分图片生成像素画，还带有功能完全一致的微信小程序版本。用户可以在手机上完成从图片上传到下载说明书的全部流程，所有计算均在客户端完成，图片不会上传到任何服务器。</p>
+<p><strong>核心特点：</strong>
+- 从任意图片生成乐高积木马赛克
+- 整个项目所有都是免费，0成本部署一个AI乐高马赛克像素画生成器
+- 小程序也是开源免费，功能是一致，用户体验很棒
+- <strong>隐私保护</strong>：所有计算都在你的浏览器中完成，图片不会上传到任何服务器
+- 自动生成带分区指导的<strong>PDF拼搭说明书</strong>和<strong>长图说明书</strong>
+- 支持组合多个乐高Art系列套装来获得更大尺寸的马赛克
+- 支持<strong>自定义裁剪</strong>：可自由框选图片区域，自动保持马赛克宽高比
+- 支持<strong>AI 风格优化</strong>：对接火山引擎即梦 AI，一键将图片转为多边形艺术风格，提升马赛克效果
+- 支持图片裁切、色彩调整等预处理（色相、饱和度、明度、对比度、暗部、亮部）
+- 完全免费开源</p>
+<p>在线使用：https://lego.348349.xyz/</p>
+<p>特别感谢佬友支持： <a href="https://linux.do/t/topic/1660924/" target="_blank" rel="noopener">linux.do</a></p>
+<p><strong>AI一键优化：</strong></p>
+<p><strong>小程序：</strong></p>
+<hr />
+<h2>目录</h2>
+<ul>
+<li><a href="#工作原理">工作原理</a></li>
+<li><a href="#详细操作步骤">详细操作步骤</a></li>
+<li><a href="#界面功能详解">界面功能详解</a></li>
+<li><a href="#支持的乐高art套装">支持的乐高Art套装</a></li>
+<li><a href="#使用技巧">使用技巧</a></li>
+<li><a href="#ai-风格优化">AI 风格优化</a></li>
+<li><a href="#本地运行">本地运行</a></li>
+<li><a href="#部署到-cloudflare-pages">部署到 Cloudflare Pages</a></li>
+<li><a href="#技术架构">技术架构</a></li>
+<li><a href="#数据隐私">数据隐私</a></li>
+<li><a href="#更新日志">更新日志</a></li>
+</ul>
+<hr />
+<h2>工作原理</h2>
+<h3>整体流程</h3>
+<pre><code>用户上传图片 → 图片预处理（裁剪/缩放/调色）→ 算法分配积木 → 生成预览 → 生成PDF/长图说明书
+</code></pre>
+<h3>核心算法</h3>
+<p>整个马赛克生成分为两个阶段：</p>
+<h4>第一阶段：初始分配</h4>
+<ol>
+<li><strong>调整尺寸</strong>：将输入图片重新缩放至马赛克目标尺寸（宽 × 高 颗粒度）</li>
+<li><strong>添加噪声</strong>：在原始颜色值中加入微小随机噪声，以打破颜色相等的情况，避免算法卡住</li>
+<li><strong>颜色匹配</strong>：将每个像素的颜色与你选择的乐高套装中所有可用颜色进行比较，计算<strong>颜色距离</strong>（RGB空间中的平方欧氏距离）</li>
+<li><strong>贪心分配</strong>：按像素逐个分配最匹配的可用颜色，每分配一个颗粒，对应颜色的可用数量减1。如果最佳颜色已用完，则选择下一个最佳匹配颜色</li>
+</ol>
+<blockquote>
+<p>作者测试过多种颜色空间（如CIE LAB），发现RGB空间已经能获得很好的效果。CIE LAB版本代码目前保留但被注释掉了。</p>
+</blockquote>
+<h4>第二阶段：优化交换</h4>
+<p>初始分配完成后，算法进入优化阶段：
+- 迭代尝试交换两个不同像素之间的积木颗粒
+- 如果交换后<strong>总体颜色匹配度</strong>变好（总色差更小），则保留交换
+- 重复这个过程，直到无法再通过交换改善结果
+- 这个"暴力"交换过程能显著提升最终效果，但对于大尺寸马赛克需要较长计算时间</p>
+<h3>颜色匹配原理</h3>
+<p>颜色距离计算公式（RGB空间）：</p>
+<pre><code>distance = (r1 - r2)² + (g1 - g2)² + (b1 - b2)²
+</code></pre>
+<p>distance越小，颜色越接近。</p>
+<hr />
+<h2>详细操作步骤</h2>
+<h3>步骤1：选择源图片</h3>
+<ol>
+<li>点击"1. 选择源图片"下的文件选择框</li>
+<li>从你的电脑或手机中选择一张图片</li>
+<li>图片加载后会显示预览缩略图</li>
+<li>选择裁切方式：
+   - <strong>裁切中心</strong>：保持原图宽高比，只裁切中心区域
+   - <strong>缩放适应</strong>：将整张图拉伸/缩放到目标尺寸
+   - <strong>自定义裁切</strong>：打开裁剪工具，自由框选所需区域（自动保持马赛克宽高比）</li>
+<li>（可选）勾选"忽略图片中的黑色区域"</li>
+<li>（可选）使用颜色调整滑块微调图片效果</li>
+</ol>
+<h3>步骤2：选择马赛克尺寸</h3>
+<ol>
+<li>通过加减按钮调整马赛克的宽度和高度（单位：乐高颗粒/studs）</li>
+<li>查看下方显示的所需颗粒数量</li>
+<li>一个标准乐高Art套装是48×48=2304颗粒</li>
+</ol>
+<h3>步骤3：选择你拥有的乐高Art套装</h3>
+<ol>
+<li>在列表中找到你拥有的套装，通过加减按钮设置你要使用的数量</li>
+<li>每个套装包含不同的颜色和颗粒数量，程序会自动计算总可用颗粒</li>
+<li>查看下方显示的总可用颗粒数</li>
+<li><strong>注意</strong>：必须保证可用颗粒数 ≥ 所需颗粒数，才能进行计算</li>
+</ol>
+<h3>步骤4：计算马赛克</h3>
+<ol>
+<li>点击"计算马赛克"按钮开始计算</li>
+<li>进度条会显示计算进度</li>
+<li>等待计算完成，右侧会显示马赛克预览图</li>
+</ol>
+<h3>步骤5：下载说明书</h3>
+<p>计算完成后，提供两种下载格式：
+- <strong>PDF格式</strong>：点击"下载拼搭说明书 (PDF)"，生成标准PDF文件
+- <strong>长图格式</strong>：点击"下载说明书长图 (PNG)"，生成一张包含全部说明内容的长图，适合手机查看或社交分享</p>
+<hr />
+<h2>界面功能详解</h2>
+<h3>左侧控制面板</h3>
+<h4>第一部分：选择源图片（Step 1）</h4>
+<p><strong>裁切/缩放按钮组</strong></p>
+<pre><code>[裁切中心] [缩放适应] [自定义裁切]
+</code></pre>
+<ul>
+<li><strong>裁切中心</strong>：保持原图宽高比，只裁切中心区域适应目标尺寸</li>
+<li><strong>缩放适应</strong>：将整张图拉伸/缩放到目标尺寸，可能会改变宽高比</li>
+<li><strong>自定义裁切</strong>：打开交互式裁剪弹窗，自由拖动选择裁剪区域</li>
+<li>裁剪框自动保持马赛克的宽高比（宽度:高度）</li>
+<li>支持拖动移动选区、缩放图片、调整裁剪框大小</li>
+<li>裁剪完成后自动更新预览并重新计算</li>
+</ul>
+<p><strong>忽略黑色区域复选框</strong>
+- <strong>勾选后</strong>：RGB值为(0,0,0)的纯黑色区域不会被分配积木，在说明书中用"?"标记
+- <strong>默认</strong>：勾选</p>
+<p><strong>AI 风格优化按钮</strong>
+- 点击"AI 风格优化"按钮，将当前图片发送到后端 AI 服务进行风格化处理
+- 使用火山引擎即梦 AI，将图片转换为多边形艺术风格（锐利线条、现代图形感）
+- 处理时间约 10-30 秒，完成后自动替换图片并刷新预览
+- 可多次点击"重新AI优化"进行迭代优化
+- <strong>注意</strong>：此功能需要部署到 Cloudflare Pages 才能使用（依赖后端 API）</p>
+<p><strong>颜色调整滑块</strong></p>
+<table>
+<thead>
+<tr>
+<th>滑块</th>
+<th>范围</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>暗部 (Shadows)</td>
+<td>-100 ~ +100</td>
+<td>调整暗部亮度曲线</td>
+</tr>
+<tr>
+<td>亮部 (Highlights)</td>
+<td>-100 ~ +100</td>
+<td>调整亮部亮度曲线</td>
+</tr>
+<tr>
+<td>色相 (Hue)</td>
+<td>-180 ~ +180</td>
+<td>整体颜色偏移</td>
+</tr>
+<tr>
+<td>饱和度 (Saturation)</td>
+<td>-100 ~ +100</td>
+<td>色彩饱和度调整</td>
+</tr>
+<tr>
+<td>明度 (Value)</td>
+<td>-100 ~ +100</td>
+<td>整体亮度调整</td>
+</tr>
+<tr>
+<td>对比度 (Contrast)</td>
+<td>-100 ~ +100</td>
+<td>明暗对比度调整</td>
+</tr>
+</tbody>
+</table>
+<h4>第二部分：选择马赛克尺寸（Step 2）</h4>
+<ul>
+<li>通过加减按钮或直接输入调整宽度和高度（16~200）</li>
+<li>下方实时显示所需颗粒数量</li>
+</ul>
+<h4>第三部分：选择拥有的乐高Art套装（Step 3）</h4>
+<p>每个套装可输入小数（如0.5），用于限制颜色数量以获得更具艺术感的效果。详见<a href="#颗粒限制的艺术效果">颗粒限制技巧</a>。</p>
+<h4>第四部分：运行计算（Step 4）</h4>
+<p>点击"计算马赛克"按钮，进度条分为初始分配和优化交换两个阶段。</p>
+<h4>第五步：下载说明书（Step 5）</h4>
+<p>两种下载格式：
+- <strong>下载拼搭说明书 (PDF)</strong>：标准PDF文件，每页一个16×16分区
+- <strong>下载说明书长图 (PNG)</strong>：所有页面纵向拼接的长图（2倍清晰度），适合手机查看和分享</p>
+<hr />
+<h3>右侧预览区</h3>
+<ul>
+<li><strong>马赛克预览</strong>：计算完成后显示生成的马赛克预览图</li>
+<li><strong>颜色调整</strong>：提供6个滑块实时调整图片颜色参数</li>
+</ul>
+<hr />
+<h2>支持的乐高Art套装</h2>
+<p>程序内置了以下11款乐高Art系列套装的颜色和颗粒数据：</p>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>套装名称</th>
+<th>产品编号</th>
+<th>标准尺寸</th>
+<th>颗粒总数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The Beatles</td>
+<td>31198</td>
+<td>48×48</td>
+<td>2304</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Marilyn Monroe</td>
+<td>31197</td>
+<td>48×48</td>
+<td>2304</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Iron Man</td>
+<td>31199</td>
+<td>48×48</td>
+<td>2304</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The Sith</td>
+<td>31200</td>
+<td>48×48</td>
+<td>2304</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Hogwarts</td>
+<td>31201</td>
+<td>48×48</td>
+<td>2304</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Mickey Mouse</td>
+<td>31202</td>
+<td>48×48</td>
+<td>2304</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Personalized Portrait</td>
+<td>41958</td>
+<td>48×48</td>
+<td>2304</td>
+</tr>
+<tr>
+<td>8</td>
+<td>World Map</td>
+<td>31203</td>
+<td>48×192</td>
+<td>约9216</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Art Project</td>
+<td>21226</td>
+<td>48×48</td>
+<td>2304</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Elvis Presley</td>
+<td>31204</td>
+<td>48×48</td>
+<td>2304</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Batman</td>
+<td>31205</td>
+<td>48×48</td>
+<td>2304</td>
+</tr>
+</tbody>
+</table>
+<p><strong>组合示例：</strong>
+- 1个套装：48×48
+- 2个套装：64×64（需要 4096颗粒）
+- 4个套装：96×96（需要 9216颗粒）
+- 世界地图套装：可以做48×192的长条横幅马赛克</p>
+<hr />
+<h2>使用技巧</h2>
+<h3>输入图片选择</h3>
+<ul>
+<li>好的对比度是获得好结果的关键</li>
+<li>选择颜色分布与你拥有的套装相近的图片</li>
+<li>尝试不同的裁切方式，多试几张</li>
+<li>均匀纯色背景效果更好，可以先用图像处理软件将背景换成纯色</li>
+</ul>
+<h3>自定义裁剪技巧</h3>
+<ul>
+<li>使用自定义裁剪可以精确选择图片中你想要的区域</li>
+<li>裁剪框会自动保持与马赛克相同的宽高比</li>
+<li>建议先调整好马赛克的目标宽高比，再进行裁剪，这样裁剪框比例与最终结果一致</li>
+</ul>
+<h3>颜色调整技巧</h3>
+<ul>
+<li>多试不同滑块组合，看看调整后对结果的影响</li>
+<li>使用色相滑块让整体颜色更接近乐高现有颜色</li>
+<li>有时降低饱和度能获得更好效果</li>
+<li>利用暗部/亮部滑块可以精细控制图片的明暗分布</li>
+<li>如果图片背景占很大空间，先用外部软件将背景设为纯黑，然后勾选"忽略黑色区域"</li>
+</ul>
+<h3>颗粒限制的艺术效果</h3>
+<ul>
+<li>刻意限制颗粒数量能获得更有艺术感的结果</li>
+<li>限制颗粒数量会迫使算法使用次优颜色，反而增加了马赛克的色彩空间</li>
+<li>技巧：输入小数如0.9来进一步限制每种颜色可用数量</li>
+</ul>
+<hr />
+<h2>AI 风格优化</h2>
+<p>AI 风格优化功能通过对接火山引擎即梦 AI，将用户上传的图片一键转换为更适合乐高马赛克的艺术风格。</p>
+<h3>风格效果</h3>
+<ul>
+<li>纯黑色背景</li>
+<li>戏剧性低光</li>
+<li>多边形艺术风格，锐利的线条和刻面，现代图形感</li>
+<li>动态构图，融合写实与抽象</li>
+</ul>
+<h3>工作原理</h3>
+<pre><code>用户点击&quot;AI 风格优化&quot;
+    ↓
+前端将 canvas 图片转为 JPEG base64
+    ↓
+POST 到 /api/ai-optimize（Cloudflare Pages Function）
+    ↓
+后端调用火山引擎即梦 AI API（签名认证 + 异步任务）
+    ↓
+轮询等待 AI 处理完成（最长约3分钟）
+    ↓
+返回优化后的图片 URL/base64
+    ↓
+前端替换图片、刷新预览，如已生成马赛克则自动重新计算
+</code></pre>
+<h3>后端 API</h3>
+<ul>
+<li>路径：<code>/api/ai-optimize</code></li>
+<li>方法：<code>POST</code></li>
+<li>请求体：<code>{ "imageBase64": "data:image/jpeg;base64,...", "prompt": "风格描述" }</code></li>
+<li>返回：<code>{ "success": true, "imageUrl": "..." }</code></li>
+</ul>
+<h3>环境变量</h3>
+<p>后端 API 需要配置以下环境变量（在 Cloudflare Pages Settings → Environment variables 中设置）：</p>
+<table>
+<thead>
+<tr>
+<th>变量名</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VOLC_ACCESS_KEY_ID</code></td>
+<td>火山引擎 Access Key ID</td>
+</tr>
+<tr>
+<td><code>VOLC_SECRET_ACCESS_KEY</code></td>
+<td>火山引擎 Secret Access Key</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>本地运行</h2>
+<p>本项目是纯静态HTML+JavaScript应用，<strong>无需构建过程</strong>，无需任何依赖。</p>
+<h3>方法一：直接打开</h3>
+<p>用浏览器直接打开 <code>index.html</code> 即可使用。</p>
+<h3>方法二：使用本地HTTP服务器</h3>
+<pre><code class="language-bash">python -m http.server 8000
+# 然后访问 http://localhost:8000
+</code></pre>
+<pre><code class="language-bash">npx serve .
+</code></pre>
+<h3>依赖项</h3>
+<p>所有依赖都通过CDN加载：
+- Bootstrap 5.0.0-beta2（CSS + JS）
+- jsPDF 1.5.3（PDF生成）
+- Cropper.js 1.6.2（图片裁剪）</p>
+<p>无需npm install，无需任何构建工具。</p>
+<hr />
+<h2>部署到 Cloudflare Pages</h2>
+<p>本项目包含 Cloudflare Pages Function（<code>functions/api/</code>），因此<strong>不能使用 Cloudflare 后台的直接拖拽上传</strong>（拖拽上传不支持 Functions），必须使用 wrangler CLI 部署。</p>
+<h3>前提条件</h3>
+<ol>
+<li>安装 <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a>（18+）</li>
+<li>在 <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Dashboard</a> 创建 Pages 项目</li>
+<li>准备好火山引擎的 Access Key（用于 AI 风格优化功能）</li>
+</ol>
+<h3>部署步骤</h3>
+<p><strong>1. 安装 wrangler 并登录</strong></p>
+<pre><code class="language-bash">npm install -g wrangler
+wrangler login
+</code></pre>
+<p>登录后会自动打开浏览器进行授权。</p>
+<p><strong>2. 配置环境变量</strong></p>
+<p>在 Cloudflare 后台 <strong>Pages → 你的项目 → Settings → Environment variables</strong> 中添加：</p>
+<table>
+<thead>
+<tr>
+<th>变量名</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VOLC_ACCESS_KEY_ID</code></td>
+<td>你的火山引擎 AK</td>
+</tr>
+<tr>
+<td><code>VOLC_SECRET_ACCESS_KEY</code></td>
+<td>你的火山引擎 SK</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. 部署</strong></p>
+<pre><code class="language-bash"># 部署到已有项目
+npx wrangler pages deploy . --project-name=你的项目名
+
+# 或部署到新项目
+npx wrangler pages deploy .
+</code></pre>
+<p>部署完成后会输出访问 URL。</p>
+<h3>项目文件结构（含 Cloudflare）</h3>
+<pre><code>/
+├── index.html              # 主页面
+├── brickMosaic.js          # 前端逻辑
+├── cf_about.png            # 头像
+├── favicon.ico             # 图标
+├── LICENSE                 # MIT 许可证
+├── package.json            # wrangler 部署脚本
+├── wrangler.toml           # Cloudflare 配置
+└── functions/
+    └── api/
+        └── ai-optimize.js  # AI 优化 API（Pages Function）
+</code></pre>
+<h3>注意事项</h3>
+<ul>
+<li><strong>不要使用 Cloudflare 后台的拖拽上传</strong>，它不会处理 <code>functions/</code> 目录，会导致 API 返回 405</li>
+<li>可以通过 Git 集成部署（Cloudflare Pages 关联 GitHub 仓库），推送代码后自动部署，这也支持 Functions</li>
+<li>本地开发测试可用 <code>npx wrangler pages dev .</code>，会自动启动本地服务器并支持 Functions 调用</li>
+</ul>
+<hr />
+<h2>项目文件结构</h2>
+<pre><code>/
+├── index.html           # 主HTML页面，包含UI布局
+├── brickMosaic.js       # 全部应用逻辑
+├── cf_about.png         # About页面作者头像
+├── favicon.ico          # 网站图标
+└── LICENSE              # MIT许可证
+</code></pre>
+<hr />
+<h2>技术架构</h2>
+<ul>
+<li><strong>语言</strong>：原生JavaScript (ES6+)</li>
+<li><strong>图像处理</strong>：HTML5 Canvas API</li>
+<li><strong>样式框架</strong>：Bootstrap 5（CDN）</li>
+<li><strong>PDF生成</strong>：jsPDF 1.5.3（CDN）</li>
+<li><strong>图片裁剪</strong>：Cropper.js 1.6.2（CDN）</li>
+<li><strong>长图生成</strong>：Canvas API + toDataURL()</li>
+<li><strong>部署</strong>：GitHub Pages 静态托管</li>
+<li><strong>计算</strong>：马赛克生成在浏览器客户端完成；AI 优化通过 Cloudflare Pages Function 调用火山引擎 API</li>
+</ul>
+<h3>主要函数说明</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init()</code></td>
+<td>初始化UI状态和事件处理器</td>
+</tr>
+<tr>
+<td><code>rgb2hsv()</code> / <code>hsv2rgb()</code></td>
+<td>RGB转HSV色彩空间互相转换</td>
+</tr>
+<tr>
+<td><code>adjustImageHSV()</code></td>
+<td>应用色相、饱和度、明度调整</td>
+</tr>
+<tr>
+<td><code>adjustImageContrast()</code></td>
+<td>应用对比度调整</td>
+</tr>
+<tr>
+<td><code>adjustImageCurves()</code></td>
+<td>应用暗部/亮部曲线调整</td>
+</tr>
+<tr>
+<td><code>rgb2lab()</code> / <code>lab2rgb()</code> / <code>deltaE()</code></td>
+<td>RGB转CIE LAB，计算DeltaE色差（已注释）</td>
+</tr>
+<tr>
+<td><code>getPartListOfOneSet()</code></td>
+<td>获取指定套装的所有颜色和数量数据</td>
+</tr>
+<tr>
+<td><code>updatePartList()</code></td>
+<td>根据用户选择更新总可用零件列表</td>
+</tr>
+<tr>
+<td><code>drawPreviewImage()</code></td>
+<td>绘制预览缩略图（支持自定义裁剪）</td>
+</tr>
+<tr>
+<td><code>generateValidColoring()</code></td>
+<td>核心两阶段生成算法</td>
+</tr>
+<tr>
+<td><code>drawMosaic()</code></td>
+<td>在画布上绘制马赛克预览</td>
+</tr>
+<tr>
+<td><code>openCustomCropModal()</code></td>
+<td>打开自定义裁剪弹窗</td>
+</tr>
+<tr>
+<td><code>confirmCustomCrop()</code></td>
+<td>确认裁剪并应用</td>
+</tr>
+<tr>
+<td><code>generateInstructions()</code></td>
+<td>生成PDF说明书</td>
+</tr>
+<tr>
+<td><code>generatePDFTitlePage()</code></td>
+<td>生成PDF标题页（马赛克预览+色块图例）</td>
+</tr>
+<tr>
+<td><code>generatePDFSectionPage()</code></td>
+<td>生成PDF分区指导页（16×16网格）</td>
+</tr>
+<tr>
+<td><code>generateInstructionsImage()</code></td>
+<td>生成长图说明书（PNG）</td>
+</tr>
+<tr>
+<td><code>generateImageTitlePage()</code></td>
+<td>生成长图标题页（Canvas渲染）</td>
+</tr>
+<tr>
+<td><code>generateImageSectionPage()</code></td>
+<td>生成长图分区页（Canvas渲染）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>小程序像素画说明书原理</h3>
+<pre><code>● 说明书长图生成原理
+
+  整体架构
+
+  用户点击&quot;下载说明书&quot;
+      ↓
+  generateImage()
+      ↓
+  创建一张超高的离屏Canvas（宽度固定，高度 = 页数 × 单页高度）
+      ↓
+  逐页绘制：
+    ├─ 第1页：标题页（总览）
+    ├─ 第2页：分区1（左上角16×16）
+    ├─ 第3页：分区2（第2列16×16）
+    ├─ ...
+    └─ 第N页：最后一个分区
+      ↓
+  wx.canvasToTempFilePath() 导出为一张PNG长图
+      ↓
+  wx.previewImage() 预览 / wx.saveImageToPhotosAlbum() 保存到相册
+
+  关键参数
+
+  SCALE = 4        // 1mm = 4px（手机屏幕适配）
+  PAGE_W = 210×4 = 840px    // A4纸宽度
+  PAGE_H = 297×4 = 1188px   // A4纸高度
+  SECTION_SIZE = 16          // 每个分区16×16颗粒
+
+  以 48×48 马赛克为例：
+  - 分区数 = ceil(48/16) × ceil(48/16) = 3×3 = 9个分区
+  - 总页数 = 1（标题页）+ 9（分区页）= 10页
+  - 长图总高度 = 1188 × 10 = 11880px
+
+  第1页：标题页 (renderTitlePage)
+
+  ┌─────────────────────────────────┐
+  │  Custom Brick Mosaic            │
+  │  Source: mosaic                 │
+  │  Resolution: 48 x 48 (3x3)     │
+  │                                  │
+  │  ┌─────────────────────────┐    │
+  │  │                         │    │
+  │  │   整个马赛克缩略预览     │    │  每个颗粒画一个彩色小方块
+  │  │   带分区网格线           │    │  网格线将图分成16×16的区域
+  │  │   每个区域标序号          │    │  每个区域中心写编号 1-9
+  │  │                         │    │
+  │  └─────────────────────────┘    │
+  │                                  │
+  │  ┌─────────┐                    │
+  │  │ 颜色图例 │                    │  每种实际用到的颜色：
+  │  │ ●1 150x │                    │    圆形/方形（取决于积木类型）
+  │  │ ●2 230x │                    │    内圈编号
+  │  │ ■3 180x │                    │    数量统计
+  │  │ ...     │                    │
+  │  └─────────┘                    │
+  │                                  │
+  │  github.com/liangdabiao     │
+  │  Page 1 / 10                     │
+  └─────────────────────────────────┘
+
+  标题页做了这些事：
+  1. 绘制马赛克总览 — 遍历 finalMosaicIm[x][y]，每个颗粒画一个 brickW × brickH 的彩色方块
+  2. 绘制分区网格 — 白色半透明线将图分成 16×16 的区域，每个区域中心写编号
+  3. 统计颜色用量 — 遍历所有颗粒，按 im[x][y][3]（颜色索引）统计每种颜色出现次数
+  4. 绘制颜色图例 — 为每种颜色画圆形（圆钉）或方形（板），内圈写编号，旁边写数量×
+  5. 颗粒类型区分 — im[x][y][4] 决定形状：3024=方形板，6141=圆钉，其他=普通圆形
+
+  第2~N页：分区页 (renderSectionPage)
+
+  ┌─────────────────────────────────┐
+  │  Section 3                       │
+  │                                  │
+  │  ┌─────────────────────────┐    │
+  │  │ ■ ■ ● ■ ■ ● ■ ■ ● ■ ■  │    │
+  │  │ ■ ● ■ ■ ● ■ ● ■ ● ■ ■  │    │  16×16网格
+  │  │ ● ■ ■ ● ■ ● ■ ● ■ ■ ■  │    │  每个位置画一个积木颗粒
+  │  │ ■ ■ ● ■ ■ ● ■ ● ■ ● ■  │    │  黑色背景+彩色圆形/方形
+  │  │ ...                     │    │  颗粒中心写颜色编号
+  │  │ ■ ● ■ ■ ● ■ ● ■ ● ■ ■  │    │
+  │  └─────────────────────────┘    │
+  │                                  │
+  │  github.com/liangdabiao     │
+  │  Page 4 / 10                     │
+  └─────────────────────────────────┘
+
+  分区页做了这些事：
+  1. 计算当前分区对应的马赛克区域 — 例如 Section 3（编号从0开始是2），对应第1列第0行的16×16区域
+  xOffset = sectionNumber % numSectionsX * 16  // 水平偏移
+  yOffset = floor(sectionNumber / numSectionsX) * 16  // 垂直偏移
+  2. 在黑色背景上画网格 — 每个格子中心画积木颗粒
+  3. 颗粒大小 — gridSize / 16 / 2 作为半径，尽量占满页面
+  4. 颗粒上写编号 — 与标题页图例中的编号对应，方便用户找颗粒
+
+  数据来源
+
+  所有数据来自 _finalMosaicIm，这是算法 generateValidColoring() 的输出：
+
+  im[x][y] = [R, G, B, colorIndex, partType, elementId]
+  //  R, G, B:    匹配到的乐高颜色RGB值
+  //  colorIndex: 在fullPartList中的索引
+  //  partType:   积木类型（6141=圆钉, 3024=方形板, 3=忽略）
+  //  elementId:  乐高官方零件编号
+
+  对比网页版的差异
+
+  ┌──────────┬───────────────┬─────────────────────┐
+  │   维度   │    网页版     │      小程序版       │
+  ├──────────┼───────────────┼─────────────────────┤
+  │ 输出格式 │ PDF (jsPDF)   │ PNG长图             │
+  ├──────────┼───────────────┼─────────────────────┤
+  │ 渲染方式 │ jsPDF绘图命令 │ Canvas 2D绑定       │
+  ├──────────┼───────────────┼─────────────────────┤
+  │ 分辨率   │ 1mm=6px       │ 1mm=4px（手机适配） │
+  ├──────────┼───────────────┼─────────────────────┤
+  │ 保存方式 │ 浏览器下载    │ 预览+保存到相册     │
+  ├──────────┼───────────────┼─────────────────────┤
+  │ 历史记录 │ 无            │ 本地存储最近20条    │
+  └──────────┴───────────────┴─────────────────────┘
+
+  核心渲染逻辑（标题页布局、分区页网格、颜色图例）与网页版完全一致，只是从 jsPDF API 翻译成了 Canvas 2D API。
+
+</code></pre>
+<h2>数据隐私</h2>
+<p>算法完全在你的浏览器中运行，所有计算都在你的本地机器上完成。不需要将数据上传到任何服务器，数据隐私得到保证。</p>
+<p>你可以断网使用，图片永远不会离开你的设备。</p>
+<hr />
+<h2>更新日志</h2>
+<h3>AI 风格优化</h3>
+<ul>
+<li>新增"AI 风格优化"按钮，对接火山引擎即梦 AI API</li>
+<li>一键将图片转换为多边形艺术风格（纯黑背景、戏剧性低光、锐利刻面线条）</li>
+<li>通过 Cloudflare Pages Function 实现后端 API（<code>/api/ai-optimize</code>）</li>
+<li>支持火山引擎 HMAC-SHA256 签名认证</li>
+<li>异步任务提交 + 轮询机制，最长等待约3分钟</li>
+<li>优化完成后自动刷新预览，如已生成马赛克则自动重新计算</li>
+<li>图片安全检测失败时给出友好提示</li>
+</ul>
+<h3>自定义裁剪功能</h3>
+<ul>
+<li>集成 Cropper.js 1.6.2，新增"自定义裁切"按钮</li>
+<li>裁剪弹窗自动保持马赛克宽高比</li>
+<li>等待弹窗完全展开后再初始化裁剪器，避免容器尺寸为0的问题</li>
+<li>裁剪结果正确传递到马赛克生成和"忽略黑色区域"检测</li>
+</ul>
+<h3>说明书长图下载</h3>
+<ul>
+<li>新增"下载说明书长图 (PNG)"按钮</li>
+<li>内容与PDF完全一致：标题页（马赛克预览+色块图例）+ 分区指导页（16×16编号网格）</li>
+<li>使用Canvas API渲染，1mm = 6px（2倍清晰度）</li>
+<li>所有页面纵向拼接为一张长图，适合手机查看和社交分享</li>
+<li>PDF和长图共享进度条和状态管理</li>
+</ul>
+<h3>颜色调整增强</h3>
+<ul>
+<li>新增"暗部"和"亮部"曲线调整滑块</li>
+<li>支持对图片暗部和亮部分别进行精细控制</li>
+</ul>
+<h3>Bug 修复</h3>
+<ul>
+<li>修复自定义裁剪 + "忽略黑色区域"组合使用时，黑色检测使用了原图而非裁剪后的图像，导致马赛克出现大量空白区域的问题</li>
+<li>修复裁剪弹窗在 Bootstrap 5.0.0-beta2 中的兼容性问题（<code>getOrCreateInstance</code> 不存在，改用 <code>getInstance</code> + <code>new</code>）</li>
+</ul>
+<hr />
+<h2>其他类似项目</h2>
+<ul>
+<li><a href="https://lego-art-remix.debkbanerji.com/" target="_blank" rel="noopener">Lego Art Remix</a></li>
+<li><a href="https://jgassen.shinyapps.io/legoartmosaic/" target="_blank" rel="noopener">LEGO Art Mosaic Generator</a></li>
+</ul>
+<hr />
+<h2>许可证</h2>
+<p>MIT License - 详见 <a href="../../LICENSE">LICENSE</a> 文件。</p>
+<hr />
+<h2>源代码</h2>
+<p>https://github.com/liangdabiao</p>
+<p>欢迎提交Issue和Pull Request。</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

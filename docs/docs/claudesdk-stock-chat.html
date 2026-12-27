@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>想让 AI 按 8 阶段给你做股票尽调？它做成网页对话了 · 使用文档 | AI 工具集</title>
+<meta name="description" content="想让 AI 按 8 阶段给你做股票尽调？它做成网页对话了">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">想让 AI 按 8 阶段给你做股票尽调？它做成网页对话了</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>想让 AI 按 8 阶段给你做股票尽调？它做成网页对话了</h1>
+      <p class="lead">想让 AI 按 8 阶段给你做股票尽调？它做成网页对话了</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/claudesdk-stock-chat" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/UxhYbP4Q1oVEmmx7ojQc2s8Ynzc" target="_blank" rel="noopener">📦 国内下载压缩包（314 KB）</a><a class="btn" href="../../claudesdk-stock-chat.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/claudesdk-stock-chat/01.png" alt="想让 AI 按 8 阶段给你做股票尽调？它做成网页对话了">
+    
+
+    <article class="readme" id="content">
+      
+<p>基于 <strong>Claude Agent SDK</strong> 构建的 AI 股票投资调研 Web 应用。用户输入股票名称或代码，AI 自动触发 7 个专业投资研究技能，执行 8 阶段深度尽调，生成结构化研报。</p>
+<h2>架构</h2>
+<pre><code>用户浏览器 (React + Tailwind)
+    ↕ WebSocket + REST API
+Express Server (port 3004)
+    ↕ Claude Agent SDK
+Claude AI + 7 个 Skills (stock-skills)
+</code></pre>
+<h2>核心功能</h2>
+<ul>
+<li><strong>股票调研</strong> — 输入股票代码，AI 细化需求后执行 8 阶段尽调（公司事实 → 行业周期 → 业务拆解 → 财务质量 → 股权治理 → 市场分歧 → 估值护城河 → 综合报告）</li>
+<li><strong>快速扫描</strong> — 快速获取核心指标和风险信号</li>
+<li><strong>通用研究</strong> — 研究行业趋势、公司对比等非股票主题</li>
+<li><strong>引用验证</strong> — 验证研报引用的准确性和来源质量</li>
+<li><strong>文件上传</strong> — 支持 PDF、Excel、CSV、TXT、MD</li>
+<li><strong>研报文件树</strong> — 左侧边栏实时展示生成的研报目录结构</li>
+<li><strong>进度追踪</strong> — 右侧面板显示 8 个研究阶段的实时进度</li>
+</ul>
+<h2>7 个专业技能</h2>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stock-question-refiner</td>
+<td>股票专用</td>
+<td>股票投资调研问题细化</td>
+</tr>
+<tr>
+<td>stock-research-executor</td>
+<td>股票专用</td>
+<td>8 阶段投资尽调执行引擎</td>
+</tr>
+<tr>
+<td>question-refiner</td>
+<td>通用研究</td>
+<td>通用研究问题细化</td>
+</tr>
+<tr>
+<td>research-executor</td>
+<td>通用研究</td>
+<td>7 阶段深度研究执行</td>
+</tr>
+<tr>
+<td>citation-validator</td>
+<td>质量控制</td>
+<td>引用验证和来源质量评级</td>
+</tr>
+<tr>
+<td>synthesizer</td>
+<td>质量控制</td>
+<td>多智能体发现综合</td>
+</tr>
+<tr>
+<td>got-controller</td>
+<td>质量控制</td>
+<td>Graph of Thoughts 复杂研究管理</td>
+</tr>
+</tbody>
+</table>
+<h2>技术栈</h2>
+<ul>
+<li><strong>后端</strong>: Express + WebSocket + Claude Agent SDK</li>
+<li><strong>前端</strong>: React 18 + Tailwind CSS 4 + Vite 6</li>
+<li><strong>AI</strong>: Claude Agent SDK（支持 DeepSeek API 兼容模式）</li>
+</ul>
+<h2>快速开始</h2>
+<h3>1. 安装依赖</h3>
+<pre><code class="language-bash">cd stock-chat
+npm install
+</code></pre>
+<h3>2. 配置环境变量</h3>
+<p>创建 <code>.env</code> 文件：</p>
+<pre><code class="language-env">ANTHROPIC_API_KEY=your-api-key
+ANTHROPIC_BASE_URL=https://api.deepseek.com  # 或其他兼容 API
+MODEL=deepseek-chat                           # 模型名称
+PORT=3004
+</code></pre>
+<h3>3. 启动开发服务器</h3>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<p>浏览器访问 <code>http://localhost:5173</code>（Vite 自动代理到 3004 端口）。</p>
+<h3>4. 生产构建</h3>
+<pre><code class="language-bash">npm run build
+npm start
+</code></pre>
+<h2>项目结构</h2>
+<pre><code>stock-chat/
+├── .claude/skills/           # 7 个 AI 技能定义
+│   ├── stock-question-refiner/
+│   ├── stock-research-executor/
+│   ├── question-refiner/
+│   ├── research-executor/
+│   ├── citation-validator/
+│   ├── synthesizer/
+│   └── got-controller/
+├── server/
+│   ├── index.ts              # Express + WebSocket 服务
+│   ├── agent-client.ts       # Claude Agent SDK 封装
+│   ├── message-queue.ts      # 异步消息队列
+│   └── logger.ts             # 文件日志
+├── src/
+│   ├── App.tsx               # 三栏布局主界面
+│   ├── types.ts              # TypeScript 类型定义
+│   └── hooks/
+│       ├── useWebSocket.ts   # WebSocket 连接管理
+│       └── useFileUpload.ts  # 文件上传管理
+├── RESEARCH/                 # 生成的研报文件（自动创建）
+├── uploads/                  # 上传文件（自动创建）
+└── package.json
+</code></pre>
+<h2>使用方法</h2>
+<ol>
+<li>打开浏览器，看到欢迎页面</li>
+<li>在输入框输入股票名称或代码，如「帮我研究贵州茅台 600519」</li>
+<li>或点击模板卡片快速开始</li>
+<li>AI 会先细化你的研究需求，确认后执行深度调研</li>
+<li>左侧边栏实时展示生成的研报文件</li>
+<li>右侧面板追踪 8 个研究阶段的进度</li>
+<li>点击研报文件可预览内容</li>
+</ol>
+<h2>注意事项</h2>
+<ul>
+<li>本工具仅做结构化研究辅助，<strong>不提供投资建议、不预测股价、不给出买卖推荐</strong></li>
+<li>每个 AI 调研过程可能持续数分钟，取决于研究深度</li>
+<li>研报输出到 <code>RESEARCH/STOCK_[代码]_[公司名]/</code> 目录</li>
+<li>技能定义位于 <code>.claude/skills/</code>，可通过修改 SKILL.md 自定义研究流程</li>
+</ul>
+<h2>感谢和参考</h2>
+<p>https://linux.do/  感谢佬友，</p>
+<p>https://github.com/liangdabiao/claudesdk-skill  AI生成claude-agent-sdk 项目</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

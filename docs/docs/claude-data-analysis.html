@@ -1,200 +1,283 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Claude 数据分析助手 - 使用指南</title>
-    <link rel="stylesheet" href="../styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude 数据分析助手 · 使用文档 | AI 工具集</title>
+<meta name="description" content="基于 Claude Code/Codex/Workbuddy 构建的智能数据分析平台，使用 AI 子代理、斜杠命令和自动化钩子， 革新你的数据分析工作流程。让 AI 助你从数据中发现洞察！">
+<link rel="stylesheet" href="../styles.css">
 </head>
-<body>
-    <div class="container">
-        <!-- 侧边栏 -->
-        <aside class="sidebar">
-            <div class="logo">
-                <h2>📚 AI工具文档中心</h2>
-            </div>
-            <nav class="main-nav">
-                <h3>全部AI工具</h3>
-                <ul id="project-list">
-                    <!-- 项目列表将通过JavaScript动态生成 -->
-                </ul>
-            </nav>
-        </aside>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">Claude 数据分析助手</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
 
-        <!-- 主内容区域 -->
-        <main class="main-content">
-            <header class="top-bar">
-                <div class="nav-buttons">
-                    <a href="../index.html" class="back-button">← 文档首页</a>
-                    <a href="../../" class="back-button" style="margin-left: 10px;">🏠 主站</a>
-                </div>
-                <div class="search-box">
-                    <input type="text" id="search-input" placeholder="搜索文档...">
-                    <button id="search-button">🔍</button>
-                </div>
-            </header>
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
 
-            <article class="doc-content">
-                <h1>Claude 数据分析助手</h1>
-                
-                <div class="product-info">
-                    <p>基于 Claude Code/Codex/Workbuddy  构建的智能数据分析平台，使用 AI 子代理、斜杠命令和自动化钩子，革新你的数据分析工作流程。让 AI 助你从数据中发现洞察！</p>
-                    
-                    <div class="product-tags">
-                        <span class="product-tag">数据分析</span>
-                        <span class="product-tag">Claude Code/Codex/Workbuddy </span>
-                        <span class="product-tag">AI子代理</span>
-                        <span class="product-tag">自动化</span>
-                        <span class="product-tag">开源项目</span>
-                    </div>
-                    
-                    <div class="difficulty-level">
-                        <strong>难度等级：</strong>进阶
-                    </div>
-                    
-                    <div class="github-link">
-                        <a href="https://github.com/liangdabiao/claude-data-analysis" target="_blank">📁 访问GitHub项目页面</a>
-                        <a href="https://gitee.com/liangdabiao/claude-data-analysis" target="_blank">📁 访问Gitee项目页面</a>
-                    </div>
-                </div>
-                
-                <h2>目录</h2>
-                <ul>
-                    <li><a href="#introduction">1. 项目介绍</a></li>
-                    <li><a href="#installation">2. 安装配置</a></li>
-                    <li><a href="#usage">3. 使用方法</a></li>
-                    <li><a href="#features">4. 功能详解</a></li>
-                    <li><a href="#examples">5. 使用示例</a></li>
-                    <li><a href="#troubleshooting">6. 常见问题</a></li>
-                    <li><a href="#resources">7. 相关资源</a></li>
-                </ul>
-                
-                <h2 id="introduction">1. 项目介绍</h2>
-                <p>Claude 数据分析助手是一款先进的智能数据分析平台，旨在利用 Claude Code/Codex/Workbuddy  的强大功能革新数据分析工作流程。该项目利用 Claude Code/Codex/Workbuddy 、Python、R、SQL、JavaScript、Pandas、NumPy、Scikit-learn 等技术，为用户提供从数据探索到可视化分析的完整解决方案。</p>
-                
-                <h3>核心特性</h3>
-                <ul>
-                    <li>🤖 智能AI子代理：6个专业化AI子代理：数据探索、可视化专家、代码生成器、报告编写器、质量保证、假设生成器</li>
-                    <li>⚡ 直观斜杠命令：简洁的斜杠命令界面：/analyze、/visualize、/generate、/report、/quality、/hypothesis</li>
-                    <li>🔄 自动化工作流：数据验证、智能上下文、可重现分析，完整的自动化工作流程，提升分析效率</li>
-                    <li>📈 多种分析类型：探索性分析、统计分析、预测分析、完整分析，满足不同的数据分析需求</li>
-                    <li>🎨 丰富的可视化：趋势图、分布图、相关性图、对比图，全面的数据可视化解决方案</li>
-                    <li>💻 多语言代码生成：支持Python、R、SQL、JavaScript，生成生产级分析代码</li>
-                </ul>
-                
-                <h2 id="installation">2. 安装配置</h2>
-                <p>在开始使用 Claude 数据分析助手 之前，您需要完成以下准备工作：</p>
-                
-                <h3>系统要求</h3>
-                <ul>
-                    <li>操作系统：Windows, macOS 或 Linux</li>
-                    <li>内存：至少 4GB RAM（推荐 8GB 或以上）</li>
-                    <li>存储空间：至少 500MB 可用空间</li>
-                    <li>其他：Claude Code/Codex/Workbuddy  访问权限，Python 3.7+，以及必要的数据分析库</li>
-                </ul>
-                
-                <h3>安装步骤</h3>
-                <ol>
-                    <li>克隆项目仓库：
-                        <pre><code>git clone https://github.com/liangdabiao/claude-data-analysis</code></pre>
-                    </li>
-                    <li>进入项目目录：
-                        <pre><code>cd claude-data-analysis</code></pre>
-                    </li>
-                    <li>配置 Claude Code/Codex/Workbuddy  环境：
-                        <pre><code># 在 .claude/settings.json 中配置 Claude Code/Codex/Workbuddy  设置
-# 确保 Claude Code/Codex/Workbuddy  已正确安装并配置</code></pre>
-                    </li>
-                    <li>准备数据存储目录：
-                        <pre><code># 将 CSV、JSON 或 Excel 文件放入 data_storage 目录
-mkdir -p data_storage</code></pre>
-                    </li>
-                </ol>
-                
-                <h2 id="usage">3. 使用方法</h2>
-                <p>Claude 数据分析助手 提供了多种使用方式，您可以根据需求选择最适合的方法：</p>
-                
-                <h3>基本使用</h3>
-                <p>使用斜杠命令进行数据分析：</p>
-                <pre><code># 进入 Claude Code/Codex/Workbuddy  环境
-# 将数据文件放入 data_storage 目录
-# 使用斜杠命令进行分析</code></pre>
-                
-                <h3>高级功能</h3>
-                <p>对于更复杂的使用场景，您可以：</p>
-                <ul>
-                    <li>组合多个斜杠命令创建完整分析工作流</li>
-                    <li>自定义子代理行为以适应特定分析需求</li>
-                    <li>使用不同的编程语言生成分析代码</li>
-                    <li>创建自定义可视化图表</li>
-                </ul>
-                
-                <h2 id="features">4. 功能详解</h2>
-                <p>Claude 数据分析助手 包含以下核心功能模块：</p>
-                
-                <h3>AI 子代理系统</h3>
-                <ul>
-                    <li><strong>数据探索专家</strong>：专业的统计分析与模式发现</li>
-                    <li><strong>可视化专家</strong>：创建美观、有洞察力的图表</li>
-                    <li><strong>代码生成器</strong>：生产级分析代码生成</li>
-                    <li><strong>报告编写器</strong>：综合分析报告生成</li>
-                    <li><strong>质量保证</strong>：数据验证与质量控制</li>
-                    <li><strong>假设生成器</strong>：研究假设与洞察生成</li>
-                </ul>
-                
-                <h3>斜杠命令系统</h3>
-                <ul>
-                    <li><strong>/analyze</strong>：对数据集进行探索性分析，发现基本模式</li>
-                    <li><strong>/visualize</strong>：生成全面的数据可视化图表</li>
-                    <li><strong>/generate</strong>：生成数据清洗的Python代码</li>
-                    <li><strong>/report</strong>：生成完整的Markdown格式分析报告</li>
-                    <li><strong>/quality</strong>：检查并清理数据质量问题</li>
-                    <li><strong>/hypothesis</strong>：基于数据生成研究假设</li>
-                </ul>
-                
-                <h2 id="examples">5. 使用示例</h2>
-                <p>以下是一些典型的使用场景和示例：</p>
-                
-                <h3>示例 1：基础探索分析</h3>
-                <p>对用户行为数据进行探索性分析</p>
-                <pre><code>/analyze user_behavior.csv exploratory</code></pre>
-                
-                <h3>示例 2：创建可视化图表</h3>
-                <p>生成数据的全面可视化图表</p>
-                <pre><code>/visualize user_behavior.csv all</code></pre>
-                
-                <h3>示例 3：完整分析工作流</h3>
-                <p>执行完整的数据分析流程</p>
-                <pre><code># 完整分析工作流
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>Claude 数据分析助手</h1>
+      <p class="lead">基于 Claude Code/Codex/Workbuddy 构建的智能数据分析平台，使用 AI 子代理、斜杠命令和自动化钩子， 革新你的数据分析工作流程。让 AI 助你从数据中发现洞察！</p>
+      <div class="tags"><span class="tag">数据分析</span><span class="tag">Claude Code/Codex/Workbuddy</span><span class="tag">AI子代理</span><span class="tag">自动化</span><span class="tag">开源项目</span></div>
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/claude-data-analysis" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/O7AobSXlZo6Blex8ijyc362Knsb" target="_blank" rel="noopener">📦 国内下载压缩包（77 KB）</a><a class="btn" href="../../claude-data-analysis.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/claude-data-analysis/01.png" alt="Claude 数据分析助手">
+    
+
+    <article class="readme" id="content">
+      
+<p>A modern, intelligent data analysis platform built with Claude Code's sub-agents, slash-commands, and hooks. Transform your data analysis workflow with AI-powered assistance.</p>
+<h2>🚀 Quick Start</h2>
+<h3>1. Set Up Your Data</h3>
+<p>Place your dataset in the <code>data_storage/</code> directory:</p>
+<pre><code class="language-bash">cp your_data.csv ./data_storage/
+</code></pre>
+<h3>2. Start Analysis</h3>
+<p>Use intuitive slash commands to analyze your data:</p>
+<pre><code class="language-bash"># Basic exploratory analysis
+/analyze user_behavior_sample.csv exploratory
+
+# Create visualizations
+/visualize user_behavior_sample.csv all
+
+# Generate analysis code
+/generate python data-cleaning
+
+# Create comprehensive report
+/report user_behavior_sample.csv complete markdown
+</code></pre>
+<h2>🎯 Key Features</h2>
+<h3>Intelligent Sub-Agents</h3>
+<ul>
+<li><strong>data-explorer</strong>: Expert statistical analysis and pattern discovery</li>
+<li><strong>visualization-specialist</strong>: Beautiful, insightful charts and graphs</li>
+<li><strong>code-generator</strong>: Production-ready analysis code</li>
+<li><strong>report-writer</strong>: Comprehensive analysis reports</li>
+<li><strong>quality-assurance</strong>: Data validation and quality control</li>
+<li><strong>hypothesis-generator</strong>: Research hypothesis and insights</li>
+</ul>
+<h3>Intuitive Slash Commands</h3>
+<ul>
+<li><code>/analyze [dataset] [type]</code> - Perform data analysis</li>
+<li><code>/visualize [dataset] [type]</code> - Create visualizations</li>
+<li><code>/generate [language] [type]</code> - Generate analysis code</li>
+<li><code>/report [dataset] [format]</code> - Generate reports</li>
+<li><code>/quality [dataset] [action]</code> - Quality assurance</li>
+<li><code>/hypothesis [dataset] [domain]</code> - Generate hypotheses</li>
+</ul>
+<h3>Automated Workflows</h3>
+<ul>
+<li><strong>Data Validation</strong>: Automatic quality checks on data upload</li>
+<li><strong>Smart Context</strong>: Project-aware analysis suggestions</li>
+<li><strong>Reproducible Analysis</strong>: Complete documentation and code generation</li>
+</ul>
+<h2>📊 Usage Examples</h2>
+<h3>User Behavior Analysis</h3>
+<pre><code class="language-bash"># Complete analysis workflow
 /analyze user_behavior.csv exploratory
 /visualize user_behavior.csv trends
 /quality user_behavior.csv clean
 /report user_behavior.csv complete html
-/generate python user-segmentation</code></pre>
-                
-                <h2 id="troubleshooting">6. 常见问题</h2>
-                <h3>Q: 如何开始使用 Claude 数据分析助手？</h3>
-                <p>A: 首先确保 Claude Code/Codex/Workbuddy  已正确安装和配置，然后将数据文件放入 data_storage 目录，最后使用斜杠命令开始分析。</p>
-                
-                <h3>Q: 支持哪些数据格式？</h3>
-                <p>A: 支持 CSV、JSON、Excel 等常见数据格式，将文件放入 data_storage 目录即可进行分析。</p>
-                
-                <h3>Q: 如何自定义分析流程？</h3>
-                <p>A: 可以通过组合不同的斜杠命令创建自定义分析流程，也可以修改子代理配置以适应特定需求。</p>
-                
-                <h2 id="resources">7. 相关资源</h2>
-                <ul>
-                    <li><a href="https://github.com/liangdabiao/claude-data-analysis" target="_blank">GitHub 项目页面</a></li>
-                    <li><a href="https://gitee.com/liangdabiao/claude-data-analysis" target="_blank">Gitee 项目页面</a></li>
-                    <li><a href="https://github.com/liangdabiao/claude-data-analysis/issues" target="_blank">问题反馈</a></li>
-                    <li><a href="https://github.com/liangdabiao/claude-data-analysis/wiki" target="_blank">项目 Wiki</a></li>
-                    <li><a href="https://claude.ai/" target="_blank">Claude Code/Codex/Workbuddy  官方网站</a></li>
-                    <li><a href="https://pandas.pydata.org/docs/" target="_blank">Pandas 官方文档</a></li>
-                </ul>
-            </article>
-        </main>
-    </div>
+/generate python user-segmentation
+</code></pre>
+<h3>Sales Data Analysis</h3>
+<pre><code class="language-bash"># Sales performance analysis
+/analyze sales_data.csv statistical
+/visualize sales_data.csv trends
+/generate sql revenue-analysis
+/report sales_data.csv executive pdf
+</code></pre>
+<h3>Customer Analytics</h3>
+<pre><code class="language-bash"># Customer segmentation
+/analyze customer_data.csv predictive
+/visualize customer_data.csv distribution
+/generate r clustering-analysis
+/hypothesis customer_data churn-prediction
+</code></pre>
+<h2>🛠️ Project Structure</h2>
+<pre><code>claude-data-analysis/
+├── .claude/
+│   ├── agents/          # Sub-agent configurations
+│   ├── commands/        # Slash command definitions
+│   ├── hooks/          # Automation scripts
+│   └── settings.json   # Claude Code settings
+├── data_storage/       # Your data files
+├── visualizations/     # Generated charts
+├── generated_code/     # Analysis code
+├── analysis_reports/   # Analysis reports
+├── examples/          # Example datasets and workflows
+└── docs/             # Documentation
+</code></pre>
+<h2>🎨 Sample Data</h2>
+<p>The project includes sample data to get you started:</p>
+<ul>
+<li><strong>user_behavior_sample.csv</strong>: Sample user behavior data with user actions, devices, locations, and revenue</li>
+<li><strong>Field descriptions</strong>: user_id, session_id, timestamp, action, page_url, device_type, location, revenue</li>
+</ul>
+<h2>🔧 Configuration</h2>
+<h3>Environment Setup</h3>
+<p>The project uses Claude Code's configuration system. Key settings:</p>
+<ol>
+<li><strong>Hooks</strong>: Automated validation and context loading</li>
+<li><strong>Sub-agents</strong>: Specialized AI assistants for different tasks</li>
+<li><strong>Commands</strong>: Custom slash commands for common operations</li>
+</ol>
+<h3>Requirements</h3>
+<ul>
+<li>Python 3.8+ for data analysis</li>
+<li>Claude Code with sub-agents enabled</li>
+<li>Data files in CSV, JSON, or Excel format</li>
+</ul>
+<h2>📚 Getting Started Guide</h2>
+<h3>For New Users</h3>
+<ol>
+<li><strong>Place your data</strong> in <code>data_storage/</code></li>
+<li><strong>Run exploratory analysis</strong>: <code>/analyze your_data.csv exploratory</code></li>
+<li><strong>Create visualizations</strong>: <code>/visualize your_data.csv all</code></li>
+<li><strong>Generate report</strong>: <code>/report your_data.csv complete markdown</code></li>
+</ol>
+<h3>For Advanced Users</h3>
+<ol>
+<li><strong>Customize agents</strong>: Modify <code>.claude/agents/</code> configurations</li>
+<li><strong>Create custom commands</strong>: Add new commands in <code>.claude/commands/</code></li>
+<li><strong>Set up automation</strong>: Configure hooks in <code>.claude/settings.json</code></li>
+<li><strong>Extend functionality</strong>: Add custom analysis scripts</li>
+</ol>
+<h2>🎯 Analysis Types</h2>
+<h3>Exploratory Analysis</h3>
+<ul>
+<li>Data quality assessment</li>
+<li>Summary statistics</li>
+<li>Pattern discovery</li>
+<li>Initial insights</li>
+</ul>
+<h3>Statistical Analysis</h3>
+<ul>
+<li>Hypothesis testing</li>
+<li>Correlation analysis</li>
+<li>Regression analysis</li>
+<li>Confidence intervals</li>
+</ul>
+<h3>Predictive Analysis</h3>
+<ul>
+<li>Feature importance</li>
+<li>Predictive modeling</li>
+<li>Variable relationships</li>
+<li>Model recommendations</li>
+</ul>
+<h3>Complete Analysis</h3>
+<ul>
+<li>All analysis types</li>
+<li>Comprehensive reports</li>
+<li>Visualizations</li>
+<li>Actionable insights</li>
+</ul>
+<h2>📈 Visualization Types</h2>
+<h3>All Visualizations</h3>
+<ul>
+<li>Comprehensive dashboard</li>
+<li>Multiple chart types</li>
+<li>Interactive exploration</li>
+<li>Executive summary</li>
+</ul>
+<h3>Specific Charts</h3>
+<ul>
+<li><strong>Trends</strong>: Time series, moving averages</li>
+<li><strong>Distribution</strong>: Histograms, box plots, density plots</li>
+<li><strong>Correlation</strong>: Heatmaps, scatter plots, correlation matrices</li>
+<li><strong>Comparison</strong>: Bar charts, grouped charts, small multiples</li>
+</ul>
+<h2>🔍 Code Generation</h2>
+<h3>Supported Languages</h3>
+<ul>
+<li><strong>Python</strong>: Pandas, NumPy, Scikit-learn, Matplotlib</li>
+<li><strong>R</strong>: Tidyverse, ggplot2, caret</li>
+<li><strong>SQL</strong>: All major dialects</li>
+<li><strong>JavaScript</strong>: D3.js, Plotly.js, TensorFlow.js</li>
+</ul>
+<h3>Analysis Types</h3>
+<ul>
+<li>Data cleaning and preprocessing</li>
+<li>Statistical analysis</li>
+<li>Machine learning</li>
+<li>Visualization code</li>
+<li>Custom analysis</li>
+</ul>
+<h2>📋 Project Status</h2>
+<p><strong>Current Phase</strong>: Week 1.1 - Project Initialization ✅</p>
+<h3>Completed Features</h3>
+<ul>
+<li>[x] Project structure and configuration</li>
+<li>[x] Data Explorer sub-agent</li>
+<li>[x] Visualization Specialist sub-agent</li>
+<li>[x] Core slash commands (/analyze, /visualize, /generate)</li>
+<li>[x] Automation hooks</li>
+<li>[x] Sample data and documentation</li>
+</ul>
+<h3>Upcoming Features</h3>
+<ul>
+<li>[ ] Report Writer sub-agent</li>
+<li>[ ] Quality Assurance sub-agent</li>
+<li>[ ] Hypothesis Generator sub-agent</li>
+<li>[ ] Advanced slash commands</li>
+<li>[ ] Interactive dashboards</li>
+<li>[ ] Integration with external tools</li>
+</ul>
+<h2>🤝 Contributing</h2>
+<p>We welcome contributions! Please follow these steps:</p>
+<ol>
+<li><strong>Fork the repository</strong></li>
+<li><strong>Create a feature branch</strong></li>
+<li><strong>Add your improvements</strong></li>
+<li><strong>Test your changes</strong></li>
+<li><strong>Submit a pull request</strong></li>
+</ol>
+<h3>Development Guidelines</h3>
+<ul>
+<li>Follow the established code style</li>
+<li>Add comprehensive documentation</li>
+<li>Include unit tests for new features</li>
+<li>Update the README as needed</li>
+</ul>
+<h2>📄 License</h2>
+<p>This project is licensed under the MIT License. See the LICENSE file for details.</p>
+<h2>🙏 Acknowledgments</h2>
+<ul>
+<li>Built with <a href="https://claude.ai/code" target="_blank" rel="noopener">Claude Code</a></li>
+<li>Inspired by the <a href="https://github.com/starpig1129/DATAGEN" target="_blank" rel="noopener">DATAGEN</a> project</li>
+<li>Powered by modern data science tools and frameworks</li>
+</ul>
+<h2>📞 Support</h2>
+<p>For support and questions:
+- Check the documentation in the <code>docs/</code> directory
+- Review the examples in <code>examples/</code>
+- Use the <code>/help</code> command for usage assistance</p>
+<hr />
+<p><strong>Start analyzing your data smarter, not harder!</strong> 🚀</p>
+  
+    </article>
 
-    <script src="../script.js"></script>
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
 </body>
 </html>

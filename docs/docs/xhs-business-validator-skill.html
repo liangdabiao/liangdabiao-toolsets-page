@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小红书业务创意验证器 · 使用文档 | AI 工具集</title>
+<meta name="description" content="小红书业务创意验证器">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">小红书业务创意验证器</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>小红书业务创意验证器</h1>
+      <p class="lead">小红书业务创意验证器</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/xhs-business-validator-skill" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/Ucz7bFbxpovJyax8J9pc29fhnJb" target="_blank" rel="noopener">📦 国内下载压缩包（12 KB）</a><a class="btn" href="../../xhs-business-validator-skill.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/xhs-business-validator-skill/01.png" alt="小红书业务创意验证器">
+    
+
+    <article class="readme" id="content">
+      
+<blockquote>
+<p>把你的商业想法扔到小红书里验证一下，看看市场反应如何。</p>
+</blockquote>
+<h2>这是什么？</h2>
+<p>这是一个 <strong>Agent Skill 技能</strong>，让你可以直接在对话中验证业务创意——不需要写代码、不需要跑脚本，说一句话就行。</p>
+<p><strong>它能做什么：</strong>
+- 搜索小红书上和你的想法相关的笔记和评论
+- 分析用户到底在抱怨什么、需要什么
+- 给你的想法打分（0-100），告诉你值不值得做
+- 生成一份完整的 HTML 市场验证报告</p>
+<h2>怎么用</h2>
+<h3>激活方式</h3>
+<p>在对话中直接说出你的需求，技能会自动触发：</p>
+<pre><code>用户：帮我验证一下在深圳卖陈皮这个想法
+AI： 好的！用快速模式还是完整模式？
+</code></pre>
+<p>也可以手动加载：</p>
+<pre><code>/xhs-business-validator 帮我看看在深圳卖陈皮怎么样
+</code></pre>
+<h3>示例对话</h3>
+<p><strong>快速验证：</strong></p>
+<pre><code>你：帮我看看在深圳开一家陈皮专卖店行不行
+AI：快速模式还是完整模式？
+你：快速吧
+AI：好的，开始搜索...
+
+[几秒后]
+
+完成！综合评分 70/100（有一定市场潜力 🟡）
+关键发现：
+- 深圳潮湿天气导致很多人晒陈皮失败→需要专业储存方案
+- 用户担心买到假新会陈皮→信任渠道是关键
+- 建议：提供防潮储存方案 + 正宗溯源
+</code></pre>
+<p><strong>查看上次报告：</strong></p>
+<pre><code>你：看看上次的报告
+AI：找到最新报告：reports/在深圳卖陈皮_20260818_143022.html
+    评分 70/100，主要问题是...
+</code></pre>
+<h2>两种模式</h2>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>耗时</th>
+<th>数据量</th>
+<th>什么时候用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚡ <strong>快速模式</strong></td>
+<td>~1-2 分钟</td>
+<td>搜 1 页，看 5 条评论</td>
+<td>随便看看，初步判断</td>
+</tr>
+<tr>
+<td>🐢 <strong>完整模式</strong></td>
+<td>~5-15 分钟</td>
+<td>搜 2 页，看 20 条评论</td>
+<td>认真分析，要出报告</td>
+</tr>
+</tbody>
+</table>
+<h2>输出什么</h2>
+<p>每次运行后你会得到：</p>
+<ol>
+<li><strong>一句话结论</strong> — 评分 + 判断（比如"70/100，有一定市场潜力"）</li>
+<li><strong>关键发现</strong> — 用户痛点、现有解决方案、市场机会</li>
+<li><strong>HTML 报告</strong> — 保存在 <code>reports/</code> 目录，可以浏览器打开查看</li>
+</ol>
+<h3>评分说明</h3>
+<table>
+<thead>
+<tr>
+<th>分数</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80-100 🟢</td>
+<td>市场机会很大，可以冲</td>
+</tr>
+<tr>
+<td>60-79 🟡</td>
+<td>有一定潜力，值得深入</td>
+</tr>
+<tr>
+<td>40-59 🟠</td>
+<td>需要再验证，别急着投钱</td>
+</tr>
+<tr>
+<td>0-39 🔴</td>
+<td>风险较高，建议换个方向</td>
+</tr>
+</tbody>
+</table>
+<h2>原理</h2>
+<ol>
+<li>通过 TikHub API 搜索小红书笔记和评论</li>
+<li>用 AI 分析内容，提取用户痛点和市场信号</li>
+<li>综合评分（基于讨论热度、用户反馈、竞争情况等）</li>
+<li>生成 HTML 报告</li>
+</ol>
+<h2>需要什么</h2>
+<p>技能配置好了tikhub(https://tikhub.io/) 密钥，开箱即用。</p>
+<h2>文件位置</h2>
+<pre><code>./skills/xhs-business-validator/
+├── SKILL.md    # 技能定义（给 AI 看的）
+└── README.md   # 本文件（给你看的）
+</code></pre>
+<h2>特别感谢</h2>
+<p>https://linux.do 社区支持</p>
+<p>https://github.com/liangdabiao/XHS_Business_Idea_Validator  web应用原版</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

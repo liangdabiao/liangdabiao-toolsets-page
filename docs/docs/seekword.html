@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>捕获生词 SeekWord · 使用文档 | AI 工具集</title>
+<meta name="description" content="捕获生词 SeekWord">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">捕获生词 SeekWord</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>捕获生词 SeekWord</h1>
+      <p class="lead">捕获生词 SeekWord</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/SeekWord" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="../../seekword.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/seekword/01.png" alt="捕获生词 SeekWord">
+    
+
+    <article class="readme" id="content">
+      
+<h1 align="center">
+  <strong>捕获生词 SeekWord - 你的 AI 驱动语言学习助手</strong>
+</h1>
+
+<p align="center">
+ <b>简体中文</b> | <a href="../../README.en.md">English</a> | <a href="../../README.es.md">Español</a> | <a href="../../README.fr.md">Français</a> | <a href="../../README.de.md">Deutsch</a> | <a href="../../README.ja.md">日本語</a> | <a href="../../README.ko.md">한국어</a> | <a href="../../README.ru.md">Русский</a>
+</p>
+
+<p align="center"><em>先用任意英文内容预习生词，再带着上下文去阅读/观看——学得更快、记得更牢。</em></p>
+
+<p><strong>捕获生词（SeekWord = seek + word，寻找生词）。</strong> 它的目标是“用任何英文内容学语言”。无论是 YouTube 字幕、任意网页文章、划选的一段文字，还是自己粘贴的文本，捕获生词都会在正式阅读/观看之前，先把生词与表达<strong>自动捕获</strong>成学习卡片；完成预习后再回到原文，借助真实上下文强化记忆。这样的 Contextual learning（基于上下文情境的学习）能事半功倍，让学习变得有趣且“无痛”。
+本项目继承自 ：https://github.com/jeanchristophe13v/CaptiPrep ,但是大幅度修改和增强功能，相信更适合初学者和进修者！</p>
+<h2>🤔 能做什么？</h2>
+<h3>1｜多来源内容捕获</h3>
+<ul>
+<li><strong>YouTube 字幕</strong>：自动提取字幕。字幕接口常被 YouTube 的 PO Token 签名拦截，插件采用<strong>多层保障</strong>（详见下方“字幕提取”章节）：优先从页面播放器获取带签名（pot）的真实字幕 URL 并拦截其网络请求（借鉴 read-frog 方案，成功率最高）→ 页面内 InnerTube 接口 → 无登录多客户端兜底。</li>
+<li><strong>任意网页文章</strong>：打开网页点扩展图标，或右键“用捕获生词学习本页”，自动提取正文。</li>
+<li><strong>PDF 文档</strong>：打开在线 PDF（<code>.pdf</code> 链接）点扩展图标，内置 pdf.js 本地解析正文；扫描版/无文本层自动走 Firecrawl 兜底。</li>
+<li><strong>划词</strong>：在网页上选中一段文字，右键即可用它建卡。</li>
+<li><strong>手动粘贴</strong>：浮层内点击“+”新建内容，粘贴任意文本即可。</li>
+</ul>
+<h3>2｜智能筛选 &amp; 生成闪卡</h3>
+<p>AI 先对生词做初筛（只挑真正值得学的），你在面板中微调选择，随后自动生成学习卡片——音标、词性、释义、例句、笔记一应俱全，点击卡片上的喇叭即可朗读发音（默认 <strong>Edge TTS</strong> 微软神经语音，发音自然清晰）。</p>
+<hr />
+<hr />
+<h3>3｜单词本：记录所有学过的内容与单词，可按来源过滤（视频/文章/划词/手动），便于课后复习与导出。</h3>
+<hr />
+<hr />
+<h3>4｜可设置释义语言，多语言支持，各个国家的人都可以学习各个国家的语言！</h3>
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/user-attachments/assets/d14eb772-8679-44e6-9c90-9376567bea4b" target="_blank" rel="noopener"></a>
+      <br><sub>简体中文 / Chinese (Simplified)</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/user-attachments/assets/543fa9d7-024c-4619-bb55-cec191606b34" target="_blank" rel="noopener"></a>
+      <br><sub>繁體中文 / Chinese (Traditional)</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/user-attachments/assets/074c2f62-1c93-43d6-b9ee-ceb86a307e3c" target="_blank" rel="noopener"></a>
+      <br><sub>英语 / English</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/user-attachments/assets/a259136a-9f58-4c0f-9474-c34a7d557940" target="_blank" rel="noopener"></a>
+      <br><sub>西班牙语 / Español (Spanish)</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/user-attachments/assets/4d028322-914a-4171-8a2a-e3d1193cfac7" target="_blank" rel="noopener"></a>
+      <br><sub>日语 / 日本語 (Japanese)</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/user-attachments/assets/3c51cafe-34c7-4243-8670-5f87be6407fc" target="_blank" rel="noopener"></a>
+      <br><sub>韩语 / 한국어 (Korean)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/user-attachments/assets/acc893fc-b00c-4d16-ac1a-18e22f5bba96" target="_blank" rel="noopener"></a>
+      <br><sub>法语 / Français (French)</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/user-attachments/assets/dff198e4-8a04-4282-ad61-7cb0e29a519b" target="_blank" rel="noopener"></a>
+      <br><sub>俄语 / Русский (Russian)</sub>
+    </td>
+    <td align="center">
+      <a href="https://github.com/user-attachments/assets/9ab5b61e-a4c5-4cc8-93ce-a8da446a43c8" target="_blank" rel="noopener"></a>
+      <br><sub>德语 / Deutsch (German)</sub>
+    </td>
+  </tr>
+</table>
+
+<hr />
+<h2>⚙️ 使用方法</h2>
+<ol>
+<li>安装（<strong>推荐「加载已解压」方式，100% 成功</strong>）：</li>
+</ol>
+<ul>
+<li><strong>方式一（推荐）：加载已解压的扩展程序</strong></li>
+<li>Chrome：地址栏输入 <code>chrome://extensions</code> 回车 → 右上角开启「开发者模式」→ 点击「加载已解压的扩展程序」→ 选择本项目根目录（<code>CaptiPrep-main</code> 文件夹）。</li>
+<li>Edge：地址栏输入 <code>edge://extensions</code> 回车 → 左下角开启「开发人员模式」→ 点击「加载解压缩的扩展」→ 选择本项目根目录。</li>
+<li>
+<p>首次使用请先 <code>git clone https://github.com/liangdabiao/SeekWord.git</code>，或下载 ZIP 解压后选择解压目录。</p>
+</li>
+<li>
+<p><strong>方式二：手动安装 .crx</strong>（项目根目录提供 <code>CaptiPrep-main.crx</code>）</p>
+</li>
+<li>⚠️ <strong>CRX 有浏览器签名绑定</strong>：Chrome 打包的 CRX 给 Edge 用会报 <code>CRX_REQUIRED_PROOF_MISSING</code>（包无效），反之亦然——<strong>哪个浏览器用，就用哪个浏览器重新打包</strong>。</li>
+<li>Chrome：<code>chrome://extensions</code> → 开发者模式 → 将 <code>CaptiPrep-main.crx</code> 拖入页面 → 「添加扩展程序」（若提示"未通过 Chrome 网上应用店验证"，点击仍要启用即可）。</li>
+<li>Edge：<code>edge://extensions</code> → 开发人员模式 → 将 <code>CaptiPrep-main.crx</code> 拖入页面 → 「添加扩展」。</li>
+<li><strong>若报 <code>CRX_REQUIRED_PROOF_MISSING</code> / "包无效"</strong>：改用方式一（加载已解压），或用当前浏览器重新打包（扩展页 → 「打包扩展」→ 选项目根目录，私钥首次留空自动生成，以后复用同一个 <code>.pem</code>）。</li>
+<li>备选：将 <code>.crx</code> 重命名为 <code>.zip</code> 解压，再用方式一加载解压目录。</li>
+</ul>
+<ol start="2">
+<li><strong>视频</strong>：打开任意带字幕的 YouTube 视频，点击扩展图标。</li>
+<li><strong>文章</strong>：打开任意英文网页，点击扩展图标或右键“用捕获生词学习本页”，自动提取正文。</li>
+<li><strong>PDF</strong>：打开任意在线 PDF（<code>.pdf</code> 链接），点击扩展图标，自动提取正文（默认 pdf.js 本地解析，扫描版自动切 Firecrawl 兜底）。</li>
+<li><strong>划词</strong>：在网页上选中一段文字，右键“用捕获生词学习本页”。</li>
+<li><strong>手动</strong>：浮层内点击右上角“+”新建内容，粘贴文本后开始。</li>
+<li>在浮层面板：提取内容 → 选择要学的词/短语 → 生成卡片 → 学习。<strong>点击小键盘的左右可以切换单词卡，点击空格可以收藏该单词。</strong></li>
+<li>点击右侧入口打开“单词本”，可按来源（视频/文章/划词/手动）过滤，随时回顾已学内容。</li>
+<li>点击导出按钮，可将单词打包导出。</li>
+<li><strong>模型选择</strong>：推荐将筛选模型设置为 gemini-3.1-flash-lite，将制卡模型设置为 gemini-3.5-flash（或 gemini-3.8-flash），速度与效果均衡。</li>
+</ol>
+<h3>🤖 大模型配置指南（Base URL 怎么填）</h3>
+<p>在扩展的<strong>选项页</strong>（右键扩展图标 → 选项）中配置 API Key、Base URL 与模型，配置仅保存在本地浏览器。下拉框支持 <strong>Gemini、OpenAI、Claude（Anthropic）、OpenRouter、OpenAI Compatible</strong> 五种服务商，切换后按下面表格填写即可。<strong>模型与接口更新很快，下表为 2026 年 9 月核实的最新版本；如有个别模型下架/改名，以选项页「显示大模型列表」自动拉取的结果为准。</strong></p>
+<blockquote>
+<p><strong>Base URL 要填「完整的聊天接口地址」</strong>（不是网页地址、也不是仅域名），结尾带上 <code>/chat/completions</code>、<code>/messages</code> 或 <code>:generateContent</code>。填好后点击「显示大模型列表」可自动拉取该服务商当前可用的模型名，直接点选即可。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>服务商</th>
+<th>下拉选择</th>
+<th>API Key 获取</th>
+<th>应填写的 Base URL</th>
+<th>当前可用模型（2026-09）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Gemini</strong>（默认推荐）</td>
+<td>Gemini</td>
+<td><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></td>
+<td><strong>留空即可</strong>（默认自动按模型拼接）</td>
+<td>筛选：<code>gemini-3.1-flash-lite</code>；制卡：<code>gemini-3.5-flash</code> 或 <code>gemini-3.8-flash</code>（最新）</td>
+</tr>
+<tr>
+<td><strong>OpenAI</strong></td>
+<td>OpenAI</td>
+<td><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a></td>
+<td><code>https://api.openai.com/v1/chat/completions</code></td>
+<td><code>gpt-5.4-mini</code>（快省）/ <code>gpt-5.4</code> / <code>gpt-5.5</code> / <code>gpt-5.6-luna</code> / <code>gpt-5.4-pro</code></td>
+</tr>
+<tr>
+<td><strong>Claude</strong></td>
+<td>Anthropic</td>
+<td><a href="https://console.anthropic.com/" target="_blank" rel="noopener">console.anthropic.com</a></td>
+<td><code>https://api.anthropic.com/v1/messages</code></td>
+<td><code>claude-haiku-4-5</code>（快）/ <code>claude-sonnet-5</code> / <code>claude-opus-5</code> / <code>claude-fable-5</code>（旗舰）</td>
+</tr>
+<tr>
+<td><strong>OpenRouter</strong>（一个 Key 用多家模型）</td>
+<td>OpenRouter</td>
+<td><a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a></td>
+<td><code>https://openrouter.ai/api/v1/chat/completions</code></td>
+<td><code>deepseek/deepseek-v4-flash</code>、<code>google/gemini-3.5-flash</code>、<code>openai/gpt-5.4-mini</code> 等</td>
+</tr>
+<tr>
+<td><strong>DeepSeek</strong></td>
+<td>OpenAI Compatible</td>
+<td><a href="https://platform.deepseek.com/" target="_blank" rel="noopener">platform.deepseek.com</a></td>
+<td><code>https://api.deepseek.com/chat/completions</code></td>
+<td><code>deepseek-v4-flash</code>（快省）/ <code>deepseek-v4-pro</code>（强）/ <code>deepseek-v4-flash-vision-exp</code></td>
+</tr>
+<tr>
+<td><strong>通义千问 Qwen</strong></td>
+<td>OpenAI Compatible</td>
+<td><a href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener">bailian.console.aliyun.com</a></td>
+<td><code>https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions</code></td>
+<td><code>qwen3.8-flash</code>（快）/ <code>qwen3.7-plus</code>（平衡）/ <code>qwen3.8-max</code>（旗舰）</td>
+</tr>
+<tr>
+<td><strong>Kimi</strong></td>
+<td>OpenAI Compatible</td>
+<td><a href="https://platform.moonshot.cn/" target="_blank" rel="noopener">platform.moonshot.cn</a></td>
+<td><code>https://api.moonshot.cn/v1/chat/completions</code>（海外版 <code>https://api.moonshot.ai/v1/chat/completions</code>）</td>
+<td><code>kimi-k3</code>（旗舰）/ <code>kimi-k2.7-code</code></td>
+</tr>
+<tr>
+<td><strong>智谱 GLM</strong></td>
+<td>OpenAI Compatible</td>
+<td><a href="https://open.bigmodel.cn/" target="_blank" rel="noopener">open.bigmodel.cn</a></td>
+<td><code>https://open.bigmodel.cn/api/paas/v4/chat/completions</code></td>
+<td><code>glm-5.2</code> / <code>glm-5.1</code> / <code>glm-4.7-flash</code>（免费轻量）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>要点：</strong>
+- 除 Gemini 外，其他服务商都要按上表填<strong>完整</strong>的 Base URL（含结尾的接口路径）；填错会导致无法调用。
+- 下拉选择「OpenAI Compatible」可接任意 OpenAI 兼容接口——DeepSeek、通义千问、Kimi、智谱 GLM、本地 Ollama 等都可以。
+- 填完点击「显示大模型列表」，可自动拉取该服务商可用的模型名并点选，不用手敲；拉到的就是最新上架的模型。
+- API Key 仅保存在本地浏览器，不会上传。</p>
+<h3>📄 PDF 提取（自动，无需配置）</h3>
+<ul>
+<li>打开在线 PDF（<code>.pdf</code> 链接）点扩展图标即可：默认用内置 <strong>pdf.js 本地解析</strong>（免费、离线、隐私好），不依赖任何服务。</li>
+<li>扫描版 PDF（无文本层）会自动切换 <strong>Firecrawl</strong> 在线兜底：<strong>无需 API Key</strong> 也能用（按 IP 免费额度）；在选项页「模型」卡片下方填入 Firecrawl API Key 可提升额度、解锁扫描版 OCR 与本地文件上传。</li>
+<li>限制：本期支持在线 PDF（http/https），本地 <code>file://</code> 文件暂不支持；单个 PDF 最多处理前 200 页；加密 PDF 会提示错误。</li>
+</ul>
+<h3>🔊 朗读引擎（发音）</h3>
+<p><strong>默认 Edge TTS（微软神经语音，免费、无需 API key，发音最自然）。</strong> 技术实现：插件在后台用 <strong>Edge TTS REST 接口</strong>合成音频——</p>
+<ol>
+<li><strong>取令牌</strong>：先向微软翻译端点 <code>dev.microsofttranslator.com/apps/endpoint</code> 发起 HMAC-SHA256 签名请求（<code>X-MT-Signature</code>），换取临时 JWT 令牌与就近区域（region），响应字段为 <code>t</code>（令牌）/ <code>r</code>（区域）。</li>
+<li><strong>合成</strong>：再向 <code>https://&lt;region&gt;.tts.speech.microsoft.com/cognitiveservices/v1</code> 发送 SSML（含音色、语速），指定输出格式 <code>audio-24khz-48kbitrate-mono-mp3</code>，返回 MP3 音频在卡片内播放。</li>
+<li><strong>容错</strong>：令牌缓存 10 分钟、提前 3 分钟自动刷新；遇到 401/403 清空令牌重取；任一步失败自动<strong>回退到浏览器系统语音</strong>（Web Speech），不影响使用。</li>
+</ol>
+<ul>
+<li>默认美音 <code>en-US-AriaNeural</code>，英音 <code>en-GB-SoniaNeural</code>；单词、例句、长句均可朗读。</li>
+<li>在选项页「语言」卡片下方可切换为 <strong>浏览器语音</strong>（Web Speech，本地合成，适合离线/隐私敏感场景）。</li>
+</ul>
+<h3>📺 YouTube 字幕提取（多路径降级，带诊断）</h3>
+<p>YouTube 字幕接口普遍要求 <strong>PO Token（pot）签名</strong>，无签名直连通常返回 403。插件按以下顺序尝试，直到拿到字幕：</p>
+<ol>
+<li><strong>pot 优先通道（成功率最高，借鉴 read-frog）</strong>：在页面内拦截播放器真实网络请求（XHR/fetch），捕获带 pot 签名的 <code>timedtext</code> 字幕 URL 直接使用；若拦截不到，则从播放器 <code>getAudioTrack().captionTracks</code> 提取 pot/potc 参数，<strong>拼回 <code>captionTracks.baseUrl</code> 重建签名 URL</strong>（补 <code>fmt=json3</code>、<code>xorb/xobt/xovt</code>、<code>c=WEB</code>、<code>cplayer=UNIPLAYER</code>、<code>device</code>、<code>cver</code>），再抓取——这是 read-frog 的成功关键，不是直接使用 audio 轨道 URL。</li>
+<li><strong>页面 <code>ytInitialPlayerResponse</code></strong>：读取页面里现成的 captionTracks。</li>
+<li><strong>页面 InnerTube <code>/player</code></strong>：调用页面内 YouTube 接口。</li>
+<li><strong>后台无登录多客户端兜底</strong>：用 ANDROID / IOS / TVHTML5 / WEB 多客户端伪装调用 <code>youtubei.googleapis.com</code>（部分客户端不强制 pot）。</li>
+</ol>
+<ul>
+<li>每条通道失败都会在浮层显示<strong>诊断信息</strong>（如“播放器 tracks=1 audio=1 | 重建 pot URL 仍失败”），便于定位。</li>
+<li>打开 YouTube 页控制台执行 <code>window.CC_DEBUG = true</code> 可看每一步详细日志。</li>
+</ul>
+<h2>❓ 为什么有效</h2>
+<ul>
+<li>先学再看：提前掌握词汇与表达，阅读/观看更顺畅。</li>
+<li>强上下文：例句来自你要学的原文，记忆更牢固。</li>
+<li>可持续：单词本集中沉淀，复习与迁移更高效。</li>
+</ul>
+<h2>🧾 规划与展望</h2>
+<ul>
+<li>[x] 多来源内容捕获（YouTube 字幕 / 网页文章 / 划词 / 手动粘贴）</li>
+<li>[x] 在线 PDF 正文提取（pdf.js 本地解析 + Firecrawl 兜底）</li>
+<li>[x] 卡片朗读（Edge TTS 神经语音 + 浏览器语音双引擎，自动兜底）</li>
+<li>[x] 字幕提取失效自修复（多路径降级 + pot 优先通道）</li>
+<li>[x] 单词本按来源过滤</li>
+<li>[ ] 长文全量分块与候选合并</li>
+<li>[ ] 文件导入与备份</li>
+<li>[ ] 加入提示词自定义</li>
+<li>[ ] 优化单词卡片，提供单词的固定搭配</li>
+</ul>
+<p>提示：API Key 与模型等设置在“选项页”中配置，并存储在本地。目前支持 OpenAI, Claude, Gemini 和 OpenAI Compatible 的供应商。</p>
+<h2>❤️ 致谢</h2>
+<p>如果不是这个项目，我将无法做到提取 youtube 字幕，感谢🙏</p>
+<p>I wouldn’t have been able to extract YouTube subtitles without this project. Thank you 🙏</p>
+<p>https://github.com/devhims/youtube-caption-extractor</p>
+<p>字幕 pot 通道实现参考 read-frog（Edge TTS REST + timedtext 拦截）：https://github.com/read-frog/read-frog</p>
+<h2>☕️ 支持捕获生词</h2>
+<h3>如果你喜欢捕获生词，欢迎请我喝杯咖啡～ ☕️ 🩵❤️🧡🩷💛💚</h3>
+<table>
+  <tr>
+    <td align="center">
+
+      <br><sub>WeChat / 微信</sub>
+    </td>
+    <td align="center">
+
+      <br><sub>Alipay / 支付宝</sub>
+    </td>
+  </tr>
+</table>
+
+<h2>特别致谢</h2>
+<p>本项目继承自 ：https://github.com/jeanchristophe13v/CaptiPrep ，感谢作者,
+本项目学习了：https://github.com/mengxi-ream/read-frog ，感谢作者,
+特别感谢社区支持： https://linux.do </p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎯 Godogen - AI游戏开发助手 · 使用文档 | AI 工具集</title>
+<meta name="description" content="🎯 Godogen - AI游戏开发助手">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">🎯 Godogen - AI游戏开发助手</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>🎯 Godogen - AI游戏开发助手</h1>
+      <p class="lead">🎯 Godogen - AI游戏开发助手</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/Godogen" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/Q2OkbcHoIovJHUxm47ZcszdRnqf" target="_blank" rel="noopener">📦 国内下载压缩包（1.5 MB）</a><a class="btn" href="../../godogen.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/godogen/01.jpg" alt="🎯 Godogen - AI游戏开发助手">
+    
+
+    <article class="readme" id="content">
+      
+<p><a href="https://youtu.be/eUz19GROIpY" target="_blank" rel="noopener">观看演示</a> · <a href="../../demo_prompts.md">提示词</a></p>
+<p>你描述你想要的内容。AI pipeline 会设计架构、生成美术资源、编写每一行代码、从运行的游戏引擎中截取截图，并修复看起来不对的地方。输出是一个真正的 Godot 4 项目，包含组织良好的场景、可读的脚本和正确的游戏架构。支持 2D 和 3D，可在普通硬件上运行。</p>
+<p>特别感谢佬友支持： <a href="https://linux.do/" target="_blank" rel="noopener">linux.do</a></p>
+<h2>功能特点</h2>
+<ul>
+<li><strong>三个 Claude Code skills</strong> — 一个编排器在单个 100万 token 上下文中运行完整 pipeline（规划、构建、调试），而两个分支支持 skills 处理 Godot API 查询和可视化 QA，不会污染主上下文。</li>
+<li><strong>Godot 4 输出</strong> — 真正的项目，包含正确的场景树、脚本和资源组织。</li>
+<li><strong>资源生成</strong> — Gemini 创建精确的参考图和角色；xAI Grok 处理纹理和简单物体（可选）；Tripo3D 将图片转换为 3D 模型。动画精灵使用 Gemini nano gif生成并检测循环。预算意识：最大化每分钱产生的视觉效果。</li>
+<li><strong>GDScript 专业知识</strong> — 自定义构建的语言参考和延迟加载的 API 文档，覆盖所有 850+ Godot 类，弥补 LLM 在 GDScript 训练数据上的不足。</li>
+<li><strong>可视化 QA 闭环</strong> — 从运行的游戏中捕获实际截图，使用 Gemini Flash 和 Claude vision (或者国内视觉大模型也可以) 进行分析。包含自由形式可视化调试的问答模式。能捕捉 z-fighting、缺失纹理、物理破损等问题。</li>
+<li><strong>可在普通硬件上运行</strong> — 任何装有 Godot 和 Claude Code 的 PC 都能工作。</li>
+</ul>
+<h2>新增文档</h2>
+<p>本项目新增了以下功能文档，详细说明各模块的使用方法：</p>
+<table>
+<thead>
+<tr>
+<th>文档</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../claude/skills/godogen/visual-qa.md">visual-qa.md</a></td>
+<td>可视化质量保证，使用 Gemini Flash 和 Claude vision 进行截图分析和问答</td>
+</tr>
+<tr>
+<td><a href="../../claude/skills/godogen/android-build.md">android-build.md</a></td>
+<td>Android APK 导出配置和构建流程</td>
+</tr>
+<tr>
+<td><a href="../../claude/skills/godogen/sprite-gen.md">sprite-gen.md</a></td>
+<td>2D 精灵图动画生成，通过 302.ai API 创建角色动画序列</td>
+</tr>
+<tr>
+<td><a href="../../claude/skills/godogen/capture.md">capture.md</a></td>
+<td>游戏截图和视频捕获，支持 macOS 和 Linux 平台</td>
+</tr>
+<tr>
+<td><a href="../../claude/skills/godogen/test-harness.md">test-harness.md</a></td>
+<td>测试框架和可视化验证，SceneTree 脚本编写规范</td>
+</tr>
+</tbody>
+</table>
+<h2>快速开始</h2>
+<h3>环境要求</h3>
+<ul>
+<li><a href="https://godotengine.org/download/" target="_blank" rel="noopener">Godot 4</a>（headless 或 editor）已在 PATH 中</li>
+<li>已安装 <a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank" rel="noopener">Claude Code</a></li>
+<li>API keys 环境变量：</li>
+<li><code>TRIPO3D_API_KEY</code> — <a href="https://platform.tripo3d.ai/" target="_blank" rel="noopener">Tripo3D</a>，用于图片转 3D 模型（仅 3D 游戏需要）</li>
+<li><code>THREE_ZERO_TWO_AI_KEY</code> — <a href="https://api.302.ai/" target="_blank" rel="noopener">302.ai</a>，用于精灵图生成和背景去除（国内 API 代理）</li>
+<li>Python 3 + pip（资源工具会自动安装依赖）</li>
+<li>系统包：<code>mesa-utils</code>、<code>ffmpeg</code>（详细说明见 <a href="../../setup.md">setup.md</a>，包含 macOS）</li>
+<li>测试环境：Ubuntu、Debian 和 macOS</li>
+</ul>
+<p>其实就是配置一个 302.ai API API key 就可以运行了：</p>
+<pre><code># Linux/macOS
+export THREE_ZERO_TWO_AI_KEY=&quot;your-api-key&quot;
+
+# Windows PowerShell
+$env:THREE_ZERO_TWO_AI_KEY=&quot;your-api-key&quot;
+</code></pre>
+<p>利用了302.ai 以下api:</p>
+<pre><code>REWRITE_ENDPOINT = &quot;https://api.302ai.cn/v1/chat/completions&quot;
+REWRITE_MODEL = &quot;gemini-3.1-flash-image-preview&quot;
+
+SPRITE_ENDPOINT = &quot;https://api.302.ai/ws/api/v3/google/nano-banana-2/text-to-image&quot;
+SPRITE_EDIT_ENDPOINT = &quot;https://api.302.ai/ws/api/v3/google/nano-banana-2/edit&quot;
+
+API_URL = &quot;https://api.302.ai/recraft/v1/images/removeBackground&quot;
+</code></pre>
+<h3>创建游戏项目</h3>
+<p>此仓库是 skill 开发源码。要开始制作游戏，运行 <code>publish.sh</code> 设置包含所有 skills 安装的新项目文件夹：</p>
+<pre><code class="language-bash">./publish.sh ~/my-game
+./publish.sh --force ~/my-game  # 清理现有目标后重新发布
+</code></pre>
+<p>这会创建目标目录，包含 <code>.claude/skills/</code> 和 <code>CLAUDE.md</code>，然后初始化 git 仓库。在该文件夹中打开 Claude Code，告诉它要制作什么游戏 — <code>/godogen</code> skill 会处理后续一切。</p>
+<h3>在 VM 上运行</h3>
+<p>单次生成可能需要数小时。在云 VM 上运行可保持本地机器空闲，并为 Godot 的截图捕获提供 GPU。基本的 G4/T4 或 L4 GPU 的 GCE 实例即可。</p>
+<p>无需保持终端打开整个运行过程。连接一个 <a href="https://code.claude.com/docs/en/channels#quickstart" target="_blank" rel="noopener">channel</a>（Telegram、Slack 等）来从手机发送提示并接收进度更新，或使用 <a href="https://code.claude.com/docs/en/remote-control" target="_blank" rel="noopener">remote control</a> 从任何浏览器管理会话。</p>
+<h2>Claude Code 是唯一选择吗？</h2>
+<p>这些 skills 在不同设置下进行了测试。Claude Code 配合 Opus 4.6 可获得最佳结果。Sonnet 4.6 也可以工作，但需要用户更多指导。<a href="https://opencode.ai/" target="_blank" rel="noopener">OpenCode</a> 相当不错，移植 skills 也很简单——如果你在寻找替代方案，推荐它。</p>
+<h2>功能概览</h2>
+<h3>可视化 QA（visual-qa）</h3>
+<p>运行在分支上下文中，使用 Claude 原生 vision。包含三种模式：</p>
+<ul>
+<li><strong>静态模式</strong>：无运动场景（装饰、地形、UI）</li>
+<li><strong>动态模式</strong>：有运动、动画或物理的场景</li>
+<li><strong>问答模式</strong>：调试和调查，可针对截图提出任何问题</li>
+</ul>
+<h3>Android 构建</h3>
+<p>支持将 Godot 项目导出为 debug APK。包含完整的 <code>export_presets.cfg</code> 配置模板和常见问题排查。</p>
+<h3>精灵图动画生成</h3>
+<p>通过 302.ai nano-banana-2 API 生成 NxN 动画精灵图。支持多种动画类型：idle、walk、run、attack、cast、jump、dance、death、dodge。</p>
+<h3>截图和视频捕获</h3>
+<p>支持 macOS（Metal）和 Linux（X11/xvfb + 可选 GPU）。硬件渲染时支持视频导出。</p>
+<h3>开源项目继承</h3>
+<p>本项目是继承自 <a href="https://github.com/htdt/godogen" target="_blank" rel="noopener">https://github.com/htdt/godogen</a> 项目的，添加了很多功能和优化。更适合国内用户使用，更方便更实用，让Godogen 更加方便地用于游戏开发。
+项目地址：<a href="https://github.com/htdt/godogen" target="_blank" rel="noopener">Godogen</a></p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

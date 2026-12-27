@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepSeek Harness 插件开发 Skill · 使用文档 | AI 工具集</title>
+<meta name="description" content="DeepSeek Harness 插件开发 Skill">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">DeepSeek Harness 插件开发 Skill</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>DeepSeek Harness 插件开发 Skill</h1>
+      <p class="lead">DeepSeek Harness 插件开发 Skill</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/dsh-plugin-developer-skill" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/H679bJTqzoUCLqxvb4ZcYy0an3g" target="_blank" rel="noopener">📦 国内下载压缩包（303 KB）</a><a class="btn" href="../../dsh-plugin-developer-skill.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/dsh-plugin-developer-skill/01.png" alt="DeepSeek Harness 插件开发 Skill">
+    
+
+    <article class="readme" id="content">
+      
+<blockquote>
+<p>指导 AI Agent 从 0 到 1 开发、构建、安装、测试、发布 DeepSeek Harness（dsh）插件。<strong>基于 dsh 0.2.x</strong>（官方文档 + 四个已上架开源插件实战），内置完整可运行的 0.2.x 骨架与两个历史实战案例。</p>
+</blockquote>
+<h2>这是什么</h2>
+<p>dsh 采用"无特权内核、万物皆插件"的设计：模型适配器、工具注册表、Agent 循环、网页界面都是插件。<strong>给 dsh 增加新能力 = 写一个插件包挂到 Cordis 容器上，不需要 fork 源码。</strong></p>
+<p>一个插件 = <strong>Host 半边</strong>（Node：工具/技能/系统提示/HTTP/数据）+ <strong>Client 半边</strong>（浏览器：页面/标签页/命令/Toolview）。这个 Skill 把"写一个 dsh 插件"做成可复用工作流：</p>
+<pre><code>选型(能力面地图) → 环境准备(Node22+/dsh/官方文档) → 脚手架
+→ 实现(工具/技能/提示/页面/数据/集成/安全) → 构建(JS零构建 或 TS双端)
+→ 测试(单测→mock-llm→dev-sandbox→web验收) → 发布(npm/tgz/版本兼容)
+</code></pre>
+<h2>目录结构</h2>
+<pre><code>dsh-plugin-developer/
+├── SKILL.md                        # 主工作流（Agent 先读这个）
+├── README.md                       # 本文件：人读的说明
+├── scripts/
+│   └── scaffold_plugin.py          # 一键生成插件项目骨架
+├── assets/
+│   ├── plugin-skeleton/            # 0.2.x 完整可运行骨架（首选蓝本）
+│   │   ├── src/host.js             #   Host 半边：工具+技能+提示+HTTP+数据（零构建）
+│   │   ├── src/client.js           #   Client 半边：侧栏+页面+主题+开新对话
+│   │   ├── gallery/                #   插件页面（纯 HTML/CSS/JS）
+│   │   ├── scripts/build.mjs       #   esbuild 打包 client + 三大自检
+│   │   ├── scripts/dev-sandbox.*   #   隔离 DSH_HOME 开发循环（sh + ps1）
+│   │   └── test/host.test.mjs      #   9 个单测（node --test，不依赖 dsh）
+│   └── examples/
+│       ├── dsh-seedance-studio/    # 案例①：0.2.x 实战（外部 CLI 生成工具+侧栏面板+skill 快照）
+│       └── weather-plugin/         # 案例②：历史案例（0.1.x 构建链，查天气+动效卡片，API 思路仍可参考）
+└── references/                     # 按需加载的深度文档（14 篇）
+    ├── architecture.md             # 0.2.x 双半边模型、dsh.* 字段、Config、版本声明
+    ├── plugin-types.md             # 能力面地图 + 四种类型选型
+    ├── tool-plugin.md              # 工具两条路线/exec/output/presenters
+    ├── skill-plugin.md             # SkillProvider/快照聚合/rewrite+addendum
+    ├── system-prompt.md            # 系统提示注入与锚点 order
+    ├── http-client.md              # 异步作业+轮询+代理+附件
+    ├── browser-side.md             # 槽位地图/页面/主题/i18n/Toolview
+    ├── web-and-data.md             # webServer/鉴权/safeFile/$DSH_HOME
+    ├── host-integration.md         # 事件/宿主模型调用/后台任务/通知
+    ├── security.md                 # 安全清单
+    ├── build-test.md               # 构建两形态/dev-sandbox/mock-llm/测试金字塔
+    ├── publish.md                  # 打包/渠道/安装/版本兼容
+    └── troubleshooting.md          # 报错速查 + 实录坑
+</code></pre>
+<h2>快速上手（给 AI Agent 的调用指引）</h2>
+<ol>
+<li><strong>先读 <code>SKILL.md</code></strong>：按第 0~6 步执行（选型→环境→骨架→实现→构建→测试→发布）。</li>
+<li><strong>按需读 references</strong>（渐进式加载，别一次全读）。</li>
+<li><strong>生成骨架</strong>：<code>python scripts/scaffold_plugin.py &lt;目录&gt; --name dsh-my-plugin</code>，先跑 <code>npm test &amp;&amp; npm run build</code> 确认基线，再填充逻辑。</li>
+<li><strong>对照蓝本</strong>：能力疑问先看 <code>assets/plugin-skeleton/</code> 对应文件；外部生成 API/CLI 集成看 <code>assets/examples/dsh-seedance-studio/</code>。</li>
+</ol>
+<h2>给用户的快速说明</h2>
+<ul>
+<li><strong>让模型多一个动作</strong> → Tool：<code>ctx.tools.register</code>（defineTool 或原生对象+自写校验），结构化数据经 <code>presentationMeta</code> 给浏览器渲染。</li>
+<li><strong>教模型按规范产出</strong> → Skill：<code>SkillProvider { list, get }</code>，候选常驻、正文按需。</li>
+<li><strong>要用户能打开的页面</strong> → Client 侧栏入口 + Host webServer 前缀路由伺服页面与数据。</li>
+<li><strong>要 /命令、会话标签页、右侧面板、设置卡片</strong> → 对应 Client 面（browser-side.md 槽位地图）。</li>
+<li><strong>要本机存数据</strong> → <code>$DSH_HOME/&lt;插件名&gt;/</code> + Host 工具读写（沙箱写不了工作区外）。</li>
+<li><strong>调宿主已配好的模型</strong> → <code>ctx.get('llm')</code>（host-integration.md），不要自带密钥。</li>
+</ul>
+<h2>硬约束速记（0.2.x）</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node 版本</td>
+<td><strong>22.19+ 或 24+</strong></td>
+</tr>
+<tr>
+<td>依赖</td>
+<td>Host 半边尽量零 <code>@deepseek-ai/*</code> import；要 SDK 就 peerDependencies 带版本下限（不要 <code>*</code>）</td>
+</tr>
+<tr>
+<td>版本门槛</td>
+<td><code>engines.dsh</code> 区间必写；不同小版本安装器检查的字段不同，engines 与 peers 都写最稳</td>
+</tr>
+<tr>
+<td>浏览器产物</td>
+<td>单文件 CJS + <code>__ModuleLoader__</code> 包装三件套；require 白名单、无动态 import、无多 chunk（构建自检）</td>
+</tr>
+<tr>
+<td>安装</td>
+<td><code>dsh plugin --profile web add &lt;包名|tgz|file:目录&gt;</code>；file:/link: 是复制，改码重装；桌面版优先插件页面</td>
+</tr>
+<tr>
+<td>数据</td>
+<td><code>$DSH_HOME/&lt;插件名&gt;/</code>，原子写 + 双进程 mtime 重读</td>
+</tr>
+<tr>
+<td>安全</td>
+<td>每请求鉴权三件套、safeFile、模型输出归一化、SSRF 防护、密钥 0600（security.md）</td>
+</tr>
+<tr>
+<td>验收</td>
+<td>命令行跑通不算完，最终在 <strong>web 界面</strong>确认工具调用 + 页面渲染</td>
+</tr>
+</tbody>
+</table>
+<h2>参考与致谢</h2>
+<p>本 Skill 的 0.2.x 升级基于以下一手材料，感谢这些开源项目：</p>
+<ul>
+<li><strong>官方文档</strong>：https://deepseek-harness.github.io/deepseek-harness/ （develop/basic、framework、reference/cookbook）</li>
+<li><a href="https://github.com/bowenliang123/dsh-context" target="_blank" rel="noopener">dsh-context</a>（bowenliang123）— 仪表板/斜杠命令/设置卡片/兼容层的权威样本</li>
+<li><a href="https://github.com/op7418/dsh-guizang-design" target="_blank" rel="noopener">dsh-guizang-design</a>（歸藏/op7418）— 附《dsh插件开发教程》，技能包+页面+工具模式的范本</li>
+<li><a href="https://github.com/woniuniuniu/dsh-media-desk" target="_blank" rel="noopener">dsh-media-desk</a>（蜗牛的科技笔记）— HTTP 型插件、安全加固、mock 测试工作流</li>
+<li><a href="https://github.com/tiwe0/GeoChat" target="_blank" rel="noopener">GeoChat</a>（tiwe0）— 原生工具+55 技能+离线资源的 DSH 插件</li>
+<li>历史案例 weather-plugin（以及已被 dsh-seedance-studio 替代的 ecom-details-image-plugin）与 特别致谢社区支持： https://linux.do</li>
+</ul>
+<h2>License</h2>
+<p>MIT</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

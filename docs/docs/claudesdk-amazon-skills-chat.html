@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亚马逊 54 技能 AI 助手 · 使用文档 | AI 工具集</title>
+<meta name="description" content="亚马逊 54 技能 AI 助手">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">亚马逊 54 技能 AI 助手</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>亚马逊 54 技能 AI 助手</h1>
+      <p class="lead">亚马逊 54 技能 AI 助手</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/claudesdk-amazon-skills-chat" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/QaW2bwxuoohW4wxts4mc4izInEJ" target="_blank" rel="noopener">📦 国内下载压缩包（471 KB）</a><a class="btn" href="../../claudesdk-amazon-skills-chat.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/claudesdk-amazon-skills-chat/01.png" alt="亚马逊 54 技能 AI 助手">
+    
+
+    <article class="readme" id="content">
+      
+<p>基于 <strong>Claude Agent SDK</strong> 的亚马逊卖家全链路 AI 助手。集成 <strong>54 个专业技能</strong>，通过自然语言对话即可完成选品调研、关键词挖掘、Listing 优化、FBA 费用计算、PPC 广告等全链路工作。</p>
+<h2>架构</h2>
+<pre><code>用户浏览器 ←WebSocket→ Express Server ←→ Claude Agent SDK ←→ 54 个 Amazon Skills
+                          │                              │
+                    reports/                    Playwright MCP + WebSearch
+                   (分析报告)                  + Bash/Python 脚本
+</code></pre>
+<h2>核心技能</h2>
+<h3>🎯 一站式调研（Playwright 浏览器自动化）</h3>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>输入</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>amazon-one-shot</strong></td>
+<td>ASIN 或 Amazon URL</td>
+<td>9 份报告（产品信息/关键词/竞品/评论/销量/Listing/图片/模板/选品评分）</td>
+</tr>
+<tr>
+<td><strong>amazon-category-research</strong></td>
+<td>Best Sellers URL</td>
+<td>5 份报告（利基/竞品/SEO/利润/综合）</td>
+</tr>
+<tr>
+<td><strong>amazon-store-research</strong></td>
+<td>Store URL</td>
+<td>5 份报告（产品组合/竞争/营收/增长/综合）</td>
+</tr>
+</tbody>
+</table>
+<h3>🔍 关键词与选品</h3>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>amazon-keyword-research</strong> ✅</td>
+<td>长尾关键词挖掘（100-200词）+ 竞争分析 + 机会评分，12 个市场</td>
+</tr>
+<tr>
+<td>amazon-trending-products</td>
+<td>热门产品趋势、BSR 模式、新兴利基</td>
+</tr>
+<tr>
+<td>amazon-product-research</td>
+<td>产品研究与机会分析</td>
+</tr>
+<tr>
+<td>amazon-niche-finder</td>
+<td>利基市场发现</td>
+</tr>
+<tr>
+<td>amazon-seller-analytics</td>
+<td>卖家店铺分析</td>
+</tr>
+</tbody>
+</table>
+<h3>📝 Listing 优化</h3>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>amazon-listing-optimization</strong> ✅</td>
+<td>创建/优化 Listing，8 维度评分，竞品关键词提取</td>
+</tr>
+<tr>
+<td>amazon-a-plus-content</td>
+<td>A+ 内容规划</td>
+</tr>
+<tr>
+<td>amazon-backend-keywords</td>
+<td>后台搜索词优化（250 字节限制）</td>
+</tr>
+<tr>
+<td>amazon-search-optimization</td>
+<td>A9 算法排名优化</td>
+</tr>
+<tr>
+<td>amazon-listing-images</td>
+<td>产品图片策划</td>
+</tr>
+</tbody>
+</table>
+<h3>💰 费用与利润</h3>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>amazon-fba-calculator</strong> ✅</td>
+<td>FBA 费用明细（尺寸层级/仓储/推荐费）+ 利润分析</td>
+</tr>
+<tr>
+<td><strong>tariff-calculator-amazon</strong> ✅</td>
+<td>关税计算 + 到岸成本（全球贸易路线）</td>
+</tr>
+<tr>
+<td>amazon-profit-analyzer</td>
+<td>综合利润分析</td>
+</tr>
+<tr>
+<td>amazon-repricing-strategy</td>
+<td>重新定价策略</td>
+</tr>
+<tr>
+<td>amazon-buy-box</td>
+<td>Buy Box 策略</td>
+</tr>
+<tr>
+<td>amazon-deal-finder</td>
+<td>促销规划</td>
+</tr>
+<tr>
+<td>amazon-shipping-calculator</td>
+<td>物流成本计算</td>
+</tr>
+</tbody>
+</table>
+<h3>📢 广告</h3>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>amazon-ppc-campaign</strong> ✅</td>
+<td>PPC 广告结构搭建 + ACoS 目标 + 出价策略</td>
+</tr>
+<tr>
+<td>amazon-advertising-strategy</td>
+<td>综合广告策略</td>
+</tr>
+<tr>
+<td>amazon-negative-keywords</td>
+<td>否定关键词管理</td>
+</tr>
+<tr>
+<td>amazon-display-ads</td>
+<td>Sponsored Display 广告</td>
+</tr>
+</tbody>
+</table>
+<h3>📊 分析与监控</h3>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>amazon-sales-estimator</strong> ✅</td>
+<td>BSR → 月销量估算，3 种模式</td>
+</tr>
+<tr>
+<td>amazon-rank-tracker</td>
+<td>关键词排名追踪</td>
+</tr>
+<tr>
+<td>amazon-review-analyzer</td>
+<td>评论深度分析</td>
+</tr>
+<tr>
+<td>amazon-competitor-analysis</td>
+<td>竞品全景分析</td>
+</tr>
+</tbody>
+</table>
+<h3>🚀 扩展</h3>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>amazon-global-selling</td>
+<td>国际市场扩展</td>
+</tr>
+<tr>
+<td>amazon-fba-prep</td>
+<td>FBA 备货指南</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>✅ = 生产就绪 | 其余 = Beta 功能可用</p>
+</blockquote>
+<h2>快速开始</h2>
+<h3>1. 环境要求</h3>
+<ul>
+<li>Node.js &gt;= 18</li>
+<li>Python 3（FBA 计算器 / 关税计算器）</li>
+<li>curl（关键词研究脚本）</li>
+</ul>
+<h3>2. 配置环境变量</h3>
+<pre><code class="language-env">ANTHROPIC_API_KEY=your-key
+ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+MODEL=deepseek-v4-flash
+PORT=3014
+</code></pre>
+<h3>3. 安装依赖</h3>
+<pre><code class="language-bash">npm install
+</code></pre>
+<h3>4. 启动开发模式</h3>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<p>访问 Vite 显示的地址（自动代理到 3014 端口）。</p>
+<h3>5. 生产构建</h3>
+<pre><code class="language-bash">npm run build
+npm start
+</code></pre>
+<p>访问 <code>http://localhost:3014</code>。</p>
+<h2>使用方式</h2>
+<h3>自然语言对话</h3>
+<p>直接输入需求，AI 自动选择合适的技能：</p>
+<pre><code>深度调研 B07PWTJ4H1
+</code></pre>
+<pre><code>研究关键词 &quot;portable blender&quot; 在亚马逊美国的机会
+</code></pre>
+<pre><code>帮我计算 FBA 费用：售价 $29.99，成本 $8，重量 1.2 磅
+</code></pre>
+<pre><code>帮我搭建 PPC 广告结构，产品 B0D72TSM62，预算 $50/天
+</code></pre>
+<h3>欢迎模板</h3>
+<p>首页提供 6 个快捷入口：</p>
+<table>
+<thead>
+<tr>
+<th>模板</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🎯 一站式调研</td>
+<td>输入 ASIN，生成 9 份深度分析报告</td>
+</tr>
+<tr>
+<td>🔍 关键词研究</td>
+<td>挖掘长尾词 + 机会评分</td>
+</tr>
+<tr>
+<td>📝 Listing 优化</td>
+<td>创建或优化产品 Listing</td>
+</tr>
+<tr>
+<td>💰 FBA 计算</td>
+<td>费用明细 + 利润分析</td>
+</tr>
+<tr>
+<td>📊 销量估算</td>
+<td>估算月销量和营收</td>
+</tr>
+<tr>
+<td>📢 PPC 广告</td>
+<td>搭建广告结构 + 出价策略</td>
+</tr>
+</tbody>
+</table>
+<h3>报告查看</h3>
+<ul>
+<li>左侧边栏实时展示 <code>reports/</code> 目录下的分析报告</li>
+<li>点击文件名即可预览内容</li>
+<li>支持复制文件内容</li>
+</ul>
+<h2>支持的亚马逊市场</h2>
+<p>🇺🇸 US · 🇬🇧 UK · 🇩🇪 DE · 🇫🇷 FR · 🇮🇹 IT · 🇪🇸 ES · 🇯🇵 JP · 🇨🇦 CA · 🇦🇺 AU · 🇮🇳 IN · 🇲🇽 MX · 🇧🇷 BR</p>
+<h2>MCP 配置</h2>
+<p><code>amazon-one-shot</code>、<code>category-research</code>、<code>store-research</code> 需要 Playwright MCP 进行浏览器自动化（已配置在 <code>.claude/settings.json</code>）：</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;playwright&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;@anthropic-ai/mcp-playwright&quot;]
+    }
+  }
+}
+</code></pre>
+<h2>项目结构</h2>
+<pre><code>amazon-skills-chat/
+├── .claude/
+│   ├── settings.json              # Playwright MCP 配置
+│   └── skills/                    # 54 个 Amazon 技能
+│       ├── amazon-one-shot/
+│       ├── amazon-keyword-research/
+│       │   └── scripts/research.sh
+│       ├── amazon-fba-calculator/
+│       │   └── scripts/calculator.py
+│       ├── amazon-listing-optimization/
+│       ├── ... (54 个技能)
+├── server/
+│   ├── index.ts                   # Express + WebSocket (port 3014)
+│   ├── agent-client.ts            # Claude Agent SDK 封装
+│   ├── message-queue.ts           # 消息队列
+│   └── logger.ts                  # 文件日志
+├── src/
+│   ├── App.tsx                    # 三栏 Amazon 橙色主题
+│   ├── hooks/
+│   │   ├── useWebSocket.ts
+│   │   └── useFileUpload.ts
+│   └── types.ts
+├── reports/                       # 分析报告（自动创建）
+├── uploads/                       # 上传文件（自动创建）
+├── .env                           # API Key + Model
+└── package.json
+</code></pre>
+<h2>技术栈</h2>
+<table>
+<thead>
+<tr>
+<th>技术</th>
+<th>版本</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Agent SDK</td>
+<td>^0.1.11</td>
+<td>AI Agent 调度 + 技能系统</td>
+</tr>
+<tr>
+<td>Playwright MCP</td>
+<td>latest</td>
+<td>浏览器自动化（产品页面抓取）</td>
+</tr>
+<tr>
+<td>Express</td>
+<td>^4.21</td>
+<td>HTTP + WebSocket 服务器</td>
+</tr>
+<tr>
+<td>React</td>
+<td>^18.3</td>
+<td>前端 UI</td>
+</tr>
+<tr>
+<td>Tailwind CSS</td>
+<td>^4.0</td>
+<td>Amazon 橙色主题样式</td>
+</tr>
+<tr>
+<td>Vite</td>
+<td>^6.0</td>
+<td>构建工具</td>
+</tr>
+<tr>
+<td>TypeScript</td>
+<td>^5.7</td>
+<td>类型安全</td>
+</tr>
+</tbody>
+</table>
+<h2>注意事项</h2>
+<ul>
+<li><strong>Playwright 必需</strong>：一站式调研 / 品类调研 / 店铺调研 依赖浏览器自动化</li>
+<li><strong>Python 3 环境</strong>：FBA 计算器和关税计算器使用 Python 3 stdlib</li>
+<li><strong>curl 依赖</strong>：关键词研究脚本使用 curl 调用 Amazon autocomplete</li>
+<li>所有分析报告使用 <strong>中文（简体）</strong> 输出</li>
+<li>技能来源：<a href="https://github.com/nexscope-ai/Amazon-Skills" target="_blank" rel="noopener">Amazon-Skills-n</a></li>
+</ul>
+<h2>感谢和参考</h2>
+<p>https://linux.do/  感谢佬友</p>
+<p>https://github.com/liangdabiao/claudesdk-skill  AI生成claude-agent-sdk 项目</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用户需求洞察对话平台 · 使用文档 | AI 工具集</title>
+<meta name="description" content="用户需求洞察对话平台">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">用户需求洞察对话平台</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>用户需求洞察对话平台</h1>
+      <p class="lead">用户需求洞察对话平台</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/claudesdk-market-insight-chat" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/QG39b0PJwocKPUxdShRcYgRVnDh" target="_blank" rel="noopener">📦 国内下载压缩包（196 KB）</a><a class="btn" href="../../claudesdk-market-insight-chat.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/claudesdk-market-insight-chat/01.png" alt="用户需求洞察对话平台">
+    
+
+    <article class="readme" id="content">
+      
+<p>基于 <strong>Claude Agent SDK</strong> 的用户需求洞察平台。用户输入产品/服务描述后，系统调用 <code>insight</code> 技能执行三段式洞察框架（用户画像 → 情绪洞察 → 产品机会），10分钟内完成传统方法需要数周的深度分析。</p>
+<h2>架构</h2>
+<pre><code>用户浏览器 ←WebSocket→ Express Server ←→ Claude Agent SDK ←→ Insight Skill
+                          ↓
+                   insight_reports/  (结构化洞察报告)
+</code></pre>
+<ul>
+<li><strong>后端</strong>: Express + WebSocket + Claude Agent SDK (<code>@anthropic-ai/claude-agent-sdk</code>)</li>
+<li><strong>前端</strong>: React + Tailwind CSS + Vite，三栏布局（洞察报告侧栏 + 对话区 + 执行日志）</li>
+<li><strong>AI 引擎</strong>: 通过 Skills 系统驱动 <code>insight</code> 技能</li>
+</ul>
+<h2>三段式洞察框架</h2>
+<pre><code>┌──────────────────┐    ┌──────────────────┐    ┌──────────────────┐
+│ 阶段一：用户画像    │ →  │ 阶段二：情绪洞察    │ →  │ 阶段三：产品机会    │
+│ 4类潜在用户       │    │ 痛点/痒点/爽点     │    │ P0/P1/P2优先级    │
+│ +核心用户判断     │    │ +可直接用的文案     │    │ +可落地的清单      │
+└──────────────────┘    └──────────────────┘    └──────────────────┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>核心目标</th>
+<th>输出成果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>用户画像识别</strong></td>
+<td>找到最有价值的目标用户</td>
+<td>4类具象用户画像 + 核心用户推荐</td>
+</tr>
+<tr>
+<td><strong>情绪动因分析</strong></td>
+<td>痛点/痒点/爽点三维拆解</td>
+<td>可直接用于营销文案的情绪洞察</td>
+</tr>
+<tr>
+<td><strong>产品机会转化</strong></td>
+<td>优先级排序的可落地需求</td>
+<td>P0/P1/P2级产品机会清单</td>
+</tr>
+</tbody>
+</table>
+<h2>产出物结构</h2>
+<pre><code>insight_reports/[产品名称]/
+├── README.md                  # 概览导航
+├── executive_summary.md       # 执行摘要
+├── user_personas.md           # 用户画像分析
+├── emotional_insights.md      # 情绪动因分析
+├── product_opportunities.md   # 产品机会清单
+└── full_report.md             # 完整洞察报告
+</code></pre>
+<h2>快速开始</h2>
+<h3>1. 环境要求</h3>
+<ul>
+<li>Node.js &gt;= 18</li>
+<li>npm &gt;= 9</li>
+</ul>
+<h3>2. 配置环境变量</h3>
+<p>确认项目根目录的 <code>.env</code> 文件：</p>
+<pre><code class="language-env">ANTHROPIC_API_KEY=your-api-key
+ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+MODEL=deepseek-v4-flash
+PORT=3008
+</code></pre>
+<h3>3. 安装依赖</h3>
+<pre><code class="language-bash">npm install
+</code></pre>
+<h3>4. 启动开发模式</h3>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<p>同时启动 Vite 前端（热更新）和 Express 后端。访问 <code>http://localhost:5173</code>。</p>
+<h3>5. 生产构建</h3>
+<pre><code class="language-bash">npm run build
+npm start
+</code></pre>
+<p>访问 <code>http://localhost:3008</code>。</p>
+<h2>使用方式</h2>
+<ol>
+<li><strong>直接描述</strong> — 输入产品/服务描述，如「帮我分析胡辣汤水煎包的用户需求洞察」</li>
+<li><strong>快捷模板</strong> — 点击欢迎页的四个模板：
+   - 🎯 产品洞察
+   - 🍜 餐饮分析
+   - 💻 SaaS洞察
+   - 📱 消费品洞察</li>
+<li><strong>上传资料</strong> — 点击 📎 上传 PDF/Word/TXT/CSV 等参考资料</li>
+<li><strong>查看报告</strong> — 左侧「洞察报告」面板实时展示分析结果，点击可预览</li>
+<li><strong>执行日志</strong> — 右侧面板显示 AI 调用的工具和执行状态</li>
+</ol>
+<h2>行业适配</h2>
+<table>
+<thead>
+<tr>
+<th>行业</th>
+<th>侧重方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>餐饮食品</td>
+<td>生理体验细节、仪式感场景</td>
+</tr>
+<tr>
+<td>SaaS/B2B</td>
+<td>决策链角色、ROI量化、风险厌恶</td>
+</tr>
+<tr>
+<td>电商/消费品</td>
+<td>社交信号、身份投射、痛点文案</td>
+</tr>
+<tr>
+<td>内容/教育</td>
+<td>知识焦虑、成就感路径、社交货币</td>
+</tr>
+</tbody>
+</table>
+<h2>项目结构</h2>
+<pre><code>market-insight-chat/
+├── server/
+│   ├── index.ts           # Express + WebSocket 服务器
+│   ├── agent-client.ts    # Claude Agent SDK 封装
+│   ├── message-queue.ts   # 异步消息队列
+│   └── logger.ts          # 文件日志
+├── src/
+│   ├── App.tsx            # 主界面（三栏翡翠绿主题）
+│   ├── types.ts           # TypeScript 类型
+│   ├── hooks/
+│   │   ├── useWebSocket.ts  # WebSocket 连接管理
+│   │   └── useFileUpload.ts # 文件上传管理
+│   ├── index.css
+│   └── main.tsx
+├── .claude/skills/insight/  # 洞察技能
+├── insight_reports/         # 生成的报告
+├── uploads/                 # 上传的文件
+└── package.json
+</code></pre>
+<h2>技术栈</h2>
+<ul>
+<li><strong>Claude Agent SDK</strong> — AI Agent 调度和技能系统</li>
+<li><strong>Express</strong> — HTTP + WebSocket 服务器</li>
+<li><strong>React 18</strong> — 前端 UI</li>
+<li><strong>Tailwind CSS 4</strong> — 样式（翡翠绿主题）</li>
+<li><strong>Vite 6</strong> — 构建工具</li>
+<li><strong>TypeScript</strong> — 类型安全</li>
+</ul>
+<h2>感谢和参考</h2>
+<p>https://linux.do/  感谢佬友，</p>
+<p>https://github.com/liangdabiao/claudesdk-skill  AI生成claude-agent-sdk 项目</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

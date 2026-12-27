@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKILL智能客服系统 · 使用文档 | AI 工具集</title>
+<meta name="description" content="SKILL智能客服系统">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">SKILL智能客服系统</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>SKILL智能客服系统</h1>
+      <p class="lead">SKILL智能客服系统</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/SKILL-kefu" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/JNJ3behpWomKGLxWizkcDjuenjd" target="_blank" rel="noopener">📦 国内下载压缩包（297 KB）</a><a class="btn" href="../../skill-kefu.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/skill-kefu/01.jpg" alt="SKILL智能客服系统">
+    
+
+    <article class="readme" id="content">
+      
+<p>基于 LangChain/LangGraph 的完整智能客服解决方案。本系统整合了原教程 11 个章节的所有核心功能，包括对话记忆、RAG 知识库、情绪识别、意图分类、工单系统、监控评价、计划执行、多 Agent 系统、MCP 技能系统等。本系统目的是为了让skill能够变成公开服务。</p>
+<p>系统参考了： https://mp.weixin.qq.com/s/YlfCokFQ7l6QNFYUIHcGqw （图解AI系列）</p>
+<h2>📋 目录</h2>
+<ul>
+<li><a href="#系统架构">系统架构</a></li>
+<li><a href="#功能特性">功能特性</a></li>
+<li><a href="#项目结构">项目结构</a></li>
+<li><a href="#快速开始">快速开始</a></li>
+<li><a href="#模块详解">模块详解</a></li>
+<li><a href="#api-接口">API 接口</a></li>
+<li><a href="#使用示例">使用示例</a></li>
+<li><a href="#技术栈">技术栈</a></li>
+<li><a href="#配置说明">配置说明</a></li>
+<li><a href="#测试指南">测试指南</a></li>
+<li><a href="#部署说明">部署说明</a></li>
+<li><a href="#常见问题">常见问题</a></li>
+</ul>
+<hr />
+<h2>🏗️ 系统架构</h2>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────┐
+│                         星辰科技智能客服系统                              │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐             │
+│  │   Web 界面   │    │  API 服务    │    │  终端交互    │             │
+│  │  (Streamlit) │    │  (FastAPI)  │    │   (CLI)     │             │
+│  └──────┬───────┘    └──────┬───────┘    └──────┬───────┘             │
+│         │                    │                    │                     │
+│         └────────────────────┼────────────────────┘                     │
+│                              ▼                                          │
+│                   ┌─────────────────────┐                               │
+│                   │   CustomerService   │                               │
+│                   │        Agent         │                               │
+│                   └──────────┬──────────┘                               │
+│                              │                                          │
+│         ┌────────────────────┼────────────────────┐                     │
+│         ▼                    ▼                    ▼                     │
+│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐               │
+│  │   智能路由   │    │  情绪识别   │    │  意图分类   │               │
+│  │  (Router)   │    │ (Emotion)  │    │  (Intent)  │               │
+│  └──────┬──────┘    └─────────────┘    └─────────────┘               │
+│         │                                                            │
+│         ▼                                                            │
+│  ┌─────────────────────────────────────────────────────────────┐       │
+│  │                        功能模块                              │       │
+│  ├──────────────┬──────────────┬──────────────┬──────────────┤       │
+│  │   对话记忆    │  RAG 知识库  │   工单系统   │  工具函数    │       │
+│  │  (Memory)   │   (RAG)     │  (Ticket)   │  (Tools)   │       │
+│  └──────────────┴──────────────┴──────────────┴──────────────┘       │
+│                              │                                          │
+│         ┌────────────────────┼────────────────────┐                     │
+│         ▼                    ▼                    ▼                     │
+│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐               │
+│  │  监控评价    │    │  计划执行    │    │  多Agent    │               │
+│  │ (Monitor)   │    │  (Planner)  │    │(MultiAgent) │               │
+│  └─────────────┘    └─────────────┘    └─────────────┘               │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<hr />
+<h2>✨ 功能特性</h2>
+<h3>核心功能</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>说明</th>
+<th>模块</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🤖 <strong>智能对话</strong></td>
+<td>基于 LLM 的自然语言理解，支持多轮对话</td>
+<td><code>agent.py</code></td>
+</tr>
+<tr>
+<td>📚 <strong>知识库检索 (RAG)</strong></td>
+<td>向量知识库检索，结合上下文精准回答</td>
+<td><code>rag.py</code></td>
+</tr>
+<tr>
+<td>😊 <strong>情绪识别</strong></td>
+<td>识别愤怒、焦虑、不满、开心等7种情绪</td>
+<td><code>classifier.py</code></td>
+</tr>
+<tr>
+<td>🎯 <strong>意图分类</strong></td>
+<td>精准识别咨询、投诉、退款、退货等16种意图</td>
+<td><code>classifier.py</code></td>
+</tr>
+<tr>
+<td>🎫 <strong>工单系统</strong></td>
+<td>自动创建、跟踪、管理工单</td>
+<td><code>ticket.py</code></td>
+</tr>
+<tr>
+<td>👤 <strong>转人工</strong></td>
+<td>情绪激动时自动转接人工客服</td>
+<td><code>ticket.py</code></td>
+</tr>
+<tr>
+<td>💾 <strong>对话记忆</strong></td>
+<td>多轮上下文记忆，支持滑动窗口</td>
+<td><code>memory.py</code></td>
+</tr>
+<tr>
+<td>🔧 <strong>工具函数</strong></td>
+<td>订单查询、物流查询、库存查询、退款政策</td>
+<td><code>tools.py</code></td>
+</tr>
+</tbody>
+</table>
+<h3>高级功能</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>说明</th>
+<th>模块</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📊 <strong>监控评价</strong></td>
+<td>对话复盘分析、质量评分、监控仪表盘</td>
+<td><code>monitor.py</code></td>
+</tr>
+<tr>
+<td>📈 <strong>计划执行</strong></td>
+<td>LangGraph 状态机、任务规划与执行</td>
+<td><code>planner.py</code></td>
+</tr>
+<tr>
+<td>👥 <strong>多 Agent 系统</strong></td>
+<td>接待员、售后、技术支持、主管分工</td>
+<td><code>multi_agent.py</code></td>
+</tr>
+<tr>
+<td>🎯 <strong>MCP 技能系统</strong></td>
+<td>工具注册、技能管理、动态选择</td>
+<td><code>mcp.py</code></td>
+</tr>
+</tbody>
+</table>
+<h3>接口服务</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>说明</th>
+<th>模块</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🌐 <strong>Web 界面</strong></td>
+<td>Streamlit 可视化聊天界面</td>
+<td><code>web.py</code></td>
+</tr>
+<tr>
+<td>🔌 <strong>REST API</strong></td>
+<td>FastAPI RESTful 接口</td>
+<td><code>api.py</code></td>
+</tr>
+<tr>
+<td>💻 <strong>终端模式</strong></td>
+<td>命令行交互模式</td>
+<td><code>main.py</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>📁 项目结构</h2>
+<pre><code>智能客服系统/
+├── src/                         # 源代码目录
+│   ├── __init__.py             # 包初始化
+│   ├── config.py               # 配置模块（LLM、Embeddings、目录）
+│   ├── models.py               # 数据模型（枚举、消息、工单）
+│   ├── memory.py               # 对话记忆（SessionManager、ConversationLogger）
+│   ├── rag.py                  # RAG 知识库（KnowledgeBase、RAGQASystem）
+│   ├── classifier.py           # 情绪识别 + 意图分类 + 智能路由
+│   ├── ticket.py               # 工单系统 + 转人工管理
+│   ├── tools.py                # 工具函数（查订单、物流、库存、退款政策）
+│   ├── agent.py                # 核心 Agent（整合所有功能）
+│   ├── api.py                  # FastAPI 服务
+│   ├── web.py                  # Streamlit Web 界面
+│   ├── monitor.py              # 监控评价系统
+│   ├── planner.py              # 计划执行系统（LangGraph）
+│   ├── multi_agent.py          # 多 Agent 系统
+│   └── mcp.py                  # MCP 技能系统
+├── data/                       # 数据存储目录（会话、工单）
+├── logs/                       # 日志文件目录
+├── knowledge_base/             # 知识库文档目录
+│   └── *.md                    # Markdown 格式知识文档
+├── main.py                     # 终端入口文件
+├── test_all.py                 # 全面功能测试
+├── test_rag.py                # RAG功能测试
+├── README.md                   # 项目说明文档
+└── requirements.txt            # Python 依赖列表
+</code></pre>
+<hr />
+<h2>🚀 快速开始</h2>
+<h3>1. 克隆项目</h3>
+<pre><code class="language-bash">git clone &lt;repository-url&gt;
+cd 智能客服系统
+</code></pre>
+<h3>2. 创建虚拟环境（推荐）</h3>
+<pre><code class="language-bash"># 使用 conda
+conda create -n customer_service python=3.10
+conda activate customer_service
+
+# 或使用 venv
+python -m venv venv
+# Windows
+venv\Scripts\activate
+# Linux/Mac
+source venv/bin/activate
+</code></pre>
+<h3>3. 安装依赖</h3>
+<pre><code class="language-bash">pip install -r requirements.txt
+</code></pre>
+<h3>4. 配置环境变量</h3>
+<p>在项目根目录创建 <code>.env</code> 文件：</p>
+<pre><code class="language-env"># ========== 智谱 GLM 模型配置 ==========
+# 智谱开放平台: https://open.bigmodel.cn/
+OPENAI_API_KEY=your-zhipu-api-key-here
+OPENAI_BASE_URL=https://open.bigmodel.cn/api/paas/v4/
+OPENAI_MODEL=glm-5v-turbo
+
+# ========== Embeddings 模型 ==========
+# 使用智谱 embedding-3 (2048维向量)
+EMBEDDINGS_MODEL=embedding-3
+
+# ========== 阿里云 Milvus 向量数据库（生产环境）==========
+# Zilliz Cloud: https://zilliz.com.cn/
+MILVUS_HOST=https://your-cluster.zillizcloud.com
+MILVUS_TOKEN=your-token-here
+</code></pre>
+<h4>获取配置信息的步骤</h4>
+<p><strong>智谱 API Key:</strong>
+1. 访问 <a href="https://open.bigmodel.cn/" target="_blank" rel="noopener">智谱开放平台</a>
+2. 注册/登录账号
+3. 进入「API 开放平台」
+4. 创建 API Key并复制到配置中</p>
+<p><strong>Zilliz Milvus:</strong>
+1. 访问 <a href="https://zilliz.com.cn/" target="_blank" rel="noopener">Zilliz Cloud</a>
+2. 注册/登录Zilliz账号
+3. 创建免费集群（Free Tier）
+4. 获取集群连接信息（Public Endpoint 和 Token）</p>
+<h3>本地开发（可选）</h3>
+<p>如果需要本地测试向量数据库，可以使用本地文件模式：</p>
+<pre><code class="language-env"># ========== 本地 Milvus（仅开发测试，不推荐生产使用）==========
+MILVUS_URI=./milvus_data.db
+</code></pre>
+<blockquote>
+<p>⚠️ <strong>重要提示</strong>：
+- 本地模式不支持生产环境
+- 推荐使用Zilliz Milvus（免费配额足够测试使用）
+- 确保 <code>.env</code> 文件不要提交到版本控制系统</p>
+</blockquote>
+<h3>5. 验证配置</h3>
+<p>运行测试脚本验证配置是否正确：</p>
+<pre><code class="language-bash">python test_all.py
+</code></pre>
+<p>应该看到类似输出：</p>
+<pre><code>======================================================================
+                    测试结果汇总
+======================================================================
+  config.py: ✅ 通过
+  tools.py: ✅ 通过
+  rag.py: ✅ 通过
+  mcp.py: ✅ 通过
+  monitor.py: ✅ 通过
+  classifier.py: ✅ 通过
+  memory.py: ✅ 通过
+  ticket.py: ✅ 通过
+  agent.py: ✅ 通过
+  models.py: ✅ 通过
+
+总计: 10/10 测试通过
+</code></pre>
+<h3>6. 启动系统</h3>
+<h4>方式一：终端对话模式</h4>
+<pre><code class="language-bash">python main.py
+</code></pre>
+<h4>方式二：API 服务模式</h4>
+<pre><code class="language-bash"># 启动 API 服务（默认端口 8000）
+python -m src.api
+# 或
+cd src
+python api.py
+</code></pre>
+<h4>方式三：Web 界面模式</h4>
+<pre><code class="language-bash"># 安装 streamlit（如果未安装）
+pip install streamlit
+
+# 终端1: 启动 API 服务
+python -m src.api
+
+# 终端2: 启动 Web 界面（会自动打开浏览器）
+streamlit run src/web.py
+</code></pre>
+<h5>Web 界面功能说明</h5>
+<p>启动后访问 <code>http://localhost:8501</code>（Streamlit 默认端口），界面功能包括：</p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>💬 聊天窗口</td>
+<td>支持多轮对话，自动显示历史消息</td>
+</tr>
+<tr>
+<td>😊 情绪显示</td>
+<td>显示检测到的用户情绪（😊😐🤔😤😡😰😢）</td>
+</tr>
+<tr>
+<td>🎯 意图显示</td>
+<td>显示识别的用户意图（问候/咨询/投诉等）</td>
+</tr>
+<tr>
+<td>📋 工单提示</td>
+<td>创建工单后显示工单号</td>
+</tr>
+<tr>
+<td>🚨 转人工提示</td>
+<td>需要转人工时显示转接状态</td>
+</tr>
+<tr>
+<td>⏱️ 处理时间</td>
+<td>显示每轮对话的处理耗时</td>
+</tr>
+<tr>
+<td>🔄 新会话</td>
+<td>侧边栏按钮可开始新对话</td>
+</tr>
+<tr>
+<td>💡 快捷输入</td>
+<td>侧边栏提供常见问题快速输入</td>
+</tr>
+</tbody>
+</table>
+<h5>配置 API 地址</h5>
+<p>如果 API 服务不在本机或使用了不同端口，可以在侧边栏修改 API 地址：</p>
+<pre><code>API 地址: http://localhost:8000
+</code></pre>
+<hr />
+<h2>📖 模块详解</h2>
+<h3>1. 配置模块 (config.py)</h3>
+<p>负责系统配置管理，包括 LLM、Embeddings、Milvus 等组件的初始化。</p>
+<pre><code class="language-python">from src.config import get_llm, get_embeddings, get_llm_config, llm, embeddings
+
+# 获取 LLM 实例
+llm = get_llm(temperature=0.7)
+
+# 获取 Embeddings 实例
+embeddings = get_embeddings()
+
+# 获取配置信息
+config = get_llm_config()
+print(f&quot;模型: {config['model_name']}&quot;)
+print(f&quot;API地址: {config['base_url']}&quot;)
+
+# 使用延迟加载（推荐）
+# 首次调用时才真正创建实例，节省资源
+lazy_llm = llm(temperature=0.5)
+</code></pre>
+<h3>2. 数据模型 (models.py)</h3>
+<p>定义系统中使用的所有数据模型和枚举类型。</p>
+<pre><code class="language-python">from src.models import (
+    # 情绪类型
+    EmotionType,
+    # 意图类型
+    IntentType,
+    # 路由动作
+    RouteAction,
+    # 消息角色
+    MessageRole,
+    # 工单状态
+    TicketStatus,
+    # 工单优先级
+    TicketPriority,
+    # 工单分类
+    TicketCategory,
+    # 聊天消息
+    ChatMessage,
+    # 会话
+    ConversationSession,
+    # 工单
+    Ticket,
+)
+
+# 使用示例
+msg = ChatMessage(
+    role=MessageRole.USER,
+    content=&quot;你好&quot;
+)
+</code></pre>
+<h3>3. 对话记忆 (memory.py)</h3>
+<p>提供会话管理和对话日志功能。</p>
+<pre><code class="language-python">from src.memory import SimpleMemory, SessionManager, ConversationLogger
+from src.models import MessageRole
+
+# 简单内存（滑动窗口）
+memory = SimpleMemory(k=5)
+memory.save_context(
+    {&quot;input&quot;: &quot;用户消息&quot;},
+    {&quot;output&quot;: &quot;AI回复&quot;}
+)
+messages = memory.messages
+
+# 会话管理器（带过期清理）
+manager = SessionManager(window_size=5, timeout_minutes=30)
+manager.save_context(session_id, user_msg, agent_msg)
+session = manager.get_session(session_id)
+
+# 对话日志（持久化）
+logger = ConversationLogger()
+logger.create_session(session_id, user_id=&quot;U001&quot;, user_name=&quot;张三&quot;)
+logger.add_message(session_id, MessageRole.USER, &quot;你好&quot;)
+logger.add_message(session_id, MessageRole.AGENT, &quot;您好！&quot;)
+sessions = logger.list_sessions(limit=10)
+</code></pre>
+<h3>4. RAG 知识库 (rag.py)</h3>
+<p>基于向量检索的知识库问答系统。</p>
+<pre><code class="language-python">from src.rag import RAGQASystem, RAGCustomerServiceBot, KnowledgeBase
+
+# 方式1：简单问答系统
+rag = RAGQASystem()
+answer = rag.answer(&quot;StarPods Pro有什么特点？&quot;)
+print(answer)
+
+# 方式2：完整客服机器人（带记忆）
+bot = RAGCustomerServiceBot(window_size=5)
+response = bot.chat(&quot;我想买耳机&quot;)
+print(response)
+
+# 方式3：直接使用知识库
+kb = KnowledgeBase()
+kb.initialize()  # 初始化并构建索引
+results = kb.similarity_search(&quot;耳机的保修期是多久？&quot;, k=3)
+for doc in results:
+    print(doc)
+</code></pre>
+<h3>5. 情绪与意图 (classifier.py)</h3>
+<p>情绪识别、意图分类和智能路由。</p>
+<pre><code class="language-python">from src.classifier import (
+    IntentClassifier,
+    EmotionDetector,
+    SmartRouter
+)
+from src.models import EmotionType, IntentType, RouteAction
+
+# 意图分类
+classifier = IntentClassifier()
+result = classifier.classify(&quot;我想退货&quot;)
+print(f&quot;意图: {result.primary_intent.value}&quot;)  # return
+print(f&quot;置信度: {result.confidence}&quot;)
+print(f&quot;实体: {result.entities}&quot;)
+
+# 情绪检测
+detector = EmotionDetector()
+result = detector.analyze(&quot;你们的东西太差了，我要投诉！&quot;)
+print(f&quot;情绪: {result.emotion_type.value}&quot;)  # angry
+print(f&quot;强度: {result.intensity}&quot;)  # 8-10
+print(f&quot;建议转人工: {result.should_escalate}&quot;)  # True
+
+# 智能路由
+router = SmartRouter()
+decision = router.route(&quot;我的订单等了好久都没到！&quot;)
+print(f&quot;动作: {decision.action.value}&quot;)  # escalate 或 create_ticket
+print(f&quot;理由: {decision.reason}&quot;)
+print(f&quot;优先级: {decision.priority}&quot;)  # normal/high/urgent
+</code></pre>
+<h3>6. 工单系统 (ticket.py)</h3>
+<p>工单创建、跟踪和管理。</p>
+<pre><code class="language-python">from src.ticket import TicketSystem, EscalationManager
+from src.models import TicketStatus, TicketPriority, TicketCategory
+
+# 工单系统
+ticket_sys = TicketSystem()
+
+# 创建工单
+ticket = ticket_sys.create_ticket(
+    user_id=&quot;U001&quot;,
+    category=TicketCategory.REFUND,
+    title=&quot;退款申请&quot;,
+    description=&quot;申请退款，订单号ORD-123456&quot;,
+    user_name=&quot;张三&quot;,
+    priority=TicketPriority.HIGH
+)
+print(f&quot;工单号: {ticket.ticket_id}&quot;)
+
+# 更新状态
+ticket_sys.update_ticket_status(
+    ticket.ticket_id,
+    TicketStatus.PROCESSING
+)
+
+# 添加备注
+ticket_sys.add_ticket_message(
+    ticket.ticket_id,
+    role=&quot;agent&quot;,
+    content=&quot;已联系财务部门处理&quot;
+)
+
+# 查询工单
+all_tickets = ticket_sys.list_tickets(user_id=&quot;U001&quot;)
+stats = ticket_sys.get_ticket_stats()
+print(f&quot;总工单: {stats['total']}&quot;)
+print(f&quot;按状态: {stats['by_status']}&quot;)
+
+# 转人工管理
+esc_mgr = EscalationManager()
+escalation = esc_mgr.create_escalation(
+    session_id=&quot;sess-001&quot;,
+    user_id=&quot;U001&quot;,
+    reason=&quot;用户情绪激动&quot;,
+    context_summary=&quot;投诉订单延迟，态度不满&quot;,
+    emotion_type=&quot;angry&quot;,
+    priority=&quot;high&quot;
+)
+print(f&quot;转人工单号: {escalation.request_id}&quot;)
+</code></pre>
+<h3>7. 工具函数 (tools.py)</h3>
+<p>可被 Agent 调用的工具函数。</p>
+<pre><code class="language-python">from src.tools import (
+    get_all_tools,
+    get_tool_map,
+    ToolAgent,
+    query_order,
+    query_logistics,
+    query_inventory,
+    check_refund_policy
+)
+
+# 获取所有工具
+tools = get_all_tools()
+for tool in tools:
+    print(f&quot;{tool.name}: {tool.description}&quot;)
+
+# 使用工具映射
+tool_map = get_tool_map()
+result = tool_map[&quot;query_order&quot;].invoke({&quot;order_id&quot;: &quot;ORD-001&quot;})
+
+# 使用 ToolAgent（自动选择工具）
+agent = ToolAgent(max_tool_rounds=5)
+result = agent.chat(&quot;帮我查一下订单 ORD-001 的状态&quot;)
+print(result[&quot;reply&quot;])
+print(f&quot;调用工具: {result['tool_calls']}&quot;)
+</code></pre>
+<h3>8. 核心 Agent (agent.py)</h3>
+<p>整合所有模块的核心 Agent。</p>
+<pre><code class="language-python">from src.agent import CustomerServiceAgent
+
+# 创建 Agent（可配置功能开关）
+agent = CustomerServiceAgent(
+    use_llm=True,      # 使用 LLM
+    use_rag=True,      # 使用知识库
+    use_tools=True,    # 使用工具
+    use_memory=True,   # 使用记忆
+)
+
+# 处理对话
+response = agent.process(
+    session_id=&quot;sess-001&quot;,
+    user_message=&quot;我想查询订单状态&quot;,
+    user_id=&quot;U001&quot;
+)
+
+print(f&quot;回复: {response.reply}&quot;)
+print(f&quot;情绪: {response.emotion}&quot;)
+print(f&quot;意图: {response.intent}&quot;)
+print(f&quot;动作: {response.action}&quot;)
+print(f&quot;工单: {response.ticket_id}&quot;)
+</code></pre>
+<h3>9. 监控评价 (monitor.py)</h3>
+<p>对话质量监控和复盘分析。</p>
+<pre><code class="language-python">from src.monitor import (
+    ReviewAnalyzer,
+    QualityScorer,
+    Dashboard
+)
+
+# 复盘分析
+analyzer = ReviewAnalyzer()
+messages = [
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;我的订单什么时候到？&quot;},
+    {&quot;role&quot;: &quot;agent&quot;, &quot;content&quot;: &quot;抱歉，我理解您很着急。已为您查询，快递已在途中，预计明天送达。&quot;}
+]
+review = analyzer.analyze_conversation(messages)
+print(f&quot;综合评分: {review.overall_score:.1f}&quot;)
+print(f&quot;共情得分: {review.empathy_score:.1f}&quot;)
+print(f&quot;解决得分: {review.resolution_score:.1f}&quot;)
+
+# 质量评分
+scorer = QualityScorer()
+scorer.record_metrics({
+    &quot;session_id&quot;: &quot;sess-001&quot;,
+    &quot;user_id&quot;: &quot;U001&quot;,
+    &quot;total_messages&quot;: 10,
+    &quot;ticket_id&quot;: &quot;TKT-001&quot;
+})
+report = scorer.generate_report(days=7)
+print(f&quot;报告: {report}&quot;)
+
+# 监控仪表盘
+dashboard = Dashboard()
+# 使用示例数据
+sample_data = [
+    {&quot;total_messages&quot;: 10, &quot;emotion&quot;: &quot;neutral&quot;, &quot;intent&quot;: &quot;query&quot;},
+    {&quot;total_messages&quot;: 15, &quot;emotion&quot;: &quot;positive&quot;, &quot;intent&quot;: &quot;complaint&quot;, &quot;ticket_id&quot;: &quot;TKT-001&quot;},
+]
+output = dashboard.generate_dashboard(sample_data, days=7)
+print(output)
+
+# 数据导出导入
+export_result = dashboard.export_data(format=&quot;json&quot;)
+import_result = dashboard.import_data(&quot;backup.json&quot;)
+stats = dashboard.get_statistics(days=30)
+</code></pre>
+<h3>10. MCP 技能系统 (mcp.py)</h3>
+<p>基于 MCP 协议的工具和技能管理。</p>
+<pre><code class="language-python">from src.mcp import (
+    SimpleMCPServer,
+    SimpleMCPClient,
+    Skill,
+    SkillManager,
+    MCPSkillsAgent,
+    create_mcp_skills_system
+)
+
+# 创建 MCP Server
+server = SimpleMCPServer(
+    name=&quot;order_server&quot;,
+    description=&quot;订单服务&quot;
+)
+server.register_tool(
+    name=&quot;query_order&quot;,
+    description=&quot;查询订单状态&quot;,
+    handler=lambda order_id: f&quot;订单 {order_id} 状态: 已发货&quot;,
+    parameters={&quot;order_id&quot;: &quot;订单号&quot;}
+)
+
+# 创建技能
+skill = Skill(
+    name=&quot;order_query&quot;,
+    description=&quot;处理订单相关问题&quot;,
+    system_prompt=&quot;你是订单客服专家&quot;,
+    required_tools=[&quot;query_order&quot;],
+    knowledge=&quot;订单知识...&quot;
+)
+
+# 使用技能管理器
+manager = SkillManager()
+manager.register_skill(skill)
+manager.register_server(server)
+
+# LLM智能选择技能
+selected_skill = manager.select_skill(&quot;我的订单到哪了？&quot;)
+print(f&quot;选中技能: {selected_skill.name}&quot;)
+
+# 使用 MCP Agent
+agent = MCPSkillsAgent(manager)
+result = agent.chat(&quot;帮我查一下订单 ORD-001&quot;)
+print(result[&quot;reply&quot;])
+</code></pre>
+<hr />
+<h2>🔌 API 接口</h2>
+<h3>接口列表</h3>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>GET</td>
+<td>根路径，健康检查</td>
+</tr>
+<tr>
+<td><code>/health</code></td>
+<td>GET</td>
+<td>健康检查</td>
+</tr>
+<tr>
+<td><code>/api/chat</code></td>
+<td>POST</td>
+<td>发送消息</td>
+</tr>
+<tr>
+<td><code>/api/session/{id}</code></td>
+<td>GET</td>
+<td>获取会话</td>
+</tr>
+<tr>
+<td><code>/api/sessions</code></td>
+<td>GET</td>
+<td>列出所有会话</td>
+</tr>
+<tr>
+<td><code>/api/tickets</code></td>
+<td>GET</td>
+<td>列出工单</td>
+</tr>
+<tr>
+<td><code>/api/tickets/{id}</code></td>
+<td>GET</td>
+<td>工单详情</td>
+</tr>
+<tr>
+<td><code>/api/ticket-stats</code></td>
+<td>GET</td>
+<td>工单统计</td>
+</tr>
+</tbody>
+</table>
+<h3>Chat API 使用示例</h3>
+<pre><code class="language-bash"># 发送消息
+curl -X POST http://localhost:8000/api/chat \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;session_id&quot;: &quot;sess-001&quot;,
+    &quot;user_message&quot;: &quot;我想退货&quot;,
+    &quot;user_id&quot;: &quot;U001&quot;
+  }'
+</code></pre>
+<p>响应示例：</p>
+<pre><code class="language-json">{
+  &quot;reply&quot;: &quot;您好！非常理解您想要退货的心情...&quot;,
+  &quot;session_id&quot;: &quot;sess-001&quot;,
+  &quot;emotion&quot;: &quot;neutral&quot;,
+  &quot;intent&quot;: &quot;return&quot;,
+  &quot;action&quot;: &quot;create_ticket&quot;,
+  &quot;ticket_id&quot;: &quot;TKT-20240513-001&quot;,
+  &quot;escalation_id&quot;: null,
+  &quot;confidence&quot;: 0.92,
+  &quot;processing_time_ms&quot;: 1250
+}
+</code></pre>
+<h3>Python SDK 方式</h3>
+<pre><code class="language-python">import requests
+
+# 发送消息
+response = requests.post(
+    &quot;http://localhost:8000/api/chat&quot;,
+    json={
+        &quot;session_id&quot;: &quot;sess-001&quot;,
+        &quot;user_message&quot;: &quot;我的订单到哪了&quot;,
+        &quot;user_id&quot;: &quot;U001&quot;
+    }
+)
+result = response.json()
+print(result[&quot;reply&quot;])
+</code></pre>
+<hr />
+<h2>💻 使用示例</h2>
+<h3>示例 1：基础对话</h3>
+<pre><code class="language-python">from src.agent import CustomerServiceAgent
+
+agent = CustomerServiceAgent()
+
+response = agent.process(
+    session_id=&quot;&quot;,
+    user_message=&quot;你好，我想了解一下你们的产品&quot;
+)
+
+print(response.reply)
+</code></pre>
+<h3>示例 2：带工具调用的对话</h3>
+<pre><code class="language-python">agent = CustomerServiceAgent(use_tools=True)
+
+response = agent.process(
+    session_id=&quot;sess-001&quot;,
+    user_message=&quot;帮我查一下订单 ORD-001 的状态&quot;
+)
+
+print(response.reply)
+# 输出：订单 ORD-001 当前状态为已发货，预计明天送达。
+</code></pre>
+<h3>示例 3：多轮对话</h3>
+<pre><code class="language-python">session_id = &quot;sess-001&quot;
+agent = CustomerServiceAgent(use_memory=True)
+
+# 第一轮
+r1 = agent.process(session_id, &quot;我想买耳机&quot;)
+print(r1.reply)
+
+# 第二轮（带上下文）
+r2 = agent.process(session_id, &quot;有什么推荐的吗？&quot;)
+print(r2.reply)
+
+# 第三轮
+r3 = agent.process(session_id, &quot;StarPods Pro 多少钱？&quot;)
+print(r3.reply)
+</code></pre>
+<h3>示例 4：使用 RAG 知识库</h3>
+<pre><code class="language-python">from src.rag import RAGQASystem
+
+rag = RAGQASystem()
+
+# 直接问答
+answer = rag.answer(&quot;StarPods Pro有什么特点？&quot;)
+print(answer)
+
+# 使用完整机器人（带记忆）
+from src.rag import RAGCustomerServiceBot
+
+bot = RAGCustomerServiceBot(window_size=5)
+response = bot.chat(&quot;我想买耳机&quot;)
+print(response)
+response = bot.chat(&quot;有什么颜色可选？&quot;)  # 自动带上前文上下文
+print(response)
+</code></pre>
+<h3>示例 5：工单处理流程</h3>
+<pre><code class="language-python">from src.ticket import TicketSystem
+from src.models import TicketCategory, TicketPriority, TicketStatus
+
+system = TicketSystem()
+
+# 创建工单
+ticket = system.create_ticket(
+    user_id=&quot;U001&quot;,
+    category=TicketCategory.REFUND,
+    title=&quot;退款申请&quot;,
+    description=&quot;订单ORD-123456已收货，申请全额退款&quot;,
+    priority=TicketPriority.HIGH
+)
+
+print(f&quot;工单已创建: {ticket.ticket_id}&quot;)
+
+# 模拟处理流程
+system.update_ticket_status(ticket.ticket_id, TicketStatus.PROCESSING)
+system.add_ticket_message(
+    ticket.ticket_id,
+    role=&quot;agent&quot;,
+    content=&quot;已联系财务，预计3个工作日到账&quot;
+)
+
+# 完成工单
+system.update_ticket_status(ticket.ticket_id, TicketStatus.RESOLVED)
+</code></pre>
+<hr />
+<h2>🛠️ 技术栈</h2>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>技术</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LLM 框架</strong></td>
+<td>LangChain, LangGraph</td>
+</tr>
+<tr>
+<td><strong>LLM</strong></td>
+<td>智谱 GLM-5 (glm-5v-turbo)</td>
+</tr>
+<tr>
+<td><strong>向量存储</strong></td>
+<td>阿里云 Milvus (Zilliz Cloud)</td>
+</tr>
+<tr>
+<td><strong>Embeddings</strong></td>
+<td>智谱 embedding-3 (2048维)</td>
+</tr>
+<tr>
+<td><strong>API 框架</strong></td>
+<td>FastAPI</td>
+</tr>
+<tr>
+<td><strong>Web 界面</strong></td>
+<td>Streamlit</td>
+</tr>
+<tr>
+<td><strong>数据验证</strong></td>
+<td>Pydantic</td>
+</tr>
+<tr>
+<td><strong>环境管理</strong></td>
+<td>python-dotenv</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>⚙️ 配置说明</h2>
+<h3>知识库配置</h3>
+<p>在 <code>knowledge_base/</code> 目录下添加 Markdown 文件，系统启动时会自动加载。</p>
+<p>示例 <code>knowledge_base/products.md</code>：</p>
+<pre><code class="language-markdown">## 产品信息
+
+### StarPods Pro 智能耳机
+- 价格: ¥799
+- 特点: 主动降噪、30小时续航、Hi-Fi音质
+- 颜色: 白色、黑色、蓝色
+- 保修: 1年官方保修
+
+### StarWatch X 智能手表
+- 价格: ¥1299
+- 特点: 14天续航、健康监测、50米防水
+- 保修: 2年官方保修
+
+### StarBox 智能音箱
+- 价格: ¥399
+- 特点: 360°环绕声、语音控制、智能家居
+- 保修: 1年官方保修
+
+## 常见问题
+
+### 耳机有保修吗？
+所有星辰科技产品均提供官方保修服务，具体见各产品保修期限。
+
+### 如何申请退换货？
+7天内无理由退换，15天内质量问题换货。请联系客服或前往官网申请。
+
+### 快递多久能到？
+默认顺丰快递，一般1-2个工作日送达，偏远地区3-5天。
+</code></pre>
+<h3>工具函数扩展</h3>
+<p>在 <code>src/tools.py</code> 中添加新的工具函数：</p>
+<pre><code class="language-python">from langchain_core.tools import tool
+
+@tool
+def your_new_tool(param: str) -&gt; str:
+    &quot;&quot;&quot;工具描述，会自动被 Agent 发现和使用&quot;&quot;&quot;
+    # 实现逻辑
+    return result
+</code></pre>
+<hr />
+<h2>📦 依赖</h2>
+<pre><code>langchain&gt;=0.1.0
+langchain-core&gt;=0.1.0
+langchain-openai&gt;=0.0.5
+langchain-community&gt;=0.0.10
+langchain-text-splitters&gt;=0.0.1
+langgraph&gt;=0.0.20
+pymilvus&gt;=2.4.0
+fastapi&gt;=0.104.0
+uvicorn&gt;=0.24.0
+streamlit&gt;=1.28.0
+pydantic&gt;=2.5.0
+python-dotenv&gt;=1.0.0
+requests&gt;=2.31.0
+</code></pre>
+<hr />
+<h2>🧪 测试指南</h2>
+<h3>运行全部测试</h3>
+<pre><code class="language-bash">python test_all.py
+</code></pre>
+<h3>运行 RAG 测试</h3>
+<pre><code class="language-bash">python test_rag.py
+</code></pre>
+<h3>测试特定模块</h3>
+<pre><code class="language-bash"># 测试配置
+python -c &quot;from src.config import get_llm; print(get_llm())&quot;
+
+# 测试工具
+python -c &quot;from src.tools import get_all_tools; print(len(get_all_tools()))&quot;
+
+# 测试知识库
+python -c &quot;from src.rag import RAGQASystem; r=RAGQASystem(); print(r.answer('耳机保修多久？'))&quot;
+</code></pre>
+<hr />
+<h2>🚀 部署说明</h2>
+<h3>生产环境部署清单</h3>
+<ol>
+<li>
+<p><strong>配置 <code>.env</code> 文件</strong>
+   - 获取智谱API Key：在 <a href="https://open.bigmodel.cn/" target="_blank" rel="noopener">智谱开放平台</a> 注册并获取
+   - 配置阿里云Milvus：在 <a href="https://cloud.zilliz.com/" target="_blank" rel="noopener">Zilliz Cloud</a> 创建集群</p>
+</li>
+<li>
+<p><strong>知识库准备</strong>
+   - 在 <code>knowledge_base/</code> 目录下添加产品文档（Markdown格式）
+   - 系统启动时会自动构建向量索引</p>
+</li>
+<li>
+<p><strong>启动服务</strong>
+   ```bash
+   # API服务（推荐使用 uvicorn）
+   uvicorn src.api:app --host 0.0.0.0 --port 8000 --workers 4</p>
+</li>
+</ol>
+<p># 或使用 gunicorn
+   gunicorn src.api:app -w 4 -k uvicorn.workers.UvicornWorker
+   ```</p>
+<h3>Docker 部署（可选）</h3>
+<pre><code class="language-dockerfile">FROM python:3.10-slim
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY . .
+ENV PYTHONPATH=/app
+
+EXPOSE 8000
+CMD [&quot;uvicorn&quot;, &quot;src.api:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]
+</code></pre>
+<pre><code class="language-bash">docker build -t customer-service .
+docker run -d -p 8000:8000 --env-file .env customer-service
+</code></pre>
+<hr />
+<h2>❓ 常见问题</h2>
+<h3>Q1: 启动时报错 "OPENAI_API_KEY not found"</h3>
+<p><strong>解决</strong>: 确保在项目根目录创建了 <code>.env</code> 文件，并包含正确的 <code>OPENAI_API_KEY</code></p>
+<h3>Q2: Milvus 连接失败</h3>
+<p><strong>解决</strong>: 
+- 检查 <code>MILVUS_HOST</code> 和 <code>MILVUS_TOKEN</code> 是否正确
+- 确保网络可以访问阿里云 Milvus
+- 本地开发可以使用 <code>MILVUS_URI=./milvus_data.db</code></p>
+<h3>Q3: 知识库检索没有结果</h3>
+<p><strong>解决</strong>:
+- 检查 <code>knowledge_base/</code> 目录下是否有 Markdown 文件
+- 确保文件编码为 UTF-8
+- 可以删除 <code>data/</code> 目录下的向量索引文件重新构建</p>
+<h3>Q4: API 响应很慢</h3>
+<p><strong>解决</strong>:
+- 首次调用需要初始化 LLM 和向量索引，会有延迟
+- 检查网络连接
+- 考虑增加缓存或使用更快的模型</p>
+<h3>Q5: 如何添加新的工具函数？</h3>
+<p><strong>解决</strong>: 在 <code>src/tools.py</code> 中使用 <code>@tool</code> 装饰器添加新函数，参考现有示例</p>
+<h3>Q6: 如何自定义知识库内容？</h3>
+<p><strong>解决</strong>: 
+- 在 <code>knowledge_base/</code> 目录添加 Markdown 文件
+- 使用 <code>##</code> 和 <code>###</code> 标题组织内容
+- 重启服务后自动重新加载</p>
+<hr />
+<h2>🤝 许可证</h2>
+<p>MIT License</p>
+<hr />
+<h2>📞 支持</h2>
+<p>如有问题，请提交 Issue 或联系维护者。</p>
+<h2>特别感谢</h2>
+<p>https://linux.do 社区</p>
+<hr />
+<p><em>文档更新时间: 2024-05-13</em></p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

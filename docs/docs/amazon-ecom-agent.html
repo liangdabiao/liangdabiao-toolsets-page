@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>想在自己电脑上养一个亚马逊运营助手？它打开浏览器就能干活 · 使用文档 | AI 工具集</title>
+<meta name="description" content="想在自己电脑上养一个亚马逊运营助手？它打开浏览器就能干活">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">想在自己电脑上养一个亚马逊运营助手？它打开浏览器就能干活</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>想在自己电脑上养一个亚马逊运营助手？它打开浏览器就能干活</h1>
+      <p class="lead">想在自己电脑上养一个亚马逊运营助手？它打开浏览器就能干活</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/amazon-ecom-agent" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/CEXubHm7Cob1BFxDnbNcSza1nfe" target="_blank" rel="noopener">📦 国内下载压缩包（240 KB）</a><a class="btn" href="../../amazon-ecom-agent.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/amazon-ecom-agent/01.png" alt="想在自己电脑上养一个亚马逊运营助手？它打开浏览器就能干活">
+    
+
+    <article class="readme" id="content">
+      
+<p>一个跑在<strong>你自己电脑上</strong>的亚马逊运营 AI 助手：打开浏览器、像聊天一样下任务，
+它自己调工具查数据、写文案、做图、诊断广告，把结果直接交给你。</p>
+<pre><code>你：「调研一下 yoga mat 在美国市场的机会」
+它：自动查搜索量/趋势/竞品/类目数据 → 写出完整调研报告
+
+你：「帮我写一款保温杯的 Listing」
+它：按亚马逊最新规则生成 5 个标题 + 五点描述 + 搜索词，附合规自查
+
+你：「data/reports 里这份广告报表帮我诊断一下」
+它：自己解析报表 → 告诉你哪些词在烧钱、哪些该加价、每一步怎么操作
+</code></pre>
+<p><strong>基于 <a href="https://github.com/openai/openai-agents-python" target="_blank" rel="noopener">OpenAI Agents SDK</a> 构建</strong>，
+DeepSeek / GLM / Kimi / OpenAI 等任意模型都能用，改一行配置就切换。
+全部 ~2600 行代码，没有账号体系、没有审批流程——装好就能用。</p>
+<hr />
+<h2>它能干什么</h2>
+<table>
+<thead>
+<tr>
+<th>你说</th>
+<th>它做</th>
+<th>背后的能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「调研 XX 关键词」</td>
+<td>一键采集 10 项市场数据，产出完整调研报告</td>
+<td>Sorftime / 卖家精灵 数据源</td>
+</tr>
+<tr>
+<td>「分析这个竞品 ASIN」</td>
+<td>商品概况、销量趋势、流量词结构、评论洞察</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>「采集这个商品的页面」</td>
+<td>抓标题、五点描述、全套主图到本地</td>
+<td>本机直连 Amazon（带反爬）</td>
+</tr>
+<tr>
+<td>「写 Listing 文案」</td>
+<td>5 标题 + Product Highlights + 2 组五点 + 搜索词</td>
+<td>内置亚马逊 2026-07 新政规则</td>
+</tr>
+<tr>
+<td>「生成一张场景主图」</td>
+<td>AI 生图，产品长相和参考图严格一致</td>
+<td>gpt-image 生图链路</td>
+</tr>
+<tr>
+<td>「做一套 7 张主图 + A+」</td>
+<td>按叙事结构规划分镜，整套顺序生成</td>
+<td>整套图工作流（保参考图产品一致）</td>
+</tr>
+<tr>
+<td>「把图翻译成德语」</td>
+<td>版式产品完全不变，只换图上文字</td>
+<td>一套图铺多站点</td>
+</tr>
+<tr>
+<td>「诊断广告报表」</td>
+<td>哪些词烧钱无单、哪些该提价、逐条执行清单</td>
+<td>把 xlsx/csv 报表放 <code>data/reports/</code> 即可</td>
+</tr>
+<tr>
+<td>「查一下店铺上月的销量」</td>
+<td>读领星 ERP 真实经营数据</td>
+<td>领星官方 OpenAPI（<strong>只读</strong>）</td>
+</tr>
+<tr>
+<td>「FBA 费用怎么算」</td>
+<td>查内置知识库回答，注明来源文档</td>
+<td><strong>内置 86 篇亚马逊运营知识</strong>（费用/政策/FBA/广告/税务…）</td>
+</tr>
+</tbody>
+</table>
+<h2>工作原理（它是凭什么干活的）</h2>
+<p>整个系统就是<strong>一个循环 + 两样装备</strong>：</p>
+<pre><code>你在网页 / CLI 说一句话
+        │
+        ▼
+┌─────────────────────────────────────────────────┐
+│  思考循环（OpenAI Agents SDK，server/agent.py）   │
+│   ① 读「系统提示词」理解任务和规矩                 │
+│   ② 需要数据或要动手 → 调一个工具                 │
+│   ③ 拿到工具结果 → 继续思考 → 决定下一个动作…      │
+│   ④ 直到能给出完整回答                            │
+└──────┬──────────────────────────────────────────┘
+       │ 工具调用（server/tools/，15 个）
+       ▼
+ 查市场数据(Sorftime/卖家精灵) · 采集Amazon页 · 生成图片
+ · 解析广告报表 · 查领星(只读) · 检索知识库
+       │
+       ▼
+ 回答流式写回你的屏幕（SSE）· 会话自动记忆（SQLite）
+</code></pre>
+<p><strong>两样装备：</strong></p>
+<p><strong>① 工具是它的双手（<code>server/tools/</code>）。</strong> 每个工具就是一个 Python 函数，包着从 IvyeaOps
+平移来的实战链路：<code>research_keyword</code> 背后是 10 项数据两阶段采集 + 体积压缩（防止撑爆
+上下文）；<code>analyze_ads_report</code> 背后是确定性的读表和算数（列名模糊匹配、ACOS/CVR 聚合，
+<strong>算数不经过大模型，不会算错</strong>）。关键分工：<strong>确定性代码管数据和算数，大模型管理解和结论</strong>。</p>
+<p><strong>② 知识库是它的教科书（<code>knowledge/</code>）。</strong> 内置 86 篇亚马逊运营知识 + 11 套实战技能方法论
+（ASIN 审计、广告诊断、Listing 创意、市调报告模板…）。这些不是摆设——系统提示词里有张
+「方法论索引」表，它接到深度任务时会<strong>先检索对应技能、按方法论执行</strong>，而不是即兴发挥。
+比如"深度审计这个 ASIN"，它会先查 COSMO/Rufus 审计框架（11 板块 + 改写模板）再动手。</p>
+<p><strong>系统提示词（<code>prompts/system.md</code>）是它的岗位守则</strong>：Listing 2026-07 新政的硬性规则、
+广告诊断的确定性阈值（否词=15 点击 0 单、目标 ACOS=0.7×毛利、调幅 ≤20%——来自领星
+规则引擎的实战数字）、整套 7 图的生成纪律。想调教它，改这一个文件就够了。</p>
+<p><strong>几个典型功能就是这么拼出来的：</strong></p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>拼法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>市场调研报告</td>
+<td><code>research_keyword</code> 采集 10 项数据 → agent 按 9 章报告模板写（含"数据真实性军规"：没数据的字段必须写 N/A，禁止编数字）</td>
+</tr>
+<tr>
+<td>广告诊断</td>
+<td><code>analyze_ads_report</code> 确定性聚合 → agent 按诊断方法论 + 确定性阈值出逐条可执行建议</td>
+</tr>
+<tr>
+<td>一套 7 张主图</td>
+<td>agent 按 7 图叙事结构规划分镜 → <code>generate_image_set</code> 整套生成（同一张白底参考图锁产品长相）</td>
+</tr>
+<tr>
+<td>ASIN 深度审计</td>
+<td>先检索审计技能 → <code>research_asin</code> 采集 → 按 11 板块产出报告和改写稿</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一条不变的红线</strong>：它对领星 ERP 硬只读（写路由在代码层直接拒绝），对广告只出建议
+不代操作——动真金白银的事，永远由你自己在后台执行。</p>
+<h2>快速开始（3 步）</h2>
+<p><strong>前提</strong>：装好 Python 3.10+（Windows / macOS / Linux 都行），会开命令行。</p>
+<pre><code class="language-bash"># 1. 装依赖
+pip install -r requirements.txt
+
+# 2. 配置：复制 .env.example 为 .env，填一个模型 API Key
+#    （DeepSeek / GLM / Kimi / OpenAI 任一，去各家官网申请，几分钱能聊很久）
+cp .env.example .env
+
+# 3. 启动
+python -m uvicorn server.main:app --port 8100
+</code></pre>
+<p>浏览器打开 <strong>http://127.0.0.1:8100</strong>，开始下任务。</p>
+<p>喜欢命令行的话：</p>
+<pre><code class="language-bash">python cli.py &quot;调研 yoga mat 的 US 市场&quot;   # 一句话任务
+python cli.py                              # 或进入连续对话模式
+</code></pre>
+<h2>配置说明（.env）</h2>
+<p>只有一个配置文件，<strong>要什么配什么，不用的留空即可</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>干什么用</th>
+<th>不配会怎样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LLM_BASE_URL</code> / <code>LLM_API_KEY</code> / <code>LLM_MODEL</code></td>
+<td><strong>必填</strong>。对话模型</td>
+<td>不配没法用</td>
+</tr>
+<tr>
+<td><code>SORFTIME_KEY</code></td>
+<td>市场调研数据（<a href="https://www.sorftime.com" target="_blank" rel="noopener">sorftime.com</a> 申请）</td>
+<td>市场调研类工具不可用</td>
+</tr>
+<tr>
+<td><code>SELLERSPRITE_KEY</code></td>
+<td>备用数据源（卖家精灵）</td>
+<td>和上面二选一即可，自动切换</td>
+</tr>
+<tr>
+<td><code>IMAGE_BASE_URL</code> / <code>IMAGE_API_KEY</code></td>
+<td>AI 生图/图片翻译（需有 gpt-image 权限的中转）</td>
+<td>生图、翻译工具不可用，其余正常</td>
+</tr>
+<tr>
+<td><code>LINGXING_HOST</code> / <code>LINGXING_APP_ID</code> / <code>LINGXING_APP_SECRET</code></td>
+<td>领星 ERP 查店铺真实数据</td>
+<td>领星工具不可用，其余正常</td>
+</tr>
+</tbody>
+</table>
+<p>换模型 = 改三行。比如换 GLM：<code>LLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4</code>、
+<code>LLM_MODEL=glm-4-plus</code>、填上智谱的 key。</p>
+<h2>项目结构</h2>
+<pre><code>server/
+  agent.py      ← Agent 定义，就 60 行
+  main.py       ← 网页服务（一个聊天接口）
+  tools/        ← agent 的 14 个工具（查数据/采集/生图/读报表/查领星）
+  legacy/       ← 核心资产：数据源对接、页面采集、生图链路（带大量实战注释）
+prompts/
+  system.md     ← 运营 know-how 全在这里，想调教它就改这个文件
+web/index.html  ← 聊天界面（单文件，无外部依赖）
+cli.py          ← 终端入口
+knowledge/      ← 内置 86 篇亚马逊运营知识 + 11 套实战技能方法论（ASIN 审计、
+                  广告诊断、Listing 创意、市调报告模板…），可继续放自己的
+data/           ← 运行数据：生成的图片、你放的广告报表、对话记录
+</code></pre>
+<h2>常见问题</h2>
+<p><strong>Q：模型 Key 去哪申请？</strong>
+DeepSeek（<a href="https://platform.deepseek.com" target="_blank" rel="noopener">platform.deepseek.com</a>）、智谱 GLM、Kimi、OpenAI
+都可以，任何"OpenAI 兼容"的端点都行。填 <code>base_url</code> + <code>key</code> + 模型名三个值。</p>
+<p><strong>Q：市场调研报"Sorftime Key 未配置"？</strong>
+在 .env 里填 <code>SORFTIME_KEY</code>，或者填 <code>SELLERSPRITE_KEY</code> 用卖家精灵。只用聊天、写文案、
+生图的话不配也能用。</p>
+<p><strong>Q：生成的图在哪？</strong>
+<code>data/images/</code> 目录，聊天回复里也能直接点开。</p>
+<p><strong>Q：广告报表怎么给它？</strong>
+把亚马逊后台下载的搜索词报表（xlsx/csv）放进 <code>data/reports/</code>，然后跟它说
+"诊断一下报表"。文件名不确定就先问它"有哪些报表"。</p>
+<p><strong>Q：它会乱改我的广告/店铺吗？</strong>
+不会。它对领星是<strong>硬只读</strong>（代码层面写操作直接被拒），对广告只出诊断建议，
+执行永远由你自己在后台完成。</p>
+<p><strong>Q：数据会传到别人服务器吗？</strong>
+对话和文件都在本机；调外部服务只有三类：你配的模型 API、数据源 API、生图中转。
+密钥只存在你自己的 <code>.env</code> 里。</p>
+<h2>来源与致谢</h2>
+<p>本项目的核心资产（数据源对接、Amazon 页面采集、生图链路、Listing 规则与广告方法论）
+平移自同作者的 <a href="https://github.com/Hector-xue/IvyeaOps" target="_blank" rel="noopener">IvyeaOps</a>——一个功能完整但更重的
+自托管运营工作台。如果你想要完整版（多用户、审批流、Skill 工坊、知识库治理等），去用它。</p>
+<h2>许可证</h2>
+<p>AGPL-3.0（沿用上游 IvyeaOps 的许可证）。</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>白板讲解动画 · 使用文档 | AI 工具集</title>
+<meta name="description" content="白板讲解动画">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">白板讲解动画</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>白板讲解动画</h1>
+      <p class="lead">白板讲解动画</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/whiteboard-explainer" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/IFeCb5PSFoWwu4xxGI0cj9zonde" target="_blank" rel="noopener">📦 国内下载压缩包（4.0 MB）</a><a class="btn" href="../../whiteboard-explainer.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/whiteboard-explainer/01.gif" alt="白板讲解动画">
+    
+
+    <article class="readme" id="content">
+      
+<p>白板讲解动画 skill。把讲解稿变成「真手绘过程」视频——图形一笔笔描出、文字逐笔写出、讲到哪画到哪（帧级音画对齐）。</p>
+<blockquote>
+<p>本 skill 是<strong>像素级笔画绘制</strong>——帧帧确定、本地零成本、可秒级重渲，且支持"一图逐元素生长"的单画布模式（数学推导/流程图 友好）。</p>
+</blockquote>
+<h2>快速开始-安装使用</h2>
+<pre><code class="language-bash">在workbuddy，codex, claude code，直接命令要求安装skill:https://github.com/liangdabiao/whiteboard-explainer
+</code></pre>
+<p>安装后，技能会在 workbuddy,Claude Code 、codex 中按学科关键词自动激活，也可手动调用。</p>
+<p>例如： 利用 whiteboard-explainer skill 帮忙制作一个视频：  解释日全食</p>
+<p>❯ whiteboard-explainer  ：英文教学制作  deepmind的故事</p>
+<hr />
+<h2>Demo视频演示</h2>
+<p>B站demo演示： https://www.bilibili.com/video/BV1z4YW6UEER/</p>
+<h2>它能做什么 / 不能做什么</h2>
+<p><strong>能</strong>：
+- 一拍一图的 slide 模式，适合步骤讲解、产品介绍、教学课程。
+- 一张大图逐元素生长的「单画布模式」，适合数学推导 / 流程图 / 知识图谱。
+- 元素级 cue 对齐（"讲到哪画到哪"，旁白→绘制 帧级同步）。
+- <strong>5 套配色主题</strong>（近白马克笔 / 暖纸 / 冷调 / 薄荷 / 樱粉），一键换底色换色系。
+- 中文 / 英文 / 任意语种旁白（edge-tts，被墙时用 apiz）。
+- 跨平台（macOS / Windows / Linux）。</p>
+<p><strong>不能 / 注意</strong>：
+- 真人物 / 照片 / 复杂场景 → 用真人视频或别的 skill，白板风不合适。
+- 8K / 超高清 → 引擎最大输出 1280 长边；要高清请在 final concat 步骤自己 upscale。
+- Agnes 是付费 API（虽然免费档便宜），不放 key 时用 PIL 程序化绘制。
+- <strong>深色主题（黑板风）暂不支持</strong> → 引擎把底色硬编码为纯白，浅色可成片后染色，深色需要自研渲染后端。
+- <strong>底色不能有渐变或噪点</strong> → 会导致图形识别失败（详见下方「配色主题」）。</p>
+<h2>配色主题</h2>
+<p>内建 5 套主题，一行代码切换，绘图代码不用改任何一行：</p>
+<pre><code class="language-bash">python scripts/render_explainer.py plan.json --out out/x.mp4 --theme warm
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>主题</th>
+<th>底色</th>
+<th>适合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>whiteboard</code></td>
+<td><code>#F0F0F0</code> 近白</td>
+<td>默认，原有观感，零回归风险</td>
+</tr>
+<tr>
+<td><code>warm</code></td>
+<td><code>#FBEDE3</code> 暖米</td>
+<td>知识科普、书摘、温和耐看</td>
+</tr>
+<tr>
+<td><code>cool</code></td>
+<td><code>#EAF1FB</code> 冷蓝</td>
+<td>技术 / 代码讲解，清爽克制</td>
+</tr>
+<tr>
+<td><code>mint</code></td>
+<td><code>#E7F4F3</code> 薄荷</td>
+<td>轻量科普、生活类</td>
+</tr>
+<tr>
+<td><code>sakura</code></td>
+<td><code>#FBEBED</code> 樱粉</td>
+<td>人文、情感、叙事</td>
+</tr>
+</tbody>
+</table>
+<p>整批换肤用环境变量：<code>WHITEBOARD_THEME=cool python your_make_boards.py</code></p>
+<h3>为什么底色只能是「灰度恰好 240 的纯色」</h3>
+<p>引擎把底色<strong>三处硬编码为纯白 255</strong>：</p>
+<pre><code>video_encoding.py:91     white = np.ones((h,w,3), np.uint8) * 255   # 空白帧
+video_encoding.py:132    frame_buf = np.full((h,w,3), 255, ...)       # 主帧缓冲
+video_encoding.py:178    255.0 + (color - 255.0) * a                 # 淡入混合底色
+</code></pre>
+<p>所以底色只存在于 PNG——PNG 阶段能通过连通域检查，但像素值进不了视频。
+<code>lib/themed_render.py</code> 的解法是<strong>成片后整体染色</strong>：引擎照常渲白底线稿，
+再把「接近纯白」的像素换成主题底色，浅色填充原样保留。不改 site-packages，引擎升级不受影响。</p>
+<p>PNG 阶段另有更严的约束（决定图形能否被正确识别）：</p>
+<table>
+<thead>
+<tr>
+<th>底色灰度</th>
+<th>引擎行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>235–239</td>
+<td>✗ 底色与图形焊成全屏连通域，线条被吞</td>
+</tr>
+<tr>
+<td><strong>240</strong></td>
+<td>✓ 唯一可用值</td>
+</tr>
+<tr>
+<td>241+</td>
+<td>被刷成纯白，等于没换色</td>
+</tr>
+</tbody>
+</table>
+<p><strong>不能用渐变</strong>（跨过 240 即失效）、<strong>不能加噪点</strong>（±3 噪点产生 23606 个连通域，渲染直接失败）。</p>
+<h3>改主题前先体检</h3>
+<pre><code class="language-bash">python lib/tools/check_theme.py      # 底色灰度 / 底色误判 / 文字碎裂 / 填充色
+python lib/tools/pick_paper.py       # 求解并验证任意底色：pick_paper.py &quot;#F0EADC&quot;
+python lib/tools/demo_themes.py      # 一张图看全部主题
+</code></pre>
+<p>体检会拦住一个容易踩的坑：<strong>辅助文字色（<code>muted</code>）若与底色同色相且偏浅，小字会被二值化切碎</strong>
+（实测 <code>#8496A8</code> 配 <code>#EAF1FB</code> 让 30px 中文碎成 98 块）。所以 <code>muted</code> 一律灰度 ≲125 且色相与底色拉开。</p>
+<h2>文件结构</h2>
+<pre><code>whiteboard-explainer/
+├─ SKILL.md                     # 入口文档（AI agent 用这一份当系统 prompt）
+├─ README.md                    # 你现在读的（人类开发者用这一份）
+├─ LICENSE                      # MIT
+├─ requirements.txt             # pip 依赖清单
+├─ .gitignore
+├─ assets/
+│  └─ fonts/
+│     ├─ MaShanZheng-Regular.ttf   # 毛笔字（OFL，差异化设计）
+│     └─ OFL-MaShanZheng.txt       # 字体授权
+├─ scripts/
+│  ├─ setup.sh / setup.ps1     # 一键安装
+│  ├─ self_test.py              # 自检（CRAFT/渲染/cue 对齐三关）
+│  ├─ board_widgets.py          # 绘图组件库（54 个组件：人物/多边形/道具/结构图）
+│  ├─ build_narration.py        # 子句 TTS + 精确 cue
+│  ├─ build_narration_fast.py   # 同上，+22% 语速 + 裁静音（省 20% 时长）
+│  ├─ render_explainer.py       # 主渲染（支持 --theme）
+│  ├─ check_assignment.py       # 渲染前质检：每个组件都要归属到 region
+│  ├─ autofix_boxes.py          # 批量修正 box
+│  ├─ make_text_layer.py        # PIL 确定性中文文字层
+│  ├─ gen_board_images.py       # Agnes 白板生图
+│  ├─ gen_tts.py                # 复用脚本（旁白批量生成）
+│  ├─ transcribe_align.py       # 音频转写 + 对齐
+│  ├─ verify_media.py           # 成片校验
+│  └─ slice_from_lrc.py         # 复用脚本（按 LRC 切片音频）
+├─ lib/
+│  ├─ theme.py                  # 主题表 + 底色求解 + ffmpeg 定位 + tpad 补丁
+│  ├─ themed_render.py          # 成片底色染色（换主题的关键）
+│  ├─ audit_boards.py           # 防重叠审计（深稿系列用）
+│  ├─ lib_agnes.py               # Agnes HTTP 客户端（带重试）
+│  └─ tools/
+│     ├─ check_theme.py         # 主题体检
+│     ├─ pick_paper.py          # 底色求解与验证
+│     └─ demo_themes.py         # 五主题对比图
+├─ vendor/
+│  └─ ATTRIBUTION.md            # 第三方依赖归属（引擎/模型来源与许可）
+├─ references/
+│  ├─ pipeline.md               # 完整流水线（含踩坑记录）
+│  ├─ region-plan-guide.md      # plan.build.json 写法详解
+│  ├─ teaching-script.md        # 先稿后片：文章/教程 → 讲解视频
+│  ├─ concept-short-video.md    # 概念短视频系列七步管线
+│  ├─ deep-fact-series.md       # 深度科普系列（含审计框架）
+│  ├─ book-chapter-video.md     # 书籍章节系列
+│  ├─ apiz-tts-fallback.md      # edge-tts 被403 时的旁白替代方案
+│  └─ style-upgrade-proposal.md # 样式增强方案（frametell 对照研究）
+└─ templates/
+   ├─ region-plan.example.json  # 抄改起点
+   └─ chart-recipes/
+      └─ eclipse.py             # PIL 程序化绘制示范（影锥/轨道倾角/五阶段）
+</code></pre>
+<h2>依赖与安装位置</h2>
+<table>
+<thead>
+<tr>
+<th>依赖</th>
+<th>类型</th>
+<th>必须？</th>
+<th>在哪</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>whiteboard-animator</code></td>
+<td>pip 包</td>
+<td>✅</td>
+<td>PyPI <code>==0.1.1</code>（自带 CRAFT 模型，setup 自动安装）</td>
+</tr>
+<tr>
+<td><code>onnxruntime</code></td>
+<td>pip 包</td>
+<td>✅</td>
+<td>PyPI</td>
+</tr>
+<tr>
+<td><code>edge-tts</code></td>
+<td>pip 包</td>
+<td>可选</td>
+<td>PyPI；<strong>本机已被微软 403 封锁，请改用 apiz</strong>（见下）</td>
+</tr>
+<tr>
+<td><code>Pillow</code> / <code>numpy</code></td>
+<td>pip 包</td>
+<td>✅</td>
+<td>PyPI</td>
+</tr>
+<tr>
+<td><code>ffmpeg</code></td>
+<td>系统二进制</td>
+<td>✅</td>
+<td>需支持 <strong>libx264</strong>；<code>ffprobe</code> 可选（缺了会退回 ffmpeg 解析时长）</td>
+</tr>
+<tr>
+<td><code>AGNES_API_KEY</code></td>
+<td>Agnes API 凭证</td>
+<td>可选</td>
+<td><code>.env</code> 或环境变量</td>
+</tr>
+</tbody>
+</table>
+<p><code>.env</code> 寻找顺序：cwd → 父目录 → <code>~/.env</code> → <code>~/.workbuddy/.env</code>，找不到则硬报错（不会静默失败）。</p>
+<p>详见 <a href="../../references/pipeline.md"><code>references/pipeline.md</code></a>。</p>
+<h3>旁白：edge-tts 被封时的替代方案（apiz）</h3>
+<p><strong>先自检 edge-tts 是否还可用</strong>——它经常被微软按 IP/地区封锁：</p>
+<pre><code class="language-bash">python scripts/gen_tts.py &quot;测试一句&quot; --out /tmp/probe.mp3
+# 报 WSServerHandshakeError 403 → 已被封锁，走下面的 apiz 方案
+</code></pre>
+<p>出现 <code>WSServerHandshakeError 403</code> 时，换 <strong><a href="https://apiz.ai/" target="_blank" rel="noopener">apiz</a></strong>（NEX AI 模型网关，Apache-2.0，
+提供官方 CLI / Python SDK / MCP server）。它不限流、有 300+ 音色，按量计费（1 积分 = 0.01 元）。</p>
+<h4>安装与登录</h4>
+<pre><code class="language-bash"># 一键安装（自动识别系统与架构）
+curl -fsSL https://apiz.ai/cli | sh          # macOS / Linux
+# Windows：scoop install apiz
+# 或 brew install apiz-ai/tap/apiz
+
+apiz auth login --api-key sk-...             # key 在 https://apiz.ai/#/api-keys 申请
+apiz account balance                          # 查余额（余额不足会返回 429）
+</code></pre>
+<p>也支持环境变量 <code>APIZ_API_KEY</code>，或 <code>~/.config/apiz/config.toml</code> 存多个 profile。</p>
+<h4>语音合成（本skill 唯一用到的能力）</h4>
+<pre><code class="language-bash"># 列出全部音色（JSON，含 voice_id / voice_name / tags）
+apiz voices list --json
+
+# 合成并落盘
+apiz speak &quot;要合成的文本&quot; \
+  --model speech-2.6-turbo \       # 四档：2.8-hd / 2.8-turbo / 2.6-hd / 2.6-turbo
+  --voice &quot;Chinese (Mandarin)_Warm_Bestie&quot; \
+  --speed 1.22 \                   # 0.5–2.0，替代 edge-tts 的 rate=&quot;+22%&quot;
+  --output-file out/tts.mp3
+</code></pre>
+<p>讲解类音色：<code>Chinese (Mandarin)_Warm_Bestie</code>（温暖）/ <code>Chinese (Mandarin)_Gentleman</code>（温润男声）。
+筛选中文音色看 <code>apiz voices list --json</code> 里的 <code>tags</code> 含「中文」。</p>
+<blockquote>
+<p>⚠️ 用 <code>apiz speak</code> 子命令，<strong>不要</strong>用 <code>apiz generate --model minimax/t2a</code>——
+后者走异步任务模型，只返回 <code>task_id</code> 且没有 <code>--out</code> 参数，拿不到音频文件。</p>
+</blockquote>
+<h4>顺带一提：<code>apiz align</code> 能补词级时间戳</h4>
+<p>本skill 靠「每个 region 子句单独合成」拿到精确 cue（讲到哪画到哪）。
+若你已有整段音频、只要对齐时间点，可直接用强制对齐：</p>
+<pre><code class="language-bash">apiz align &quot;对应的文字&quot; --audio https://example.com/talk.mp3
+# 返回逐字毫秒时间戳 → 写进 plan.json 的 region.start/end
+</code></pre>
+<h4>完整可跑的替换脚本</h4>
+<p>见 <a href="../../references/apiz-tts-fallback.md"><code>references/apiz-tts-fallback.md</code></a>，
+含 <code>build_voice.py</code> 完整源码：逐 region 合成 → 写回真实 start/end → concat 成每拍音轨。</p>
+<h3>ffmpeg 兼容性</h3>
+<p><code>lib/theme.py</code> 的 <code>ffmpeg_path()</code> 会按「支持 libx264」挑选可用的 ffmpeg，<code>setup_ffmpeg_env()</code> 负责注入 PATH。
+遇到下面两种情况会自动兜底：</p>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>表现</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ffmpeg <strong>缺 <code>tpad</code> 滤镜</strong>（2016 老版本）</td>
+<td>渲染报 <code>No such filter: 'tpad'</code></td>
+<td><code>patch_no_tpad()</code> 把绘制期拉满整段，绕过滤镜</td>
+</tr>
+<tr>
+<td><strong>没有 <code>ffprobe</code></strong></td>
+<td>读不了音频时长</td>
+<td><code>probe_duration()</code> 退回用 ffmpeg 解析 <code>Duration</code></td>
+</tr>
+</tbody>
+</table>
+<p>手动指定路径：<code>render_explainer.py</code> 启动时会自动调用；也可直接改 <code>lib/theme.py</code> 的 <code>FFMPEG_CANDIDATES</code>。</p>
+<h2>典型踩坑（实测，均已验证）</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>根因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>换 <code>board_widgets.py</code> 的配色，成片还是纯白</td>
+<td>引擎 <code>frame_buf = np.full(..., 255)</code> 硬编码底色</td>
+<td>底色只能成片后染色，用 <code>lib/themed_render.py</code></td>
+</tr>
+<tr>
+<td>换成浅色底后，线条消失/画面被当色块涂满</td>
+<td>底色灰度掉进 &lt;240，与图形焊成全屏连通域</td>
+<td>底色灰度必须<strong>恰好 240</strong></td>
+</tr>
+<tr>
+<td>底色一加渐变或噪点就渲染失败</td>
+<td>跨过 240 阈值 / 噪点炸出上万个连通域</td>
+<td>底色只能是纯色，质感靠图形营造</td>
+</tr>
+<tr>
+<td>小字被切成几十上百个碎块</td>
+<td><code>muted</code> 与底色同色相且偏浅，二值化时断裂</td>
+<td><code>muted</code> 灰度 ≲125 且色相与底色拉开</td>
+</tr>
+<tr>
+<td><code>check_assignment</code> 报未归属，怎么改 box 都不变</td>
+<td><code>BW.save()</code> 收的是<strong>像素</strong> <code>(x0,y0,x1,y1)</code>，内部才转归一化</td>
+<td>写像素坐标；改完 board 要重跑 <code>build_narration</code></td>
+</tr>
+<tr>
+<td><code>No such filter: 'tpad'</code></td>
+<td>老版 ffmpeg 缺该滤镜</td>
+<td><code>theme.patch_no_tpad()</code>（已自动调用）</td>
+</tr>
+<tr>
+<td>报找不到 <code>ffprobe</code></td>
+<td>本机没装</td>
+<td>自动退回 ffmpeg 解析时长</td>
+</tr>
+<tr>
+<td>edge-tts 报 403</td>
+<td>微软按 IP/地区封锁（长期被封，非偶发）</td>
+<td>改用 <code>apiz speak</code>（见上方，需 apiz key）</td>
+</tr>
+<tr>
+<td><code>apiz generate</code> 建了任务却拿不到音频</td>
+<td>用错子命令，走的是异步任务模型</td>
+<td>必须用 <code>apiz speak --output-file</code>，它直接返回音频</td>
+</tr>
+<tr>
+<td>apiz 所有模型都报 429 余额不足</td>
+<td>余额闸门（&lt; 10 元时全部模型被拦）</td>
+<td><code>apiz account balance</code> 充值后立即恢复</td>
+</tr>
+</tbody>
+</table>
+<h2>协议</h2>
+<ul>
+<li><strong>skill 本身</strong>：MIT（见 <code>LICENSE</code>）</li>
+<li><strong>whiteboard-animator</strong>：MIT（上游 <a href="https://github.com/masihsultani/whiteboard-animator" target="_blank" rel="noopener">masihsultani/whiteboard-animator</a>）</li>
+<li><strong>MaShanZheng-Regular.ttf</strong>：SIL Open Font License 1.1（见 <code>assets/fonts/OFL-MaShanZheng.txt</code>）</li>
+<li><strong>CRAFT 模型</strong>（craft.onnx）：Naver Clova AI Research，非商业用途</li>
+</ul>
+<p>第三方归属与具体出处见 <a href="../../vendor/ATTRIBUTION.md"><code>vendor/ATTRIBUTION.md</code></a>。</p>
+<h2>致谢</h2>
+<ul>
+<li>whiteboard-animator 引擎来自 <a href="https://github.com/masihsultani/whiteboard-animator" target="_blank" rel="noopener">masihsultani/whiteboard-animator</a> （MIT）</li>
+<li>中文毛笔字体 <a href="https://fonts.google.com/specimen/Ma+Shan+Zheng" target="_blank" rel="noopener">Ma Shan Zheng</a> by Neural Reasoning</li>
+<li>文字检测 <a href="https://github.com/clovaai/CRAFT-pytorch" target="_blank" rel="noopener">CRAFT</a> by Clova AI</li>
+<li>配色主题系统参考了 <a href="https://github.com/sitor-ai/frametell" target="_blank" rel="noopener">Frametell</a> 的主题包设计
+  （统一 palette 键名 + 可插拔 background 的思路；AGPL-3.0，本skill 仅借鉴架构思路，
+  未复制其源码。详见 <code>references/style-upgrade-proposal.md</code>）</li>
+<li>linuxdo 社区支持 ： https://linux.do</li>
+</ul>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

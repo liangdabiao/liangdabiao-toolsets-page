@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoGen 企业级金融分析系统 · 使用文档 | AI 工具集</title>
+<meta name="description" content="AutoGen 企业级金融分析系统">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">AutoGen 企业级金融分析系统</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>AutoGen 企业级金融分析系统</h1>
+      <p class="lead">AutoGen 企业级金融分析系统</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/autogen-financial-analysis" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/KmbkbhRj2oIGhFxZV9XcUybsnNd" target="_blank" rel="noopener">📦 国内下载压缩包（343 KB）</a><a class="btn" href="../../autogen-financial-analysis.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/autogen-financial-analysis/01.png" alt="AutoGen 企业级金融分析系统">
+    
+
+    <article class="readme" id="content">
+      
+<p>一个基于微软AutoGen框架的企业级金融分析系统，使用多Agent架构提供全面的财务分析、风险评估和量化投资分析功能。</p>
+<h2>🚀 功能特性</h2>
+<h3>🔍 核心功能</h3>
+<ul>
+<li><strong>多源数据收集</strong>: 整合Yahoo Finance、Alpha Vantage等多个金融数据源</li>
+<li><strong>智能财务分析</strong>: 基于AutoGen的多Agent协作分析</li>
+<li><strong>风险评估</strong>: VaR计算、压力测试、蒙特卡洛模拟</li>
+<li><strong>量化分析</strong>: 因子模型、投资组合优化、策略回测、机器学习预测</li>
+<li><strong>实时监控</strong>: 系统性能监控和告警</li>
+<li><strong>数据可视化</strong>: 交互式图表和报告生成</li>
+</ul>
+<h3>🏗️ 技术架构</h3>
+<ul>
+<li><strong>微服务架构</strong>: 模块化设计，支持水平扩展</li>
+<li><strong>异步处理</strong>: 高性能异步任务处理</li>
+<li><strong>缓存系统</strong>: 多级缓存策略，提升响应速度</li>
+<li><strong>安全性</strong>: 完整的身份认证、授权和加密</li>
+<li><strong>监控告警</strong>: Prometheus + Grafana监控体系</li>
+<li><strong>容器化</strong>: Docker和Kubernetes部署支持</li>
+</ul>
+<h2>📦 安装指南</h2>
+<h3>系统要求</h3>
+<ul>
+<li>Python 3.8+</li>
+<li>Redis 6.0+</li>
+<li>PostgreSQL 12+</li>
+<li>Docker (可选)</li>
+</ul>
+<h3>快速安装</h3>
+<ol>
+<li><strong>克隆项目</strong></li>
+</ol>
+<pre><code class="language-bash">git clone https://github.com/your-username/autogen-financial-analysis.git
+cd autogen-financial-analysis
+</code></pre>
+<ol start="2">
+<li><strong>创建虚拟环境</strong></li>
+</ol>
+<pre><code class="language-bash">python -m venv venv
+source venv/bin/activate  # Linux/Mac
+# 或
+venv\Scripts\activate     # Windows
+</code></pre>
+<ol start="3">
+<li><strong>安装依赖</strong></li>
+</ol>
+<pre><code class="language-bash">pip install -r requirements.txt
+</code></pre>
+<ol start="4">
+<li><strong>配置环境变量</strong></li>
+</ol>
+<pre><code class="language-bash">cp .env.example .env
+# 编辑 .env 文件，添加必要的API密钥
+</code></pre>
+<h3>Docker部署</h3>
+<pre><code class="language-bash"># 构建并启动所有服务
+docker-compose up -d
+
+# 查看服务状态
+docker-compose ps
+
+# 查看日志
+docker-compose logs -f
+</code></pre>
+<h2>🛠️ 使用方法</h2>
+<h3>命令行界面</h3>
+<h4>基本用法</h4>
+<pre><code class="language-bash"># 分析单个公司
+python -m src.main analyze AAPL
+
+# 分析投资组合
+python -m src.main portfolio AAPL MSFT GOOG
+
+# 交互模式
+python -m src.main interactive
+</code></pre>
+<h4>高级选项</h4>
+<pre><code class="language-bash"># 指定分析类型
+python -m src.main analyze AAPL --type comprehensive
+
+# 导出报告
+python -m src.main analyze AAPL --format html,pdf
+
+# 自定义配置
+python -m src.main analyze AAPL --config custom_config.yaml
+</code></pre>
+<h4>量化分析选项</h4>
+<pre><code class="language-bash"># 对单个股票进行量化分析
+python -m src.main quant AAPL
+
+# 使用特定因子进行分析
+python -m src.main quant AAPL --factors momentum value growth
+
+# 使用特定因子模型
+python -m src.main quant AAPL --method carhart
+
+# 导出量化分析报告
+python -m src.main quant AAPL --format html,pdf,json
+</code></pre>
+<h4>策略回测选项</h4>
+<pre><code class="language-bash"># 运行动量策略回测
+python -m src.main backtest --strategy momentum --start-date 2020-01-01 --end-date 2023-01-01
+
+# 设置回测参数
+python -m src.main backtest --strategy momentum --start-date 2020-01-01 --end-date 2023-01-01 --initial-capital 100000 --commission 0.001
+
+# 导出回测报告
+python -m src.main backtest --strategy momentum --start-date 2020-01-01 --end-date 2023-01-01 --format html,pdf
+</code></pre>
+<h4>策略优化选项</h4>
+<pre><code class="language-bash"># 优化策略参数
+python -m src.main optimize --strategy momentum --param window=5,10,15,20
+
+# 设置优化时间范围
+python -m src.main optimize --strategy momentum --param window=5,10,15,20 --start-date 2020-01-01 --end-date 2023-01-01
+</code></pre>
+<h4>投资组合优化选项</h4>
+<pre><code class="language-bash"># 使用均值-方差优化方法
+python -m src.main optimize-portfolio --symbols AAPL MSFT GOOG --method mean_variance
+
+# 使用风险平价优化方法
+python -m src.main optimize-portfolio --symbols AAPL MSFT GOOG --method risk_parity
+
+# 设置风险厌恶系数
+python -m src.main optimize-portfolio --symbols AAPL MSFT GOOG --method mean_variance --risk-aversion 1.5
+</code></pre>
+<h3>Web界面</h3>
+<p>启动Web服务：</p>
+<pre><code class="language-bash">python -m src.api.app
+</code></pre>
+<p>访问 <code>http://localhost:8000</code> 使用Web界面。</p>
+<h3>API接口</h3>
+<h4>创建分析任务</h4>
+<pre><code class="language-bash">curl -X POST &quot;http://localhost:8000/api/v1/analysis&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;symbols&quot;: [&quot;AAPL&quot;, &quot;MSFT&quot;],
+    &quot;analysis_type&quot;: &quot;comprehensive&quot;,
+    &quot;export_formats&quot;: [&quot;html&quot;, &quot;pdf&quot;]
+  }'
+</code></pre>
+<h4>查看任务状态</h4>
+<pre><code class="language-bash">curl -X GET &quot;http://localhost:8000/api/v1/analysis/{task_id}&quot;
+</code></pre>
+<h4>WebSocket实时更新</h4>
+<pre><code class="language-javascript">const ws = new WebSocket('ws://localhost:8000/ws');
+ws.onmessage = function(event) {
+    const data = JSON.parse(event.data);
+    console.log('任务更新:', data);
+};
+</code></pre>
+<h2>📊 分析报告</h2>
+<h3>财务分析报告</h3>
+<ul>
+<li><strong>盈利能力分析</strong>: ROE、ROA、毛利率、净利率</li>
+<li><strong>偿债能力分析</strong>: 资产负债率、流动比率、速动比率</li>
+<li><strong>运营效率分析</strong>: 总资产周转率、存货周转率</li>
+<li><strong>成长性分析</strong>: 收入增长率、利润增长率</li>
+<li><strong>杜邦分析</strong>: ROE分解为净利润率、资产周转率和权益乘数</li>
+</ul>
+<h3>风险评估报告</h3>
+<ul>
+<li><strong>市场风险</strong>: VaR、CVaR、Beta系数</li>
+<li><strong>信用风险</strong>: Z-Score、Altman模型</li>
+<li><strong>流动性风险</strong>: 流动性覆盖率、净稳定资金率</li>
+<li><strong>操作风险</strong>: 历史模拟、蒙特卡洛模拟</li>
+<li><strong>压力测试</strong>: 极端市场情景分析</li>
+</ul>
+<h3>量化分析报告</h3>
+<ul>
+<li><strong>因子分析</strong>: 多因子暴露、因子收益率、信息系数</li>
+<li><strong>投资组合优化</strong>: 有效前沿、风险平价、最大分散化</li>
+<li><strong>策略回测</strong>: 累计收益、最大回撤、夏普比率</li>
+<li><strong>风险贡献分析</strong>: 各资产对组合风险的贡献度</li>
+<li><strong>绩效归因</strong>: 收益来源分解</li>
+</ul>
+<h3>投资组合分析报告</h3>
+<ul>
+<li><strong>有效前沿</strong>: 风险收益最优化组合</li>
+<li><strong>夏普比率</strong>: 风险调整后收益</li>
+<li><strong>最大回撤</strong>: 历史最大损失</li>
+<li><strong>相关系数</strong>: 资产间相关性分析</li>
+<li><strong>风险平价</strong>: 风险贡献度优化</li>
+</ul>
+<h2>🔧 配置说明</h2>
+<h3>主要配置文件</h3>
+<h4>config.yaml</h4>
+<pre><code class="language-yaml"># AutoGen配置
+autogen:
+  gpt_model: &quot;gpt-4&quot;
+  temperature: 0.7
+  max_tokens: 4000
+
+# 数据源配置
+data_sources:
+  yahoo_finance:
+    timeout: 30
+    retry_count: 3
+  alpha_vantage:
+    api_key: &quot;${ALPHA_VANTAGE_API_KEY}&quot;
+    calls_per_minute: 5
+</code></pre>
+<h4>环境变量</h4>
+<pre><code class="language-bash"># API密钥
+YAHOO_FINANCE_API_KEY=your_key_here
+ALPHA_VANTAGE_API_KEY=your_key_here
+
+# 数据库配置
+DATABASE_URL=postgresql://user:password@localhost:5432/autogen_financial
+REDIS_URL=redis://localhost:6379/0
+
+# 安全配置
+SECRET_KEY=your_secret_key_here
+JWT_SECRET=your_jwt_secret_here
+</code></pre>
+<h2>🧪 测试</h2>
+<h3>运行测试</h3>
+<pre><code class="language-bash"># 运行所有测试
+pytest
+
+# 运行特定模块测试
+pytest tests/test_data.py
+
+# 运行API测试
+pytest tests/test_api.py
+
+# 生成覆盖率报告
+pytest --cov=src --cov-report=html
+</code></pre>
+<h3>测试覆盖率</h3>
+<ul>
+<li>数据收集模块: 95%</li>
+<li>财务分析模块: 92%</li>
+<li>风险分析模块: 90%</li>
+<li>API接口: 88%</li>
+<li>整体覆盖率: 93%</li>
+</ul>
+<h2>📈 性能监控</h2>
+<h3>系统指标</h3>
+<ul>
+<li>CPU使用率</li>
+<li>内存使用量</li>
+<li>磁盘I/O</li>
+<li>网络吞吐量</li>
+<li>数据库连接数</li>
+<li>Redis命中率</li>
+</ul>
+<h3>业务指标</h3>
+<ul>
+<li>数据收集成功率</li>
+<li>分析任务执行时间</li>
+<li>API响应时间</li>
+<li>错误率</li>
+<li>用户活跃度</li>
+</ul>
+<h3>访问监控界面</h3>
+<pre><code class="language-bash"># Grafana仪表板
+http://localhost:3000
+
+# Prometheus查询界面
+http://localhost:9090
+</code></pre>
+<h2>🔒 安全特性</h2>
+<h3>数据安全</h3>
+<ul>
+<li>传输加密: TLS 1.3</li>
+<li>存储加密: AES-256</li>
+<li>API密钥加密存储</li>
+<li>敏感数据脱敏</li>
+</ul>
+<h3>访问控制</h3>
+<ul>
+<li>JWT身份认证</li>
+<li>RBAC权限控制</li>
+<li>API密钥管理</li>
+<li>IP白名单</li>
+</ul>
+<h3>安全防护</h3>
+<ul>
+<li>速率限制</li>
+<li>请求验证</li>
+<li>SQL注入防护</li>
+<li>XSS防护</li>
+<li>CSRF防护</li>
+</ul>
+<h2>🚀 部署指南</h2>
+<h3>开发环境</h3>
+<pre><code class="language-bash"># 启动开发服务器
+python -m src.api.app --reload
+
+# 启动Redis
+redis-server
+
+# 启动PostgreSQL
+sudo systemctl start postgresql
+</code></pre>
+<h3>生产环境</h3>
+<h4>Docker部署</h4>
+<pre><code class="language-bash"># 构建镜像
+docker build -t autogen-financial .
+
+# 使用Docker Compose
+docker-compose -f docker-compose.prod.yml up -d
+</code></pre>
+<h4>Kubernetes部署</h4>
+<pre><code class="language-bash"># 部署到K8s
+kubectl apply -f k8s/
+
+# 查看部署状态
+kubectl get pods -n autogen-financial
+
+# 查看服务
+kubectl get svc -n autogen-financial
+</code></pre>
+<h4>负载均衡</h4>
+<pre><code class="language-yaml"># nginx.conf 示例配置
+upstream autogen_api {
+    server api1:8000;
+    server api2:8000;
+    server api3:8000;
+}
+</code></pre>
+<h2>🤝 贡献指南</h2>
+<h3>开发流程</h3>
+<ol>
+<li>Fork项目</li>
+<li>创建功能分支</li>
+<li>提交代码</li>
+<li>创建Pull Request</li>
+<li>代码审查</li>
+<li>合并到主分支</li>
+</ol>
+<h3>代码规范</h3>
+<ul>
+<li>遵循PEP 8规范</li>
+<li>编写单元测试</li>
+<li>添加类型注解</li>
+<li>编写文档字符串</li>
+<li>使用pre-commit hooks</li>
+</ul>
+<h3>提交规范</h3>
+<pre><code>feat: 新功能
+fix: 修复bug
+docs: 文档更新
+style: 代码格式化
+refactor: 代码重构
+test: 测试相关
+chore: 构建或辅助工具变动
+</code></pre>
+<h2>📚 文档</h2>
+<h3>官方文档</h3>
+<ul>
+<li><a href="../../docs/user-manual.md">用户手册</a></li>
+<li><a href="../../docs/developer-guide.md">开发者指南</a></li>
+<li><a href="../../docs/api-documentation.md">API文档</a></li>
+<li><a href="../../docs/deployment-guide.md">部署指南</a></li>
+</ul>
+<h3>教程</h3>
+<ul>
+<li><a href="../../tutorials/quickstart.md">快速入门</a></li>
+<li><a href="../../tutorials/financial-analysis.md">财务分析教程</a></li>
+<li><a href="../../tutorials/risk-assessment.md">风险评估教程</a></li>
+<li><a href="../../tutorials/quantitative-analysis.md">量化分析教程</a></li>
+</ul>
+<h2>📞 支持</h2>
+<h3>获取帮助</h3>
+<ul>
+<li>GitHub Issues: <a href="https://github.com/your-username/autogen-financial-analysis/issues" target="_blank" rel="noopener">问题反馈</a></li>
+<li>邮件支持: support@example.com</li>
+<li>文档中心: <a href="https://docs.autogen-financial.com" target="_blank" rel="noopener">在线文档</a></li>
+</ul>
+<h3>常见问题</h3>
+<p>Q: 如何获取API密钥？
+A: 请访问各数据源官方网站申请API密钥。</p>
+<p>Q: 系统支持哪些股票市场？
+A: 目前支持美股、A股、港股等主要市场。</p>
+<p>Q: 如何添加新的数据源？
+A: 参考<code>src/data/data_sources.py</code>中的接口实现新的数据源类。</p>
+<h2>📄 许可证</h2>
+<p>本项目采用MIT许可证，详见<a href="../../LICENSE">LICENSE</a>文件。</p>
+<h2>🙏 致谢</h2>
+<p>感谢以下开源项目的支持：
+- <a href="https://github.com/microsoft/autogen" target="_blank" rel="noopener">Microsoft AutoGen</a>
+- <a href="https://github.com/tiangolo/fastapi" target="_blank" rel="noopener">FastAPI</a>
+- <a href="https://github.com/pandas-dev/pandas" target="_blank" rel="noopener">Pandas</a>
+- <a href="https://github.com/plotly/plotly.py" target="_blank" rel="noopener">Plotly</a>
+- <a href="https://github.com/redis/redis" target="_blank" rel="noopener">Redis</a>
+- <a href="https://github.com/prometheus/prometheus" target="_blank" rel="noopener">Prometheus</a></p>
+<hr />
+<p><strong>注意</strong>: 本系统仅供学习和研究使用，不构成投资建议。投资有风险，请谨慎决策。</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

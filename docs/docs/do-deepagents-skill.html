@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepAgents Framework Skill · 使用文档 | AI 工具集</title>
+<meta name="description" content="DeepAgents Framework Skill">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">DeepAgents Framework Skill</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>DeepAgents Framework Skill</h1>
+      <p class="lead">DeepAgents Framework Skill</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/do-deepagents-skill" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/B2mDbtvIXoQIjexl179cuZBEnLe" target="_blank" rel="noopener">📦 国内下载压缩包（268 KB）</a><a class="btn" href="../../do-deepagents-skill.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/do-deepagents-skill/01.png" alt="DeepAgents Framework Skill">
+    
+
+    <article class="readme" id="content">
+      
+<p>掌握 <a href="https://github.com/langchain-ai/deepagents" target="_blank" rel="noopener">DeepAgents</a> 框架的技能库。DeepAgents 是 LangChain 团队推出的独立 Python 库，构建在 LangChain + LangGraph 之上，为构建智能代理提供有主见的默认配置。</p>
+<h2>项目简介</h2>
+<p>本项目为 AI Agent 提供 DeepAgents 框架的完整知识库，包括：</p>
+<ul>
+<li>核心 API 参考 (<code>create_deep_agent</code>)</li>
+<li>内置工具详解（文件系统、任务规划、子代理、上下文压缩）</li>
+<li>中间件系统架构</li>
+<li>后端系统（StateBackend、FilesystemBackend、StoreBackend、Sandbox 等）</li>
+<li>子代理系统设计</li>
+<li>Skills 技能扩展机制</li>
+<li>流式输出与人机协同</li>
+<li>生产环境部署指南</li>
+</ul>
+<h2>快速开始</h2>
+<h3>安装</h3>
+<pre><code class="language-bash">pip install deepagents
+</code></pre>
+<h3>第一个 Agent</h3>
+<pre><code class="language-python">from deepagents import create_deep_agent
+
+def get_weather(city: str) -&gt; str:
+    &quot;&quot;&quot;Get weather for a given city.&quot;&quot;&quot;
+    return f&quot;It's always sunny in {city}!&quot;
+
+agent = create_deep_agent(
+    model=&quot;anthropic:claude-sonnet-4-6&quot;,
+    tools=[get_weather],
+    system_prompt=&quot;You are a helpful assistant&quot;,
+)
+
+result = agent.invoke(
+    {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What is the weather in SF?&quot;}]}
+)
+print(result[&quot;messages&quot;][-1].content)
+</code></pre>
+<h2>核心能力</h2>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>内置工具</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>规划</strong></td>
+<td><code>write_todos</code></td>
+<td>任务分解与进度追踪</td>
+</tr>
+<tr>
+<td><strong>文件系统</strong></td>
+<td><code>read_file</code>, <code>write_file</code>, <code>edit_file</code>, <code>ls</code>, <code>glob</code>, <code>grep</code></td>
+<td>上下文管理与大结果自动 offload</td>
+</tr>
+<tr>
+<td><strong>Shell 执行</strong></td>
+<td><code>execute</code></td>
+<td>沙箱后端中运行命令</td>
+</tr>
+<tr>
+<td><strong>子代理</strong></td>
+<td><code>task</code></td>
+<td>上下文隔离的任务委派</td>
+</tr>
+<tr>
+<td><strong>上下文压缩</strong></td>
+<td><code>compact_conversation</code></td>
+<td>85% 窗口时自动摘要</td>
+</tr>
+</tbody>
+</table>
+<h2>项目结构</h2>
+<pre><code>do-deepagents-skill/
+├── SKILL.md                           # 主技能文件
+└── references/
+    ├── getting-started.md             # 完整入门指南
+    └── docs/                          # 详细文档
+        ├── Deep Agents overview.md
+        ├── Quickstart.md
+        ├── Configuration.md
+        ├── Backends.md
+        ├── Subagents.md
+        ├── Skills.md
+        ├── Memory.md
+        ├── Streaming.md
+        ├── Human-in-the-loop.md
+        ├── Sandboxes.md
+        ├── Interpreters.md
+        └── ... (更多文档)
+</code></pre>
+<h2>主要文档</h2>
+<ul>
+<li><a href="../../references/getting-started.md">入门指南</a> - 从零开始掌握 DeepAgents</li>
+<li><a href="../../references/docs/Deep%20Agents%20overview.md">框架概览</a> - 框架定位与核心能力</li>
+<li><a href="../../references/docs/Quickstart.md">快速开始</a> - 5 分钟创建第一个 Agent</li>
+<li><a href="../../SKILL.md">完整 API 参考</a> - <code>create_deep_agent</code> 所有参数详解</li>
+<li><a href="../../references/docs/Backends.md">后端系统</a> - 不同存储后端的选择与配置</li>
+<li><a href="../../references/docs/Subagents.md">子代理系统</a> - 上下文隔离的任务委派</li>
+<li><a href="../../references/docs/Skills.md">Skills 机制</a> - 扩展 Agent 能力的技能系统</li>
+</ul>
+<h2>使用场景</h2>
+<ul>
+<li>构建复杂多步骤任务的代理应用</li>
+<li>需要规划、文件系统、子代理能力的 AI 系统</li>
+<li>需要切换不同存储后端的灵活部署</li>
+<li>需要沙箱隔离执行环境的代码生成任务</li>
+</ul>
+<h2>相关资源</h2>
+<ul>
+<li><a href="https://github.com/langchain-ai/deepagents" target="_blank" rel="noopener">DeepAgents GitHub</a></li>
+<li><a href="https://docs.langchain.com/" target="_blank" rel="noopener">LangChain 文档</a></li>
+<li><a href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener">LangGraph 文档</a></li>
+<li><a href="https://smith.langchain.com/" target="_blank" rel="noopener">LangSmith</a> - 追踪与调试</li>
+</ul>
+<h2>许可证</h2>
+<p>本项目遵循相关开源许可证。</p>
+<h2>特别感谢</h2>
+<p>https://linux.do 社区</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亚马逊竞品 Listing 穿透分析 · 使用文档 | AI 工具集</title>
+<meta name="description" content="亚马逊竞品 Listing 穿透分析">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">亚马逊竞品 Listing 穿透分析</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>亚马逊竞品 Listing 穿透分析</h1>
+      <p class="lead">亚马逊竞品 Listing 穿透分析</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/claudesdk-amazon-chat" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/R7ZFbD009oOX2zxdekicO4VfnMe" target="_blank" rel="noopener">📦 国内下载压缩包（489 KB）</a><a class="btn" href="../../claudesdk-amazon-chat.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/claudesdk-amazon-chat/01.png" alt="亚马逊竞品 Listing 穿透分析">
+    
+
+    <article class="readme" id="content">
+      
+<p>基于 <strong>Claude Agent SDK</strong> 构建的 AI 亚马逊卖家调研 Web 应用。用户通过自然语言对话即可调用 5 个专业运营技能，完成竞品分析、品类选品、关键词调研、选品决策、评论分析等全链路工作。</p>
+<h2>架构</h2>
+<pre><code>用户浏览器 (React + Tailwind)
+    ↕ WebSocket + REST API
+Express Server (port 3005)
+    ↕ Claude Agent SDK
+Claude AI + 5 Amazon Skills
+    ↕ Bash (curl)
+Sorftime MCP API (34个数据接口)
+</code></pre>
+<h2>核心功能</h2>
+<ul>
+<li><strong>竞品分析</strong> — 输入 ASIN，对竞品 Listing 进行四维穿透分析（文案逻辑、产品表现、评论洞察、市场动态）</li>
+<li><strong>品类选品</strong> — 五维评分模型分析品类市场机会（市场规模、增长潜力、竞争烈度、进入壁垒、利润空间）</li>
+<li><strong>关键词调研</strong> — 2000+ 关键词深度采集 + LLM 8 维度智能分类</li>
+<li><strong>选品决策</strong> — 两阶段深度选品（数据采集 + LLM 分析决策）</li>
+<li><strong>评论分析</strong> — 差评痛点分类、6 维分析、改进建议和客服回复模板</li>
+<li><strong>文件上传</strong> — 支持 CSV、Excel、TXT、MD</li>
+<li><strong>报告文件树</strong> — 左侧边栏实时展示生成的报告目录结构</li>
+<li><strong>执行日志</strong> — 右侧面板显示工具调用实时状态</li>
+</ul>
+<h2>5 个专业技能</h2>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>触发命令</th>
+<th>说明</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>amazon-analyse</td>
+<td><code>/amazon-analyse {ASIN} {站点}</code></td>
+<td>竞品四维穿透分析</td>
+<td>Markdown 报告</td>
+</tr>
+<tr>
+<td>category-selection</td>
+<td><code>/category-selection {品类} {站点}</code></td>
+<td>五维评分品类选品</td>
+<td>MD + HTML + Excel</td>
+</tr>
+<tr>
+<td>keyword-research</td>
+<td><code>/keyword-research {ASIN} {站点}</code></td>
+<td>2000+ 关键词采集分类</td>
+<td>MD + CSV + HTML</td>
+</tr>
+<tr>
+<td>product-research</td>
+<td><code>/product-research {关键词} {站点}</code></td>
+<td>LLM 驱动深度选品</td>
+<td>JSON + HTML</td>
+</tr>
+<tr>
+<td>review-analysis</td>
+<td><code>/review-analysis {ASIN} {站点}</code></td>
+<td>差评痛点分析</td>
+<td>MD + JSON</td>
+</tr>
+</tbody>
+</table>
+<h2>数据源：Sorftime MCP API</h2>
+<p>所有技能共享 Sorftime MCP 作为统一数据源，覆盖 <strong>34 个 API 端点</strong>：</p>
+<ul>
+<li>亚马逊产品接口 (9个)：product_detail, product_reviews, product_trend 等</li>
+<li>亚马逊类目接口 (7个)：category_report, category_trend 等</li>
+<li>亚马逊关键词接口 (4个)：keyword_detail, keyword_related_words 等</li>
+<li>关键词词库管理 (5个)</li>
+<li>1688 采购平台 (1个)</li>
+<li>TikTok 电商接口 (8个)</li>
+</ul>
+<h2>技术栈</h2>
+<ul>
+<li><strong>后端</strong>: Express + WebSocket + Claude Agent SDK</li>
+<li><strong>前端</strong>: React 18 + Tailwind CSS 4 + Vite 6</li>
+<li><strong>AI</strong>: Claude Agent SDK（支持 DeepSeek API 兼容模式）</li>
+<li><strong>数据</strong>: Sorftime MCP API</li>
+<li><strong>脚本</strong>: Python 3（35+ 数据处理和报告生成脚本）</li>
+</ul>
+<h2>快速开始</h2>
+<h3>1. 安装依赖</h3>
+<pre><code class="language-bash">cd amazon-chat
+npm install
+</code></pre>
+<h3>2. 配置环境变量</h3>
+<p>创建 <code>.env</code> 文件：</p>
+<pre><code class="language-env">ANTHROPIC_API_KEY=your-api-key
+ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+MODEL=deepseek-v4-flash
+PORT=3005
+</code></pre>
+<h3>3. 启动开发服务器</h3>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<p>浏览器访问 Vite 显示的地址（自动代理到 3005 端口）。</p>
+<h3>4. 生产构建</h3>
+<pre><code class="language-bash">npm run build
+npm start
+</code></pre>
+<h2>项目结构</h2>
+<pre><code>amazon-chat/
+├── .claude/skills/                # 5 个 AI 技能
+│   ├── amazon-analyse/            # 竞品分析
+│   │   ├── SKILL.md
+│   │   └── references/            # API 文档
+│   ├── category-selection/        # 品类选品
+│   │   ├── SKILL.md
+│   │   ├── scripts/               # 19 个 Python 脚本
+│   │   └── references/
+│   ├── keyword-research/          # 关键词调研
+│   │   ├── SKILL.md
+│   │   ├── scripts/               # 10 个 Python 脚本
+│   │   └── templates/
+│   ├── product-research/          # 选品决策
+│   │   ├── SKILL.md
+│   │   └── scripts/               # 6 个 Python 脚本
+│   └── review-analysis/          # 评论分析
+│       └── SKILL.md
+├── server/
+│   ├── index.ts                   # Express + WebSocket (port 3005)
+│   ├── agent-client.ts            # SDK 封装 + systemPrompt
+│   ├── message-queue.ts           # 异步消息队列
+│   └── logger.ts                  # 文件日志
+├── src/
+│   ├── App.tsx                    # 三栏布局主界面
+│   ├── types.ts                   # TypeScript 类型定义
+│   └── hooks/
+│       ├── useWebSocket.ts        # WebSocket 连接管理
+│       └── useFileUpload.ts       # 文件上传管理
+├── reports/                       # 分析报告（自动创建）
+├── review-analysis-reports/       # 评论分析报告（自动创建）
+├── uploads/                       # 上传文件（自动创建）
+└── package.json
+</code></pre>
+<h2>使用方法</h2>
+<ol>
+<li>打开浏览器，看到欢迎页面和 4 个模板卡片</li>
+<li>在输入框输入命令或自然语言，如「/amazon-analyse B07PWTJ4H1 US」</li>
+<li>或直接说「帮我分析这个产品 B07PWTJ4H1 US」，AI 会自动识别意图</li>
+<li>或点击模板卡片快速开始</li>
+<li>左侧边栏实时展示生成的报告文件，点击可预览</li>
+<li>右侧面板追踪工具调用状态（Bash、Skill、Write 等）</li>
+<li>支持上传 CSV/Excel 文件辅助分析</li>
+</ol>
+<h2>支持的亚马逊站点</h2>
+<p>US、GB、DE、FR、IN、CA、JP、ES、IT、MX、AE、AU、BR、SA</p>
+<h2>注意事项</h2>
+<ul>
+<li>部分技能（category-selection、keyword-research）依赖 Python 3 脚本，确保运行环境已安装 Python</li>
+<li>Sorftime API Key 存储在项目根目录的 <code>.mcp.json</code> 中，技能通过 Read 工具自动读取</li>
+<li>Sorftime MCP 使用 SSE (Server-Sent Events) 协议，大数据响应由 Python 脚本处理</li>
+<li>本工具仅做结构化数据分析辅助，不提供商业决策建议</li>
+</ul>
+<h2>感谢和参考</h2>
+<p>https://linux.do/  感谢佬友，</p>
+<p>https://github.com/liangdabiao/claudesdk-skill  AI生成claude-agent-sdk 项目</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

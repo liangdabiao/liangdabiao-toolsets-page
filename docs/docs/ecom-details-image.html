@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电商视觉创作 Skill · 使用文档 | AI 工具集</title>
+<meta name="description" content="电商视觉创作 Skill">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">电商视觉创作 Skill</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>电商视觉创作 Skill</h1>
+      <p class="lead">电商视觉创作 Skill</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/ecom-details-image" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/A45jbmZd5o84F8xVXDAcHQi0n0f" target="_blank" rel="noopener">📦 国内下载压缩包（2.6 MB）</a><a class="btn" href="../../ecom-details-image.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/ecom-details-image/01.jpg" alt="电商视觉创作 Skill">
+    <div class="shots"><img src="../../assets/readme/ecom-details-image/02.jpg" alt="电商视觉创作 Skill 截图" loading="lazy"><img src="../../assets/readme/ecom-details-image/03.jpg" alt="电商视觉创作 Skill 截图" loading="lazy"><img src="../../assets/readme/ecom-details-image/04.jpg" alt="电商视觉创作 Skill 截图" loading="lazy"><img src="../../assets/readme/ecom-details-image/05.jpg" alt="电商视觉创作 Skill 截图" loading="lazy"><img src="../../assets/readme/ecom-details-image/06.jpg" alt="电商视觉创作 Skill 截图" loading="lazy"><img src="../../assets/readme/ecom-details-image/07.jpg" alt="电商视觉创作 Skill 截图" loading="lazy"></div>
+
+    <article class="readme" id="content">
+      
+<p>一个面向 claude code / Codex / workbuddy 的跨境电商和国内电商通用视觉创作 Skill。GPT-Image-2 /Seedream 5.5 上线以来，电商圈已经被刷屏了。图像生成的边界，如今又被推了一大步。下面是我精选的 25个高质量案例，涵盖纯色底产品主图、场景化生活图、平铺图、电商详情图、真实场景等等，全部配完整提示词，都可以利用 GPT-Image-2 /Seedream 5.5 API生成最终效果。 </p>
+<p>一键生成电商相关图片:
+输入产品图片和需求描述，自动生成完整的电商主图、详情页图片、社媒推广图、直播间场景图等全套视觉素材。
+与众不同之处是：Campaign Style Lock 机制 和 强推广和重视转化效果。</p>
+<p>它可以做两件事：</p>
+<ul>
+<li>生成可执行的视觉简报和 AI 生图 Prompt。</li>
+<li>直接生成图片：Codex 环境使用 agent 内置 <code>imagegen</code> 工具；其他环境（claude code / workbuddy 等）默认走 <strong>即梦 dreamina-canvas CLI（Seedream 5.5）</strong>，如果使用 gpt image2 则安装 <code>apiz</code> CLI 生图。</li>
+</ul>
+<p>未安装任何生图 CLI 时，它仍然可以正常输出 Prompt；CLI 就绪后，可以直接出图。 建议请先安装<a href="https://apiz.ai" target="_blank" rel="noopener">apiz</a> 官方 CLI 或即梦 <a href="https://jimeng.jianying.com/ai-tool/install?from_page=explore" target="_blank" rel="noopener">dreamina-canvas CLI</a> 。</p>
+<h3>兄弟项目 - 跨境电商调研skill:</h3>
+<p>https://github.com/liangdabiao/Amazon-Skills-Liang</p>
+<p>https://github.com/liangdabiao/ecom-details-image-ui</p>
+<h2>实战案例：陶瓷手冲滤杯整套 PDP（即梦 Seedream 5.5 实测）</h2>
+<p>2026-11-14 用本 Skill + 即梦 <code>dreamina-canvas</code> CLI + Seedream 5.5，从一张参考图出发生成的完整电商图片包（5 主图 + 8 详情图），Prompt 全部保留在 <a href="../../prompts/pour-over-dripper/"><code>prompts/pour-over-dripper/</code></a>，统一 Campaign Style Lock（暖米白 <code>#F7F4EF</code> + 深炭 <code>#2D2D2D</code> + 木色 <code>#B08350</code> + 灰绿 <code>#8A9B8E</code>）。</p>
+<h3>主图（Hero Images）</h3>
+<table>
+<thead>
+<tr>
+<th>主图 1 · 白底 Packshot</th>
+<th>主图 2 · 木纹特写</th>
+<th>主图 3 · 生活场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>主图 4 · 竞品对比</th>
+<th>主图 5 · 促销 CTA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>详情页（PDP Infographics）</h3>
+<table>
+<thead>
+<tr>
+<th>首屏承接</th>
+<th>痛点放大</th>
+<th>机制解释</th>
+<th>核心利益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>使用步骤</th>
+<th>场景覆盖</th>
+<th>信任背书</th>
+<th>收尾 CTA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>本次实测数据</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生成张数</td>
+<td>13 张（含 2 张单图测试 + 1 张返修）</td>
+</tr>
+<tr>
+<td>积分消耗</td>
+<td>90 积分（Seedream 5.5 @2K 实扣 6 积分/张）</td>
+</tr>
+<tr>
+<td>单张耗时</td>
+<td>约 60–90 秒（含参考图上传、报价、生成、下载）</td>
+</tr>
+<tr>
+<td>中文渲染</td>
+<td>信息图中文标题/标签<strong>全部正确</strong>（「一杯好咖啡 从好滤杯开始」等 30+ 处）</td>
+</tr>
+<tr>
+<td>参考图</td>
+<td>i2i 模式挂 1 张参考图，13 张图产品形态一致性保持良好</td>
+</tr>
+<tr>
+<td>交付物</td>
+<td>2K PNG（2048×2048 / 1664×2496）</td>
+</tr>
+</tbody>
+</table>
+<h3>实测踩坑与经验</h3>
+<ol>
+<li><strong>i2i 通道容易生成乱码装饰文字</strong>：即使 Prompt 写了 <code>no text</code>，图生图模式仍倾向添加海报式英文乱码。解法：把负面约束升级为整段 <code>Strictly forbidden: any text, any letters, any words, any numbers, any typography, any labels...</code>（见 <a href="../../prompts/pour-over-dripper/hero-02.txt"><code>prompts/pour-over-dripper/hero-02.txt</code></a>），实测一次修复。</li>
+<li><strong>t2i 反而更干净</strong>：纯白底 Packshot 用文生图（不挂参考图）出图最干净；图生图留给需要产品一致性的场景。</li>
+<li><strong>中文短文案渲染可靠</strong>：Seedream 5.5 对 <code>「」</code> 包裹的 6–10 字中文标题渲染准确率非常高，适合详情页信息图。</li>
+<li><strong>国内版合规水印</strong>：产物左上角自带「AI生成」浅色水印，上线前需裁切或修补。</li>
+<li><strong>报价即实扣</strong>：CLI 通道报价上限 = 实扣积分（2K 6 积分/张），批量前用 <code>dreamina-canvas auth account</code> 查余额即可精确预算。</li>
+</ol>
+<h2>场景模板轮测：同一只滤杯 × 17 个电商场景（Seedream 5.5）</h2>
+<p>对 <code>references/templates/</code> 中适配非服装类目的 17 个场景做了全量实测（剔除试穿、隐形模特、设备 mockup、门店门面 4 个服装/SaaS 专属场景），全部挂在<strong>同一张参考图</strong>上出图。Prompt 见 <a href="../../prompts/pour-over-dripper/templates/"><code>prompts/pour-over-dripper/templates/</code></a>。</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>示例</th>
+<th>一句话结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03 平铺图 flat-lay</td>
+<td></td>
+<td>✅ 俯拍构图、道具搭配稳定，可直接用</td>
+</tr>
+<tr>
+<td>04 细节微距 macro</td>
+<td></td>
+<td>✅ 木纹/釉面质感极强，最惊艳的场景之一</td>
+</tr>
+<tr>
+<td>05 海报 Banner</td>
+<td></td>
+<td>✅ 「上新 8 折」「马上抢」中文全对，可直接用</td>
+</tr>
+<tr>
+<td>06 社媒图 小红书</td>
+<td></td>
+<td>⚠️ 版式好看，但 bullet 标签出现重复文案</td>
+</tr>
+<tr>
+<td>07 UGC 买家秀</td>
+<td></td>
+<td>✅ 初版出现双人四手+木圈乱码刻字，改用小云雀通道单图重选修复，现单人双手、无刻字</td>
+</tr>
+<tr>
+<td>08 模特展示</td>
+<td></td>
+<td>✅ 手持产品、浅景深、人物自然，可用</td>
+</tr>
+<tr>
+<td>09 before/after 对比</td>
+<td></td>
+<td>✅ 上下分层+标签全对，叙事清楚</td>
+</tr>
+<tr>
+<td>10 礼盒包装</td>
+<td></td>
+<td>✅ 牛皮礼盒+丝带质感好，可直接用</td>
+</tr>
+<tr>
+<td>12 创意概念</td>
+<td></td>
+<td>⚠️ 悬浮水螺旋视觉冲击强，但木圈有小畸形</td>
+</tr>
+<tr>
+<td>13 尺寸规格图</td>
+<td></td>
+<td>✅ 标注线+「高 12cm」「口径 8.5cm」等 5 处文字全对</td>
+</tr>
+<tr>
+<td>14 多规格 SKU 卡</td>
+<td></td>
+<td>✅ 三色木圈变体+标签全对，SKU 卡一步到位</td>
+</tr>
+<tr>
+<td>15 直播间场景</td>
+<td></td>
+<td>✅ 首次大标题「专」字渲染错误，按逐字约束重做一次修复，现文字全对</td>
+</tr>
+<tr>
+<td>17 爆炸图</td>
+<td></td>
+<td>✅ 三层拆分+标注全对，产品结构清晰</td>
+</tr>
+<tr>
+<td>19 多角度网格</td>
+<td></td>
+<td>⚠️ 2×2 网格规整，但四个角度差异偏小</td>
+</tr>
+<tr>
+<td>20 杂志封面</td>
+<td></td>
+<td>✅ 中英文刊头+光影氛围，质感最高级</td>
+</tr>
+<tr>
+<td>21 季节 campaign</td>
+<td></td>
+<td>✅ 「冬季暖冬限定」+节日氛围到位</td>
+</tr>
+<tr>
+<td>22 奢华氛围</td>
+<td></td>
+<td>✅ 低调棚拍+烟雾光束，高级感强</td>
+</tr>
+</tbody>
+</table>
+<h3>轮测数据与结论</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>测试场景数</td>
+<td>17 个（一次通过 17/17，无任务失败）</td>
+</tr>
+<tr>
+<td>积分消耗</td>
+<td>即梦 108 积分（17 张 + t15 返修）+ 小云雀 1 次（t07 重做，4 候选挑 1）</td>
+</tr>
+<tr>
+<td>单张耗时</td>
+<td>约 60–90 秒，批量串行约 30 分钟</td>
+</tr>
+<tr>
+<td>产品一致性</td>
+<td>17 张全部挂同一参考图，木圈位置/陶瓷形态保持稳定</td>
+</tr>
+<tr>
+<td>中文渲染</td>
+<td>14 处标题/标签正确（t15 重做一次修复）；t06 标签重复待返修</td>
+</tr>
+<tr>
+<td>主要风险</td>
+<td>人手持/场景类（UGC、直播、创意）仍会出现局部乱码刻字或小畸形，需人工筛选或重做</td>
+</tr>
+</tbody>
+</table>
+<p><strong>场景难度分级（实测）</strong>：纯产品摄影（平铺/微距/包装/SKU/多角度）≈ 信息图（规格/爆炸/对比）&gt; 氛围图（杂志/季节/奢华/海报）&gt; 人物场景（模特/UGC/直播）——人物场景文字和细节翻车率最高，建议出 2–4 张候选挑最好的。</p>
+<h2>适用场景</h2>
+<ul>
+<li>商品主图、详情页视觉、Amazon / Shopify / TikTok Shop 图片。</li>
+<li>广告图、社媒图、活动 Banner、缩略图。</li>
+<li>品牌视觉方向、创意概念、图像模型 Prompt。</li>
+<li>跨境电商 PDP 转化视觉：诊断视觉驱动、痛点驱动、情感价值驱动。</li>
+<li>电商整套图片包：默认规划 5 张主图 + 7-9 张详情页图片。</li>
+</ul>
+<h2>它的工作方式</h2>
+<h3>1. Prompt / Brief 模式</h3>
+<p>当你只需要策略、视觉方向或 Prompt 时，Skill 会输出：</p>
+<ol>
+<li>视觉简报。</li>
+<li>最终图片 Prompt。</li>
+<li>负面约束。</li>
+<li>假设说明。</li>
+</ol>
+<p>如果是商品或营销图，还会补充：</p>
+<ul>
+<li>转化驱动力诊断。</li>
+<li>Campaign Style Lock，用来锁定整套图的色板、冷暖调、字体、背景、光线和布局。</li>
+<li>主图 / 创意序列。</li>
+<li>PDP 详情页图片序列。</li>
+<li>图片内文案建议。</li>
+<li>测试优先级。</li>
+</ul>
+<h3>2. Generate 模式</h3>
+<p>当你明确要求“生图、生成图片、出图、render image”时，Skill 会：</p>
+<ol>
+<li>先生成最终 Prompt。</li>
+<li>如果是电商详情页或整套商品图，先建立 Campaign Style Lock。</li>
+<li>再拆成独立图片 Prompt，并把同一段 Campaign Style Lock 原样放进每张 Prompt。</li>
+<li>按<strong>生图通道判断</strong>出图：Codex 环境直接调用 agent 内置 <code>imagegen</code>；其他环境调用 <code>scripts/generate_image.py</code>（默认走即梦 Seedream 5.5，自动回退 apiz）。</li>
+<li>输出生成文件路径。</li>
+</ol>
+<h2>生图通道（Codex imagegen / 即梦 dreamina / apiz CLI）</h2>
+<p>这个 Skill 不内置任何 API，也不共享任何密钥。生图前先判断环境：</p>
+<h3>通道速查</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>通道 A · Codex imagegen</th>
+<th>通道 B · 即梦（默认）</th>
+<th>通道 C · apiz（回退）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>环境</td>
+<td>Codex 内置工具</td>
+<td>claude code / workbuddy 等</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>默认模型</td>
+<td>—</td>
+<td>Seedream 5.5</td>
+<td>apiz/gpt-image-2.5-flare</td>
+</tr>
+<tr>
+<td>参考图</td>
+<td>按工具参数</td>
+<td><strong>最多 10 张</strong>（多角度一致性更强）</td>
+<td>1 张</td>
+</tr>
+<tr>
+<td>比例</td>
+<td>按工具参数</td>
+<td>8 种，<code>4:5</code> 等自动换算</td>
+<td>10 种</td>
+</tr>
+<tr>
+<td>分辨率</td>
+<td>—</td>
+<td>1.5K / 2K</td>
+<td>1K / 2K / 4K</td>
+</tr>
+<tr>
+<td>批量</td>
+<td>—</td>
+<td>单节点 1–8 张</td>
+<td>单次 1 张</td>
+</tr>
+<tr>
+<td>计费</td>
+<td>—</td>
+<td>约 6 积分/张（2K）</td>
+<td>约 30–90 积分/张</td>
+</tr>
+<tr>
+<td>选择方式</td>
+<td>自动</td>
+<td><code>--channel dreamina</code> 或默认 auto</td>
+<td><code>--channel apiz</code></td>
+</tr>
+</tbody>
+</table>
+<h3>通道 A：Codex 环境 → agent 内置 imagegen</h3>
+<p>如果 agent 会话中具备内置 <code>imagegen</code> 工具（即 Codex 环境），直接调用它生成图片：</p>
+<ul>
+<li>把最终 Prompt（含 Campaign Style Lock）作为 prompt 传入，工具支持比例参数时传入对应比例。</li>
+<li>用户提供了参考产品图时，按 imagegen 工具的参考图/编辑参数传入。</li>
+<li>不运行 Python 脚本。</li>
+</ul>
+<h3>通道 B：其他环境 → 即梦 dreamina-canvas CLI（默认优先）</h3>
+<p>claude code / workbuddy 等环境通过 <code>scripts/generate_image.py</code> 生图，<code>--channel auto</code>（默认）时优先走即梦通道，脚本转交 <code>scripts/generate_image_dreamina.py</code> 执行：</p>
+<ol>
+<li>解析目标画布：<code>DREAMINA_CANVAS_ID</code> → 当前画布 → 自动创建 <code>ecom-details-image</code> 画布。</li>
+<li>本地参考图先经 <code>resource upload</code> 登记为画布素材（支持最多 10 张）。</li>
+<li><code>node create image --run --wait</code> 保存节点、报价（不超过积分上限）、运行并等待终态。</li>
+<li><code>resource download</code> 把节点产物下载到本地输出目录。</li>
+</ol>
+<p>前置条件：</p>
+<pre><code class="language-bash">dreamina-canvas --version      # 确认已安装
+dreamina-canvas auth login     # OAuth 登录（认证由 CLI 处理，脚本不接触密钥）
+dreamina-canvas auth account   # 查看积分余额
+</code></pre>
+<p>可选配置（在 Skill 目录放 <code>.env</code>，全部可省略）：</p>
+<pre><code class="language-dotenv">DREAMINA_IMAGE_MODEL=seedream_5.5
+# DREAMINA_CANVAS_ID=&lt;画布UUID&gt;     # 不设置时用当前画布或自动创建
+DREAMINA_RESOLUTION=2K
+DREAMINA_CREDIT_CEILING=10
+# DREAMINA_BIN=C:\path\to\dreamina-canvas.exe
+</code></pre>
+<p>能力边界（以 <code>dreamina-canvas model list --type image</code> 实时结果为准）：</p>
+<ul>
+<li>默认模型 <code>seedream_5.5</code>：文生图 + 图生图，比例 <code>1:1 / 3:4 / 4:3 / 16:9 / 9:16 / 2:3 / 3:2 / 21:9</code>，分辨率 <code>1.5K / 2K</code>，单节点 1-8 张，参考图最多 10 张（单张 ≤50MB / 8192px），Prompt 上限 5000 字符。</li>
+<li>不支持的比例如 <code>4:5</code> 会自动换算到最接近的支持比例（<code>3:4</code>）并在日志中说明。</li>
+<li>计费按积分：<strong>Seedream 5.5 实测 2K 约 6 积分/张</strong>（报价为上限，实扣以节点 <code>creditsAmount</code> 为准）。</li>
+<li>国内版产物左上角带「AI生成」合规水印，上线前需自行裁切或修补。</li>
+</ul>
+<h3>通道 C：其他环境 → apiz CLI</h3>
+<p>即梦 CLI 未安装/未登录，或显式 <code>--channel apiz</code> 时，脚本内部调用 <a href="https://apiz.ai" target="_blank" rel="noopener">apiz</a> 官方 CLI：</p>
+<ol>
+<li>本地参考图先经 <code>apiz upload</code> 上传到 apiz CDN 换取公网 URL。</li>
+<li><code>apiz generate &lt;prompt&gt; --model &lt;model&gt; --aspect-ratio &lt;ratio&gt; --wait --json</code> 提交并等待任务完成。</li>
+<li>脚本解析任务 JSON，把 <code>result.images[].url</code> 下载到本地输出目录。</li>
+</ol>
+<p>前置条件：</p>
+<pre><code class="language-bash">apiz --version     # 确认已安装
+apiz auth login    # 登录并保存 API key（本机通常已就绪）
+apiz account balance  # 查看积分余额
+</code></pre>
+<p>认证由 CLI 自行处理（<code>apiz auth login</code> 保存的配置文件，或 <code>APIZ_API_KEY</code> 环境变量），脚本不接触密钥。</p>
+<p>可选配置（在 Skill 目录放 <code>.env</code>，全部可省略）：</p>
+<pre><code class="language-dotenv">APIZ_IMAGE_MODEL=apiz/gpt-image-2.5-flare
+# APIZ_API_KEY=sk-xxx     # 仅未使用 apiz auth login 时需要
+# APIZ_BASE_URL=https://api.apiz.ai
+# APIZ_BIN=C:\path\to\apiz.exe
+</code></pre>
+<ul>
+<li><code>APIZ_IMAGE_MODEL</code>：图片模型 id，默认 <code>apiz/gpt-image-2.5-flare</code>；<code>apiz models list</code> 可查看全部图片模型（如 <code>openai/gpt-image-2</code>、<code>fal-ai/nano-banana-pro</code>、<code>apiz/gpt-image-2.5-sunburst</code>）。兼容旧别名 <code>IMG_MODEL</code>、<code>OPENAI_IMAGE_MODEL</code>、<code>OPENAI_MODEL</code>。</li>
+<li><code>APIZ_API_KEY</code>：未登录时使用。兼容旧别名 <code>IMG_API_KEY</code>、<code>OPENAI_API_KEY</code>。</li>
+<li><code>APIZ_BIN</code>：apiz 不在 PATH 时指定可执行文件路径。</li>
+</ul>
+<p>不要把真实 API key 写进 README、<code>SKILL.md</code>、脚本、Git 提交或聊天记录。</p>
+<h3>费用与异步机制</h3>
+<ul>
+<li>生图按 apiz 积分计费，单张图约 30–90 秒完成；脚本用 <code>--wait</code> 阻塞等待任务结束后自动下载。</li>
+<li>任务状态可用 <code>apiz tasks get &lt;task_id&gt;</code> / <code>apiz tasks wait &lt;task_id&gt;</code> 查询。</li>
+<li>执行 <code>apiz account balance</code> 查看积分余额；批量出图前先确认 Image Pack Plan 与预计消耗。</li>
+</ul>
+<h2>生图脚本用法</h2>
+<p>统一入口（<code>--channel auto</code> 默认优先即梦，apiz 回退；<code>ECOM_IMAGE_CHANNEL</code> 环境变量可覆盖）：</p>
+<pre><code class="language-bash">python3 scripts/generate_image.py --prompt &quot;clean product hero image, premium studio lighting, white background&quot; --size 1:1
+</code></pre>
+<p>即梦通道（Seedream 5.5，支持多参考图与单节点批量）：</p>
+<pre><code class="language-bash">python3 scripts/generate_image_dreamina.py --prompt-file prompt.txt --size 1:1
+python3 scripts/generate_image_dreamina.py --prompt &quot;...&quot; --size 2:3 \
+  --image data/product-front.jpg --image data/product-side.jpg --count 4
+python3 scripts/generate_image_dreamina.py --prompt &quot;...&quot; --size 1:1 \
+  --canvas-id &lt;画布UUID&gt; --resolution 1.5K
+</code></pre>
+<p>apiz 通道：</p>
+<pre><code class="language-bash">python3 scripts/generate_image.py --channel apiz --prompt &quot;clean product hero image, premium studio lighting, white background&quot; --size 1:1
+</code></pre>
+<p>从文件读取 Prompt：</p>
+<pre><code class="language-bash">python3 scripts/generate_image.py --prompt-file prompt.txt --output-dir outputs
+</code></pre>
+<p>带参考产品图（图生图模式，本地文件自动上传 apiz CDN）：</p>
+<pre><code class="language-bash">python3 scripts/generate_image.py --prompt &quot;...&quot; --size 1:1 --image data/product.jpg
+</code></pre>
+<p>已有公网参考图 URL 时：</p>
+<pre><code class="language-bash">python3 scripts/generate_image.py --prompt &quot;...&quot; --size 4:5 --image-url https://cdn.example.com/product.jpg
+</code></pre>
+<p>更多参数：</p>
+<pre><code class="language-bash">python3 scripts/generate_image.py \
+  --prompt-file prompt.txt \
+  --output-dir generated-images \
+  --size 4:5 \
+  --model apiz/gpt-image-2.5-flare \
+  --image data/product.jpg \
+  --timeout 420
+</code></pre>
+<p>指定其它 <code>.env</code> 文件：</p>
+<pre><code class="language-bash">python3 scripts/generate_image.py --env-file .env --prompt-file prompt.txt
+</code></pre>
+<p>脚本参数：</p>
+<ul>
+<li><code>--prompt</code>：直接传入 Prompt。</li>
+<li><code>--prompt-file</code>：从文本文件读取 Prompt。</li>
+<li><code>--output-dir</code>：输出目录，默认 <code>generated-images/</code>。</li>
+<li><code>--env-file</code>：指定 <code>.env</code> 配置文件；不指定时从当前目录向上查找（可选）。</li>
+<li><code>--size</code>：图片比例，默认 <code>1:1</code>，如 <code>16:9</code>、<code>9:16</code>、<code>2:3</code>、<code>4:5</code>；也兼容 <code>1024x1024</code> 这类像素写法（自动换算成比例）。</li>
+<li><code>--model</code>：apiz 图片模型 id，默认 <code>apiz/gpt-image-2.5-flare</code>（可用 <code>APIZ_IMAGE_MODEL</code> 覆盖）。</li>
+<li><code>--image</code>：本地参考产品图片路径，传入后自动上传并走图生图模式，提升产品一致性。</li>
+<li><code>--image-url</code>：参考图公网 URL（与 <code>--image</code> 二选一，URL 优先）。</li>
+<li><code>--timeout</code>：单个生成任务等待上限秒数，默认 <code>420</code>。</li>
+<li><code>--format</code>：保存格式的默认扩展名（实际以后缀/类型为准），默认 <code>png</code>。</li>
+<li><code>--channel</code>：生图通道 <code>auto / dreamina / apiz</code>，默认 <code>auto</code>（优先即梦，回退 apiz）。</li>
+</ul>
+<h3>常用图片比例</h3>
+<table>
+<thead>
+<tr>
+<th>size</th>
+<th>建议用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1:1</code></td>
+<td>主图、Amazon / 淘宝主图</td>
+</tr>
+<tr>
+<td><code>4:5</code> / <code>2:3</code></td>
+<td>详情页竖屏、移动端信息流</td>
+</tr>
+<tr>
+<td><code>3:4</code></td>
+<td>详情页、社媒竖图</td>
+</tr>
+<tr>
+<td><code>16:9</code></td>
+<td>Banner、官网 Hero、直播间封面</td>
+</tr>
+<tr>
+<td><code>9:16</code></td>
+<td>短视频封面、Story</td>
+</tr>
+<tr>
+<td><code>3:2</code> / <code>4:3</code></td>
+<td>场景图、 lifestyle 图</td>
+</tr>
+</tbody>
+</table>
+<p>实际输出像素由所选模型决定（默认 <code>apiz/gpt-image-2.5-flare</code> 支持 1K/2K/4K 三档，最高 4K）。</p>
+<p>脚本只使用 Python 标准库，不需要安装第三方依赖。</p>
+<h2>电商 PDP 图片包规则</h2>
+<p>当用户提到“详情页、PDP、Amazon A+、Shopify 商品页、主图堆栈、整套商品图、商品详情图片”时，Skill 默认不会只生成 5 张主图，而是输出完整图片包：</p>
+<ul>
+<li>5 张主图：首图卖点、机制/功能、利益证明、对比或场景、优惠/保障。</li>
+<li>7-9 张详情页图片：首屏承接、痛点放大、机制解释、核心利益、使用步骤、场景覆盖、对比选择、信任背书、FAQ/风险逆转/CTA。</li>
+<li>主图默认 <code>1:1</code>。</li>
+<li>详情页图片默认 <code>2:3</code>，适合移动端纵向浏览。</li>
+<li>每张图都使用独立 Prompt 文件，避免把多屏详情页挤在一张拼图里。</li>
+</ul>
+<p>如果没有真实证据，Skill 只允许使用占位式证明表达，不编造认证、实验数据、评分、销量或真实评价。</p>
+<h2>多图风格一致性</h2>
+<p>整套图片生成前必须先创建 <strong>Campaign Style Lock</strong>，并把同一段风格锁定文本放进每一张图的 Prompt。它用于固定：</p>
+<ul>
+<li>色板：背景色、文字色、强调色保持一致。</li>
+<li>冷暖调：全套统一为冷调、暖调或中性调。</li>
+<li>字体：统一一种字体风格，不混用衬线、手写、复古或卡通字体。</li>
+<li>背景：统一棚拍背景、桌面场景或室内空间逻辑。</li>
+<li>光线：统一光源方向、阴影强度和反光质感。</li>
+<li>布局：统一留白、圆角、标签、编号、信息图组件。</li>
+<li>图标：统一线宽、颜色和复杂度。</li>
+</ul>
+<p>如果用户没有品牌规范，Skill 会使用一个保守的高级电商默认风格锁：</p>
+<pre><code class="language-text">Campaign Style Lock: consistent premium ecommerce visual system across the entire image set; fixed palette of clean off-white background, deep charcoal text, one product-matched accent color, and one soft secondary accent; neutral-cool studio lighting; modern geometric sans-serif headline placeholders only; consistent rounded rectangular info labels; consistent thin-line icon style; clean high-end product photography mixed with minimal infographic elements; stable product scale and placement; generous whitespace; no color palette changes, no mixed fonts, no random backgrounds, no inconsistent lighting, no mismatched icon styles.
+</code></pre>
+<h2>输入示例</h2>
+<p>商品营销图：</p>
+<pre><code class="language-text">产品：自发热眼罩
+类别：睡眠与健康
+价格区间：19–29 美元
+受众：压力大的上班族
+差异化点：40 分钟持续发热，无香可选，皮肤安全材料
+证明资产：4.7 星评价，皮肤科测试报告，30 天保障
+渠道：亚马逊 PDP + 主图堆栈
+当前弱点：点击量尚可，加购率低
+目标：提高转化率和信任感知
+要求：生成 1 张主图 Prompt，并在已配置 API 时直接出图
+</code></pre>
+<p>电商整套详情页图片：</p>
+<pre><code class="language-text">产品：洗衣凝珠
+类别：家居清洁
+受众：忙碌家庭、租房用户、宿舍用户
+差异化点：一颗一洗，预配比，减少倒液和脏手，香味清新
+渠道：Shopify PDP + 商品主图
+目标：让详情页也生成独立图片，不只生成 5 张主图
+要求：生成完整图片包，并在已配置 API 时直接出图
+</code></pre>
+<p>通用视觉图：</p>
+<pre><code class="language-text">为一个 AI 写作工具生成官网首屏视觉。
+风格：干净、现代、轻量科技感。
+主体：笔记、文档、自动整理的知识卡片。
+用途：官网 Hero 背景图。
+尺寸：16:9。
+不要出现可读文字。
+</code></pre>
+<h2>输出示例</h2>
+<pre><code class="language-text">1. Visual Brief
+   - 目标：突出轻量、可信、自动整理
+   - 主体：文档、知识卡片、柔和界面层次
+   - 风格：现代 SaaS、干净、低噪声
+
+2. Final Image Prompt
+   Clean modern SaaS hero background image...
+
+3. Negative Constraints
+   No readable text, no logos, no clutter...
+
+4. Generated Files
+   generated-images/image-20260506-180000-01.png
+</code></pre>
+<h2>安全说明</h2>
+<ul>
+<li>每个使用者使用自己的 apiz 账户和凭据；认证由 apiz CLI 的配置文件或 <code>APIZ_API_KEY</code> 处理。</li>
+<li>仓库不会保存 API key。</li>
+<li>不要提交 <code>.env</code> 文件；仓库已用 <code>.gitignore</code> 忽略 <code>.env</code> 和 <code>.env.*</code>。</li>
+<li>分享 Skill 时，只分享代码和文档，不分享任何真实密钥。</li>
+<li>如果你在公共终端或录屏环境中操作，不要直接展示 <code>APIZ_API_KEY</code>。</li>
+</ul>
+<h2>局限性</h2>
+<ul>
+<li>apiz 生成为异步任务，单张图通常 30–90 秒完成；脚本通过 <code>--wait</code> 阻塞等待后自动下载。</li>
+<li>实际输出像素由所选模型决定；默认 <code>apiz/gpt-image-2.5-flare</code> 支持 1K/2K/4K 三档。</li>
+<li>单个任务每次返回 1 张图；参考图走 <code>--image</code> / <code>--image-url</code> 单张传入。</li>
+<li>生图质量、速度和积分消耗取决于所选模型。</li>
+<li>结果 URL 有时效，脚本会自动下载到本地。</li>
+<li>商品营销图中的效果承诺必须有证据支持；不要让图片文案虚构资质、认证或结果。</li>
+</ul>
+<h2>推荐工作流</h2>
+<ol>
+<li>先让 Skill 生成视觉简报和 Prompt。</li>
+<li>人工确认画面目标、主体、平台尺寸和禁用内容。</li>
+<li>Codex 环境直接用内置 imagegen 出图；其他环境 <code>apiz auth login</code> 后生成图片。</li>
+<li>对商品或广告图保留 2–3 个创意变体做 A/B 测试。</li>
+</ol>
+<h2>特别致谢</h2>
+<p>https://linux.do 社区支持</p>
+<p>http://r36s.liangdabiao.com/  掌机AI开发</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

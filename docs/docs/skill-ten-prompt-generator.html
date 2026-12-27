@@ -1,195 +1,287 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skill Ten - Prompt Generator - 使用指南</title>
-    <link rel="stylesheet" href="../styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill Ten - Prompt Generator · 使用文档 | AI 工具集</title>
+<meta name="description" content="Skill Ten - Prompt Generator">
+<link rel="stylesheet" href="../styles.css">
 </head>
-<body>
-    <div class="container">
-        <!-- 侧边栏 -->
-        <aside class="sidebar">
-            <div class="logo">
-                <h2>📚 AI工具文档中心</h2>
-            </div>
-            <nav class="main-nav">
-                <h3>全部AI工具</h3>
-                <ul id="project-list">
-                    <!-- 项目列表将通过JavaScript动态生成 -->
-                </ul>
-            </nav>
-        </aside>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">Skill Ten - Prompt Generator</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
 
-        <!-- 主内容区域 -->
-        <main class="main-content">
-            <header class="top-bar">
-                <div class="nav-buttons">
-                    <a href="../index.html" class="back-button">← 文档首页</a>
-                    <a href="../../" class="back-button" style="margin-left: 10px;">🏠 主站</a>
-                </div>
-                <div class="search-box">
-                    <input type="text" id="search-input" placeholder="搜索文档...">
-                    <button id="search-button">🔍</button>
-                </div>
-            </header>
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
 
-            <article class="doc-content">
-                <h1>Skill Ten - Prompt Generator</h1>
-
-                <div class="product-info">
-                    <p>基于 Claude Code/Codex/Workbuddy  Agent Skills 的 AI 提示词工程系统 - 10个场景化专家，自动路由，精准生成优秀提示词。通过自然语言请求，系统会自动路由到对应的专业 Skill，帮助用户写出高质量的 AI 提示词。</p>
-
-                    <div class="product-tags">
-                        <span class="product-tag">Claude Code/Codex/Workbuddy </span>
-                        <span class="product-tag">Agent Skills</span>
-                        <span class="product-tag">提示词工程</span>
-                        <span class="product-tag">AI</span>
-                        <span class="product-tag">自动化路由</span>
-                        <span class="product-tag">多场景</span>
-                    </div>
-
-                    <div class="difficulty-level">
-                        <strong>难度等级：</strong>中级
-                    </div>
-
-                    <div class="github-link">
-                        <a href="https://github.com/liangdabiao/skill-ten-prompt-generator" target="_blank">📁 访问GitHub项目页面</a>
-                        <a href="https://gitee.com/liangdabiao/skill-ten-prompt-generator" target="_blank">📁 访问Gitee项目页面</a>
-                    </div>
-                </div>
-
-                <h2>目录</h2>
-                <ul>
-                    <li><a href="#introduction">1. 项目介绍</a></li>
-                    <li><a href="#installation">2. 安装配置</a></li>
-                    <li><a href="#usage">3. 使用方法</a></li>
-                    <li><a href="#features">4. 功能详解</a></li>
-                    <li><a href="#examples">5. 使用示例</a></li>
-                    <li><a href="#troubleshooting">6. 常见问题</a></li>
-                    <li><a href="#resources">7. 相关资源</a></li>
-                </ul>
-
-                <h2 id="introduction">1. 项目介绍</h2>
-                <p>Skill Ten - Prompt Generator 是一款先进的AI工具，旨在帮助用户生成高质量的AI提示词。该项目利用 Claude Code/Codex/Workbuddy 、Agent Skills、Markdown、YAML、Prompt Engineering、AI 等技术，为用户提供10个场景化专家的提示词生成解决方案。</p>
-
-                <h3>核心特性</h3>
-                <ul>
-                    <li>🎯 自动场景识别：根据用户输入的关键词，自动匹配最合适的专家 Skill</li>
-                    <li>📊 10大场景覆盖：视频生成、图像生成、AI编程、结构化提示词、数据分析、去AI味、创意写作、深度调研、实时语音、长期运行</li>
-                    <li>📋 结构化框架：每个场景都有经过验证的最佳实践框架和模板</li>
-                    <li>🌐 双语支持：完整支持中英文输入和输出</li>
-                    <li>🔗 Claude Code/Codex/Workbuddy 集成：基于Agent Skills技术，直接与Claude对话即可使用</li>
-                    <li>🔄 智能路由系统：关键词自动识别和场景匹配</li>
-                    <li>🎨 专业提示词生成：7层视频结构、S-E-L-C图像框架、TDD编程流程等专业模板</li>
-                    <li>🧩 模块化架构：10个独立Skill，易于扩展和定制</li>
-                </ul>
-
-                <h2 id="installation">2. 安装配置</h2>
-                <p>在开始使用 Skill Ten - Prompt Generator 之前，您需要完成以下准备工作：</p>
-
-                <h3>系统要求</h3>
-                <ul>
-                    <li>操作系统：任何支持现代浏览器的操作系统</li>
-                    <li>网络连接：稳定的互联网连接</li>
-                    <li>其他：Claude Code/Codex/Workbuddy  账户，访问Agent Skills功能</li>
-                </ul>
-
-                <h3>安装步骤</h3>
-                <ol>
-                    <li>克隆项目仓库：
-                        <pre><code>git clone https://github.com/liangdabiao/skill-ten-prompt-generator</code></pre>
-                    </li>
-                    <li>进入项目目录：
-                        <pre><code>cd skill-ten-prompt-generator</code></pre>
-                    </li>
-                    <li>配置Claude Code/Codex/Workbuddy  Agent Skills：
-                        <pre><code># 按照项目文档配置Agent Skills
-# 将Skills文件导入到Claude Code/Codex/Workbuddy 环境中</code></pre>
-                    </li>
-                </ol>
-
-                <h2 id="usage">3. 使用方法</h2>
-                <p>Skill Ten - Prompt Generator 提供了多种使用方式，您可以根据需求选择最适合的方法：</p>
-
-                <h3>基本使用</h3>
-                <pre><code># 在Claude中使用Skill Ten
-# 直接描述您的需求，系统会自动路由到合适的专家
-"我需要一个用于AI生图的提示词，主题是科幻城市景观"</code></pre>
-
-                <h3>高级功能</h3>
-                <p>对于更复杂的使用场景，您可以：</p>
-                <ul>
-                    <li>指定特定的专家场景</li>
-                    <li>自定义提示词模板</li>
-                    <li>组合多个场景的提示词</li>
-                    <li>调整输出格式和详细程度</li>
-                </ul>
-
-                <h2 id="features">4. 功能详解</h2>
-                <p>Skill Ten - Prompt Generator 包含以下核心功能模块：</p>
-
-                <h3>10大场景专家</h3>
-                <ul>
-                    <li>视频生成专家：专业的视频生成提示词优化</li>
-                    <li>图像生成专家：AI生图提示词优化，支持各种艺术风格</li>
-                    <li>AI编程专家：代码生成和技术问题解决的提示词优化</li>
-                    <li>结构化提示词专家：JSON格式的结构化输出提示词设计</li>
-                    <li>数据分析专家：数据分析和可视化的提示词优化</li>
-                    <li>去AI味专家：让AI生成的内容更自然、更人性化</li>
-                    <li>创意写作专家：创意写作和角色扮演场景的提示词</li>
-                    <li>深度调研专家：深度研究和搜索的提示词优化</li>
-                    <li>实时语音专家：实时语音对话的提示词设计</li>
-                    <li>自主智能体专家：长期运行与自主智能体的提示词工程</li>
-                </ul>
-
-                <h3>智能路由系统</h3>
-                <ul>
-                    <li>关键词自动识别</li>
-                    <li>场景匹配算法</li>
-                    <li>动态专家分配</li>
-                </ul>
-
-                <h2 id="examples">5. 使用示例</h2>
-                <p>以下是一些典型的使用场景和示例：</p>
-
-                <h3>示例 1：AI生图提示词生成</h3>
-                <p>生成高质量的图像生成提示词</p>
-                <pre><code>1. 在Claude中输入："我需要一个用于Midjourney的科幻城市景观提示词"
-2. 系统自动路由到图像生成专家
-3. 专家使用S-E-L-C框架生成提示词
-4. 获取优化后的提示词结果</code></pre>
-
-                <h3>示例 2：AI编程提示词生成</h3>
-                <p>生成高效的编程辅助提示词</p>
-                <pre><code>1. 描述编程需求："我需要一个Python脚本来分析CSV数据"
-2. 系统路由到AI编程专家
-3. 专家使用TDD编程流程模板
-4. 生成结构化的编程提示词</code></pre>
-
-                <h2 id="troubleshooting">6. 常见问题</h2>
-                <h3>Q: 如何确保系统选择了正确的专家？</h3>
-                <p>A: 在描述需求时尽量使用明确的关键词，如"图像"、"视频"、"编程"等，系统会根据关键词自动匹配最合适的专家。</p>
-
-                <h3>Q: 可以自定义专家的行为吗？</h3>
-                <p>A: 可以通过修改Skills文件来自定义专家的行为和输出模板，以满足特定需求。</p>
-
-                <h3>Q: 提示词生成的效果如何评估？</h3>
-                <p>A: 通过在实际AI应用中测试生成的提示词，观察输出质量和相关性，根据结果进一步优化提示词。</p>
-
-                <h2 id="resources">7. 相关资源</h2>
-                <ul>
-                    <li><a href="https://github.com/liangdabiao/skill-ten-prompt-generator" target="_blank">GitHub 项目页面</a></li>
-                    <li><a href="https://gitee.com/liangdabiao/skill-ten-prompt-generator" target="_blank">Gitee 项目页面</a></li>
-                    <li><a href="https://github.com/liangdabiao/skill-ten-prompt-generator/issues" target="_blank">问题反馈</a></li>
-                    <li><a href="https://www.anthropic.com/claude" target="_blank">Claude Code/Codex/Workbuddy  官方网站</a></li>
-                    <li><a href="https://www.promptingguide.ai/" target="_blank">提示词工程指南</a></li>
-                    <li><a href="https://github.com/liangdabiao" target="_blank">开发者其他项目</a></li>
-                </ul>
-            </article>
-        </main>
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>Skill Ten - Prompt Generator</h1>
+      <p class="lead">Skill Ten - Prompt Generator</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/skill-ten-prompt-generator" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/RXgzbAOEfoSB85xjHCrcb440nIA" target="_blank" rel="noopener">📦 国内下载压缩包（98 KB）</a><a class="btn" href="../../skill-ten-prompt-generator.html">🔍 在主站查看项目页</a>
+      </div>
     </div>
 
-    <script src="../script.js"></script>
+    <img class="hero-shot" src="../../assets/skill-ten-prompt-generator/01.png" alt="Skill Ten - Prompt Generator">
+    
+
+    <article class="readme" id="content">
+      
+<blockquote>
+<p>基于 Claude Code Agent Skills 的 AI 提示词工程系统 - 10个场景化专家，自动路由，精准生成优秀提示词</p>
+</blockquote>
+<h2>项目简介</h2>
+<p>这是一个基于 Claude Code Agent Skills 技术的智能提示词生成系统。通过自然语言请求，系统会自动路由到对应的专业 Skill，帮助用户写出高质量的 AI 提示词。</p>
+<h3>核心特性</h3>
+<ul>
+<li><strong>自动场景识别</strong>：根据用户输入的关键词，自动匹配最合适的专家 Skill</li>
+<li><strong>10大场景覆盖</strong>：涵盖视频生成、图像生成、AI编程、数据分析等主流应用场景</li>
+<li><strong>结构化框架</strong>：每个场景都有经过验证的最佳实践框架和模板</li>
+<li><strong>双语支持</strong>：完整支持中英文输入和输出</li>
+</ul>
+<h2>系统架构</h2>
+<pre><code>用户请求 → 关键词识别 → 场景路由 → 对应 Skill → 优秀提示词
+</code></pre>
+<h3>技术栈</h3>
+<ul>
+<li><strong>Claude Code</strong> - Anthropic 官方 AI 编程助手</li>
+<li><strong>Agent Skills</strong> - Claude Code 的模块化功能扩展系统</li>
+<li><strong>Markdown</strong> - 文档格式</li>
+<li><strong>YAML</strong> - Skill 配置格式</li>
+</ul>
+<h2>10个专业场景</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>Skill 名称</th>
+<th>核心能力</th>
+<th>触发关键词示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>视频生成</td>
+<td><code>video-prompt-generator</code></td>
+<td>7层结构、运镜术语、物理描述、JSON Prompt</td>
+<td>Sora, Veo, 视频生成, 运镜</td>
+</tr>
+<tr>
+<td>图像生成</td>
+<td><code>image-prompt-generator</code></td>
+<td>工单式协议、S-E-L-C框架、风格克隆</td>
+<td>Flux, Midjourney, 生图, 证件照</td>
+</tr>
+<tr>
+<td>AI编程</td>
+<td><code>coding-prompt-assistant</code></td>
+<td>.cursorrules、TDD流程、P-R-E模式</td>
+<td>Cursor, .cursorrules, TDD, 重构</td>
+</tr>
+<tr>
+<td>结构化提示词</td>
+<td><code>json-prompt-architect</code></td>
+<td>JSON Schema、模块化模板、负向约束</td>
+<td>JSON, Schema, API对接, 批量生成</td>
+</tr>
+<tr>
+<td>数据分析</td>
+<td><code>data-analyst-prompter</code></td>
+<td>代码执行、元数据注入、EDA优先</td>
+<td>Python, Pandas, CSV, 数据可视化</td>
+</tr>
+<tr>
+<td>去AI味</td>
+<td><code>humanizing-expert</code></td>
+<td>负向词表、风格克隆、困惑度注入</td>
+<td>去AI味, 人性化, 自然化</td>
+</tr>
+<tr>
+<td>创意写作</td>
+<td><code>creative-writing-coach</code></td>
+<td>语料注射、认知建模、内心独白</td>
+<td>角色扮演, 模仿风格, 小说, 剧本</td>
+</tr>
+<tr>
+<td>深度调研</td>
+<td><code>research-agent</code></td>
+<td>递归规划、信源分级、批判性红队</td>
+<td>调研, 竞品分析, 市场研究</td>
+</tr>
+<tr>
+<td>实时语音</td>
+<td><code>voice-conversation-coach</code></td>
+<td>极简口语、重以此纠错、压力面试</td>
+<td>语音对话, 雅思口语, 面试模拟</td>
+</tr>
+<tr>
+<td>长期运行</td>
+<td><code>long-running-orchestrator</code></td>
+<td>初始化-执行分离、状态序列化</td>
+<td>Agent, 长期运行, 自动化, LangGraph</td>
+</tr>
+</tbody>
+</table>
+<h2>使用方法</h2>
+<h3>前置要求</h3>
+<ol>
+<li>安装 <a href="https://code.claude.com/" target="_blank" rel="noopener">Claude Code</a></li>
+<li>确保版本支持 Agent Skills (1.0+)</li>
+<li>将项目克隆到本地</li>
+</ol>
+<h3>安装</h3>
+<pre><code class="language-bash"># 克隆项目
+git clone https://github.com/liangdabiao/skill-ten-prompt-generator.git
+cd skill-ten-prompt-generator
+
+# Skills 会自动被 Claude Code 发现
+# 确认安装：在 Claude Code 中询问 &quot;What Skills are available?&quot;
+</code></pre>
+<h3>使用示例</h3>
+<p><strong>示例1：生成视频提示词</strong></p>
+<pre><code>你: 帮我写一个 Sora 2 的视频提示词，赛博朋克风格的雨夜城市
+
+系统: 自动调用 video-prompt-generator Skill
+
+输出: 7层结构化的视频生成提示词
+</code></pre>
+<p><strong>示例2：创建编程规范</strong></p>
+<pre><code>你: 帮我写一个 Next.js 项目的 .cursorrules
+
+系统: 自动调用 coding-prompt-assistant Skill
+
+输出: 完整的 .cursorrules 配置文件
+</code></pre>
+<p><strong>示例3：去除AI痕迹</strong></p>
+<pre><code>你: 这段文字太AI了，帮我改得更自然一点
+
+系统: 自动调用 humanizing-expert Skill
+
+输出: 经过负向词表清洗和风格优化的自然文本
+</code></pre>
+<h2>项目结构</h2>
+<pre><code>skill-ten-prompt-generator/
+├── .claude/
+│   ├── CLAUDE.md              # 项目说明文档
+│   ├── SKILL_ROUTING.md       # 场景路由指南
+│   └── skills/                # 10个专业 Skills
+│       ├── video-prompt-generator/
+│       │   └── skill.md       # 视频生成专家
+│       ├── image-prompt-generator/
+│       │   └── skill.md       # 图像生成专家
+│       ├── coding-prompt-assistant/
+│       │   └── skill.md       # AI编程专家
+│       ├── json-prompt-architect/
+│       │   └── skill.md       # 结构化提示词专家
+│       ├── data-analyst-prompter/
+│       │   └── skill.md       # 数据分析专家
+│       ├── humanizing-expert/
+│       │   └── skill.md       # 去AI味专家
+│       ├── creative-writing-coach/
+│       │   └── skill.md       # 创意写作专家
+│       ├── research-agent/
+│       │   └── skill.md       # 深度调研专家
+│       ├── voice-conversation-coach/
+│       │   └── skill.md       # 实时语音专家
+│       └── long-running-orchestrator/
+│           └── skill.md       # 长期运行专家
+├── skills.md                  # Agent Skills 技术文档
+├── prompt_new.md              # 提示词工程完整指南
+└── README.md                  # 本文件
+</code></pre>
+<h2>Skill 路由逻辑</h2>
+<p>系统根据用户输入中的关键词自动选择对应的 Skill：</p>
+<pre><code>用户输入
+    ↓
+关键词提取
+    ↓
+场景匹配
+    ↓
+┌─────────────────────────────────────────┐
+│ Sora / Veo / 视频生成                   │ → video-prompt-generator
+│ Flux / Midjourney / 生图                 │ → image-prompt-generator
+│ Cursor / .cursorrules / 编程              │ → coding-prompt-assistant
+│ JSON / Schema / 结构化                   │ → json-prompt-architect
+│ Python / Pandas / 数据分析                │ → data-analyst-prompter
+│ 去AI味 / 人性化 / 自然化                  │ → humanizing-expert
+│ 角色扮演 / 模仿风格 / 创意写作             │ → creative-writing-coach
+│ 调研 / 竞品分析 / 深度研究                │ → research-agent
+│ 语音对话 / 雅思口语 / 面试                │ → voice-conversation-coach
+│ Agent / 长期运行 / 自动化                 │ → long-running-orchestrator
+└─────────────────────────────────────────┘
+</code></pre>
+<p>详细的路由逻辑请查看 <a href="../../claude/SKILL_ROUTING.md"><code>.claude/SKILL_ROUTING.md</code></a></p>
+<h2>贡献指南</h2>
+<p>欢迎贡献新的 Skill 或改进现有的 Skills！</p>
+<h3>添加新 Skill</h3>
+<ol>
+<li>在 <code>.claude/skills/</code> 下创建新目录</li>
+<li>创建 <code>skill.md</code> 文件，包含：
+   - YAML frontmatter（name, description）
+   - Skill 说明文档</li>
+<li>更新 <code>SKILL_ROUTING.md</code> 添加路由规则</li>
+<li>更新 <code>CLAUDE.md</code> 和本 README</li>
+</ol>
+<h3>Skill 模板</h3>
+<pre><code class="language-yaml">---
+name: your-skill-name
+description: Brief description with trigger keywords
+---
+
+# Skill Name
+
+## 核心理解
+[说明这个场景的核心问题]
+
+## 技巧1：[技巧名称]
+[具体内容和模板]
+
+## 工作流程
+[步骤说明]
+
+## 示例对话
+[实际使用示例]
+</code></pre>
+<h2>文档资源</h2>
+<ul>
+<li><a href="https://code.claude.com/" target="_blank" rel="noopener">Claude Code 官方文档</a></li>
+<li><a href="../../skills.md">Agent Skills 指南</a></li>
+<li><a href="../../prompt_new.md">提示词工程完整指南</a></li>
+<li><a href="../../claude/SKILL_ROUTING.md">场景路由指南</a></li>
+</ul>
+<h2>许可证</h2>
+<p>MIT License</p>
+<h2>致谢</h2>
+<ul>
+<li>Anthropic - Claude Code</li>
+<li>饼干哥哥 - 提示词工程方法论</li>
+<li>开源社区的贡献者</li>
+</ul>
+<hr />
+<p><strong>让 AI 为你工作，而不是你为 AI 工作。</strong></p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
 </body>
 </html>

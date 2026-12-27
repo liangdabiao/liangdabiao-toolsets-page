@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小机器上想听央广？它把 radio.cn 官方流搬了进来 · 使用文档 | AI 工具集</title>
+<meta name="description" content="小机器上想听央广？它把 radio.cn 官方流搬了进来">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">小机器上想听央广？它把 radio.cn 官方流搬了进来</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>小机器上想听央广？它把 radio.cn 官方流搬了进来</h1>
+      <p class="lead">小机器上想听央广？它把 radio.cn 官方流搬了进来</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/ai-passport-cnr-radio" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/GLYybJuFbolVy8xl7SZcxf3Yn0d" target="_blank" rel="noopener">📦 国内下载压缩包（11.5 MB）</a><a class="btn" href="../../ai-passport-cnr-radio.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/ai-passport-cnr-radio/01.jpg" alt="小机器上想听央广？它把 radio.cn 官方流搬了进来">
+    <div class="shots"><img src="../../assets/readme/ai-passport-cnr-radio/02.jpg" alt="小机器上想听央广？它把 radio.cn 官方流搬了进来 截图" loading="lazy"><img src="../../assets/readme/ai-passport-cnr-radio/03.jpg" alt="小机器上想听央广？它把 radio.cn 官方流搬了进来 截图" loading="lazy"><img src="../../assets/readme/ai-passport-cnr-radio/04.jpg" alt="小机器上想听央广？它把 radio.cn 官方流搬了进来 截图" loading="lazy"><img src="../../assets/readme/ai-passport-cnr-radio/05.jpg" alt="小机器上想听央广？它把 radio.cn 官方流搬了进来 截图" loading="lazy"><img src="../../assets/readme/ai-passport-cnr-radio/06.jpg" alt="小机器上想听央广？它把 radio.cn 官方流搬了进来 截图" loading="lazy"><img src="../../assets/readme/ai-passport-cnr-radio/07.jpg" alt="小机器上想听央广？它把 radio.cn 官方流搬了进来 截图" loading="lazy"></div>
+
+    <article class="readme" id="content">
+      
+<p align="right">
+  <a href="../../README.zh_CN.md">简体中文</a> · <strong>English</strong>
+</p>
+
+<p>An internet radio for the FoloToy AI Passport, sourced entirely from <strong><a href="https://www.radio.cn/pc-portal/erji/radioStation.html" target="_blank" rel="noopener">radio.cn</a></strong> — the official online radio platform of CNR (China National Radio): every national CNR channel (Voices of China, Business, Music…) plus provincial stations across the country. Fifty curated stations in eight regional groups (CNR / North / Northeast / East / Central / South / Southwest / Northwest), each one verified alive (playlist fetch + a real 10-second segment download) before being baked into the firmware.</p>
+<p>Tune with Up/Down, play or pause with OK, hold Up/Down for volume. A retro dial with a sliding needle — in a China-red theme, distinct from its amber sibling app "Net Radio".</p>
+<table>
+<thead>
+<tr>
+<th>Title</th>
+<th>Tuning screen</th>
+<th>Volume overlay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nameplate, network state, decorative dial.</td>
+<td>Dial with a needle per station, station name, live status and bitrate, dancing tuning bars while playing.</td>
+<td>Hold Up/Down; auto-hides after 1.6 s.</td>
+</tr>
+</tbody>
+</table>
+<h2>What makes it different from an MP3 radio</h2>
+<p>radio.cn streams are <strong>HLS</strong>: an m3u8 live playlist → 10-second MPEG-TS segments →
+AAC-LC audio frames inside. The whole playback chain is built from scratch:</p>
+<ul>
+<li><strong>HLS client</strong>: playlist fetch, live-edge tracking, sequential segment download,
+  resume-by-segment-name across playlist refreshes.</li>
+<li><strong>TS demuxer</strong> (<code>main/cr_ts.c</code>): PAT → PMT → audio PID → PES unwrap, emitting a
+  clean ADTS byte stream. Verified against a real CNR segment in host tests —
+  byte-identical to a reference demuxer, all 431 frames out of a 10-second
+  segment.</li>
+<li><strong>AAC decoder</strong>: Helix fixed-point AAC (<code>components/libhelix_aac</code>, RPSL/RCSL
+  licences kept in-component), running from a 24 KB static arena so a
+  PSRAM-less chip can afford it.</li>
+<li>Mono downmix + software volume (codec at full scale, Q8 gain, 100% = 3×).</li>
+</ul>
+<h2>Getting started</h2>
+<ol>
+<li>First run: title screen → hold <strong>OK</strong> → join the device hotspot <strong>CnrRadio</strong>
+   → open <code>192.168.4.1</code> → enter your home Wi-Fi (2.4 GHz). The device joins and
+   remembers it.</li>
+<li><strong>OK</strong> opens the tuning screen; <strong>OK</strong> again plays/pauses. Tap Up/Down to tune
+   across the country (CNR → North → Northeast → …). Hold Up/Down for volume
+   (0–100, ten steps).</li>
+<li>Hold <strong>OK</strong> to stop and return. The last station and volume survive reboots.</li>
+</ol>
+<h2>Build</h2>
+<p>An <a href="https://github.com/espressif/esp-idf" target="_blank" rel="noopener">ESP-IDF</a> 5.5.3 project for the FoloToy
+AI Passport (ESP32-C3, 240×320 ST7789, three-key ADC input, ES8311 codec).</p>
+<pre><code class="language-bash">idf.py build
+idf.py flash monitor
+./tools/validate.sh
+</code></pre>
+<h2>Layout</h2>
+<pre><code>main/cr_station.c     station table (50 radio.cn stations, script-generated)
+main/cr_player.c      HLS client, sessions, reconnect, volume
+main/cr_ts.c          MPEG-TS → PES → ADTS demux (pure logic, host-tested)
+main/cr_hls.c         m3u8 parsing + ADTS validation + HTTP header/chunked
+main/cr_page_*.c      title / tuning / Wi-Fi screens
+components/libhelix_aac   AAC decoder (vendored + platform patches, RPSL/RCSL)
+tools/cnr-radio/gen_font.py   regenerate the CJK font subsets
+</code></pre>
+<h2>Licence and credits</h2>
+<p>A FoloToy AI Passport family app — sibling of Sanzijing, Daodejing Daily, Qiaopi
+Quiz, Weiqi Quest, Art Magazine, Gomoku Duel, Seven Bridges, Chinese Checkers,
+A-Share Watchlist, IQ Challenge, MBTI Test, Nalan Poetry and Net Radio. The HLS
+client, TS demux, AAC playback pipeline and UI are written from scratch for this
+app; AAC decoding is RealNetworks Helix (RPSL/RCSL, licence files inside
+<code>components/libhelix_aac</code>); Wi-Fi provisioning comes from the family-verified
+esp-wifi-connect component; the board support package and repository tools are
+the family-shared platform layer (MIT, see <a href="../../LICENSE"><code>LICENSE</code></a>). Radio content
+and data belong to CNR / radio.cn; this project is for personal study.</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

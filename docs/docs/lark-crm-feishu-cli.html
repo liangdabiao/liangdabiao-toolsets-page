@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>飞书多维表格 CRM · 使用文档 | AI 工具集</title>
+<meta name="description" content="飞书多维表格 CRM">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">飞书多维表格 CRM</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>飞书多维表格 CRM</h1>
+      <p class="lead">飞书多维表格 CRM</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/lark-crm-feishu-cli" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/Ijmybmr4loq9fyxlq2RcejyjnBc" target="_blank" rel="noopener">📦 国内下载压缩包（18 KB）</a><a class="btn" href="../../lark-crm-feishu-cli.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/lark-crm-feishu-cli/01.png" alt="飞书多维表格 CRM">
+    
+
+    <article class="readme" id="content">
+      
+<blockquote>
+<p>通过自然语言对话，直接管理飞书多维表格中的 CRM 系统。</p>
+</blockquote>
+<h2>是什么</h2>
+<p><code>lark-crm</code> 是一个 基于飞书CLI 的 Agent Skill，它将你的「轻型 CRM 系统」多维表格封装成对话式管理工具。你不需要记住任何表名、字段名或命令参数，只需用自然语言描述你的意图，skill 就会自动：</p>
+<ol>
+<li><strong>理解意图</strong> — 判断你是要查客户、建商机、记跟进还是看报表</li>
+<li><strong>翻译命令</strong> — 自动映射到正确的多维表格和字段</li>
+<li><strong>执行操作</strong> — 调用 <code>lark-cli base</code> 命令完成操作</li>
+<li><strong>格式化输出</strong> — 以友好的表格或摘要展示结果</li>
+</ol>
+<h2>工作原理</h2>
+<pre><code>用户自然语言输入
+      │
+      ▼
+┌─────────────────┐
+│  意图路由决策树    │  SKILL.md 中定义
+│  匹配关键词 →     │  &quot;客户&quot;→客户管理
+│  选择 Shortcut    │  &quot;商机&quot;→商机管理
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│  配置自动发现      │  首次使用时：
+│  URL → base-token │  用户提供 URL
+│  +table-list      │  自动发现表结构
+│  → table_id 映射   │  缓存到会话中
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│  lark-cli base   │  底层原子命令
+│  +record-list    │  查询记录
+│  +record-upsert  │  新增/更新记录
+│  +data-query     │  聚合分析
+└────────┬────────┘
+         │
+         ▼
+   格式化输出给用户
+</code></pre>
+<h3>零配置设计</h3>
+<p>本 skill <strong>不硬编码任何 base-token 或 table_id</strong>。不同用户使用时，只需提供飞书多维表格 URL，skill 会自动：</p>
+<ol>
+<li>从 URL 解析 <code>base_token</code>（<code>/base/</code> 后的字符串）</li>
+<li>调用 <code>+table-list</code> 发现所有表及其 <code>table_id</code></li>
+<li>按表名关键字匹配：客户管理、商机管理、合同管理、客户跟进记录、销售人员管理</li>
+<li>缓存到会话中，后续命令直接使用</li>
+<li>飞书crm模板地址：https://www.feishu.cn/base/bascndXmwM3qJOVZjUR6LS4uSng?table=tblVw8OKO1Yz2Lcl&amp;view=vew4RfmKci</li>
+<li>cli和skill安装办法： https://mp.weixin.qq.com/s/TGPCMtW92zTrt11ivm0pcA?scene=1&amp;click_id=76</li>
+</ol>
+<p>换人使用、换表格，只需提供一个新 URL 即可。</p>
+<h3>三层架构</h3>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>职责</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>意图层</strong></td>
+<td>自然语言理解、关键词匹配、路由到对应 Shortcut</td>
+<td><code>SKILL.md</code></td>
+</tr>
+<tr>
+<td><strong>业务层</strong></td>
+<td>CRM 表映射、字段校验、可写/只读判断、关联 ID 查找</td>
+<td><code>SKILL.md</code> + <code>references/crm-commands.md</code></td>
+</tr>
+<tr>
+<td><strong>执行层</strong></td>
+<td>lark-cli base 原子命令执行</td>
+<td><code>lark-base</code> skill</td>
+</tr>
+</tbody>
+</table>
+<h3>为什么这样设计</h3>
+<p><strong>问题</strong>：用户每次操作 CRM 需要记忆 6 张表的 table-id、几十个字段名和类型、关联关系、哪些字段可写哪些只读，还需要手动拼接 JSON。换人或换表格时，还得逐个修改配置。</p>
+<p><strong>解决</strong>：skill 把这些知识全部固化下来，并支持自动发现配置。用户只需要说"帮我查一下北京互联网行业的客户"，Claude 自动完成：
+- 配置初始化 → 首次使用自动发现 base-token 和表结构
+- 意图识别 → 客户查询
+- 筛选构建 → <code>+record-list</code> 拉取后本地过滤
+- 结果展示 → 格式化表格</p>
+<h2>CRM 系统结构</h2>
+<h3>数据模型</h3>
+<pre><code>销售人员管理（8人）
+    │
+    │ 负责跟进
+    ▼
+客户管理（20+客户）─── 客户跟进记录
+    │                      │
+    │ 产生                  │ 关联
+    ▼                      ▼
+商机管理（10条商机）── 合同管理（5份合同）
+</code></pre>
+<h3>6 张数据表</h3>
+<table>
+<thead>
+<tr>
+<th>表名</th>
+<th>用途</th>
+<th>核心字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户管理</td>
+<td>客户信息和联系人</td>
+<td>客户名称、行业、规模、城市、对接人、客户所有人</td>
+</tr>
+<tr>
+<td>商机管理</td>
+<td>销售商机和阶段追踪</td>
+<td>客户名称、跟进阶段、业务价值、预计交易日期、销售人员</td>
+</tr>
+<tr>
+<td>客户跟进记录</td>
+<td>跟进活动日志</td>
+<td>客户名称、跟进内容、跟进形式、跟进人员、跟进时间</td>
+</tr>
+<tr>
+<td>合同管理</td>
+<td>合同和签约信息</td>
+<td>合同编号、商机名称、客户名称、签约日期、合同金额</td>
+</tr>
+<tr>
+<td>销售人员管理</td>
+<td>销售团队和区域</td>
+<td>销售姓名、销售区域、销售 Leader</td>
+</tr>
+<tr>
+<td>💡使用说明书</td>
+<td>操作指引</td>
+<td>流程阶段、功能详情、实现方法</td>
+</tr>
+</tbody>
+</table>
+<h3>表间关联</h3>
+<ul>
+<li><strong>客户 → 商机</strong>：一个客户可以有多个商机（一对多）</li>
+<li><strong>客户 → 跟进记录</strong>：一个客户可以有多条跟进记录（一对多）</li>
+<li><strong>商机 → 合同</strong>：一个商机可以对应一份合同（一对一）</li>
+<li><strong>销售人员 → 客户/商机</strong>：销售负责的客户和商机（通过 lookup 自动关联）</li>
+</ul>
+<h3>自动化字段</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户名称查重</td>
+<td>formula</td>
+<td>自动检测重复客户名</td>
+</tr>
+<tr>
+<td>是否为公海客户</td>
+<td>formula</td>
+<td>自动判断无人认领的客户</td>
+</tr>
+<tr>
+<td>机会名称</td>
+<td>formula</td>
+<td>自动拼接"客户名-阶段-描述"</td>
+</tr>
+<tr>
+<td>最近跟进时间</td>
+<td>lookup</td>
+<td>从跟进记录表自动关联</td>
+</tr>
+<tr>
+<td>销售leader</td>
+<td>lookup</td>
+<td>从销售人员管理表自动关联</td>
+</tr>
+<tr>
+<td>销售区域</td>
+<td>lookup</td>
+<td>从销售人员管理表自动关联</td>
+</tr>
+<tr>
+<td>签约人员</td>
+<td>lookup</td>
+<td>从销售人员表自动关联</td>
+</tr>
+</tbody>
+</table>
+<h2>使用方法</h2>
+<h3>首次使用</h3>
+<p>提供你的 CRM 多维表格 URL：</p>
+<pre><code>&quot;https://xxx.feishu.cn/base/XXXXXX?table=tblXXX&amp;view=vewXXX&quot;
+</code></pre>
+<p>系统会自动解析 base-token 并发现所有表结构，之后即可直接使用。</p>
+<h3>基础查询</h3>
+<p>直接用自然语言描述你想查什么：</p>
+<pre><code>&quot;帮我查一下所有客户&quot;
+&quot;北京的客户有哪些&quot;
+&quot;互联网行业的客户有哪些&quot;
+&quot;查一下国信易有限公司的信息&quot;
+</code></pre>
+<h3>客户管理</h3>
+<pre><code>&quot;添加一个新客户：飞鸟科技，互联网行业，北京，对接人是张三&quot;
+&quot;把海雅卡特集团的城市改成深圳&quot;
+&quot;看一下哪些客户是公海客户&quot;
+</code></pre>
+<h3>商机管理</h3>
+<pre><code>&quot;看看目前的销售漏斗&quot;
+&quot;帮我查一下赢单的商机&quot;
+&quot;给国信易创建一个商机，价值100万&quot;
+&quot;把这个商机推进到协商议价阶段&quot;
+&quot;哪些商机丢单了，原因是什么&quot;
+</code></pre>
+<h3>跟进记录</h3>
+<pre><code>&quot;帮我记录一下今天拜访了海雅卡特集团&quot;
+&quot;给国信易添加一条电话跟进记录：客户认可价值&quot;
+&quot;看一下意昂集团的跟进历史&quot;
+</code></pre>
+<h3>合同管理</h3>
+<pre><code>&quot;看看目前的合同&quot;
+&quot;合同总金额是多少&quot;
+&quot;录入一份新合同：编号20260328-001，金额50万&quot;
+</code></pre>
+<h3>销售报表</h3>
+<pre><code>&quot;帮我看看销售漏斗统计&quot;
+&quot;按销售人员统计一下业绩&quot;
+&quot;按区域统计商机数量和金额&quot;
+&quot;哪个行业的客户最多&quot;
+&quot;丢单原因分析&quot;
+&quot;合同金额汇总&quot;
+</code></pre>
+<h3>销售团队</h3>
+<pre><code>&quot;销售团队有哪些人&quot;
+&quot;看一下于小宁手下有哪些销售&quot;
+&quot;华中区的销售是谁&quot;
+</code></pre>
+<h2>文件说明</h2>
+<pre><code>lark-crm/
+├── SKILL.md                  # 主入口文件（v2.0 - 零配置）
+│   ├── 配置初始化流程          # URL 自动发现，无硬编码
+│   ├── 意图路由决策树          # 关键词 → Shortcut
+│   ├── 7 个 Shortcut 定义     # 每个的操作步骤和参数
+│   ├── 字段速查表              # 可写/只读字段清单
+│   ├── 操作纪律                # 10 条执行规则
+│   └── 自然语言时间解析规则
+│
+└── references/
+    ├── crm-commands.md        # 命令详解
+    │   ├── 每个 Shortcut 的完整命令示例
+    │   ├── 字段格式规范
+    │   ├── 选项值枚举
+    │   └── 销售人员 ID 映射表
+    │
+    └── crm-analytics.md       # 数据分析模板
+        ├── 销售漏斗 DSL
+        ├── 按销售/区域统计 DSL
+        ├── 合同汇总 DSL
+        ├── 行业/规模分布 DSL
+        └── 丢单原因分析 DSL
+</code></pre>
+<h2>依赖关系</h2>
+<pre><code>lark-crm
+  ├── lark-shared    # 认证、权限、身份管理
+  └── lark-base      # 多维表格原子操作
+        ├── +record-list      # 查询记录
+        ├── +record-upsert    # 新增/更新记录
+        ├── +table-list       # 发现表结构（初始化用）
+        └── +data-query       # 聚合分析（需要 FA 权限）
+</code></pre>
+<h2>权限要求</h2>
+<table>
+<thead>
+<tr>
+<th>操作类型</th>
+<th>所需权限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查询客户/商机/合同/跟进记录</td>
+<td>base 只读权限</td>
+</tr>
+<tr>
+<td>新增/更新客户/商机/合同/跟进</td>
+<td>base 编辑权限</td>
+</tr>
+<tr>
+<td>聚合分析（+data-query）</td>
+<td>base 完全访问权限（FA）</td>
+</tr>
+</tbody>
+</table>
+<h2>限制与注意事项</h2>
+<ol>
+<li><strong>首次使用需提供 URL</strong> — 系统通过 URL 自动发现配置，无需手动编辑文件</li>
+<li><strong>data-query 需要管理员权限</strong> — 聚合分析需要调用者拥有 base 的完全访问权限（FA），非管理员用户只能使用记录查询和写入</li>
+<li><strong>关联记录需先查 ID</strong> — 新增商机时需要关联客户，必须先通过客户查询获取客户的 record_id</li>
+<li><strong>只读字段不可写入</strong> — formula、lookup、系统字段（创建时间等）由平台自动维护，手动写入会失败</li>
+<li><strong>list 类命令串行执行</strong> — lark-base 的 <code>+record-list</code>、<code>+field-list</code> 等命令不能并发调用</li>
+<li><strong>单次查询上限 200 条</strong> — <code>+record-list</code> 每次最多返回 200 条记录，需要更多时使用 offset 分页</li>
+<li><strong>403 权限错误</strong> — 遇到 HTTP 403 时，需让 base 管理员通过飞书界面分享表格并授予「可编辑」权限</li>
+<li><strong>配置变更</strong> — 若用户说「地址换了」或提供新 URL，系统自动重新发现表结构</li>
+</ol>
+<h2>版本历史</h2>
+<h3>v2.0.0 — 零配置重构</h3>
+<ul>
+<li>移除硬编码的 base-token、URL、table_id</li>
+<li>新增 URL 自动发现机制（用户提供 URL → 自动解析 → <code>+table-list</code> 发现表结构）</li>
+<li>移除 <code>+view-set-filter</code> 查询方案（需要视图编辑权限，只读用户不可用）</li>
+<li>改为 <code>+record-list</code> + 本地过滤</li>
+<li>新增 select 字段值校验指引</li>
+<li>新增 user 字段 open_id 查找指引</li>
+<li>新增 403 权限错误处理指引</li>
+</ul>
+<h3>v1.0.0 — 初始版本</h3>
+<ul>
+<li>7 个 Shortcut：客户查询/新增/更新、商机查询/新增/更新、跟进记录、合同查询/新增、销售报表、销售团队查询</li>
+<li>意图路由决策树</li>
+<li>字段可写/只读判断</li>
+<li>自然语言时间解析</li>
+</ul>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

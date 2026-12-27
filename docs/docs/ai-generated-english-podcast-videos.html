@@ -1,258 +1,269 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI生成英语播客视频 - 使用指南</title>
-    <link rel="stylesheet" href="../styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI生成英语播客视频 · 使用文档 | AI 工具集</title>
+<meta name="description" content="只需提供一篇文章，全自动生成播客视频对话文案、视频素材、字幕和背景音乐，合成高清播客短视频。支持Web界面和API，多种AI模型接入。">
+<link rel="stylesheet" href="../styles.css">
 </head>
-<body>
-    <div class="container">
-        <!-- 侧边栏 -->
-        <aside class="sidebar">
-            <div class="logo">
-                <h2>📚 AI工具文档中心</h2>
-            </div>
-            <nav class="main-nav">
-                <h3>全部AI工具</h3>
-                <ul id="project-list">
-                    <!-- 项目列表将通过JavaScript动态生成 -->
-                </ul>
-            </nav>
-        </aside>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">AI生成英语播客视频</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
 
-        <!-- 主内容区域 -->
-        <main class="main-content">
-            <header class="top-bar">
-                <div class="nav-buttons">
-                    <a href="../index.html" class="back-button">← 文档首页</a>
-                    <a href="../../" class="back-button" style="margin-left: 10px;">🏠 主站</a>
-                </div>
-                <div class="search-box">
-                    <input type="text" id="search-input" placeholder="搜索文档...">
-                    <button id="search-button">🔍</button>
-                </div>
-            </header>
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
 
-            <article class="doc-content">
-                <h1>AI生成英语播客视频</h1>
-                
-                <div class="product-info">
-                    <p>只需提供一篇文章，全自动生成播客视频对话文案、视频素材、字幕和背景音乐，合成高清播客短视频。支持Web界面和API，多种AI模型接入，让英语学习和内容创作变得简单高效。</p>
-                    
-                    <div class="product-tags">
-                        <span class="product-tag">AI播客视频</span>
-                        <span class="product-tag">英语学习</span>
-                        <span class="product-tag">视频生成</span>
-                        <span class="product-tag">Streamlit</span>
-                        <span class="product-tag">语音合成</span>
-                        <span class="product-tag">自动化制作</span>
-                    </div>
-                    
-                    <div class="difficulty-level">
-                        <strong>难度等级：</strong>中等
-                    </div>
-                    
-                    <div class="github-link">
-                        <a href="https://github.com/liangdabiao/AI-generated-English-podcast-videos" target="_blank">📁 访问GitHub项目页面</a>
-                        <a href="https://gitee.com/liangdabiao/AI-generated-English-podcast-videos" target="_blank">📁 访问Gitee项目页面</a>
-                    </div>
-                </div>
-                
-                <h2>目录</h2>
-                <ul>
-                    <li><a href="#introduction">1. 项目介绍</a></li>
-                    <li><a href="#installation">2. 安装配置</a></li>
-                    <li><a href="#usage">3. 使用方法</a></li>
-                    <li><a href="#features">4. 功能详解</a></li>
-                    <li><a href="#examples">5. 使用示例</a></li>
-                    <li><a href="#troubleshooting">6. 常见问题</a></li>
-                    <li><a href="#resources">7. 相关资源</a></li>
-                </ul>
-                
-                <h2 id="introduction">1. 项目介绍</h2>
-                <p>AI生成英语播客视频是一款自动化视频生成工具，旨在通过AI技术将文章内容转换为高质量的英语播客视频。该项目利用Streamlit、FastAPI、FFmpeg、ImageMagick、Azure TTS、OpenAI TTS、Whisper、Pexels API、Python 3.11等技术，为用户提供从文章输入到视频输出的完整解决方案。</p>
-                
-                <h3>核心特性</h3>
-                <ul>
-                    <li>🤖 AI智能生成：支持视频播客文案AI自动生成，也可以自定义文案，智能转换文章为对话内容</li>
-                    <li>🎬 多尺寸视频：支持竖屏9:16 (1080x1920) 和横屏16:9 (1920x1080) 两种高清视频尺寸</li>
-                    <li>⚡ 批量生成：支持批量视频生成，可以一次生成多个视频，然后选择最满意的结果</li>
-                    <li>🎵 语音合成：支持多种语音合成，可实时试听效果，支持中英文两种语言</li>
-                    <li>📜 智能字幕：支持字幕生成，可调整字体、位置、颜色、大小，同时支持字幕描边设置</li>
-                    <li>🎼 背景音乐：支持背景音乐，随机或指定音乐文件，可调节背景音乐音量</li>
-                    <li>🎨 高清素材：视频素材来源高清且无版权，也可以使用自己的本地素材</li>
-                    <li>🔧 多模型接入：支持OpenAI、Moonshot、Azure、DeepSeek、通义千问、Gemini等多种模型</li>
-                </ul>
-                
-                <h2 id="installation">2. 安装配置</h2>
-                <p>在开始使用 AI生成英语播客视频 之前，您需要完成以下准备工作：</p>
-                
-                <h3>系统要求</h3>
-                <ul>
-                    <li>操作系统：Windows, macOS 或 Linux</li>
-                    <li>内存：至少 4GB RAM（推荐 8GB 或以上）</li>
-                    <li>存储空间：至少 2GB 可用空间</li>
-                    <li>其他：Python 3.11, Conda, FFmpeg, ImageMagick</li>
-                </ul>
-                
-                <h3>安装步骤</h3>
-                <ol>
-                    <li>克隆项目仓库：
-                        <pre><code>git clone https://github.com/liangdabiao/AI-generated-English-podcast-videos.git
-cd AI-generated-English-podcast-videos</code></pre>
-                    </li>
-                    <li>创建虚拟环境：
-                        <pre><code>conda create -n AI-podcast-videos python=3.11
-conda activate AI-podcast-videos
-pip install -r requirements.txt</code></pre>
-                    </li>
-                    <li>安装ImageMagick：
-                        <pre><code># Windows: 下载静态库版本，修改config.toml中的路径
-# MacOS: brew install imagemagick
-# Ubuntu: sudo apt-get install imagemagick</code></pre>
-                    </li>
-                    <li>启动服务：
-                        <pre><code># 启动Web界面
-# Windows
-webui.bat
-
-# MacOS/Linux
-sh webui.sh
-
-# 访问 http://0.0.0.0:8501
-
-# 启动API服务
-python main.py
-
-# API文档 http://0.0.0.0:8080/docs</code></pre>
-                    </li>
-                </ol>
-                
-                <h2 id="usage">3. 使用方法</h2>
-                <p>AI生成英语播客视频 提供了多种使用方式，您可以根据需求选择最适合的方法：</p>
-                
-                <h3>基本使用</h3>
-                <p>启动服务并开始使用：</p>
-                <pre><code># 启动Web界面
-sh webui.sh
-
-# 访问 http://0.0.0.0:8501
-
-# 在界面上：
-# 1. 输入文章内容
-# 2. 选择视频尺寸（竖屏或横屏）
-# 3. 配置语音合成参数
-# 4. 设置字幕样式
-# 5. 选择背景音乐
-# 6. 点击生成按钮</code></pre>
-                
-                <h3>高级功能</h3>
-                <p>对于更复杂的使用场景，您可以：</p>
-                <ul>
-                    <li>自定义视频参数（尺寸、时长、字幕样式等）</li>
-                    <li>选择不同的AI模型进行文案生成</li>
-                    <li>上传本地视频素材和背景音乐</li>
-                    <li>批量生成多个视频并选择最佳结果</li>
-                </ul>
-                
-                <h2 id="features">4. 功能详解</h2>
-                <p>AI生成英语播客视频 包含以下核心功能模块：</p>
-                
-                <h3>AI模型接入</h3>
-                <ul>
-                    <li>OpenAI GPT</li>
-                    <li>Moonshot</li>
-                    <li>Azure OpenAI</li>
-                    <li>DeepSeek</li>
-                    <li>通义千问</li>
-                    <li>Google Gemini</li>
-                    <li>Ollama</li>
-                    <li>文心一言</li>
-                    <li>Pollinations</li>
-                </ul>
-                
-                <h3>视频处理技术</h3>
-                <ul>
-                    <li>FFmpeg：视频编码和处理</li>
-                    <li>ImageMagick：图像处理和字幕生成</li>
-                    <li>OpenCV：视频分析和处理</li>
-                    <li>PIL/Pillow：图像处理</li>
-                </ul>
-                
-                <h3>语音合成技术</h3>
-                <ul>
-                    <li>Azure TTS</li>
-                    <li>Edge TTS</li>
-                    <li>OpenAI TTS</li>
-                    <li>多种语音库</li>
-                </ul>
-                
-                <h3>字幕生成技术</h3>
-                <ul>
-                    <li>Whisper：语音识别和转录</li>
-                    <li>Edge TTS：文本转语音</li>
-                    <li>自定义字体：个性化字幕样式</li>
-                    <li>字幕样式：位置、颜色、大小、描边等</li>
-                </ul>
-                
-                <h2 id="examples">5. 使用示例</h2>
-                <p>以下是一些典型的使用场景和示例：</p>
-                
-                <h3>示例 1：Web界面使用</h3>
-                <p>通过Streamlit Web界面进行视频生成</p>
-                <pre><code># 启动Web界面
-sh webui.sh
-
-# 访问 http://0.0.0.0:8501
-
-# 在界面上：
-# 1. 输入文章内容
-# 2. 选择视频尺寸（竖屏或横屏）
-# 3. 配置语音合成参数
-# 4. 设置字幕样式
-# 5. 选择背景音乐
-# 6. 点击生成按钮</code></pre>
-                
-                <h3>示例 2：API调用</h3>
-                <p>通过API接口进行程序化调用</p>
-                <pre><code># 启动API服务
-python main.py
-
-# API文档 http://0.0.0.0:8080/docs
-
-# 通过HTTP请求调用API生成视频</code></pre>
-                
-                <h3>示例 3：批量生成</h3>
-                <p>一次性生成多个视频并选择最佳结果</p>
-                <pre><code># 在Web界面中启用批量生成模式
-# 设置生成视频的数量
-# 系统会生成多个版本的视频
-# 用户可以选择最满意的结果</code></pre>
-                
-                <h2 id="troubleshooting">6. 常见问题</h2>
-                <h3>Q: 如何开始使用 AI生成英语播客视频？</h3>
-                <p>A: 首先确保已安装Python 3.11、Conda、FFmpeg和ImageMagick，然后克隆项目并创建虚拟环境，安装依赖后启动Web界面或API服务即可开始使用。</p>
-                
-                <h3>Q: 支持哪些AI模型？</h3>
-                <p>A: 支持OpenAI GPT、Moonshot、Azure OpenAI、DeepSeek、通义千问、Google Gemini等多种模型，国内用户推荐使用DeepSeek或Moonshot。</p>
-                
-                <h3>Q: 如何提高视频质量？</h3>
-                <p>A: 可以选择更高质量的AI模型，调整视频参数（分辨率、帧率等），使用更好的背景音乐和视频素材，以及优化字幕样式。</p>
-                
-                <h2 id="resources">7. 相关资源</h2>
-                <ul>
-                    <li><a href="https://github.com/liangdabiao/AI-generated-English-podcast-videos" target="_blank">GitHub 项目页面</a></li>
-                    <li><a href="https://gitee.com/liangdabiao/AI-generated-English-podcast-videos" target="_blank">Gitee 项目页面</a></li>
-                    <li><a href="https://github.com/liangdabiao/AI-generated-English-podcast-videos/issues" target="_blank">问题反馈</a></li>
-                    <li><a href="https://github.com/liangdabiao/AI-generated-English-podcast-videos/pulls" target="_blank">贡献代码</a></li>
-                    <li><a href="https://streamlit.io/" target="_blank">Streamlit 官方文档</a></li>
-                    <li><a href="https://fastapi.tiangolo.com/" target="_blank">FastAPI 官方文档</a></li>
-                </ul>
-            </article>
-        </main>
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>AI生成英语播客视频</h1>
+      <p class="lead">只需提供一篇文章，全自动生成播客视频对话文案、视频素材、字幕和背景音乐，合成高清播客短视频。支持Web界面和API，多种AI模型接入。</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/AI-generated-English-podcast-videos" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/P6eMbZTNto9hwXxlWqCctGQlnfd" target="_blank" rel="noopener">📦 国内下载精简版（10.4 MB）</a><a class="btn" href="../../ai-generated-english-podcast-videos.html">🔍 在主站查看项目页</a>
+      </div>
     </div>
 
-    <script src="../script.js"></script>
+    <img class="hero-shot" src="../../assets/readme/ai-generated-english-podcast-videos/01.jpg" alt="AI生成英语播客视频">
+    <div class="shots"><img src="../../assets/readme/ai-generated-english-podcast-videos/02.jpg" alt="AI生成英语播客视频 截图" loading="lazy"><img src="../../assets/readme/ai-generated-english-podcast-videos/03.jpg" alt="AI生成英语播客视频 截图" loading="lazy"><img src="../../assets/readme/ai-generated-english-podcast-videos/04.jpg" alt="AI生成英语播客视频 截图" loading="lazy"><img src="../../assets/readme/ai-generated-english-podcast-videos/05.jpg" alt="AI生成英语播客视频 截图" loading="lazy"><img src="../../assets/readme/ai-generated-english-podcast-videos/06.jpg" alt="AI生成英语播客视频 截图" loading="lazy"><img src="../../assets/readme/ai-generated-english-podcast-videos/07.jpg" alt="AI生成英语播客视频 截图" loading="lazy"></div>
+
+    <article class="readme" id="content">
+      
+<p>通过 AI 播客工作流，将文章文本生成简短的教学视频。</p>
+<h2>架构</h2>
+<p>所有 AI 能力仅使用两个服务商：</p>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>服务商</th>
+<th>模型 / 接口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LLM</strong>（脚本与关键词）</td>
+<td>MiniMax</td>
+<td><code>MiniMax-M2.5</code>（<code>/v1/text/chatcompletion_v2</code>）</td>
+</tr>
+<tr>
+<td><strong>TTS</strong>（语音合成）</td>
+<td>MiniMax</td>
+<td><code>speech-2.6-hd</code>（<code>/v1/t2a_v2</code>）</td>
+</tr>
+<tr>
+<td><strong>生图</strong>（素材）</td>
+<td>apimart</td>
+<td><code>gemini-3.1-flash-image-preview</code>（<code>/v1/images/generations</code>）</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">文章 → MiniMax LLM（播客脚本）→ MiniMax LLM（关键词）
+     → apimart（逐句生成一张图片）
+     → MiniMax TTS（逐句生成一段语音）
+     → ffmpeg（图片+语音 → 片段 → 拼接）
+     → ffmpeg（混合背景音乐）
+     → 最终视频
+</code></pre>
+<p><strong>不再使用 SiliconFlow。</strong> LLM 与 TTS 均统一使用 MiniMax，生图使用 apimart。无需 Pexels / Pixabay 的 key。</p>
+<h2>功能特性</h2>
+<ul>
+<li>根据文章生成播客脚本（MiniMax LLM）</li>
+<li>双说话人音色选择与试听（MiniMax TTS）</li>
+<li>播客语音合成</li>
+<li>逐句 AI 生图（apimart）</li>
+<li>本地素材支持（传统方式，可选）</li>
+<li>背景音乐：随机 / 指定曲目 / 无，带音量调节</li>
+<li>WebUI 与 HTTP API</li>
+<li>竖屏视频输出</li>
+<li><strong>无字幕</strong> —— 视频只包含图片 + 语音 + 音乐</li>
+</ul>
+<h2>环境要求</h2>
+<ul>
+<li>Python 3.11</li>
+<li>FFmpeg + ffprobe（需在 PATH 中，WebUI 直接按名字调用 <code>ffmpeg</code> / <code>ffprobe</code>）</li>
+<li><strong>纯 CPU 运行</strong> —— 无需 CUDA / GPU / torch，无需 ImageMagick，无需下载 Whisper 模型</li>
+</ul>
+<h2>快速开始</h2>
+<h3>1. 克隆项目</h3>
+<pre><code class="language-shell">git clone https://github.com/liangdabiao/AI-generated-English-podcast-videos.git
+cd AI-generated-English-podcast-videos
+</code></pre>
+<h3>2. 安装依赖</h3>
+<pre><code class="language-shell">python -m venv .venv
+.venv\Scripts\activate  # Windows
+# source .venv/bin/activate  # macOS/Linux
+pip install -r requirements.txt
+</code></pre>
+<h3>3. 配置密钥</h3>
+<p>复制示例配置并编辑：</p>
+<pre><code class="language-shell">copy config.example.toml config.toml  # Windows
+# cp config.example.toml config.toml  # macOS/Linux
+</code></pre>
+<p>编辑 <code>config.toml</code> —— 只需要两个 key：</p>
+<pre><code class="language-toml">[MiniMax]
+api_key = &quot;你的-minimax-key&quot;     # 必填：LLM（MiniMax-M2.5）+ TTS（speech-2.6-hd）
+llm_model = &quot;MiniMax-M2.5&quot;
+tts_model = &quot;speech-2.6-hd&quot;
+
+[apimart]
+api_key = &quot;你的-apimart-key&quot;     # 必填：生图（gemini-3.1-flash-image-preview）
+</code></pre>
+<p><code>[siliconflow]</code> 段已弃用，不再使用。无需 Pexels / Pixabay 的 key。</p>
+<p>可选的 API 鉴权（用于对外暴露 HTTP API 时）：</p>
+<ul>
+<li>设置 <code>auth_enabled = true</code></li>
+<li>设置 <code>api_key</code> 为一串足够长的随机字符串</li>
+<li>调用时通过 HTTP 头 <code>x-api-key</code> 传入</li>
+</ul>
+<blockquote>
+<p>安全提醒：如果某个 key 曾经被提交或分享过，请务必到服务商控制台<strong>轮换 / 撤销</strong>它——仅从后续提交中删除，并不能把它从 git 历史中移除。</p>
+</blockquote>
+<h3>4. 验证环境</h3>
+<pre><code class="language-shell">ffmpeg -version
+ffprobe -version
+</code></pre>
+<p>两者都必须能在 PATH 中找到。如果没有，请把 FFmpeg 的 <code>bin</code> 目录加到 PATH（WebUI 是直接按名字调用 <code>ffmpeg</code> / <code>ffprobe</code> 的）。</p>
+<h3>5. 启动 WebUI</h3>
+<pre><code class="language-shell">streamlit run webui/Main.py --server.address=0.0.0.0 --server.port=8501
+</code></pre>
+<p>打开：</p>
+<pre><code class="language-text">http://127.0.0.1:8501
+</code></pre>
+<h3>6. 启动 API</h3>
+<pre><code class="language-shell">python main.py
+</code></pre>
+<p>API 文档：</p>
+<pre><code class="language-text">http://127.0.0.1:8080/docs
+</code></pre>
+<h2>WebUI 使用流程</h2>
+<ol>
+<li>粘贴文章文本。</li>
+<li>选择对话人 1（女声）和对话人 2（男声）—— 默认为 MiniMax 英文音色。</li>
+<li>选择背景音乐：随机 / 指定曲目 / 无，并调节音乐音量，可试听选定曲目。</li>
+<li>点击生成。每句话会生成一张 AI 图片 + 一段 TTS 语音；片段拼接后混入背景音乐。</li>
+</ol>
+<h2>音色列表</h2>
+<p>MiniMax 英文音色（T2A V2，已验证可用）：
+- <code>English_PassionateWarrior</code>（女声）
+- <code>English_Graceful_Lady</code>（女声）
+- <code>English_Cute_Girl</code>（女声）
+- <code>English_Trustworth_Man</code>（男声）</p>
+<h2>背景音乐</h2>
+<p>音乐文件位于 <code>resource/songs/</code>（内置 29 个 mp3）。可选择随机，或在"指定曲目"模式下挑选某一首。</p>
+<h2>字幕</h2>
+<p>本版本<strong>不渲染字幕轨</strong>。视频只包含图片 + 语音 + 音乐。</p>
+<h2>Docker</h2>
+<p>先创建 <code>config.toml</code>，然后运行：</p>
+<pre><code class="language-shell">docker compose up
+</code></pre>
+<p>WebUI：</p>
+<pre><code class="language-text">http://127.0.0.1:8501
+</code></pre>
+<p>API 文档：</p>
+<pre><code class="language-text">http://127.0.0.1:8080/docs
+</code></pre>
+<h2>API 流程</h2>
+<h3>生成播客脚本</h3>
+<p><code>POST /api/v1/scripts</code></p>
+<pre><code class="language-json">{
+  &quot;article_text&quot;: &quot;在此粘贴文章...&quot;,
+  &quot;language&quot;: &quot;English&quot;,
+  &quot;speaker_1_voice&quot;: &quot;MiniMax:speech-2.6-hd:English_Graceful_Lady-Female&quot;,
+  &quot;speaker_2_voice&quot;: &quot;MiniMax:speech-2.6-hd:English_Trustworth_Man-Male&quot;
+}
+</code></pre>
+<h3>生成素材关键词</h3>
+<p><code>POST /api/v1/terms</code></p>
+<pre><code class="language-json">{
+  &quot;podcast_script&quot;: [
+    {
+      &quot;speaker_1&quot;: &quot;Welcome to today's episode...&quot;,
+      &quot;speaker_2&quot;: &quot;Let's explore the topic...&quot;,
+      &quot;speaker_1_voice&quot;: &quot;MiniMax:speech-2.6-hd:English_Graceful_Lady-Female&quot;,
+      &quot;speaker_2_voice&quot;: &quot;MiniMax:speech-2.6-hd:English_Trustworth_Man-Male&quot;
+    }
+  ],
+  &quot;amount&quot;: 4
+}
+</code></pre>
+<h3>生成视频</h3>
+<p><code>POST /api/v1/videos</code></p>
+<pre><code class="language-json">{
+  &quot;article_text&quot;: &quot;在此粘贴文章...&quot;,
+  &quot;podcast_script&quot;: [
+    {
+      &quot;speaker_1&quot;: &quot;Welcome to today's episode...&quot;,
+      &quot;speaker_2&quot;: &quot;Let's explore the topic...&quot;,
+      &quot;speaker_1_voice&quot;: &quot;MiniMax:speech-2.6-hd:English_Graceful_Lady-Female&quot;,
+      &quot;speaker_2_voice&quot;: &quot;MiniMax:speech-2.6-hd:English_Trustworth_Man-Male&quot;
+    }
+  ],
+  &quot;video_terms&quot;: &quot;podcast studio, technology, city life&quot;,
+  &quot;video_source&quot;: &quot;MiniMax&quot;,
+  &quot;video_aspect&quot;: &quot;9:16&quot;,
+  &quot;video_count&quot;: 1
+}
+</code></pre>
+<p>若开启了 <code>auth_enabled = true</code>，请求需带：</p>
+<pre><code class="language-text">x-api-key: 你的-api-key
+</code></pre>
+<h2>测试</h2>
+<p>本地语法检查：</p>
+<pre><code class="language-shell">python -m compileall app webui
+</code></pre>
+<p>单元测试（不含联网集成测试）：</p>
+<pre><code class="language-shell">python -m pytest -q
+</code></pre>
+<p>调用真实外部服务或启动本地服务器的集成测试，默认标记为 <code>integration</code> 并跳过。只有在配置好 key 且授权真实外部调用后，才运行：</p>
+<pre><code class="language-shell">python -m pytest -q -m integration
+</code></pre>
+<p>配置好 key 后建议的真实验证步骤：</p>
+<ol>
+<li>WebUI：粘贴文章 → 生成播客对话 → 试听两个音色 → 生成视频。</li>
+<li>API：依次调用 <code>/api/v1/scripts</code>、<code>/api/v1/terms</code>、<code>/api/v1/videos</code>。</li>
+<li>安全检查：
+   - <code>/api/v1/stream/../../config.toml</code> 应失败。
+   - <code>/api/v1/download/../../config.toml</code> 应失败。
+   - BGM 上传可疑文件名时，应被保存为安全生成的文件名。
+   - 若 <code>auth_enabled = true</code>，不带 <code>x-api-key</code> 的请求应返回 401。</li>
+</ol>
+<h2>备注</h2>
+<ul>
+<li>本项目已是纯播客模式。<code>video_subject</code>、传统 <code>video_script</code>、<code>podcast_mode</code>、<code>voice_name</code>、<code>paragraph_number</code> 等遗留字段已不在请求 schema 中。</li>
+<li><code>video_terms</code> 仍作为素材搜索关键词字段保留，以兼容现有内部逻辑。</li>
+<li>除在可信本地代理下调试外，请保持 <code>verify_ssl = true</code>。</li>
+</ul>
+<h2>许可证</h2>
+<p>详见 <a href="../../LICENSE"><code>LICENSE</code></a>。</p>
+<h2>🙏 致谢</h2>
+<ul>
+<li><a href="https://platform.minimaxi.com/" target="_blank" rel="noopener">MiniMax</a> - LLM 与 TTS 服务</li>
+<li><a href="https://apimart.ai/" target="_blank" rel="noopener">apimart</a> - Gemini 图片生成服务</li>
+<li><a href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener">MoneyPrinterTurbo</a> - 项目参考</li>
+<li><a href="https://linux.do/" target="_blank" rel="noopener">linuxdo</a> - linux.do 佬友</li>
+</ul>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
 </body>
 </html>

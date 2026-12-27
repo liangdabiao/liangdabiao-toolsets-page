@@ -1,285 +1,488 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Claude Code/Codex/Workbuddy 股票深度研究代理 - 使用指南</title>
-    <link rel="stylesheet" href="../styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>股票深度研究代理 · 使用文档 | AI 工具集</title>
+<meta name="description" content="基于 Claude Code/Codex/Workbuddy  的专业股票投资尽调系统，采用8阶段研究框架和28个并行智能体，支持A股、港股、美股的全面基本面分析。">
+<link rel="stylesheet" href="../styles.css">
 </head>
-<body>
-    <div class="container">
-        <!-- 侧边栏 -->
-        <aside class="sidebar">
-            <div class="logo">
-                <h2>📚 AI工具文档中心</h2>
-            </div>
-            <nav class="main-nav">
-                <h3>全部AI工具</h3>
-                <ul id="project-list">
-                    <!-- 项目列表将通过JavaScript动态生成 -->
-                </ul>
-            </nav>
-        </aside>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">股票深度研究代理</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
 
-        <!-- 主内容区域 -->
-        <main class="main-content">
-            <header class="top-bar">
-                <div class="nav-buttons">
-                    <a href="../index.html" class="back-button">← 文档首页</a>
-                    <a href="../../" class="back-button" style="margin-left: 10px;">🏠 主站</a>
-                </div>
-                <div class="search-box">
-                    <input type="text" id="search-input" placeholder="搜索文档...">
-                    <button id="search-button">🔍</button>
-                </div>
-            </header>
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
 
-            <article class="doc-content">
-                <h1>Claude Code/Codex/Workbuddy 股票深度研究代理</h1>
-                
-                <div class="product-info">
-                    <p>基于 Claude Code/Codex/Workbuddy  的专业股票投资尽调系统，采用8阶段研究框架和28个并行智能体，支持A股、港股、美股的全面基本面分析。系统根据投资风格自动调整研究方法，提供多空平衡的投资观点和基于数据验证的信号灯评级。</p>
-                    
-                    <div class="product-tags">
-                        <span class="product-tag">股票研究</span>
-                        <span class="product-tag">Claude Code/Codex/Workbuddy </span>
-                        <span class="product-tag">投资尽调</span>
-                        <span class="product-tag">多智能体</span>
-                        <span class="product-tag">基本面分析</span>
-                        <span class="product-tag">A股</span>
-                        <span class="product-tag">港股</span>
-                        <span class="product-tag">美股</span>
-                    </div>
-                    
-                    <div class="difficulty-level">
-                        <strong>难度等级：</strong>高级
-                    </div>
-                    
-                    <div class="github-link">
-                        <a href="https://github.com/liangdabiao/Claude-Code-Stock-Deep-Research-Agent" target="_blank">📁 访问GitHub项目页面</a>
-                        <a href="https://gitee.com/liangdabiao/Claude-Code-Stock-Deep-Research-Agent" target="_blank">📁 访问Gitee项目页面</a>
-                    </div>
-                </div>
-                
-                <h2>目录</h2>
-                <ul>
-                    <li><a href="#introduction">1. 项目介绍</a></li>
-                    <li><a href="#installation">2. 安装配置</a></li>
-                    <li><a href="#usage">3. 使用方法</a></li>
-                    <li><a href="#features">4. 功能详解</a></li>
-                    <li><a href="#examples">5. 使用示例</a></li>
-                    <li><a href="#troubleshooting">6. 常见问题</a></li>
-                    <li><a href="#resources">7. 相关资源</a></li>
-                </ul>
-                
-                <h2 id="introduction">1. 项目介绍</h2>
-                <p>Claude Code/Codex/Workbuddy 股票深度研究代理是一款专业的股票投资尽调系统，基于 Claude Code/Codex/Workbuddy  Deep Research Framework 构建。该项目利用Graph of Thoughts框架、多智能体协作、WebSearch、WebFetch、Playwright等技术，为用户提供从股票研究到投资建议的完整解决方案。</p>
-                
-                <h3>核心特性</h3>
-                <ul>
-                    <li>🔬 8阶段研究框架：业务基础、行业分析、业务拆解、财务质量、股权治理、市场分歧、估值护城河、综合报告的完整研究流程</li>
-                    <li>🤖 28个并行智能体：7个研究阶段，每阶段4个并行智能体，2-4小时完成完整尽调</li>
-                    <li>🎯 投资风格适配：支持价值投资、成长投资、困境反转、红利投资四种风格，自动调整研究重点</li>
-                    <li>🚦 信号灯评级：基于基本面分析的信号灯评级系统，Strong Buy (🟢🟢🟢) / Hold (🟡🟡🟡) / Avoid (🔴🔴)</li>
-                    <li>🌍 多市场支持：支持A股、港股、美股及其他全球市场，灵活研究框架适配</li>
-                    <li>✅ 质量保证：利润vs现金流交叉验证、同行对比、空头风险识别、引用质量评级系统</li>
-                </ul>
-                
-                <h2 id="installation">2. 安装配置</h2>
-                <p>在开始使用 Claude Code/Codex/Workbuddy 股票深度研究代理 之前，您需要完成以下准备工作：</p>
-                
-                <h3>系统要求</h3>
-                <ul>
-                    <li>操作系统：Windows, macOS 或 Linux</li>
-                    <li>内存：至少 8GB RAM（推荐 16GB 或以上）</li>
-                    <li>存储空间：至少 2GB 可用空间</li>
-                    <li>其他：Claude Code/Codex/Workbuddy  访问权限，稳定的网络连接</li>
-                </ul>
-                
-                <h3>安装步骤</h3>
-                <ol>
-                    <li>确保已开通 Claude Code/Codex/Workbuddy  服务并具有 Deep Research 功能权限</li>
-                    <li>准备股票代码或公司名称（支持A股、港股、美股格式）</li>
-                    <li>配置 Claude Code/Codex/Workbuddy  环境（推荐使用 Opus 或 Sonnet 模型）</li>
-                </ol>
-                
-                <h2 id="usage">3. 使用方法</h2>
-                <p>Claude Code/Codex/Workbuddy 股票深度研究代理 提供了简单易用的命令行界面，您可以根据需求进行股票研究：</p>
-                
-                <h3>基本使用</h3>
-                <p>在 Claude Code/Codex/Workbuddy  中执行股票研究命令：</p>
-                <pre><code># 启动 Claude Code/Codex/Workbuddy 
-claude
-
-# 设置模型（可选但推荐）
-/model opus
-
-# 执行股票研究
-/stock-research [股票代码或公司名称]
-
-# 示例：
-/stock-research 600519              # 贵州茅台 (A股)
-/stock-research AAPL                # 苹果公司 (美股)
-/stock-research 腾讯 00700.HK        # 腾讯控股 (港股)</code></pre>
-                
-                <h3>高级功能</h3>
-                <p>对于更复杂的使用场景，您可以：</p>
-                <ul>
-                    <li>自定义投资风格和研究重点</li>
-                    <li>指定持有周期和风险偏好</li>
-                    <li>调整研究深度和分析维度</li>
-                    <li>比较多家公司或行业分析</li>
-                </ul>
-                
-                <h2 id="features">4. 功能详解</h2>
-                <p>Claude Code/Codex/Workbuddy 股票深度研究代理 包含以下核心功能模块：</p>
-                
-                <h3>8阶段研究框架</h3>
-                <ul>
-                    <li><strong>阶段1 - 业务基础</strong>：公司事实底座，包括产品、收入构成、客户、价值链、战略定位</li>
-                    <li><strong>阶段2 - 行业分析</strong>：行业周期、供需关系、竞争格局、政策影响</li>
-                    <li><strong>阶段3 - 业务拆解</strong>：业务分部、盈利引擎、定价能力、经济特征</li>
-                    <li><strong>阶段4 - 财务质量</strong>：指标趋势、现金流vs利润、风险信号、同行对比</li>
-                    <li><strong>阶段5 - 股权治理</strong>：股权结构、管理层、资本配置、ROIC分析</li>
-                    <li><strong>阶段6 - 市场分歧</strong>：多头观点、空头观点、关键争议、验证节点</li>
-                    <li><strong>阶段7 - 估值护城河</strong>：护城河评级(0-5)、相对估值、绝对估值、风险分析</li>
-                    <li><strong>阶段8 - 综合报告</strong>：信号评级、投资论点、监控清单</li>
-                </ul>
-                
-                <h3>投资风格适配</h3>
-                <ul>
-                    <li><strong>价值投资</strong>：
-                        <ul>
-                            <li>关注内在价值与安全边际</li>
-                            <li>强调资产负债表分析</li>
-                            <li>常态化盈利分析</li>
-                            <li>指标：P/B, FCF Yield, 正常化EPS</li>
-                        </ul>
-                    </li>
-                    <li><strong>成长投资</strong>：
-                        <ul>
-                            <li>关注市场规模与竞争定位</li>
-                            <li>强调TAM分析</li>
-                            <li>竞争定位评估</li>
-                            <li>指标：收入增长, 护城河, TAM渗透率</li>
-                        </ul>
-                    </li>
-                    <li><strong>困境反转</strong>：
-                        <ul>
-                            <li>关注流动性、偿债能力与催化剂</li>
-                            <li>强调流动性分析</li>
-                            <li>偿债能力评估</li>
-                            <li>指标：负债比率, 现金跑道, 催化剂时间线</li>
-                        </ul>
-                    </li>
-                    <li><strong>红利投资</strong>：
-                        <ul>
-                            <li>关注股息可持续性</li>
-                            <li>强调股息支付能力</li>
-                            <li>FCF生成能力分析</li>
-                            <li>指标：股息率, 派息比率, FCF覆盖倍数</li>
-                        </ul>
-                    </li>
-                </ul>
-                
-                <h3>信号灯评级系统</h3>
-                <ul>
-                    <li><strong>🟢🟢🟢 Strong Buy (强烈买入)</strong>：
-                        <ul>
-                            <li>显著的安全边际</li>
-                            <li>强劲的护城河</li>
-                            <li>有吸引力的估值</li>
-                        </ul>
-                    </li>
-                    <li><strong>🟡🟡🟡 Hold (持有)</strong>：
-                        <ul>
-                            <li>估值合理</li>
-                            <li>安全边际有限</li>
-                            <li>可继续持有</li>
-                        </ul>
-                    </li>
-                    <li><strong>🔴🔴 Avoid (避免)</strong>：
-                        <ul>
-                            <li>估值过高</li>
-                            <li>基本面恶化</li>
-                            <li>风险过大</li>
-                        </ul>
-                    </li>
-                </ul>
-                
-                <h2 id="examples">5. 使用示例</h2>
-                <p>以下是一些典型的使用场景和示例：</p>
-                
-                <h3>示例 1：A股研究</h3>
-                <p>研究贵州茅台股票</p>
-                <pre><code>用户：/stock-research 贵州茅台 600519
-Claude：我可以帮您研究贵州茅台。让我先了解您的投资需求：
-1. 投资风格：价值投资/成长投资/困境反转/红利投资？
-2. 持有周期：短期(<6月)/中期(6-18月)/长期(1-3年以上)?
-3. 关注重点：生意质量/财务质量/估值/公司治理 (选2-3个)
-4. 风险偏好：保守/平衡/激进？
-
-用户：价值投资，长期持有3年以上，关注：生意质量、公司治理、估值，风险保守
-Claude：[正在生成研究计划...]
-[部署28个并行研究智能体...]
-[分析5-10年财务数据...]
-[与五粮液、洋河、汾酒对比...]
-[评估竞争护城河...]
-[DCF三情景估值...]
-[识别空头风险...]
-
-输出：RESEARCH/STOCK_600519_Kweichow_Moutai/
-🟡🟡🟡 Hold / Fairly Valued
-
-投资论点：
-茅台是中国领先的白酒品牌，拥有强大的品牌护城河和定价能力。
-然而当前估值（P/E 32x）安全边际有限。建议继续持有现有仓位，
-但新投资应等待10-15%回调至¥1,750-1,850区间。</code></pre>
-                
-                <h3>示例 2：美股研究</h3>
-                <p>研究苹果公司股票</p>
-                <pre><code>用户：/stock-research AAPL
-Claude：正在分析苹果公司...
-[根据用户投资风格调整分析重点]
-[执行8阶段研究框架]
-[生成详细分析报告]</code></pre>
-                
-                <h3>示例 3：港股研究</h3>
-                <p>研究腾讯控股股票</p>
-                <pre><code>用户：/stock-research 腾讯 00700.HK
-Claude：正在分析腾讯控股...
-[考虑港股市场特点]
-[执行多维度分析]
-[生成港股专用报告]</code></pre>
-                
-                <h2 id="troubleshooting">6. 常见问题</h2>
-                <h3>Q: 如何开始使用 Claude Code/Codex/Workbuddy 股票深度研究代理？</h3>
-                <p>A: 首先确保已开通 Claude Code/Codex/Workbuddy  服务并具有 Deep Research 功能权限，然后在 Claude Code/Codex/Workbuddy  中使用 /stock-research 命令加上股票代码或公司名称即可开始研究。</p>
-                
-                <h3>Q: 支持哪些股票市场？</h3>
-                <p>A: 支持A股（如600519.SH、000001.SZ）、港股（如00700.HK）、美股（如AAPL、TSLA）等全球主要股票市场。</p>
-                
-                <h3>Q: 研究需要多长时间？</h3>
-                <p>A: 完整的8阶段研究通常需要2-4小时，因为系统会部署28个并行智能体进行深度分析，确保研究的全面性和准确性。</p>
-                
-                <h2 id="resources">7. 相关资源</h2>
-                <ul>
-                    <li><a href="https://github.com/liangdabiao/Claude-Code-Stock-Deep-Research-Agent" target="_blank">GitHub 项目页面</a></li>
-                    <li><a href="https://gitee.com/liangdabiao/Claude-Code-Stock-Deep-Research-Agent" target="_blank">Gitee 项目页面</a></li>
-                    <li><a href="https://github.com/liangdabiao/Claude-Code-Stock-Deep-Research-Agent/issues" target="_blank">问题反馈</a></li>
-                    <li><a href="https://github.com/liangdabiao/Claude-Code-Stock-Deep-Research-Agent/pulls" target="_blank">贡献代码</a></li>
-                    <li><a href="https://www.anthropic.com/claude" target="_blank">Claude Code/Codex/Workbuddy  官方网站</a></li>
-                    <li><a href="https://mp.weixin.qq.com/s/EFT5S-cCeCnEIDZOD_DYbA" target="_blank">提示词参考来源</a></li>
-                </ul>
-                
-                <div class="disclaimer">
-                    <h4>⚖️ 免责声明</h4>
-                    <p>本研究报告不构成投资建议或推荐。所有投资存在风险，包括本金损失。本报告仅供教育和信息用途，部分数据需要通过官方渠道验证。投资决策前请自行进行尽职调查，建议咨询合格的财务顾问。</p>
-                </div>
-            </article>
-        </main>
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>股票深度研究代理</h1>
+      <p class="lead">基于 Claude Code/Codex/Workbuddy  的专业股票投资尽调系统，采用8阶段研究框架和28个并行智能体，支持A股、港股、美股的全面基本面分析。</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/Claude-Code-Stock-Deep-Research-Agent" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/AF1vbKSTRomObXx2eeWchoydnbb" target="_blank" rel="noopener">📦 国内下载压缩包（1.7 MB）</a><a class="btn" href="../../claude-code-stock-deep-research-agent.html">🔍 在主站查看项目页</a>
+      </div>
     </div>
 
-    <script src="../script.js"></script>
+    <img class="hero-shot" src="../../assets/claude-code-stock-deep-research-agent/01.png" alt="股票深度研究代理">
+    
+
+    <article class="readme" id="content">
+      
+<p><strong>Investment Research Edition</strong> - 专业股票投资尽调系统</p>
+<p>⚖️ 免责声明</p>
+<p>本研究报告不构成投资建议或推荐。所有投资存在风险，包括本金损失。</p>
+<p>重要提示:
+  1. 本报告仅供教育和信息用途
+  2. 部分数据需要通过官方渠道验证
+  3. 过往业绩不代表未来表现
+  4. 投资决策前请自行进行尽职调查
+  5. 建议咨询合格的财务顾问</p>
+<hr />
+<p>🎓 研究框架</p>
+<p>本研究基于 Claude Code Deep Research 系统：
+  - 方法论: 8阶段股票投资尽调框架
+  - 智能体: 28个并行研究智能体
+  - 工具: WebSearch、WebFetch、综合分析
+  - 质量: 多空平衡、明确风险、数据验证</p>
+<hr />
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#features">Features</a></li>
+<li><a href="#repo-structure">Repo Structure</a></li>
+<li><a href="#quick-start">Quick Start</a></li>
+<li><a href="#stock-investment-research">Stock Investment Research</a></li>
+<li><a href="#how-it-works">How It Works</a></li>
+<li><a href="#customization">Customization</a></li>
+<li><a href="#credits--acknowledgements">Credits &amp; Acknowledgements</a></li>
+<li><a href="#license">License</a></li>
+</ol>
+<hr />
+<h2>Features</h2>
+<p>This repository contains <strong>two specialized deep research frameworks</strong> for Claude Code:</p>
+<h3>1. 🎯 Stock Investment Research (股票投资尽调系统) ⭐ PRIMARY</h3>
+<p>An <strong>8-phase investment due diligence framework</strong> for analyzing publicly traded companies, inspired by professional investment research methodologies.</p>
+<p><strong>Key Capabilities</strong>:
+- 📊 <strong>Comprehensive Analysis</strong>: Business model, industry dynamics, financial quality, governance, valuation
+- 🤖 <strong>Multi-Agent Research</strong>: ~28 parallel research agents working concurrently
+- 📈 <strong>Investment Style Adaptation</strong>: Value, growth, turnaround, dividend investing
+- 💰 <strong>Valuation Models</strong>: DCF, reverse DCF, relative valuation, scenario analysis
+- 🛡️ <strong>Risk Assessment</strong>: Bear case, black swans, monitoring checklist
+- ✅ <strong>Quality Assurance</strong>: Cross-validation (profit vs. cash flow, company vs. peers)
+- 📝 <strong>Structured Output</strong>: 20-file standardized due diligence report</p>
+<p><strong>Research Coverage</strong>:
+- A-shares (A股) - 中国大陆股市
+- Hong Kong stocks (港股)
+- US stocks (美股)
+- Other global markets</p>
+<p><strong>Output</strong>: Signal rating (🟢🟢🟢 Strong Buy / 🟡🟡🟡 Hold / 🔴🔴 Avoid) based on fundamental analysis</p>
+<h3>2. 📚 General Deep Research (通用深度研究系统)</h3>
+<p>A flexible <strong>7-phase framework</strong> for general research topics (business, technology, academic, etc.).</p>
+<hr />
+<h2>Repo Structure</h2>
+<table>
+<thead>
+<tr>
+<th>File/Folder</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CLAUDE.md</strong></td>
+<td>Master instructions for Claude Code</td>
+</tr>
+<tr>
+<td><strong>.claude/skills/stock-question-refiner/</strong></td>
+<td>Stock research question refinement skill</td>
+</tr>
+<tr>
+<td><strong>.claude/skills/stock-research-executor/</strong></td>
+<td>8-phase investment due diligence executor</td>
+</tr>
+<tr>
+<td><strong>.claude/commands/stock-research.md</strong></td>
+<td>Main stock research command</td>
+</tr>
+<tr>
+<td><strong>.claude/skills/citation-validator/</strong></td>
+<td>Citation verification skill</td>
+</tr>
+<tr>
+<td><strong>.claude/skills/got-controller/</strong></td>
+<td>Graph of Thoughts controller</td>
+</tr>
+<tr>
+<td><strong>.claude/skills/synthesizer/</strong></td>
+<td>Findings synthesis skill</td>
+</tr>
+<tr>
+<td><strong>STOCK_RESEARCH_IMPLEMENTATION_PLAN.md</strong></td>
+<td>Stock research system design document</td>
+</tr>
+<tr>
+<td><strong>CLAUDE2.md</strong></td>
+<td>Graph of Thoughts implementation details</td>
+</tr>
+<tr>
+<td><strong>PROJECT_UNDERSTANDING.md</strong></td>
+<td>Architecture deep dive</td>
+</tr>
+<tr>
+<td><strong>IMPLEMENTATION_GUIDE.md</strong></td>
+<td>User guide</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Quick Start</h2>
+<h3>Stock Research (股票投资尽调)</h3>
+<pre><code class="language-bash"># Start Claude Code
+claude
+
+# Set model (optional, but recommended)
+/model opus
+
+# Execute stock research
+/stock-research [股票代码或公司名称]
+
+# Examples:
+/stock-research 600519              # 贵州茅台 (A-share)
+/stock-research AAPL                # 苹果公司 (US)
+/stock-research 腾讯 00700.HK       # 腾讯控股 (HK)
+</code></pre>
+<p><strong>The system will</strong>:
+1. Ask about your investment style (价值/成长/困境/红利), holding period, risk tolerance
+2. Deploy ~28 parallel research agents across 7 phases
+3. Generate comprehensive due diligence report in <code>RESEARCH/STOCK_[ticker]_[company]/</code></p>
+<p><strong>Time</strong>: 2-4 hours for standard due diligence</p>
+<h3>Output Example</h3>
+<pre><code>RESEARCH/STOCK_600519_Kweichow_Moutai/
+├── 00_Executive_Summary.md        # 🟡🟡🟡 Hold / Fairly Valued
+├── 01_Business_Foundation.md      # Products, revenue, customers
+├── 02_Industry_Analysis.md        # Industry cycle, competition
+├── 03_Business_Breakdown.md       # Profit drivers, economics
+├── 04_Financial_Quality.md        # Cash flow, margins, red flags
+├── 05_Governance_Analysis.md      # Ownership, management
+├── 06_Market_Sentiment.md         # Bull/bear cases
+├── 07_Valuation_Moat.md           # Moat rating, valuation
+├── Financial_Data/                # Metrics, trends, peer comparison
+├── Valuation/                     # DCF, scenarios
+├── Risk_Monitoring/               # Bear case, monitoring checklist
+└── sources/                       # Citations with quality ratings
+</code></pre>
+<hr />
+<h2>Stock Investment Research</h2>
+<h3>8-Phase Due Diligence Process</h3>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Focus</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Business Foundation</strong></td>
+<td>公司事实底座</td>
+<td>Products, revenue mix, customers, value chain, strategy</td>
+</tr>
+<tr>
+<td><strong>2. Industry Analysis</strong></td>
+<td>行业周期分析</td>
+<td>Cycle stage, supply-demand, competition, policy impacts</td>
+</tr>
+<tr>
+<td><strong>3. Business Breakdown</strong></td>
+<td>业务拆解</td>
+<td>Segments, profit engines, pricing power, economics</td>
+</tr>
+<tr>
+<td><strong>4. Financial Quality</strong></td>
+<td>财务质量</td>
+<td>Metrics trends, cash flow vs. earnings, red flags, peers</td>
+</tr>
+<tr>
+<td><strong>5. Governance Analysis</strong></td>
+<td>股权治理</td>
+<td>Ownership, management, capital allocation, ROIC</td>
+</tr>
+<tr>
+<td><strong>6. Market Sentiment</strong></td>
+<td>市场分歧</td>
+<td>Bull case, bear case, key debates, verification nodes</td>
+</tr>
+<tr>
+<td><strong>7. Valuation &amp; Moat</strong></td>
+<td>估值护城河</td>
+<td>Moat rating (0-5), relative/absolute valuation, risks</td>
+</tr>
+<tr>
+<td><strong>8. Final Synthesis</strong></td>
+<td>综合报告</td>
+<td>Signal rating, thesis, monitoring checklist</td>
+</tr>
+</tbody>
+</table>
+<h3>Investment Style Adaptation</h3>
+<p>The system adapts research approach based on investment style:</p>
+<table>
+<thead>
+<tr>
+<th>Style</th>
+<th>Focus</th>
+<th>Valuation Methods</th>
+<th>Key Metrics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Value</strong> (价值投资)</td>
+<td>Intrinsic value, margin of safety</td>
+<td>P/B, EV/EBITDA, DCF (conservative)</td>
+<td>P/B, normalized earnings, FCF yield</td>
+</tr>
+<tr>
+<td><strong>Growth</strong> (成长投资)</td>
+<td>TAM, competitive positioning</td>
+<td>PEG, DCF (aggressive), user models</td>
+<td>Revenue growth, moat, TAM penetration</td>
+</tr>
+<tr>
+<td><strong>Turnaround</strong> (困境反转)</td>
+<td>Liquidity, solvency, catalysts</td>
+<td>Liquidation value, option value</td>
+<td>Debt ratios, cash runway, catalyst timeline</td>
+</tr>
+<tr>
+<td><strong>Dividend</strong> (红利投资)</td>
+<td>Dividend sustainability</td>
+<td>DDM, FCF yield, yield comparison</td>
+<td>Dividend yield, payout ratio, FCF coverage</td>
+</tr>
+</tbody>
+</table>
+<h3>Quality Standards</h3>
+<p><strong>Mandatory Cross-Validation</strong>:
+- ✅ Profit vs. cash flow (OCF/NI ratio analysis)
+- ✅ Company vs. peer comparison (key ratios, margins)
+- ✅ Bear case analysis (3-5 key risks identified)</p>
+<p><strong>Citation Requirements</strong>:
+- Every factual claim must include: Author, Date, Title, URL
+- Source quality rated (A-E scale)
+- A-grade sources: Annual reports, regulatory filings
+- B-grade: Industry reports, analyst research
+- C-grade: News articles, expert commentary</p>
+<p><strong>Signal Rating</strong> (based on fundamentals only):
+- 🟢🟢🟢 <strong>Strong Buy</strong>: Significant margin of safety, strong moat, attractive valuation
+- 🟡🟡🟡 <strong>Hold</strong>: Fairly valued or limited margin of safety
+- 🔴🔴 <strong>Avoid</strong>: Overvalued, deteriorating fundamentals, excessive risks</p>
+<h3>Example Usage</h3>
+<pre><code>User: /stock-research 贵州茅台 600519
+
+Claude: 我可以帮您研究贵州茅台。让我先了解您的投资需求：
+
+       1. 投资风格：价值投资/成长投资/困境反转/红利投资？
+       2. 持有周期：短期(&lt;6月)/中期(6-18月)/长期(1-3年以上)?
+       3. 关注重点：生意质量/财务质量/估值/公司治理 (选2-3个)
+       4. 风险偏好：保守/平衡/激进？
+
+User: 价值投资，长期持有3年以上，关注：生意质量、公司治理、估值，风险保守
+
+Claude: [Generating research plan...]
+       [Deploying 28 parallel research agents...]
+       [Analyzing 5-10 years of financial data...]
+       [Comparing with Wuliangye, Yanghe, Fenjiu...]
+       [Assessing competitive moat...]
+       [DCF valuation with 3 scenarios...]
+       [Identifying bear case risks...]
+
+Output: RESEARCH/STOCK_600519_Kweichow_Moutai/
+
+🟡🟡🟡 Hold / Fairly Valued
+
+Investment Thesis:
+茅台是中国领先的白酒品牌，拥有强大的品牌护城河和定价能力。然而当前估值（P/E 32x）安全边际有限。建议继续持有现有仓位，但新投资应等待10-15%回调至¥1,750-1,850区间。
+
+Key Metrics:
+- Market Cap: ¥2.8T
+- P/E (TTM): 32x (above 5-year average)
+- Gross Margin: 91.2%
+- ROE: 31%
+- Moat Rating: 5/5 (Very Strong)
+
+Top 3 Reasons to Consider:
+1. Unassailable brand moat with 800-year heritage
+2. Exceptional margins (91% gross, 53% net)
+3. Strong cash generation (OCF/NI &gt; 1.0)
+
+Top 3 Reasons to Avoid:
+1. Full valuation (P/E 32x, limited margin of safety)
+2. Regulatory risk (government scrutiny of luxury pricing)
+3. Competitive intensification (Wuliangwa narrowing gap)
+
+Monitoring Checklist:
+✅ Strengthen: Price pulls back 10-15% to ¥1,750-1,850
+❌ Exit: Price drops below ¥1,300 (-35%), net margin &lt; 45%
+
+[Full report: 20 files, 127 sources, 50+ pages]
+</code></pre>
+<hr />
+<h2>How It Works</h2>
+<h3>Stock Research Workflow</h3>
+<pre><code>User: /stock-research [ticker]
+  ↓
+stock-question-refiner skill
+  - Asks: Investment style? Holding period? Focus areas? Risk tolerance?
+  ↓
+Structured Research Prompt (investment parameters, priorities, constraints)
+  ↓
+stock-research-executor skill
+  ├─ Phase 1: Business Foundation (4 parallel agents)
+  ├─ Phase 2: Industry Analysis (4 parallel agents)
+  ├─ Phase 3: Business Breakdown (4 parallel agents)
+  ├─ Phase 4: Financial Quality (4 parallel agents)
+  ├─ Phase 5: Governance Analysis (4 parallel agents)
+  ├─ Phase 6: Market Sentiment (4 parallel agents)
+  └─ Phase 7: Valuation &amp; Moat (4 parallel agents)
+  ↓
+citation-validator skill
+  - Verifies all claims have citations
+  - Rates source quality (A-E)
+  ↓
+Comprehensive Investment Due Diligence Report
+  - Signal rating
+  - 8 phase reports
+  - Financial data tables
+  - Valuation analysis
+  - Risk monitoring checklist
+</code></pre>
+<h3>Key Innovations</h3>
+<ol>
+<li><strong>Investment Style Adaptation</strong>: Research approach tailored to value, growth, turnaround, or dividend investing</li>
+<li><strong>Parallel Multi-Agent Execution</strong>: ~28 agents working concurrently for efficiency</li>
+<li><strong>Mandatory Cross-Validation</strong>: Profit vs. cash flow, company vs. peers, bear case analysis</li>
+<li><strong>Structured Output</strong>: Standardized 20-file report format</li>
+<li><strong>Quality Assurance</strong>: A-E source quality rating, citation verification</li>
+</ol>
+<h3>General Research Workflow (Secondary)</h3>
+<pre><code>[ Question ] → [ stock-question-refiner ]
+      ↓
+[ Structured Prompt ]
+      ↓
+[ research-executor ]
+      ├─ Planning (break into subtopics)
+      ├─ Multi-Agent Research (parallel)
+      ├─ Source Triangulation (A-E rating)
+      └─ Synthesis (combine findings)
+      ↓
+[ Citation Validation ]
+      ↓
+[ Research Report ]
+</code></pre>
+<hr />
+<h2>Customization</h2>
+<h3>Adapting Stock Research Parameters</h3>
+<p>The system automatically adapts based on:</p>
+<ol>
+<li>
+<p><strong>Investment Style</strong>:
+   - Value: Emphasize balance sheet, normalized earnings, margin of safety
+   - Growth: Emphasize TAM, competitive positioning, growth sustainability
+   - Turnaround: Emphasize liquidity, solvency, catalysts
+   - Dividend: Emphasize payout sustainability, FCF generation</p>
+</li>
+<li>
+<p><strong>Holding Period</strong>:
+   - Short-term (&lt;6 months): Focus on near-term catalysts, sentiment
+   - Medium-term (6-18 months): Balanced approach
+   - Long-term (1-3+ years): Emphasize business sustainability, moat, intrinsic value</p>
+</li>
+<li>
+<p><strong>Risk Tolerance</strong>:
+   - Conservative: Add filters (debt limits, minimum profitability)
+   - Balanced: Standard risk checks
+   - Aggressive: Accept higher volatility, focus on upside scenarios</p>
+</li>
+</ol>
+<h3>Customizing Output</h3>
+<p>Adjust research parameters by answering the question-refiner's questions with your specific needs:</p>
+<ul>
+<li>Geographic focus (China, US, global)</li>
+<li>Timeframe (3 years, 5 years, 10 years of data)</li>
+<li>Source preferences (annual reports only, include news, etc.)</li>
+<li>Language (Chinese, English, or bilingual)</li>
+<li>Valuation methods (DCF required? sum-of-parts?)</li>
+</ul>
+<hr />
+<h2>Credits &amp; Acknowledgements</h2>
+<h3>Stock Research Framework</h3>
+<ul>
+<li><strong>8-Phase Methodology</strong>: Based on professional investment due diligence best practices</li>
+<li><strong>Graph of Thoughts Framework</strong>: <a href="https://github.com/spcl/graph-of-thoughts" target="_blank" rel="noopener">SPCL, ETH Zürich</a> (MIT License)</li>
+<li><strong>Quality Standards</strong>: Inspired by institutional investment research processes</li>
+</ul>
+<h3>Core System</h3>
+<ul>
+<li><strong>Research Methodology</strong>: Inspired by OpenAI and Google Gemini deep research playbooks</li>
+<li><strong>Prompt Generation</strong>: Eliminates need for external question-refinement tools</li>
+<li><strong>Claude Code Integration</strong>: Leverages native Skills and Commands capabilities</li>
+</ul>
+<h3>Development</h3>
+<ul>
+<li><strong>Developed by</strong>: Ankit at <a href="https://mybcat.com" target="_blank" rel="noopener">My Business Care Team (MyBCAT)</a></li>
+<li><strong>Stock Research Edition</strong>: December 2025</li>
+<li><strong>License</strong>: MIT License (see LICENSE file)</li>
+</ul>
+<hr />
+<h2>License</h2>
+<p>MIT License. See <code>LICENSE</code> file for full details.</p>
+<hr />
+<h2>Important Disclaimer</h2>
+<p>⚠️ <strong>WARNING / 重要提示</strong>:</p>
+<p><strong>Stock Research System</strong>:
+- This system does <strong>NOT</strong> provide investment advice
+- This system does <strong>NOT</strong> predict stock prices or provide target prices
+- Signal ratings (🟢🟢🟢/🟡🟡🟡/🔴🔴) are based <strong>ONLY on fundamental analysis</strong> (business quality, financial health, valuation, competitive moat)
+- All investments involve risk, including the loss of principal
+- Past performance does not guarantee future results
+- Always conduct your own due diligence and consult with qualified financial advisors before making investment decisions</p>
+<p><strong>股票研究系统</strong>：
+- 本系统<strong>不构成投资建议</strong>
+- 本系统<strong>不预测股价</strong>
+- 信号灯评级仅基于<strong>基本面分析</strong>（业务质量、财务健康、估值、护城河）
+- 所有投资均有风险，包括本金损失
+- 过往表现不代表未来结果
+- 请自行进行尽职调查并在做出投资决策前咨询合格的财务顾问
+- 提示词参考来源：https://mp.weixin.qq.com/s/EFT5S-cCeCnEIDZOD_DYbA</p>
+<hr />
+<h2>Support</h2>
+<p>For detailed documentation:
+- See <code>CLAUDE.md</code> for Claude Code instructions
+- See <code>STOCK_RESEARCH_IMPLEMENTATION_PLAN.md</code> for system design
+- See <code>.claude/skills/*/</code> for skill-specific instructions </p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
 </body>
 </html>

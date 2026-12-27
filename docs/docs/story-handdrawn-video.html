@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>故事手绘视频生成器 · 使用文档 | AI 工具集</title>
+<meta name="description" content="故事手绘视频生成器">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">故事手绘视频生成器</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>故事手绘视频生成器</h1>
+      <p class="lead">故事手绘视频生成器</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/story-handdrawn-video" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/Y20obEPxCo88bYxZ2ArcdkSKncc" target="_blank" rel="noopener">📦 国内下载压缩包（5.7 MB）</a><a class="btn" href="../../story-handdrawn-video.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/story-handdrawn-video/01.gif" alt="故事手绘视频生成器">
+    
+
+    <article class="readme" id="content">
+      
+<p>把一段 中文/英文 故事文本变成 9:16 竖屏（720×1280）手绘蜡笔风短视频。Remotion 技术的视频 Skill。基于 Agnes Video V2.0（纯文生视频，当前 $0/秒）+ edge-tts（免费旁白）的全免费视频制作方案。</p>
+<p>核心方法论：<strong>先 TTS 定时长，再纯文生视频——每场直接是一个 Agnes 文生视频片段，画面自己会动；不用静帧、不用擦除、不用翻页。字幕永远由 Remotion 确定性渲染（MaShanZheng 毛笔字），禁止让视频模型画文字。</strong></p>
+<h2>工具链</h2>
+<ul>
+<li><strong>视频</strong>：Agnes Video V2.0（<code>agnes-video-v2.0</code>，当前 $0/秒，纯文生视频，无参考图、无图生视频、无 character_reference）</li>
+<li><strong>字幕</strong>：MaShanZheng 毛笔字，Remotion 确定性渲染（prompt 里 negative 强制排除画面文字，禁止让视频模型画中文）</li>
+<li><strong>音频</strong>：edge-tts（默认 <code>zh-CN-XiaoyiNeural</code>，免费，无需 API key；英文 <code>en-US-JennyNeural</code>）</li>
+<li><strong>时序</strong>：ffprobe 量每段旁白真实时长 → 按 24fps、<code>8n+1</code> 规则算 num_frames（上限 441 ≈ 18.3s）</li>
+<li><strong>渲染</strong>：Remotion 4.x（组装视频片段 + 字幕 + 音轨）</li>
+</ul>
+<h2>快速开始</h2>
+<h2>安装</h2>
+<pre><code class="language-bash">在workbuddy，codex, claude code，直接命令要求安装skill:https://github.com/liangdabiao/story-handdrawn-video
+</code></pre>
+<p>安装后，技能会在 workbuddy,Claude Code 、codex 中按学科关键词自动激活，也可手动调用。</p>
+<p>例如： 利用 story-handdrawn-video skill 帮忙制作一个视频：  王安石变法的故事</p>
+<p>❯ story-handdrawn-video  ：英文教学制作： deepmind的故事</p>
+<hr />
+<h2>Demo视频演示</h2>
+<p>英文：
+https://www.bilibili.com/video/BV1PDuj61EWs/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<h2>后端 API 选择</h2>
+<p>本 skill 的视频后端固定为 Agnes Video V2.0（纯文生视频，当前 $0/秒），异步任务 + 轮询。免费 key 限流 <strong>1 req/min</strong>，脚本默认 <code>--concurrency 1</code> 串行，429 自动等 65s 重试。音频后端固定 edge-tts（免费、无需 API key）。</p>
+<table>
+<thead>
+<tr>
+<th>后端</th>
+<th>类型</th>
+<th>收费</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agnes Video V2.0（默认）</td>
+<td>文生视频</td>
+<td>当前 $0/秒</td>
+<td>默认全流程，每场一段 mp4</td>
+</tr>
+<tr>
+<td>edge-tts（默认）</td>
+<td>语音合成</td>
+<td>免费</td>
+<td>旁白，无需 API key</td>
+</tr>
+</tbody>
+</table>
+<p>Agnes key 免费申请地址： https://agnes-ai.com/</p>
+<h2>输入模式</h2>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>适合</th>
+<th>入口脚本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>故事文本（默认）</td>
+<td>中文童话 / 生活日记 / 英文课文</td>
+<td><code>gen_story_videos.py</code></td>
+</tr>
+<tr>
+<td>现成 mp3 + LRC</td>
+<td>自带专业录音和 LRC 的教学片（跳过 TTS）</td>
+<td><code>slice_from_lrc.py</code> 切片 + <code>gen_story_videos.py --skip-tts --paragraph-beats</code></td>
+</tr>
+</tbody>
+</table>
+<h2>视觉风格</h2>
+<ul>
+<li><code>--style crayon</code>（默认）：Q 版手绘蜡笔风（蜡笔色 + 记号笔轮廓），童话 / 生活 / 日记</li>
+<li><code>--style textbook</code>：牛津教材叙事插画风，英语课文 / 听力 / 词汇 / 历史口播（详见下方「英文教学模式」）</li>
+</ul>
+<p>每场 prompt 由脚本三段式拼接：固定风格头（<code>STYLE_HEADER</code>）+ 该场动作主体（<code>visual_plan</code> 或自动从原句提取）+ 固定运动尾（<code>MOTION_FOOTER</code>，locked camera / paper cutouts / no drift）。</p>
+<h2>英文教学模式（<code>--style textbook</code>，英语教学专用）</h2>
+<p>除了中文手绘蜡笔风，本 skill 还支持<strong>英文教学模式</strong>，用于英语课文 / 听力 / 词汇教学视频制作。加 <code>--style textbook</code> 后，画面风格从「Q 版手绘蜡笔」切换到「Oxford 教材叙事插画」，并由 <code>TeachingCard.tsx</code> 在画面上确定性叠加透明教学卡（关键词 / IPA / 释义 / 定义 / 例句）。</p>
+<h3>核心区别</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th><code>--style crayon</code>（默认）</th>
+<th><code>--style textbook</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>风格</td>
+<td>Q 版手绘蜡笔风（蜡笔色 + 记号笔轮廓）</td>
+<td>Oxford 教材叙事插画（清爽教育插画风）</td>
+</tr>
+<tr>
+<td>画面</td>
+<td>纯文生视频片段，画面会动</td>
+<td>叙事场景视频片段，含支撑句意的可见动效（帆船航行 / 羽毛笔书写 / 人物走动 / 旗帜飘动 / 翻页）</td>
+</tr>
+<tr>
+<td>字幕</td>
+<td>MaShanZheng 毛笔字（Remotion 渲染）</td>
+<td>MaShanZheng 毛笔字 + 底部整句英文字幕</td>
+</tr>
+<tr>
+<td>教学卡</td>
+<td>无</td>
+<td><code>TeachingCard.tsx</code> 确定性叠加（关键词 / IPA / 释义 / 定义 / 例句）</td>
+</tr>
+<tr>
+<td>关键词</td>
+<td>无</td>
+<td>每场由 <code>teaching_content.json</code> 提供 keyword / ipa / meaning / definition / example</td>
+</tr>
+<tr>
+<td>旁白语音</td>
+<td><code>zh-CN-XiaoyiNeural</code>（zh）/ <code>en-US-JennyNeural</code>（en）</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>估时</td>
+<td>按字数（中文）/ 词数（英文，朗读更慢）</td>
+<td>同左</td>
+</tr>
+</tbody>
+</table>
+<h3>教学卡设计</h3>
+<p>textbook 模式下每场是一个叙事场景视频 + 透明教学卡覆盖（<code>TeachingCard.tsx</code>）：</p>
+<ul>
+<li><strong>深蓝顶条</strong>「范例与讲解」→ 蓝标「重点词汇」→ 关键词粗体大字 → IPA → 三行 <code>01 含义(中) / 02 定义(英) / 03 例句(蓝)</code></li>
+<li>卡片<strong>完全透明</strong>：除深蓝顶条外不要任何白底、不要任何 <code>backdrop-filter: blur</code>（毛玻璃会把视频糊成奶白板，和挡视频一样）</li>
+<li>文字用白色 <code>text-shadow</code> 光晕（<code>0 1px 2px rgba(255,255,255,.95), 0 0 8px rgba(255,255,255,.85), 0 0 14px rgba(255,255,255,.6)</code>）保证在任何视频背景上可读</li>
+<li>高度只包住内容，底部露视频；<strong>绝不能整屏白底挡住动画</strong>；底部叠整句英文字幕</li>
+<li>每场的教学字段由 <code>teaching_content.json</code> 提供（你自己写教学内容，不是从原文搬）。<code>Scene.tsx</code> 检测到这些字段自动切教学卡模式。</li>
+</ul>
+<h3>教学卡的教学意义</h3>
+<p>textbook 模式没有三层擦除，每场是一个会动的叙事视频 + 透明教学卡：</p>
+<ol>
+<li><strong>教学卡</strong>：先显示关键词 + IPA + 释义 / 定义 / 例句 → 学生学词汇、学发音</li>
+<li><strong>叙事视频</strong>：场景画面 + 底部整句字幕 → 理解句意、视觉记忆</li>
+</ol>
+<h3>用法示例</h3>
+<pre><code class="language-bash"># 推荐：textbook 风格 + 教学内容
+python scripts/gen_story_videos.py story.txt \
+  --title &quot;CQ001 What is the supreme law&quot; \
+  --style textbook --lang en \
+  --teaching-content teaching_content.json
+
+# 免费：crayon 默认风格（中文故事）
+python scripts/gen_story_videos.py story.txt --title &quot;我的小猫&quot;
+
+# dry-run 先看 prompt 不生视频
+python scripts/gen_story_videos.py story.txt --lang en --style textbook --dry-run
+
+# 用现成 mp3+LRC 切片后跑（跳过 TTS）
+python scripts/slice_from_lrc.py CQ001.mp3 CQ001.lrc --out-dir public/audio/narration
+python scripts/gen_story_videos.py story.txt --style textbook --lang en \
+  --teaching-content teaching_content.json --skip-tts --paragraph-beats
+
+# 渲染（720×1280 预览即默认成片）
+npm run render:preview   # → out/story-preview.mp4
+npm run render           # → out/story.mp4（1080×1920，需用户明确要高清时才跑）
+</code></pre>
+<h3>教学内容文件（<code>teaching_content.json</code>）</h3>
+<p>textbook 模式建议提供。每场一条，<code>visual</code> 优先于 <code>--visual-plan</code> 和原句作为 scene body（你的教学内容是单一来源）：</p>
+<pre><code class="language-json">{
+  &quot;s01&quot;: {
+    &quot;keyword&quot;: &quot;supreme law&quot;,
+    &quot;ipa&quot;: &quot;/səˈpriːm lɔː/&quot;,
+    &quot;meaning&quot;: &quot;最高法律&quot;,
+    &quot;definition&quot;: &quot;the highest legal authority in a country, above all other laws&quot;,
+    &quot;example&quot;: &quot;The Constitution is the supreme law of the land.&quot;,
+    &quot;visual&quot;: &quot;A colonial town square: a citizen in a long coat standing before a tall columned building, looking up at a large balance scale, Oxford textbook illustration, no text anywhere&quot;
+  }
+}
+</code></pre>
+<h3>visual direction 硬规则（textbook 模式，重要！）</h3>
+<p><strong>必须</strong>：每场写「谁 + 在哪 + 做什么」三要素的叙事场景；用环境词（classroom / town square / coastline / meeting room / tavern / desk / porch）；给一个能动的元素；末尾加 <code>Oxford textbook illustration, no text or letters anywhere</code>。</p>
+<p><strong>禁止</strong>：<code>pure white background</code>（Agnes 会画居中图标 + 左右大白边）、<code>icon</code> / <code>diagram</code> / <code>exploded-view</code> / <code>thought bubble</code> / <code>balance scale in center</code> 等抽象词、floating arrow / radiating lines 这种装饰、「same scene as X」引用。</p>
+<p>判断标准：<strong>visual 读起来像不像一幅能讲故事的插画</strong>。像图标 logo / 教学示意图 / 抽象概念图就重写。</p>
+<h3>英文故事写作规范</h3>
+<ul>
+<li>一句一拍，英文按 <code>. ! ? ;</code> 切（中文按 <code>。！？；</code>）</li>
+<li>单句 ≤ 120 字符（英文 softLimit）/ ≤ 36 字（中文 softLimit），超长会按逗号 / 连接词再切</li>
+<li>自然段用空行分隔</li>
+<li>每句一场 = 一段视频</li>
+</ul>
+<h3>TTS 配音</h3>
+<p><code>narration.yaml</code> 加 <code>lang: en</code>，voice 自动切英文：</p>
+<pre><code class="language-yaml">lang: en
+voice: en-US-JennyNeural   # edge 默认女声；男声用 en-US-GuyNeural
+speed: 1.0
+scenes:
+  - id: s01
+    text: &quot;The little rabbit hopped through the green meadow.&quot;
+  - id: s02
+    text: &quot;...&quot;
+</code></pre>
+<h3>TTS 配音</h3>
+<p>视频后端固定 Agnes Video V2.0，TTS 固定 edge-tts（免费、无需 API key）。无需选后端，直接在 <code>narration.yaml</code> 配 voice / speed 即可。</p>
+<h3>常见坑</h3>
+<ul>
+<li><strong>Agnes Video 限流 1 req/min</strong>（免费 key）：默认串行，每段 30s–2.5min，15 段约 15–40 分钟。429 会自动等 65s 重试，不要中断。</li>
+<li><strong><code>num_frames</code> 必须 <code>8n+1</code></strong>：脚本自动算，上限 441（≈18.3s @ 24fps）。旁白 &gt;18s 画面会早结束 → 在 story.txt 拆短句子。</li>
+<li><strong>视频里出现乱码中文/英文</strong> → prompt 漏了 negative。不要重跑整轮，把它写进下一场的 negative 即可；已有片段按 70% 接受，或单删那一个 <code>&lt;sid&gt;.mp4</code> 重跑。</li>
+<li><strong>视频不许重跑（硬规则）</strong>：脚本默认 skip 已存在的 <code>&lt;sid&gt;.mp4</code>，省时间省钱。不要为了「看看 prompt 改了会不会更好」而 <code>rm -rf public/assets/videos/</code> 重跑整轮。只有某段真的无法观看（全黑/全白/画面完全错误）才删那一个单跑。</li>
+<li><strong><code>rtk npm install</code> 会失败</strong> → 用原生 <code>npm install</code>。</li>
+<li><strong>textbook 模式 visual 不要写 icon/diagram/抽象词</strong> → 必须写叙事场景（谁 + 在哪 + 做什么），否则 Agnes 会画成居中图标 + 大白边。</li>
+</ul>
+<p>详细文档见 <a href="../../SKILL.md">SKILL.md</a> 「英语教学模式」章节。</p>
+<h2>文档导航</h2>
+<ul>
+<li>完整 pipeline：<code>references/pipeline.md</code></li>
+<li>Prompt 配方 &amp; visual_plan 写法：<code>references/prompt-recipes.md</code></li>
+<li>守护文档（触发条件、风格 DNA、验收清单）：<code>SKILL.md</code></li>
+</ul>
+<h2>感谢</h2>
+<p>https://linux.do 社区支持 </p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

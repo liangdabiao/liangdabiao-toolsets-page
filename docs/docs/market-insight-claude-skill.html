@@ -1,195 +1,425 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>市场洞察 Claude 技能 - 使用指南</title>
-    <link rel="stylesheet" href="../styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>市场洞察 Claude 技能 · 使用文档 | AI 工具集</title>
+<meta name="description" content="市场洞察 Claude 技能">
+<link rel="stylesheet" href="../styles.css">
 </head>
-<body>
-    <div class="container">
-        <!-- 侧边栏 -->
-        <aside class="sidebar">
-            <div class="logo">
-                <h2>📚 AI工具文档中心</h2>
-            </div>
-            <nav class="main-nav">
-                <h3>全部AI工具</h3>
-                <ul id="project-list">
-                    <!-- 项目列表将通过JavaScript动态生成 -->
-                </ul>
-            </nav>
-        </aside>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">市场洞察 Claude 技能</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
 
-        <!-- 主内容区域 -->
-        <main class="main-content">
-            <header class="top-bar">
-                <div class="nav-buttons">
-                    <a href="../index.html" class="back-button">← 文档首页</a>
-                    <a href="../../" class="back-button" style="margin-left: 10px;">🏠 主站</a>
-                </div>
-                <div class="search-box">
-                    <input type="text" id="search-input" placeholder="搜索文档...">
-                    <button id="search-button">🔍</button>
-                </div>
-            </header>
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
 
-            <article class="doc-content">
-                <h1>市场洞察 Claude 技能</h1>
-
-                <div class="product-info">
-                    <p>基于 Claude Code/Codex/Workbuddy  Agent Skills 的智能市场洞察系统，采用三段式分析框架（事实调研 → 结构化洞察 → 行动机会清单），将海量信息转化为可落地的商业洞察。</p>
-
-                    <div class="product-tags">
-                        <span class="product-tag">市场洞察</span>
-                        <span class="product-tag">Claude Code/Codex/Workbuddy </span>
-                        <span class="product-tag">Agent Skills</span>
-                        <span class="product-tag">商业分析</span>
-                        <span class="product-tag">竞品研究</span>
-                        <span class="product-tag">机会识别</span>
-                    </div>
-
-                    <div class="difficulty-level">
-                        <strong>难度等级：</strong>初级
-                    </div>
-
-                    <div class="github-link">
-                        <a href="https://github.com/liangdabiao/market-insight-claude-skill" target="_blank">📁 访问GitHub项目页面</a>
-                        <a href="https://gitee.com/liangdabiao/market-insight-claude-skill" target="_blank">📁 访问Gitee项目页面</a>
-                    </div>
-                </div>
-
-                <h2>目录</h2>
-                <ul>
-                    <li><a href="#introduction">1. 项目介绍</a></li>
-                    <li><a href="#installation">2. 安装配置</a></li>
-                    <li><a href="#usage">3. 使用方法</a></li>
-                    <li><a href="#features">4. 功能详解</a></li>
-                    <li><a href="#examples">5. 使用示例</a></li>
-                    <li><a href="#troubleshooting">6. 常见问题</a></li>
-                    <li><a href="#resources">7. 相关资源</a></li>
-                </ul>
-
-                <h2 id="introduction">1. 项目介绍</h2>
-                <p>市场洞察 Claude 技能 是一款先进的AI工具，旨在帮助企业将海量信息转化为可落地的商业洞察。该项目利用 Claude Code/Codex/Workbuddy 、Agent Skills、WebSearch、WebFetch、多智能体协作、数据分析 等技术，为用户提供三段式分析框架的市场洞察解决方案。</p>
-
-                <h3>核心特性</h3>
-                <ul>
-                    <li>📊 三段式洞察框架：Stage 1 事实调研、Stage 2 结构化洞察、Stage 3 行动机会清单</li>
-                    <li>🤝 多智能体协作：调研 Agent（网络调研 + 专家网络）、洞察 Agent（策略分析）、机会 Agent（商业转化）</li>
-                    <li>🔍 深度事实调研：市场规模、增长率、用户画像、竞争格局、技术趋势、监管环境</li>
-                    <li>🧠 结构化洞察：用户核心需求、最大痛点、解决方案差距、未来趋势、胜负手</li>
-                    <li>🎯 行动机会清单：机会优先级排序（P0/P1/P2）、执行策略、ROI估算、风险提示</li>
-                    <li>📋 三种输出格式：执行摘要版（核心洞察+P0机会）、完整报告版（全流程分析）、演示文稿版（团队分享）</li>
-                    <li>👶 小白友好：一行命令 /market-insight [产品/市场]，全程自动化完成深度洞察</li>
-                    <li>🚀 商业化落地：每个洞察都指向具体行动，每个机会都包含执行路径</li>
-                </ul>
-
-                <h2 id="installation">2. 安装配置</h2>
-                <p>在开始使用 市场洞察 Claude 技能 之前，您需要完成以下准备工作：</p>
-
-                <h3>系统要求</h3>
-                <ul>
-                    <li>操作系统：任何支持现代浏览器的操作系统</li>
-                    <li>网络连接：稳定的互联网连接</li>
-                    <li>其他：Claude Code/Codex/Workbuddy  账户，访问Agent Skills功能</li>
-                </ul>
-
-                <h3>安装步骤</h3>
-                <ol>
-                    <li>配置Claude Code/Codex/Workbuddy  Agent Skills：
-                        <pre><code># 按照项目文档配置Market Insight Agent Skills
-# 将Skills文件导入到Claude Code/Codex/Workbuddy 环境中</code></pre>
-                    </li>
-                    <li>验证配置：
-                        <pre><code># 在Claude中测试基本命令
-# 确保Skills正确加载</code></pre>
-                    </li>
-                </ol>
-
-                <h2 id="usage">3. 使用方法</h2>
-                <p>市场洞察 Claude 技能 提供了多种使用方式，您可以根据需求选择最适合的方法：</p>
-
-                <h3>基本使用</h3>
-                <pre><code># 在Claude中使用市场洞察技能
-# 直接输入洞察请求
-/market-insight 人工智能在教育行业的应用</code></pre>
-
-                <h3>高级功能</h3>
-                <p>对于更复杂的使用场景，您可以：</p>
-                <ul>
-                    <li>指定特定的市场分析维度</li>
-                    <li>自定义洞察深度和范围</li>
-                    <li>选择不同的输出格式</li>
-                    <li>设置特定的分析重点</li>
-                </ul>
-
-                <h2 id="features">4. 功能详解</h2>
-                <p>市场洞察 Claude 技能 包含以下核心功能模块：</p>
-
-                <h3>三段式洞察框架</h3>
-                <ul>
-                    <li>Stage 1 事实调研：收集市场基础数据和信息</li>
-                    <li>Stage 2 结构化洞察：分析和提炼关键洞察</li>
-                    <li>Stage 3 行动机会清单：生成可执行的机会建议</li>
-                </ul>
-
-                <h3>多智能体协作</h3>
-                <ul>
-                    <li>调研 Agent：负责网络调研和专家网络信息收集</li>
-                    <li>洞察 Agent：进行策略分析和洞察提炼</li>
-                    <li>机会 Agent：将洞察转化为商业机会</li>
-                </ul>
-
-                <h3>深度事实调研</h3>
-                <ul>
-                    <li>市场规模和增长率分析</li>
-                    <li>用户画像和需求分析</li>
-                    <li>竞争格局和趋势分析</li>
-                </ul>
-
-                <h2 id="examples">5. 使用示例</h2>
-                <p>以下是一些典型的使用场景和示例：</p>
-
-                <h3>示例 1：新产品市场洞察</h3>
-                <p>对潜在的新产品进行市场洞察</p>
-                <pre><code>1. 输入洞察请求：/market-insight 智能家居安全系统
-2. 系统执行三段式分析
-3. Stage 1: 收集市场规模、用户需求、竞争情况
-4. Stage 2: 分析核心洞察和市场机会
-5. Stage 3: 生成行动机会清单和优先级排序</code></pre>
-
-                <h3>示例 2：竞品分析洞察</h3>
-                <p>对竞争对手进行深度分析</p>
-                <pre><code>1. 定义分析目标：/market-insight 竞品分析：某知名在线教育平台
-2. 系统收集竞品市场表现数据
-3. 分析竞品策略和市场定位
-4. 识别市场空白和机会点
-5. 生成竞争策略建议</code></pre>
-
-                <h2 id="troubleshooting">6. 常见问题</h2>
-                <h3>Q: 分析结果的准确性如何保证？</h3>
-                <p>A: 系统通过多源数据验证、交叉比对和专家网络信息来确保分析结果的准确性。</p>
-
-                <h3>Q: 可以自定义分析维度吗？</h3>
-                <p>A: 可以在请求中指定特定的分析重点，系统会相应调整分析维度和深度。</p>
-
-                <h3>Q: 输出的行动机会如何验证可行性？</h3>
-                <p>A: 系统会提供ROI估算、风险提示和执行路径，但建议结合实际情况进一步验证。</p>
-
-                <h2 id="resources">7. 相关资源</h2>
-                <ul>
-                    <li><a href="https://github.com/liangdabiao/market-insight-claude-skill" target="_blank">GitHub 项目页面</a></li>
-                    <li><a href="https://gitee.com/liangdabiao/market-insight-claude-skill" target="_blank">Gitee 项目页面</a></li>
-                    <li><a href="https://github.com/liangdabiao/market-insight-claude-skill/issues" target="_blank">问题反馈</a></li>
-                    <li><a href="https://www.anthropic.com/claude" target="_blank">Claude Code/Codex/Workbuddy  官方网站</a></li>
-                    <li><a href="https://www.coursera.org/articles/market-research" target="_blank">市场研究最佳实践</a></li>
-                    <li><a href="https://github.com/liangdabiao" target="_blank">开发者其他项目</a></li>
-                </ul>
-            </article>
-        </main>
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>市场洞察 Claude 技能</h1>
+      <p class="lead">市场洞察 Claude 技能</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/market-insight-claude-skill" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/TohYbhuWGocpgBxHaxocrPOcnYg" target="_blank" rel="noopener">📦 国内下载压缩包（65 KB）</a><a class="btn" href="../../market-insight-claude-skill.html">🔍 在主站查看项目页</a>
+      </div>
     </div>
 
-    <script src="../script.js"></script>
+    <img class="hero-shot" src="../../assets/market-insight-claude-skill/01.png" alt="市场洞察 Claude 技能">
+    
+
+    <article class="readme" id="content">
+      
+<blockquote>
+<p>用AI在10分钟内完成传统方法需要数周才能完成的用户洞察分析</p>
+</blockquote>
+<h2>简介</h2>
+<p><strong>Insight</strong> 是一个专为 Claude Code，codex,workbuddy等 设计的用户需求洞察技能，基于<strong>三段式提示词框架</strong>，帮助产品经理、创业者、营销人员快速理解目标用户、挖掘情绪动机、将洞察转化为可落地的产品机会。
+理论来源：https://mp.weixin.qq.com/s/Iqg7PLO3uji6QDlDUBzfgQ ， 
+《小而美》</p>
+<h3>核心价值</h3>
+<table>
+<thead>
+<tr>
+<th>传统方法</th>
+<th>Insight 技能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>咨询公司 数万元 + 1个月+</td>
+<td>10分钟对话</td>
+</tr>
+<tr>
+<td>15个深度访谈 + 半个月</td>
+<td>结构化洞察</td>
+</tr>
+<tr>
+<td>泛泛而谈的空话</td>
+<td>有画面感的具体表达</td>
+</tr>
+<tr>
+<td>最终答案</td>
+<td>可验证的方向</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>适用场景</h2>
+<ul>
+<li>新产品/服务开发前的用户分析</li>
+<li>品类切入前的市场机会评估</li>
+<li>营销策划中的用户动机挖掘</li>
+<li>寻找产品差异化定位</li>
+<li>快速验证产品方向假设</li>
+</ul>
+<hr />
+<h2>四段式洞察到创业落地框架</h2>
+<pre><code>┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│  阶段一：用户画像  │ -&gt; │  阶段二：情绪洞察  │ -&gt; │ 阶段三：产品机会  │ -&gt; │ 阶段四：小而美    │
+│                 │    │                 │    │                 │    │     创业落地      │
+│ 4类潜在用户      │    │ 痛点/痒点/爽点   │    │ P0/P1/P2优先级  │    │ 6步90天行动手册  │
+│ +核心用户判断    │    │ +可直接用的文案   │    │ +可落地的清单    │    │ (一人公司首选)   │
+└─────────────────┘    └─────────────────┘    └─────────────────┘    └─────────────────┘
+       看清楚                                                                    怎么做
+</code></pre>
+<h3>阶段一：用户画像识别</h3>
+<p>避开"抓住所有人"陷阱，找到最有价值的目标用户</p>
+<p><strong>输出成果：</strong>
+- 4类潜在用户画像
+- 核心用户判断（基于复购频次、抗周期性、成瘾性）</p>
+<h3>阶段二：情绪动因分析</h3>
+<p>从痛点/痒点/爽点三个维度拆解用户真实动机</p>
+<p><strong>输出成果：</strong>
+- 可直接用于营销文案的情绪洞察</p>
+<h3>阶段三：产品机会转化</h3>
+<p>将情绪洞察转化为按优先级排序的可落地需求</p>
+<p><strong>输出成果：</strong>
+- P0/P1/P2级产品机会清单</p>
+<h3>阶段四：小而美创业落地（可选但强烈推荐）</h3>
+<p>基于《小而美：持续盈利的经营法则》（Sahil Lavingia 著），将洞察转化为<strong>90 天可执行手册</strong>，特别适配一人公司、微型团队、自由职业者。</p>
+<p><strong>6 步法输出成果：</strong>
+1. 社区反向定位（四问自检）
+2. 极简 MVP（流程先行，前 30 天零开发）
+3. 前 100 客户冷启动（三阶段拓展 + 从第一天收费）
+4. 原生营销（双账号 + 教学/激励/娱乐三层内容）
+5. 盈利护城河（成本预算 + 财务健康度评分卡）
+6. 文化与价值观（价值观清单 + 一人公司工作流 SOP）</p>
+<p><strong>何时启用阶段四：</strong>
+- ✅ 一人公司、自由职业者、斜杠青年启动新业务
+- ✅ 微型团队（≤5 人）规划新产品
+- ✅ 内容创作者/技术人将技能变现
+- ❌ 已融资企业追求快速规模化（与《小而美》理念冲突）</p>
+<hr />
+<h2>快速开始</h2>
+<h3>在 Claude Code 中使用此技能</h3>
+<pre><code class="language-bash"># 方式1：通过 slash 命令调用（推荐带阶段四）
+/insight  我要做一款 XX 产品，请给我一份含小而美创业落地的全流程报告
+
+# 方式2：在对话中直接描述需求
+&quot;我想分析一下胡辣汤水煎包的目标用户&quot;
+
+# 方式3：仅要三段式洞察（不做创业落地）
+&quot;快速分析一下 [品类] 的用户画像和痛点，不需要创业方案&quot;
+</code></pre>
+<h3>示例对话（节选自实战案例）</h3>
+<pre><code>用户：怎样打造一个超越 linuxdo 的论坛？
+      身份：一人公司 / 阶段：概念 / 侧重：全流程 + 小而美落地
+
+Insight 输出（节选）：
+
+## 核心用户组合
+B 类（被等级制度劝退的真诚新手）+ C 类（被内容稀释逼走的专家）
+
+## 痛点文案
+&quot;我不需要被审核，我需要被回应&quot;
+&quot;在这里发帖，像把情书扔进洗衣机&quot;
+
+## P0 机会
+P0-1 邀请背书制（反等级制度）
+P0-2 深度内容沉淀池（反信息流稀释）
+P0-3 付费订阅专家圈（商业闭环）
+
+## 阶段四节选（6 步法）
+MVP：飞书+微信群先跑 30 天，Discourse 都不要先上
+定价：¥39/月 或 ¥299/年，拒绝永久免费、拒绝 9.9 引流
+里程碑：10 客户验证痛点 → 50 验证付费 → 100 触发庆祝式发布
+</code></pre>
+<hr />
+<h2>项目结构</h2>
+<pre><code>market-insight-claude-skill-main/
+├── .claude/skills/insight/     # 技能本体目录
+│   ├── SKILL.md                # 技能定义文件（Claude Code 加载入口）
+│   ├── references/             # 参考文档目录
+│   │   ├── prompt_templates.md # 提示词模板参考（可直接复制使用）
+│   │   ├── quick_reference.md  # 快速速查表
+│   │   └── lean_startup_roadmap.md  # 小而美 6 步创业落地方法论
+│   └── assets/                 # 资源文件目录
+│       └── sample_report_template.md  # 完整分析报告模板
+├── demo报告.md / demo2报告.md / demo3报告.md  # 早期 AI 产品分析示例
+├── 超越linuxdo论坛-洞察与创业落地报告.md       # 全流程+小而美落地实战案例
+├── 打造OPC教程网站-洞察与创业落地报告.md        # 全流程+小而美落地实战案例
+└── README.md                   # 本文件
+</code></pre>
+<h3>文件说明</h3>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.claude/skills/insight/SKILL.md</code></td>
+<td>技能定义文件，包含四段式框架、完整工作流程、案例参考</td>
+</tr>
+<tr>
+<td><code>references/prompt_templates.md</code></td>
+<td>三段式框架的完整提示词模板，含胡辣汤案例对话</td>
+</tr>
+<tr>
+<td><code>references/quick_reference.md</code></td>
+<td>快速速查表，适合快速查阅核心概念</td>
+</tr>
+<tr>
+<td><code>references/lean_startup_roadmap.md</code></td>
+<td>阶段四《小而美》6 步创业落地方法论详解</td>
+</tr>
+<tr>
+<td><code>assets/sample_report_template.md</code></td>
+<td>可直接使用的分析报告模板</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>核心概念</h2>
+<h3>痛点 Pain Point</h3>
+<p>用户最担心/恐惧的是什么？什么样的体验会让他们感到"被背叛"？</p>
+<blockquote>
+<p>关键：竞争对手往往不是同类产品，而是用户记忆/习惯中的某种东西</p>
+</blockquote>
+<h3>痒点 Itch Point</h3>
+<p>用户在通过产品表达什么样的身份认同？</p>
+<blockquote>
+<p>关键：这是"理想中的自己"的心理投射</p>
+</blockquote>
+<h3>爽点 Pleasure Point</h3>
+<p>那个让用户"啊~"的满足瞬间是什么？</p>
+<blockquote>
+<p>关键：具体的生理（温度、口感）和心理细节</p>
+</blockquote>
+<h3>小而美创业四准则（阶段四核心）</h3>
+<table>
+<thead>
+<tr>
+<th>准则</th>
+<th>内涵</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>盈利优先于规模</strong></td>
+<td>靠营收造血，不依赖外部融资</td>
+</tr>
+<tr>
+<td><strong>先创作者再创业者</strong></td>
+<td>从输出价值开始，逐步演化为生意</td>
+</tr>
+<tr>
+<td><strong>立足社区服务精准人群</strong></td>
+<td>不追大众市场，聚焦细分社群</td>
+</tr>
+<tr>
+<td><strong>掌控大于体量</strong></td>
+<td>自主决策，按自己的节奏经营</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>关键：阶段四的 6 步法（社区定位 / 极简 MVP / 100 客户冷启动 / 原生营销 / 盈利护城河 / 文化价值观）全部围绕这四条展开</p>
+</blockquote>
+<hr />
+<h2>经典案例：胡辣汤水煎包</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>核心输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户画像</td>
+<td>"碳水充能打工人"为核心（一周3-5次，高频复购）</td>
+</tr>
+<tr>
+<td>痛点</td>
+<td>"温吞的改良是对记忆的双重背叛"</td>
+</tr>
+<tr>
+<td>痒点</td>
+<td>"粗粝的辛辣证明没被生活磨平"</td>
+</tr>
+<tr>
+<td>爽点</td>
+<td>"胡椒逼汗，灵魂归位"</td>
+</tr>
+<tr>
+<td>P0机会</td>
+<td>"原教旨主义胡辣汤" - 拒绝改良作为卖点</td>
+</tr>
+<tr>
+<td>P1机会</td>
+<td>"冰火回魂套餐" - 85℃汤 + 0-4℃沙</td>
+</tr>
+<tr>
+<td>P2机会</td>
+<td>"老乡认证小料台" - 紫皮蒜现剥</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>实战案例库</h2>
+<p>所有案例均为一次会话生成，可直接用 <code>insight</code> 技能或 <code>/insight</code> 命令复刻。</p>
+<h3>全流程 + 小而美创业落地（推荐）</h3>
+<table>
+<thead>
+<tr>
+<th>报告文件</th>
+<th>命题</th>
+<th>核心用户</th>
+<th>一句话洞察</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../打造OPC教程网站-洞察与创业落地报告.md"><code>打造OPC教程网站-洞察与创业落地报告.md</code></a></td>
+<td>怎样打造一个 OPC（一人公司）教程网站</td>
+<td>副业变现探索者 + 自由职业者升级派</td>
+<td>用 OPC 方法做 OPC 教程，自己就是案例 0 号</td>
+</tr>
+</tbody>
+</table>
+<h3>三段式洞察示例（AI 产品方向）</h3>
+<table>
+<thead>
+<tr>
+<th>报告文件</th>
+<th>命题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../demo报告.md"><code>demo报告.md</code></a></td>
+<td>基于小红书的 AI 产品用户需求洞察</td>
+</tr>
+<tr>
+<td><a href="../../demo2报告.md"><code>demo2报告.md</code></a></td>
+<td>基于单张图片生成定格动画的 AI 产品</td>
+</tr>
+<tr>
+<td><a href="../../demo3报告.md"><code>demo3报告.md</code></a></td>
+<td>基于 Claude Code 的智能数据分析平台</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>重要提示</h2>
+<h3>关于AI输出的正确使用姿势</h3>
+<p><strong>AI给出的不是"最终答案"，而是快速可验证的方向。</strong></p>
+<ol>
+<li><strong>这是起点不是终点</strong>：拿到分析结果后，需要结合真实业务场景快速测试迭代</li>
+<li><strong>精益创业思路</strong>：在投入大成本前，先用AI找感觉、建立方向感</li>
+<li><strong>验证优先于完美</strong>：用最小可行成本测试哪个方向最有市场潜力</li>
+<li><strong>阶段四是行动手册不是答案</strong>：90 天路线图需配合月度复盘迭代使用，不要照单全收</li>
+</ol>
+<hr />
+<h2>行业适配</h2>
+<p>此技能框架通用，可根据不同行业调整分析侧重点：</p>
+<table>
+<thead>
+<tr>
+<th>行业</th>
+<th>建议侧重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>餐饮食品</td>
+<td>生理体验细节、仪式感场景</td>
+</tr>
+<tr>
+<td>SaaS/B2B</td>
+<td>决策链角色、ROI量化、风险厌恶</td>
+</tr>
+<tr>
+<td>电商/消费品</td>
+<td>社交信号、身份投射、痛点文案</td>
+</tr>
+<tr>
+<td>内容/教育</td>
+<td>知识焦虑、成就感路径、社交货币</td>
+</tr>
+<tr>
+<td>一人公司/独立开发</td>
+<td>AI 杠杆、自动化 SOP、付费墙设计、原生营销（详见阶段四）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>使用技巧</h2>
+<h3>1. 深度分析</h3>
+<p>如需更深入分析，可以：
+- 选择多个用户群分别分析
+- 对比不同用户群的差异，寻找交集机会
+- 针对单个情绪点进行"5个为什么"深挖</p>
+<h3>2. 输出格式选择</h3>
+<p>根据需求提供不同格式：
+- <strong>执行摘要版</strong>：核心洞察 + 3个P0级机会
+- <strong>完整报告版</strong>：三段式全流程分析 + 详细机会清单
+- <strong>演示文稿版</strong>：适合团队分享的结构化大纲
+- <strong>小而美创业方案版</strong>（一人公司/小团队首选）：阶段一-三洞察 + 阶段四 6 步创业落地路线图</p>
+<h3>3. 阶段四使用建议</h3>
+<ul>
+<li>✅ 一人公司、自由职业者、斜杠青年准备启动新业务</li>
+<li>✅ 微型团队（≤5 人）规划新产品</li>
+<li>✅ 内容创作者/技术人将技能变现</li>
+<li>❌ 已融资企业追求快速规模化（与《小而美》理念冲突）</li>
+<li>❌ 重资产传统行业（制造业、连锁餐饮）</li>
+<li>❌ 仅做一次性市场调研，无创业落地需求</li>
+</ul>
+<hr />
+<h2>许可</h2>
+<p>此技能为 Claude Code 用户技能，可自由使用和修改。</p>
+<hr />
+<h2>更新日志</h2>
+<ul>
+<li><strong>v1.1</strong> - 2026-07-16：新增第四阶段"小而美 6 步创业落地"；新增两份全流程实战报告（超越 linuxdo 论坛、打造 OPC 教程网站）；同步项目结构</li>
+<li><strong>v1.0</strong> - 初始版本，完整三段式洞察框架</li>
+</ul>
+<h2>特别感谢</h2>
+<p>https://linux.do 社区</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
 </body>
 </html>

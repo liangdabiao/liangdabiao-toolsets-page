@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sellersprite-rpa-skills · 使用文档 | AI 工具集</title>
+<meta name="description" content="sellersprite-rpa-skills">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">sellersprite-rpa-skills</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>sellersprite-rpa-skills</h1>
+      <p class="lead">sellersprite-rpa-skills</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/sellersprite-rpa-skills" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/DZDTbZP4OozyGDx2ZK3cKa2WnLg" target="_blank" rel="noopener">📦 国内下载压缩包（73 KB）</a><a class="btn" href="../../sellersprite-rpa-skills.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/sellersprite-rpa-skills/01.png" alt="sellersprite-rpa-skills">
+    
+
+    <article class="readme" id="content">
+      
+<p>基于浏览器 RPA + 数据分析的项目，覆盖 <strong>sellersprite.com</strong>（亚马逊卖家分析）。捆绑 5 个核心亚马逊数据分析模块的 skill：产品排行、关键词选品、市场分析、ABA 搜索频率、竞品查询。</p>
+<p>每个 skill 是一个独立的 Python 工具，通过 BrowserSkill（bsk，腾讯开源的浏览器自动化 CLI）驱动用户已登录的真实浏览器访问 sellersprite——无需 API token、无需 Selenium、无常驻 daemon。多站点对比报告从生成的 CSV 自动产出。</p>
+<blockquote>
+<p><strong>统一入口（2026-08-18 起）</strong>：5 个板块已合并为单一技能 <code>sellersprite-rpa</code>，一个 CLI 搞定全部抓取与报告（见下方快速开始）。下列 5 个独立技能保留作备份与参考。</p>
+<p>英文版本见 <a href="../../README.en.md">README.en.md</a>。中文为主版本。</p>
+</blockquote>
+<h2>项目意义</h2>
+<p>sellersprite 的 UI 功能完备，但跨站点手动分析很繁琐。本项目将其 5 个核心模块封装为可脚本化的抓取器，CLI 形态统一（<code>--station US,JP,GB --out X.csv</code>），并配套报告生成器（<code>analyze.py</code>），让原本 30 分钟的手工点击变成 30 秒脚本。</p>
+<p>5 个 skill 覆盖 sellersprite 的<strong>亚马逊数据分析核心</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Skill</th>
+<th>sellersprite 模块</th>
+<th>返回内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>sellersprite-rpa</code>（统一）</td>
+<td>全部 5 个模块</td>
+<td>单入口 CLI：<code>fetch/analyze --section &lt;name&gt;</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>sellersprite-products</code></td>
+<td>选产品</td>
+<td>各站点 + 类目下的热销 ASIN</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>sellersprite-keywords</code></td>
+<td>关键词选品</td>
+<td>各站点关键词搜索/点击/PPC 数据</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>sellersprite-markets</code></td>
+<td>选市场</td>
+<td>细分市场规模 + 集中度</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>sellersprite-aba</code></td>
+<td>ABA数据选品</td>
+<td>亚马逊 Brand Analytics 关键词搜索频率排行</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>sellersprite-competitors</code></td>
+<td>查竞品</td>
+<td>按关键词/品牌/卖家/ASIN 反查竞品</td>
+</tr>
+</tbody>
+</table>
+<p>外观专利、全球商标库模块<strong>不在范围内</strong>——它们是 IP 查询，不属于亚马逊数据分析。</p>
+<h2>环境要求</h2>
+<ul>
+<li><strong>BrowserSkill (bsk)</strong> CLI（ https://github.com/Tencent/BrowserSkill ）已安装，且浏览器扩展已连接：
+  <code>bash
+  bsk status
+  # 期望：browsers connected &gt;= 1</code></li>
+<li>同一浏览器内已<strong>登录 sellersprite</strong>（免费会员可用，付费会员解锁更多页数/数据）</li>
+<li>Python 3.10+（无第三方依赖）</li>
+</ul>
+<h2>快速开始</h2>
+<pre><code class="language-bash"># 验证 bsk 通道
+bsk status
+
+RPA=&quot;python .claude/skills/sellersprite-rpa/scripts/sellersprite_rpa.py&quot;
+
+# 统一 CLI — 任意板块单站点/多站点抓取
+$RPA fetch --section products --station US,JP,GB --pages 2 --out data/by_station.csv
+$RPA fetch --section keywords --station US --keyword flashlight --out data/keywords.csv
+$RPA fetch --section markets --station US --keyword led --out data/markets.csv
+$RPA fetch --section aba --station US --query &quot;yoga mat&quot; --out data/aba.csv
+$RPA fetch --section competitors --station US --keyword &quot;yoga mat&quot; --out data/comp.csv
+
+# 报告生成
+$RPA analyze --section products --input data/by_station.csv --out-md reports/by_station.md
+</code></pre>
+<h3>旧版分技能命令（备份入口，仍可用）</h3>
+<pre><code class="language-bash"># 1. 选产品 — 美国站 Top 100 ASIN（5 页 × 20/页）
+python .claude/skills/sellersprite-products/scripts/fetch_products.py \
+    --market US --pages 5 --out data/us_top100.csv
+
+# 2. 关键词选品 — 3 站点 &quot;flashlight&quot; 搜索数据
+python .claude/skills/sellersprite-keywords/scripts/fetch_keywords.py \
+    --station US,JP,GB --keyword flashlight --pages 2 \
+    --out data/keywords_by_station.csv
+
+# 3. 选市场 — 3 站点 &quot;led&quot; 细分市场
+python .claude/skills/sellersprite-markets/scripts/fetch_markets.py \
+    --station US,JP,GB --keyword led --out data/markets_by_station.csv
+
+# 4. ABA — &quot;yoga mat&quot; 的亚马逊搜索频率排行
+python .claude/skills/sellersprite-aba/scripts/fetch_aba.py \
+    --station US,JP,GB --query &quot;yoga mat&quot; --pages 3 \
+    --out data/aba_by_station.csv
+
+# 5. 查竞品 — &quot;yoga mat&quot; 关键词反查竞品 ASIN
+python .claude/skills/sellersprite-competitors/scripts/fetch_competitors.py \
+    --station US,JP,GB --keyword &quot;yoga mat&quot; --pages 3 \
+    --out data/comp_by_station.csv
+</code></pre>
+<h2>架构</h2>
+<p>每个 skill 采用以下两种模式之一（与姐妹项目 fastmoss-rpa 保持一致）：</p>
+<h3>API-first（3 个模块）</h3>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>API 端点</th>
+<th>模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sellersprite-products</td>
+<td><code>POST /v3/api/product-research</code></td>
+<td>JSON body，页面上下文 fetch</td>
+</tr>
+<tr>
+<td>sellersprite-aba</td>
+<td><code>POST /v3/api/aba-research</code></td>
+<td>JSON body，页面上下文 fetch</td>
+</tr>
+<tr>
+<td>sellersprite-competitors</td>
+<td><code>POST /v3/api/competing-lookup</code></td>
+<td>JSON body，页面上下文 fetch</td>
+</tr>
+</tbody>
+</table>
+<p>这些 skill 在 sellersprite 页面上下文中通过 <code>fetch()</code> + <code>credentials: "include"</code> 直接调用 API，自动复用登录 cookie，无 DOM 抓取。</p>
+<h3>DOM-scrape（2 个模块）</h3>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>页面</th>
+<th>模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sellersprite-keywords</td>
+<td><code>/v2/keyword-research</code></td>
+<td>URL 参数 + 站点按钮点击 + 表格抽取</td>
+</tr>
+<tr>
+<td>sellersprite-markets</td>
+<td><code>/v2/market-research</code></td>
+<td>POST 表单提交（点击"筛选市场"按钮）+ 表格抽取</td>
+</tr>
+</tbody>
+</table>
+<p>这两个模块早于 v3 SPA 重构，仍是传统 jQuery + Bootstrap，直接抓取渲染后的 HTML 表格。</p>
+<h2>跨 skill 的共性规则</h2>
+<h3>站点按钮点击（仅 v2 模块）</h3>
+<p>sellersprite v2 <strong>忽略</strong> URL <code>?station=US</code> 参数。站点切换需点击 <code>&lt;button class="station-button"&gt;</code> 中匹配中文标签的按钮（如"美国站(com)"）。所有 v2 skill 内置 <code>click_station_button()</code>，通过 <code>.startsWith(label)</code> 同时兼容纯标签（"美国"）和带后缀标签（"美国站(com)"）。</p>
+<h3>订阅弹窗自动关闭（仅 v3 模块）</h3>
+<p>每次 v3 页面加载都会弹出 Ant Design 订阅 modal。所有 v3 skill 在脚本启动时调用 <code>ensure_&lt;page&gt;_page()</code>，导航到页面后自动点击 <code>.ant-modal-close</code> 关闭。</p>
+<h3>免费会员数据遮蔽</h3>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>products</td>
+<td>头部商品 <code>amzUnit</code> 显示为 100000（实际值未知），按"100k+"对待</td>
+</tr>
+<tr>
+<td>keywords</td>
+<td>排名 50 以后的关键词显示为 "XXX"，<code>analyze.py</code> 自动过滤</td>
+</tr>
+<tr>
+<td>markets</td>
+<td>无遮蔽，返回完整数据</td>
+</tr>
+<tr>
+<td>aba</td>
+<td>第 2 页起返回 <code>items: null</code> + <code>guestVisited: false</code>，实际可见上限 = 20 个关键词</td>
+</tr>
+<tr>
+<td>competitors</td>
+<td>第 2 页起返回与第 1 页完全相同的 ASIN（脚本按 ASIN 去重），实际可见上限 = 20 个 ASIN</td>
+</tr>
+</tbody>
+</table>
+<h3>GB 分页 bug（products）</h3>
+<p>GB 站点有时第 2 页返回与第 1 页完全相同的商品。<code>sellersprite-products/scripts/analyze.py</code> 自动按 <code>(market, asin)</code> 去重。</p>
+<h3>各站点货币</h3>
+<table>
+<thead>
+<tr>
+<th>站点</th>
+<th>货币</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US</td>
+<td>$</td>
+</tr>
+<tr>
+<td>JP</td>
+<td>円</td>
+</tr>
+<tr>
+<td>GB</td>
+<td>£</td>
+</tr>
+<tr>
+<td>DE/FR/IT/ES</td>
+<td>€</td>
+</tr>
+<tr>
+<td>CA</td>
+<td>$</td>
+</tr>
+<tr>
+<td>IN</td>
+<td>₹</td>
+</tr>
+<tr>
+<td>MX</td>
+<td>$</td>
+</tr>
+</tbody>
+</table>
+<p><code>analyze.py</code> 的数值解析只剥离 <code>$</code> 和 <code>,</code>，其他货币符号原样保留为字符串。</p>
+<h3>站点 → market 代码映射（<strong>各 skill 不一致</strong>）</h3>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>US 代码</th>
+<th>其他站点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>products</td>
+<td>（body 用 marketplaceId=1）</td>
+<td>整数 marketplaceId</td>
+</tr>
+<tr>
+<td>keywords</td>
+<td>（URL <code>?station=US</code>）</td>
+<td>URL 参数</td>
+</tr>
+<tr>
+<td>markets</td>
+<td>（按钮点击，hidden input marketId=1）</td>
+<td>整数 marketId</td>
+</tr>
+<tr>
+<td>aba</td>
+<td><code>COM</code></td>
+<td>2 字母代码（JP/GB/DE/...）</td>
+</tr>
+<tr>
+<td>competitors</td>
+<td><code>US</code></td>
+<td>2 字母代码（JP/GB/DE/...）</td>
+</tr>
+</tbody>
+</table>
+<p>跨 skill 复用 body schema 时，务必确认 <code>market</code> 字段格式。</p>
+<h2>仓库结构</h2>
+<pre><code>sellersprite-rpa/
+├── CLAUDE.md                        # Claude Code 项目级指导
+├── README.md                        # 本文件（中文主版本）
+├── README.en.md                     # 英文版
+├── phase1_investigation.md          # Phase 1 架构调研报告
+├── .claude/skills/
+│   ├── sellersprite-products/       # 选产品（API-first）
+│   ├── sellersprite-keywords/       # 关键词选品（DOM-scrape）
+│   ├── sellersprite-markets/        # 选市场（DOM-scrape，POST form）
+│   ├── sellersprite-aba/            # ABA数据选品（API-first）
+│   └── sellersprite-competitors/    # 查竞品（API-first，搜索驱动）
+├── data/                            # CSV 输出
+└── reports/                         # 生成的 Markdown 报告
+</code></pre>
+<p>每个 skill 目录结构：</p>
+<pre><code>sellersprite-&lt;skill&gt;/
+├── SKILL.md                    # Frontmatter + Quick start + Gotchas
+├── scripts/
+│   ├── common.py               # 共享助手（call/evaluate/navigate/post_json/write_csv）
+│   ├── fetch_&lt;skill&gt;.py        # 主抓取脚本
+│   └── analyze.py              # 多站点对比报告生成器
+└── references/
+    ├── api_notes.md            # 完整 API/页面 schema
+    ├── environment.md          # Windows/bash/jq/heredoc 注意事项
+    └── analysis_recipe.md      # 报告模板结构
+</code></pre>
+<h2>支持的 10 个亚马逊站点</h2>
+<table>
+<thead>
+<tr>
+<th>代码</th>
+<th>中文</th>
+<th>sellersprite marketId</th>
+<th>ABA 代码</th>
+<th>Competitors 代码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US</td>
+<td>美国</td>
+<td>1</td>
+<td>COM</td>
+<td>US</td>
+</tr>
+<tr>
+<td>JP</td>
+<td>日本</td>
+<td>6</td>
+<td>JP</td>
+<td>JP</td>
+</tr>
+<tr>
+<td>GB</td>
+<td>英国</td>
+<td>3</td>
+<td>GB</td>
+<td>GB</td>
+</tr>
+<tr>
+<td>DE</td>
+<td>德国</td>
+<td>4</td>
+<td>DE</td>
+<td>DE</td>
+</tr>
+<tr>
+<td>FR</td>
+<td>法国</td>
+<td>5</td>
+<td>FR</td>
+<td>FR</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>意大利</td>
+<td>8</td>
+<td>IT</td>
+<td>IT</td>
+</tr>
+<tr>
+<td>ES</td>
+<td>西班牙</td>
+<td>9</td>
+<td>ES</td>
+<td>ES</td>
+</tr>
+<tr>
+<td>CA</td>
+<td>加拿大</td>
+<td>2</td>
+<td>CA</td>
+<td>CA</td>
+</tr>
+<tr>
+<td>IN</td>
+<td>印度</td>
+<td>10</td>
+<td>IN</td>
+<td>IN</td>
+</tr>
+<tr>
+<td>MX</td>
+<td>墨西哥</td>
+<td>11</td>
+<td>MX</td>
+<td>MX</td>
+</tr>
+</tbody>
+</table>
+<h2>在本仓库工作</h2>
+<p>Windows + bash shell。使用正斜杠路径和 <code>/dev/null</code>（不是 <code>NUL</code>）。无 build/test/lint 命令——CSV 输出在 <code>data/</code>，报告在 <code>reports/</code>。</p>
+<p>对包含 regex/特殊字符的复杂 JSON payload（尤其是 JS 代码），优先用 Python <code>urllib.request</code> 而非 <code>curl -d</code>——Windows GBK stdout 在 <code>curl</code> JSON 编码时容易出错。</p>
+<h2>相关链接</h2>
+<ul>
+<li><code>CLAUDE.md</code> — Claude Code 项目级指导</li>
+<li><code>phase1_investigation.md</code> — 5 个模块的完整架构调研</li>
+<li><code>README.en.md</code> — 英文版 README</li>
+<li>姐妹项目：<code>D:\fastmoss-rpa\</code> — fastmoss.com（TikTok Shop 分析）同模式实现</li>
+</ul>
+<h3>特别感谢：</h3>
+<p>https://linux.do 社区佬友</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

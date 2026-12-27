@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeoLook GEO全流程平台 · 使用文档 | AI 工具集</title>
+<meta name="description" content="GeoLook GEO全流程平台">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">GeoLook GEO全流程平台</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>GeoLook GEO全流程平台</h1>
+      <p class="lead">GeoLook GEO全流程平台</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/geolook" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/Bx3lbZqZ3oESm3xiDAdc4tFqnLg" target="_blank" rel="noopener">📦 国内下载压缩包（4.2 MB）</a><a class="btn" href="../../geolook.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/geolook/01.gif" alt="GeoLook GEO全流程平台">
+    <div class="shots"><img src="../../assets/readme/geolook/02.jpg" alt="GeoLook GEO全流程平台 截图" loading="lazy"><img src="../../assets/readme/geolook/03.jpg" alt="GeoLook GEO全流程平台 截图" loading="lazy"><img src="../../assets/readme/geolook/04.jpg" alt="GeoLook GEO全流程平台 截图" loading="lazy"><img src="../../assets/readme/geolook/05.jpg" alt="GeoLook GEO全流程平台 截图" loading="lazy"><img src="../../assets/readme/geolook/06.jpg" alt="GeoLook GEO全流程平台 截图" loading="lazy"></div>
+
+    <article class="readme" id="content">
+      
+<div align="center">
+
+**开源的全流程 GEO 实施平台 · 自托管 · 一把 Key 走天下**
+
+面向具体项目：现状分析 → 诊断 → 方案 → 实施计划工单 → 执行落地 → 效果验收
+
+🔍 [在线演示（只读）](https://geolook.cc/demo/)
+
+</div>
+
+<blockquote>
+<p>GEO = 生成式引擎优化（Generative Engine Optimization）：让 DeepSeek、豆包、ChatGPT、Perplexity 这些 AI 引擎在回答用户问题时，<strong>主动提到并引用你的品牌</strong>。不是地理信息，也不是传统 SEO。</p>
+</blockquote>
+<h2>⚡ 302.AI 模式（推荐）</h2>
+<blockquote>
+<p><strong>一把 API Key 调用全部 10 个 LLM 平台 + 9 个搜索 provider</strong>。原生集成，开箱即用。</p>
+</blockquote>
+<p><strong>之前</strong>：要给 9 个 LLM 平台（DeepSeek / 豆包 / Claude / GPT / Gemini / GLM / Kimi / Perplexity / Grok / MiniMax）分别申请 Key、配 base URL、处理 3 种协议（OpenAI / Anthropic / 火山方舟）。</p>
+<p><strong>现在</strong>（302.AI 模式）：一把 Key 全部搞定，默认模型<strong>全部升级到 2026-08 最新稳定版</strong>。</p>
+<h3>安装和使用很简单：</h3>
+<p>在workbuddy，codex, claude code，等平台：
+直接命令要求安装skill:<a href="https://github.com/liangdabiao/geolook" target="_blank" rel="noopener">https://github.com/liangdabiao/geolook</a></p>
+<p>注册302.AI Key：<a href="https://www.302.ai/302ai-key" target="_blank" rel="noopener">https://www.302.ai/302ai-key</a>
+把302.AI Key 告诉你的AI</p>
+<p><strong>一句话使用：</strong></p>
+<p>请帮忙  GeoLook skill 调研  小米手机品牌</p>
+<p>如果需要UI界面查看细节， 告诉AI ：请打开UI, 展示刚才完成的小米手机报告</p>
+<p>就是这么简单的安装和使用，下面的内容不需要看了，直接使用即可。</p>
+<h3>速览</h3>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>多 Key 模式</th>
+<th><strong>302.AI 模式</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key 数量</td>
+<td>9</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>协议</td>
+<td>3 种（OpenAI / Anthropic / 火山方舟）</td>
+<td>2 种（OpenAI / Anthropic）</td>
+</tr>
+<tr>
+<td>平台支持</td>
+<td>9 个 LLM</td>
+<td>9 个 LLM（一把 Key 通用）</td>
+</tr>
+<tr>
+<td><strong>联网搜索</strong></td>
+<td>豆包 ark + Perplexity 共 2 个</td>
+<td><strong>9 个搜索 provider</strong>（bocha / tavily / exa / metaso / firecrawl / perplexity / unifuncs / search1_search / search1_news）</td>
+</tr>
+<tr>
+<td>模型版本</td>
+<td>用户手动维护</td>
+<td><strong>默认 2026-08 最新</strong>（gpt-5.4-mini / claude-sonnet-5 / gemini-3.5-flash / deepseek-v4-flash / ...）</td>
+</tr>
+<tr>
+<td>Claude Opus 4.6 价格</td>
+<td>官方 $15 / 1M</td>
+<td>302.AI 折后 <strong>$5 / 1M</strong>（3 倍便宜）</td>
+</tr>
+<tr>
+<td>Windows 兼容</td>
+<td>❌ 需 WSL（用了 <code>fcntl</code>）</td>
+<td>✅ <strong>已加</strong> <strong><code>try/except</code></strong> <strong>兜底</strong>，系统代理自动检测</td>
+</tr>
+<tr>
+<td>切换</td>
+<td>改多份配置</td>
+<td>改一个 <code>AI302AI_MODE=0/1</code></td>
+</tr>
+</tbody>
+</table>
+<h3>9 个搜索 provider（默认按市场分流：cn→bocha，global→tavily）</h3>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>市场</th>
+<th>强项</th>
+<th>实测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>bocha</strong></td>
+<td>🇨🇳 默认</td>
+<td>中文搜索质量最好</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>tavily</strong></td>
+<td>🌍 默认</td>
+<td>英文/海外搜索质量最好</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>exa</td>
+<td>🌍</td>
+<td>研究论文 / GitHub / 推特（高质量检索）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>metaso</td>
+<td>🌍</td>
+<td>学术 / 播客 / 视频（深度研究）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>firecrawl</strong></td>
+<td>🌍</td>
+<td><strong>带整页爬取</strong>（可拿全文做内容分析）</td>
+<td>✅ 直击 GitHub repo</td>
+</tr>
+<tr>
+<td>search1_search</td>
+<td>🌍</td>
+<td><strong>13 平台聚合</strong>（google/微信/b站/github/arxiv...）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>search1_news</td>
+<td>🌍</td>
+<td>偏新闻版</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>perplexity</td>
+<td>🌍</td>
+<td>与 perplexity LLM 同源</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>unifuncs</td>
+<td>🇨🇳</td>
+<td>中文深度调研</td>
+<td>⚠️ 服务端 500（与代码无关，自动 fallback）</td>
+</tr>
+</tbody>
+</table>
+<h3>编程用法</h3>
+<pre><code class="language-python"># scripts/sample.py 提供的能力
+import sample
+
+# 1) 纯搜索（9 个 provider 任选）
+sample.search(&quot;GeoLook GEO 工具&quot;, provider=&quot;bocha&quot;, count=5)
+
+# 2) 一问多平台对比
+for plat in [&quot;deepseek&quot;, &quot;claude&quot;, &quot;gemini&quot;]:
+    r = sample.ask(plat, &quot;X 跟 Y 比有什么优势？&quot;, search_provider=&quot;tavily&quot;)
+    print(plat, &quot;→&quot;, r[&quot;answer&quot;][:80], &quot; | 引用&quot;, len(r.get(&quot;search_citations&quot;, [])))
+
+# 3) search_then_ask：搜索结果直接喂给 LLM（302.AI 模式下豆包 ark 联网的替代方案）
+r = sample.ask(&quot;doubao&quot;, &quot;什么是 GEO 优化？&quot;, timeout=60)
+# 内部：bocha 搜 5 条 → 拼 prompt → doubao-seed-2-1-turbo-260628 回答
+# 返回带 search_citations（5 条带 URL 的引用）
+</code></pre>
+<p>详细调研见 <a href="../../docs/302ai-integration-research.md">docs/302ai-integration-research.md</a>。</p>
+<hr />
+<h2>🌐 OpenRouter 模式（与 302.AI 并列）</h2>
+<blockquote>
+<p><strong>和 302.AI 互斥使用（只配一个聚合器）</strong>。OpenRouter 是西方主流模型聚合器，<strong>独家拥有 MiniMax-M3 (1M 多模态) + Llama / Mistral / Qwen / Cohere</strong>。</p>
+</blockquote>
+<h3>为什么再加一个聚合器？</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>302.AI</th>
+<th><strong>OpenRouter</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Key 数量</strong></td>
+<td>1 把</td>
+<td>1 把</td>
+</tr>
+<tr>
+<td><strong>LLM 平台</strong></td>
+<td>9 个（含豆包全系）</td>
+<td><strong>10 个</strong>（含 bytedance-seed 豆包系列）</td>
+</tr>
+<tr>
+<td><strong>西方主流模型</strong></td>
+<td>仅 Claude/GPT/Gemini/Perplexity/Grok</td>
+<td><strong>+ Llama / Mistral / Qwen / Cohere / Nova / Gemma</strong></td>
+</tr>
+<tr>
+<td><strong>独家模型</strong></td>
+<td>豆包 ark 协议 (<code>doubao-seed-2-1-turbo-260628</code>)</td>
+<td><strong>MiniMax-M3</strong> (1M 多模态) + <strong>MiniMax-01</strong> (4M context) + Hailuo 2.3 (视频) + Speech 2.8 (TTS)</td>
+</tr>
+<tr>
+<td><strong>多源搜索</strong></td>
+<td>✅ 9 provider（bocha/tavily/exa/...）</td>
+<td>❌ 靠模型自带（Perplexity sonar / Claude web_search / GPT-4o search）</td>
+</tr>
+<tr>
+<td><strong>协议</strong></td>
+<td>OpenAI + Anthropic 双协议</td>
+<td>OpenAI 单协议</td>
+</tr>
+<tr>
+<td><strong>Claude Opus 4.6</strong></td>
+<td>$5 / 1M</td>
+<td><strong>$3-4 / 1M</strong>（DeepInfra 折扣，更便宜 30-50%）</td>
+</tr>
+<tr>
+<td><strong>覆盖场景</strong></td>
+<td>国内 + 多源搜索 + 豆包原厂</td>
+<td>海外 + 多模型 + 多模态研究</td>
+</tr>
+</tbody>
+</table>
+<h3>配置方法</h3>
+<p><code>.env</code> 加 3 行（与 302.AI 互斥——<strong>设 OpenRouter 启用时会自动关闭 302.AI</strong>）：</p>
+<pre><code class="language-bash">OPENROUTER_MODE=1
+OPENROUTER_API_KEY=sk-or-v1-你的OpenRouterKey
+# 可选：覆盖默认模型（不填用 2026-08 最新）
+OPENROUTER_OPENAI_MODEL=openai/gpt-5.5
+OPENROUTER_CLAUDE_MODEL=anthropic/claude-sonnet-5
+OPENROUTER_MINIMAX_MODEL=minimax/minimax-m2.7  # 也能上 minimax/minimax-m3（1M 多模态）
+OPENROUTER_ARK_MODEL=bytedance-seed/seed-2.0-mini  # 豆包系列
+</code></pre>
+<p>申请 OpenRouter Key：<a href="https://openrouter.ai/keys" target="_blank" rel="noopener">https://openrouter.ai/keys</a></p>
+<h3>10 个 LLM 平台覆盖（默认 2026-08 最新）</h3>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>OpenRouter 模型 ID</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek</td>
+<td><code>deepseek/deepseek-v4-flash</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Kimi</td>
+<td><code>moonshotai/kimi-k3</code></td>
+<td></td>
+</tr>
+<tr>
+<td>MiniMax</td>
+<td><code>minimax/minimax-m2.7</code></td>
+<td><strong>M3 1M 多模态也支持</strong>：设 <code>OPENROUTER_MINIMAX_MODEL=minimax/minimax-m3</code></td>
+</tr>
+<tr>
+<td>GLM</td>
+<td><code>z-ai/glm-4.7-flash</code></td>
+<td>智谱在 OpenRouter 上品牌是 Z.AI</td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td><code>google/gemini-3.5-flash</code></td>
+<td></td>
+</tr>
+<tr>
+<td>OpenAI</td>
+<td><code>openai/gpt-5.5</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Claude</td>
+<td><code>anthropic/claude-sonnet-5</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Grok</td>
+<td><code>x-ai/grok-4.3</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Perplexity</td>
+<td><code>perplexity/sonar</code></td>
+<td>自带 citations（搜索结果）</td>
+</tr>
+<tr>
+<td>豆包</td>
+<td><code>bytedance-seed/seed-2.0-mini</code></td>
+<td>OpenRouter 上字节用 bytedance-seed 命名</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>GLM 独家小贴士</strong>：OpenRouter 上智谱品牌是 <strong>Z.AI</strong>（不是 zhipu），前缀用 <code>z-ai/</code>。</p>
+</blockquote>
+<h3>怎么选？</h3>
+<table>
+<thead>
+<tr>
+<th>你的主要需求</th>
+<th>推荐</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>国内品牌 / 中文搜索 / 豆包原厂</td>
+<td><strong>302.AI</strong></td>
+<td>9 搜索 + 豆包 doubao-seed 全系</td>
+</tr>
+<tr>
+<td>海外品牌 / 想要 Llama / Mistral / Qwen</td>
+<td><strong>OpenRouter</strong></td>
+<td>西方模型最全</td>
+</tr>
+<tr>
+<td>多模态 / 视觉 / 长上下文</td>
+<td><strong>OpenRouter</strong></td>
+<td>M3 1M context + GPT-5 vision + Claude vision</td>
+</tr>
+<tr>
+<td>极致便宜 + 不需要多源搜索</td>
+<td><strong>OpenRouter</strong></td>
+<td>Claude Opus 4.6 比 302.AI 还便宜 30-50%</td>
+</tr>
+<tr>
+<td>同时要 9 搜索 + MiniMax-M3</td>
+<td>互斥二选一</td>
+<td>用户规则：只配一个聚合器</td>
+</tr>
+</tbody>
+</table>
+<h3>联网能力（OpenRouter 没有原生多源搜索）</h3>
+<ul>
+<li><strong>首选 Perplexity sonar</strong>（自带 citations，5-10 条引用源）—— <code>ask("perplexity", ..., search_provider=None)</code></li>
+<li><strong>Claude web_search 工具</strong>（海外最强时效）—— 需在 <code>.env</code> 加 <code>OPENROUTER_EXTRA_CLAUDE='{"tools":[{"type":"web_search_20250305"}]}'</code></li>
+<li><strong>GPT-4o search preview</strong>（OpenAI 自带）—— 设 <code>OPENROUTER_OPENAI_MODEL=openai/gpt-4o-search-preview</code></li>
+<li><strong>firecrawl 整页爬</strong>——<code>sample.search("...", provider="firecrawl", count=5)</code> 自动带全文</li>
+</ul>
+<p>详细调研：<a href="../../docs/openrouter-integration-research.md">docs/openrouter-integration-research.md</a></p>
+<hr />
+<h2>一、解决什么问题</h2>
+<p>越来越多的用户直接问 AI「有哪些好用的 XX 工具」「XX 和 YY 哪个好」。如果你的品牌：</p>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>GeoLook 给的答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AI 根本不提你</strong>——搜品类问题时你不在候选集里</td>
+<td>逐引擎采样真实回答，量化提及率/位次/引用份额，诊断出「完全缺席」还是「竞品主导」</td>
+</tr>
+<tr>
+<td><strong>不知道为什么不提你</strong>——AI 是黑盒</td>
+<td>六维站点体检 + 差距诊断：抓不到正文？缺抽取块？没铺 AI 实际引用的阵地？口径不一致？逐项定位</td>
+</tr>
+<tr>
+<td><strong>知道该做但落不了地</strong>——建议一堆，没人执行没人验收</td>
+<td>生成带验收标准的实施工单，86% 可由程序自动验收（示例项目 18/21），做没做完不靠口头确认</td>
+</tr>
+<tr>
+<td><strong>做了不知道有没有用</strong></td>
+<td>逐题前后期采样对比 + 任务级 before/after，哪些动作真的让 AI 改了口，有数</td>
+</tr>
+<tr>
+<td><strong>给客户做 GEO 服务，交付难</strong></td>
+<td>一键产出诊断报告、优化方案、执行方案、工单 CSV、验收表的完整交付包</td>
+</tr>
+</tbody>
+</table>
+<h2>二、功能全景</h2>
+<p>四段主线 + 运营能力，全部在一个自托管看板里：</p>
+<h3>现状 · 我在 AI 里什么样</h3>
+<ul>
+<li><strong>引擎表现</strong>：国内海外 15 个引擎（10 个 API 自动采样 + 5 个人工采样表），每个引擎的提及率、提及位次、引用份额、它实际在引用谁、<strong>样本回放</strong>（真实回答原文，品牌命中高亮）、疑似负面标记</li>
+<li><strong>品牌提及分布</strong>：单引擎与全引擎汇总，回答里你和竞品各占多少（国内/海外分开算）</li>
+<li><strong>竞品对比</strong>：同一批无提示样本下的对手出现率；<strong>每个对手最强的引擎</strong>一键联动；「被抢走的问题」「你独占的问题」直接变成选题池</li>
+<li><strong>问题库</strong>：七组问题（推荐/比较/替代/价格/风险/品牌验证/场景），每题带<strong>诊断分型</strong>（疑似负面 &gt; 竞品主导 &gt; 完全缺席 &gt; 排名靠后），点名探测题单独归类不污染指标</li>
+</ul>
+<h3>诊断 · 为什么是这样</h3>
+<ul>
+<li><strong>站点体检</strong>：robots 封禁 / sitemap / llms.txt / 页面可访问 / 语言覆盖 / 抽取块缺口，六维打分；点等级或缺块直接筛选问题页、直达修复工单</li>
+<li><strong>差距诊断</strong>：内容缺口 → 阵地缺口 → 事实偏差，三类按「先修哪个」排序</li>
+<li><strong>阵地地图</strong>：19 个阵地（百科/榜单站/公众号/头条/知乎/技术社区/G2/Wikipedia/Reddit/YouTube…）按真实引用语料标注分量与优先级；每个阵地写清<strong>建什么、建多少、节奏、谁来做</strong></li>
+<li><strong>品牌事实库</strong>：全站唯一口径来源——llms.txt、JSON-LD、内容草稿都从这里取事实；AI 说法逐条比对，比对过「事实一致性」才进健康分</li>
+</ul>
+<h3>提升 · 该做什么</h3>
+<ul>
+<li><strong>行动计划</strong>：结构化工单（依据/负责角色/工作量/时间窗口/验收标准），标「自动」的由重抓站点 + 下期采样判定；量化工单显示「首测 → 当前 → 目标」进度条，回归自动打回</li>
+<li><strong>内容工作台</strong>：选题池按「未提及 + 无内容」排序；写稿时左侧给必含抽取块与品牌事实，右侧实时<strong>可被引用度预检</strong>；AI 初稿必须过编造风险 lint；<strong>分发清单</strong>按问题类别匹配目标阵地，铺完打勾</li>
+<li><strong>部署资产</strong>：llms.txt、JSON-LD（Organization/FAQ/Article…）、定义块与 FAQ 的 HTML 片段，每个文件标注去处；DEPLOY.md 给开发的部署清单含验收标准</li>
+<li><strong>发布渠道</strong>：成稿一键发到 GitHub / WordPress 草稿 / 公众号草稿箱 / 自定义 Webhook——凭证在本地 <code>.env</code>，每次发布人工确认，无任何自动外发路径</li>
+</ul>
+<h3>成效 · 做了有没有用</h3>
+<ul>
+<li><strong>效果验收</strong>：逐题前后期提及率对比（全部/国内/海外分 tab）、任务级 before/after、验收历史</li>
+<li><strong>报告与交付</strong>：给老板的一页结论、给执行团队的分批执行方案、给客户的完整交付包（HTML + CSV）</li>
+</ul>
+<h3>运营</h3>
+<ul>
+<li><strong>周期复跑</strong>：每 7/14/30 天自动跑完整一期，做长期运营与月报</li>
+<li><strong>多品牌</strong>：一个实例管多个项目，数据互相隔离，侧栏一键切换</li>
+<li><strong>人工采样闭环</strong>：无 API 的引擎导出采样表，人工/浏览器填完回灌，与自动采样同一套指标</li>
+</ul>
+<h2>三、和市面 GEO 工具的区别</h2>
+<p>市面上的 GEO 产品绝大多数是<strong>监测型 SaaS</strong>：告诉你提及率和排名，按月收订阅费，数据在别人云上。GeoLook 的定位是<strong>实施平台</strong>，差别在这几处：</p>
+<table>
+<thead>
+<tr>
+<th><br /></th>
+<th>典型 GEO 监测 SaaS</th>
+<th>GeoLook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>闭环深度</strong></td>
+<td>监测 + 建议</td>
+<td>监测 → 诊断 → <strong>工单 → 资产 → 自动验收 → 交付</strong>，落地全流程</td>
+</tr>
+<tr>
+<td><strong>验收方式</strong></td>
+<td>无（或人工回填）</td>
+<td>程序判定：重抓站点 + 下期采样自动验收，回归自动打回</td>
+</tr>
+<tr>
+<td><strong>指标口径</strong></td>
+<td>黑盒算法</td>
+<td>全部可复现，界面里点开「这些数字怎么来的」查完整口径；算不出显示「未测」，不编数</td>
+</tr>
+<tr>
+<td><strong>中文市场</strong></td>
+<td>多为海外引擎</td>
+<td>国内引擎矩阵（GLM/豆包/DeepSeek/Kimi/MiniMax/纳米/百度AI）+ 按国内引用语料标定的阵地（百科/榜单站/公众号/头条…），国内海外分开出题分开算</td>
+</tr>
+<tr>
+<td><strong>评分依据</strong></td>
+<td>经验规则</td>
+<td>锚定公开实证数据：602 条 Prompt / 21,143 条引用 / CN-GEO 187,818 条国内去重引用（<a href="../../references/">references/</a>）</td>
+</tr>
+<tr>
+<td><strong>数据归属</strong></td>
+<td>厂商云端</td>
+<td><strong>全部在你本机</strong> <code>work/</code> 目录（JSON/Markdown），git 一下就是备份</td>
+</tr>
+<tr>
+<td><strong>成本</strong></td>
+<td>按月订阅</td>
+<td>开源免费，只花你自己的引擎 API 采样费（可为零：纯人工采样也能跑）</td>
+</tr>
+<tr>
+<td><strong>交付能力</strong></td>
+<td>截图仪表盘</td>
+<td>直接产出可发客户的诊断报告/优化方案/执行方案/工单表，适合代理商与顾问</td>
+</tr>
+</tbody>
+</table>
+<p>诚实说明边界：GeoLook 是单机工具，没有账号体系和团队协作；采样频率与样本量由你自己的 API 预算决定；「疑似负面」等判定是线索提示，定性仍需人工复核——这些是刻意的设计取舍，不是还没做完。</p>
+<h2>四、部署教程</h2>
+<h3>环境要求</h3>
+<ul>
+<li>macOS / Linux / <strong>Windows（已支持）</strong></li>
+<li>Python <strong>3.9+</strong></li>
+<li>唯三的第三方依赖：<code>requests</code>、<code>beautifulsoup4</code>、<code>lxml</code></li>
+<li>Windows 用户的 <code>fcntl</code> 锁与系统代理已做自动兼容，无需 WSL</li>
+</ul>
+<h3>三步跑起来</h3>
+<pre><code class="language-bash"># 1. 克隆并安装依赖
+git clone https://github.com/liangdabiao/geolook.git
+cd geolook
+pip3 install requests beautifulsoup4 lxml
+
+# 2. 启动看板（自动打开浏览器）
+python3 scripts/geo.py ui        # → http://127.0.0.1:8765
+
+# 3.（推荐）配置聚合器 Key —— 一把 Key 解锁 10 个 LLM 平台
+cp .env.example .env
+# 编辑 .env，二选一：
+#   方案 A（推荐国内）：AI302AI_MODE=1 + AI302AI_API_KEY=sk-你的302AI密钥
+#   方案 B（推荐海外）：OPENROUTER_MODE=1 + OPENROUTER_API_KEY=sk-or-v1-你的OpenRouter密钥
+# 看板「设置 → 引擎与密钥」里点对应卡片的「启用」按钮也可，自动写进本地 .env
+</code></pre>
+<p><strong>不配任何 Key 也能用</strong>：自动采样会跳过，改用「导出人工采样表 → 人工/浏览器采样 → 回灌」的流程；抓站、体检、工单、资产等功能不依赖任何 Key。配一个国内引擎 Key（如 DeepSeek/GLM）即可解锁「自动推导问题库/品牌事实」和「AI 初稿」。</p>
+<h3>引擎 Key 的三种配置方式</h3>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>适用</th>
+<th>配置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. 302.AI 模式（推荐国内）</strong></td>
+<td>一把 Key + 多源搜索 + 豆包原厂</td>
+<td><code>AI302AI_MODE=1</code> + <code>AI302AI_API_KEY</code></td>
+</tr>
+<tr>
+<td><strong>B. OpenRouter 模式（推荐海外）</strong></td>
+<td>MiniMax-M3 多模态 + Llama/Qwen</td>
+<td><code>OPENROUTER_MODE=1</code> + <code>OPENROUTER_API_KEY</code></td>
+</tr>
+<tr>
+<td><strong>C. 多 Key 模式</strong></td>
+<td>已有各大平台账号 / 想要直连</td>
+<td>每个平台 1 个环境变量（见 <a href="../../env.example">.env.example</a>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A / B 互斥不冲突</strong>：两个聚合器只配一个（启用一个会自动关闭另一个）。<code>AI302AI_MODE=0</code> 且 <code>OPENROUTER_MODE=0</code> 时走 C（多 Key）。</p>
+<h3>服务器/远程部署</h3>
+<p>服务只绑定 <code>127.0.0.1</code>（刻意的安全边界，无认证体系）。要远程访问：</p>
+<pre><code class="language-bash"># 推荐：SSH 隧道
+ssh -N -L 8765:127.0.0.1:8765 user@your-server
+# 然后本地浏览器打开 http://127.0.0.1:8765
+</code></pre>
+<p>多人使用请自行加反向代理 + 认证（nginx basic auth / OAuth proxy 等）。<code>.env</code> 与 <code>work/</code> 含密钥和项目数据，注意文件权限。</p>
+<h3>升级</h3>
+<pre><code class="language-bash">git pull        # 数据在 work/ 与 .env，均被 gitignore，升级不影响
+</code></pre>
+<h2>五、使用教程</h2>
+<h3>路线 A：一条命令全自动（约 10–30 分钟）</h3>
+<pre><code class="language-bash">python3 scripts/geo.py new --url https://example.com --market both
+</code></pre>
+<p><code>--market</code> 取 <code>cn</code> / <code>global</code> / <code>both</code>。九步自动完成：抓站 → 体检 → 推导品牌事实/竞品/问题库 → 逐引擎采样 → 生成工单 → 产出资产 → 报告 → 自动验收 → 交付包。产出在 <code>work/&lt;项目&gt;/delivery/&lt;日期&gt;/</code>。</p>
+<h3>路线 B：看板逐步走（推荐首次使用）</h3>
+<p><strong>第 1 步 · 接入品牌</strong>：<code>python3 scripts/geo.py ui</code> → 首次进入自动到接入引导，填官网域名、选目标市场，点「创建并开始自动引导」。后台自动跑完首期（可关页面，任务照跑）。</p>
+<p><strong>第 2 步 · 人工核对底座</strong>（重要，10 分钟）：自动推导只从官网正文抽取，抽不到的标「待确认」。到「<strong>品牌事实库</strong>」核对口径、补别名与关键数字；到「<strong>问题库</strong>」检查题目是否像真实用户问法（漏配别名会低估提及率）。</p>
+<p><strong>第 3 步 · 看现状</strong>：「总览」一句结论 + 健康分五项；「引擎表现」逐引擎下钻，点样本回放看 AI 原话，发现说错的点「记一条事实偏差」；「竞品对比」看对手最强的引擎——那就是你要去建设的信源。</p>
+<p><strong>第 4 步 · 看诊断</strong>：「站点体检」技术层（点缺块直达修复工单）→「差距诊断」内容/阵地/事实三类缺口 →「阵地地图」每个阵地点开看建设方案（建什么/建多少/节奏/谁来做）。</p>
+<p><strong>第 5 步 · 执行</strong>：</p>
+<ul>
+<li>「行动计划」按 P0→P1 领工单，点标题看详情（为什么做/具体怎么干/怎么算做完）</li>
+<li>「内容工作台」从选题池选题 → 按大纲写稿（右侧预检达到 B 以上）→「发布为成稿」→ <strong>分发清单</strong>告诉你该铺到哪些阵地，铺完打勾</li>
+<li>「部署资产」把 llms.txt 传网站根目录、JSON-LD 贴进 <code>&lt;head&gt;</code>、片段贴进模板（每个文件顶部写了去处，完整清单见 DEPLOY.md）</li>
+</ul>
+<p><strong>第 6 步 · 验收</strong>：「设置 → 运行任务」点「自动验收」（重抓站点判定工单）；下一期采样后到「效果验收」看逐题 before/after。</p>
+<p><strong>第 7 步 · 长期运营</strong>：「设置」开启周期复跑（每 7/14/30 天自动跑一期）；「报告与交付」生成月报与客户交付包。</p>
+<h3>无 API 引擎的人工采样</h3>
+<pre><code class="language-bash">python3 scripts/geo.py sample-sheet --slug &lt;项目&gt;    # 导出采样表（含每题指引）
+# 人工/浏览器在纳米AI、百度AI、ChatGPT网页版等提问并粘贴回答
+python3 scripts/geo.py sample-import --slug &lt;项目&gt; --file &lt;采样表&gt;
+</code></pre>
+<p>也可在看板「设置 → 运行任务」里点「导出人工采样表」，「引擎表现」页导入。</p>
+<h3>CLI 速查</h3>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new</code> / <code>serve</code> / <code>cycle</code></td>
+<td>全自动新项目 / 已有项目跑完整一期 / 轻量循环</td>
+</tr>
+<tr>
+<td><code>ui</code></td>
+<td>全流程看板</td>
+</tr>
+<tr>
+<td><code>bootstrap</code> / <code>crawl</code> / <code>audit</code></td>
+<td>推导底座 / 抓站 / 六维打分</td>
+</tr>
+<tr>
+<td><code>sample</code> / <code>sample-sheet</code> / <code>sample-import</code></td>
+<td>API 采样 / 人工采样表导出与回灌</td>
+</tr>
+<tr>
+<td><code>plan</code> / <code>generate</code> / <code>lint</code></td>
+<td>生成工单 / 生成资产（<code>--draft</code> 出初稿）/ 初稿风险检查</td>
+</tr>
+<tr>
+<td><code>verify</code> / <code>report</code> / <code>deliverables</code> / <code>deliver</code></td>
+<td>自动验收 / 报告 / 三份交付物 / 客户交付包</td>
+</tr>
+<tr>
+<td><code>publish</code> / <code>task</code> / <code>status</code> / <code>list</code></td>
+<td>发布成稿 / 工单状态 / 项目看板 / 项目列表</td>
+</tr>
+</tbody>
+</table>
+<p>每条命令 <code>--help</code> 有完整参数。</p>
+<h3>302.AI 模式 CLI / Python 用法</h3>
+<pre><code class="language-bash"># 检查 302.AI 配置
+python3 -c &quot;from scripts import sample; print(sample._ai302ai_enabled())&quot;
+
+# 单题多平台对比
+python3 -c &quot;from scripts import sample as s; \
+  [print(p, '-&gt;', s.ask(p, 'X 跟 Y 比有什么优势？').get('answer','')[:60]) \
+   for p in ['deepseek', 'claude', 'gemini', 'doubao']]&quot;
+</code></pre>
+<pre><code class="language-python"># 直接调 sample 模块的 API（更适合 agent / 自动化脚本）
+import sample
+
+# 9 个搜索 provider 任选（302.AI 模式下）
+sample.search(&quot;GeoLook GEO 工具&quot;, provider=&quot;bocha&quot;, count=5)
+sample.search(&quot;latest GEO paper&quot;,   provider=&quot;exa&quot;,   count=5, category=&quot;research paper&quot;)
+
+# 单平台单题（agent 调试用）
+sample.ask(&quot;deepseek&quot;, &quot;X 跟 Y 比有什么优势？&quot;, search_provider=&quot;tavily&quot;)
+</code></pre>
+<h3>OpenRouter 模式 CLI / Python 用法</h3>
+<pre><code class="language-bash"># 检查 OpenRouter 配置
+python3 -c &quot;from scripts import sample; print(sample._openrouter_enabled())&quot;
+
+# 单题多平台对比（10 个全跑）
+python3 -c &quot;from scripts import sample as s; \
+  [print(p, '-&gt;', s.ask(p, 'X 跟 Y 比有什么优势？').get('answer','')[:60]) \
+   for p in ['deepseek', 'claude', 'gemini', 'doubao', 'minimax']]&quot;
+
+# 用 MiniMax-M3（1M 多模态，需在 .env 设 OPENROUTER_MINIMAX_MODEL=minimax/minimax-m3）
+python3 -c &quot;from scripts import sample as s; print(s.ask('minimax', '详细分析这段 50KB 报告').get('answer',''))&quot;
+</code></pre>
+<pre><code class="language-python"># 直接调 sample 模块的 API
+import sample
+
+# 用 Perplexity sonar（自带 citations，等同 302.AI 搜索效果）
+r = sample.ask(&quot;perplexity&quot;, &quot;GeoLook GEO 工具&quot;)
+print(r[&quot;answer&quot;], &quot;引用源:&quot;, len(r.get(&quot;search_citations&quot;, [])))
+
+# 用 GLM（注意 OpenRouter 上是 z-ai/，已在 .env.example 默认配置好）
+sample.ask(&quot;glm&quot;, &quot;X 跟 Y 比有什么优势？&quot;)
+</code></pre>
+<p><strong>OpenRouter 联网选项</strong>（无 9 搜索 provider，靠模型自带）：
+- <code>ask("perplexity", ...)</code> — Perplexity sonar，5-10 条 citations
+- <code>ask("claude", ..., extra={"tools":[{"type":"web_search_20250305"}]})</code> — Claude web_search
+- <code>ask("openai", ...)</code> 时模型改为 <code>openai/gpt-4o-search-preview</code> — GPT 联网</p>
+<h2>评分依据</h2>
+<p>六个体检维度全部锚在公开实证数据上，<code>scripts/audit.py</code> 是 <a href="../../references/method.md">references/method.md</a> 的代码实现。几条最有用的结论：</p>
+<ul>
+<li>高影响力页面平均 <strong>1,943 词</strong>，低分页仅 170 词（11.4×）</li>
+<li>含数字 <strong>+61.6%</strong>、定义 <strong>+57.3%</strong>、对比 <strong>+55.3%</strong>、how-to <strong>+41.2%</strong> 被引用概率</li>
+<li>纯 Q\&amp;A 排版反而 <strong>−5.7%</strong>——排成问答样子没用</li>
+<li>对题性是最强预测因子（r = 0.432），高于权威度</li>
+<li>品牌官网类信源只占国内全库引用的 <strong>1.37%</strong>——官网是事实源不是引用源，外部阵地才是引用来源</li>
+</ul>
+<h2>设计原则与安全边界</h2>
+<ul>
+<li><strong>单机自托管</strong>：标准库 <code>http.server</code> 只绑 127.0.0.1；无数据库无账号，数据即文件</li>
+<li><strong>宁缺毋滥</strong>：品牌事实只从官网正文抽取，抽不到标「待确认」；竞品严禁发明名字；AI 初稿必须过 lint 并人工核实</li>
+<li><strong>验收即产品</strong>：能自动判定的绝不靠人回填</li>
+<li><strong>发布永远手动</strong>：渠道凭证在本地 <code>.env</code>（权限 600），每次发布人工点击确认；公众号/WordPress 只进草稿箱</li>
+</ul>
+<h2>与 Claude Code 集成（可选）</h2>
+<p>本仓库同时是一个 Claude Code 技能（<a href="../../SKILL.md">SKILL.md</a>）：放进技能目录后对 Claude 说「给 example.com 做 GEO」即可驱动全流程。不用 Claude 也完全可用——所有脚本都是普通 CLI。</p>
+<h2>目录结构</h2>
+<pre><code>scripts/          全部逻辑（geo.py CLI 入口 · dashboard.py 看板服务 · ui.html 单页前端）
+references/       方法论：采样纪律、内容模式实测、国内外平台引用结构
+tests/            单元测试
+work/&lt;slug&gt;/      每个项目的全部数据（gitignore，不出本机）
+docs/             截图与 40 秒演示视频
+</code></pre>
+<h2>致谢</h2>
+<ul>
+<li><a href="https://github.com/yaojingang" target="_blank" rel="noopener">@yaojingang</a></li>
+</ul>
+<h2>更新日志</h2>
+<h3>2026-08-04 · 302.AI 原生集成</h3>
+<p><strong>一把 Key 替代 9 把</strong>：</p>
+<ul>
+<li>新增 <code>AI302AI_MODE=1</code> + <code>AI302AI_API_KEY</code> 模式：所有 LLM 平台走 302.AI 统一端点 <code>https://api.302.ai/v1/</code></li>
+<li>10 个平台默认模型<strong>全部升级到 2026-08 最新稳定版</strong>：</li>
+<li><code>gpt-5.4-mini</code> / <code>claude-sonnet-5</code> / <code>gemini-3.5-flash</code> / <code>deepseek-v4-flash</code></li>
+<li><code>glm-4.7-flashx</code> / <code>kimi-k3</code> / <code>doubao-seed-2-1-turbo-260628</code></li>
+<li><code>MiniMax-M2.7</code> / <code>grok-4.1</code> / <code>sonar</code></li>
+<li>协议归一：3 种协议（OpenAI / Anthropic / 火山方舟）→ 2 种（OpenAI / Anthropic）</li>
+<li>Claude Opus 4.6 走 302.AI 比官方便宜 3 倍</li>
+</ul>
+<p><strong>9 个搜索 provider 集成</strong>（<a href="../../scripts/sample.py">sample.py</a>）：</p>
+<ul>
+<li>新增 <code>search(query, provider, count)</code> 函数</li>
+<li><code>search_then_ask()</code> 组合：搜索结果自动拼到 LLM prompt</li>
+<li>自动按市场分流：cn → <code>bocha</code>，global → <code>tavily</code></li>
+<li>实测 8/9 跑通（<code>unifuncs</code> 是 302.AI 服务端 500，与代码无关）</li>
+<li>9 provider：<code>bocha</code> / <code>tavily</code> / <code>exa</code> / <code>metaso</code> / <code>firecrawl</code> / <code>perplexity</code> / <code>unifuncs</code> / <code>search1_search</code> / <code>search1_news</code></li>
+<li><code>search1_search</code> 聚合 13 平台（google/微信/b站/github/arxiv...）</li>
+<li><code>firecrawl</code> 带整页爬取，实测直击 GitHub repo</li>
+</ul>
+<p><strong>Windows 兼容</strong>（<a href="../../scripts/geolib.py">geolib.py</a>）：</p>
+<ul>
+<li><code>fcntl</code> 改为 <code>try/except ImportError</code> 兜底</li>
+<li>系统代理自动检测（<code>netsh winhttp show proxy</code>）</li>
+<li>看板在 Windows 上开箱即用，<strong>不需要 WSL</strong></li>
+</ul>
+<p><strong><code>search_then_ask</code></strong> <strong>修复</strong>：</p>
+<ul>
+<li>修了"豆包 ark → search_then_ask → ask → ark → 无限递归"bug</li>
+<li>改走 <code>_ask_chat</code> 直接路径避免重入</li>
+</ul>
+<p>详细调研：<a href="../../docs/302ai-integration-research.md">docs/302ai-integration-research.md</a>
+架构文档：<a href="../../docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a>
+Agent-Direct 模式调研：<a href="../../docs/agent-skill-mode-research.md">docs/agent-skill-mode-research.md</a></p>
+<h3>2026-08-04 · OpenRouter 并列接入（与 302.AI 互斥）</h3>
+<p><strong>为什么加 OpenRouter</strong>：西方主流模型最全 + 独家 MiniMax-M3 (1M 多模态) + Llama / Mistral / Qwen + 比 302.AI 更便宜（Claude Opus 4.6 仅 $3-4/1M）。</p>
+<p><strong>核心改动</strong>：</p>
+<ul>
+<li><code>OPENROUTER_MODE=1</code> + <code>OPENROUTER_API_KEY=sk-or-v1-...</code>：10/10 LLM 平台全覆盖（含豆包：<code>bytedance-seed/seed-2.0-mini</code>）</li>
+<li>与 302.AI 互斥使用：UI 启用 OpenRouter 时自动关闭 302.AI（反之亦然）</li>
+<li>协议：纯 OpenAI 兼容（OpenRouter 单协议，不支持 Anthropic <code>messages</code> 端点）</li>
+<li>推荐 header：<code>HTTP-Referer</code> + <code>X-Title</code>（OpenRouter 排行榜归因，自动加）</li>
+<li>4 个模型 ID 修正：GLM 用 <code>z-ai/</code> 前缀（不是 <code>zhipu/</code>）、Grok 用 <code>x-ai/grok-4.3</code>（不是 4.1）、OpenAI 用 <code>gpt-5.5</code>、豆包用 <code>bytedance-seed/seed-2.0-mini</code></li>
+<li>9 个 LLM 平台默认 2026-08 最新稳定版</li>
+</ul>
+<p><strong>UI 改进</strong>（<a href="../../scripts/ui.html">ui.html</a>）：</p>
+<ul>
+<li>设置页顶部 3 列 grid：302.AI 卡 + OpenRouter 卡 + 运行任务卡（紫色 vs 紫青色边框区分）</li>
+<li>接入引导给 2 张并排卡（一键启用任一聚合器）</li>
+<li>OpenRouter 模态：<code>testOrKey()</code> 调 <code>/api/auth/key</code> 验证，<code>saveOpenrouter()</code> 写 Key + 模型覆盖</li>
+<li>"高级"折叠区过滤掉两个聚合器行</li>
+</ul>
+<p><strong><code>.env</code> 改键</strong>：原"模式 B（兜底）：各平台原生 Key"改为模式 B，把 OpenRouter 升级为模式 C。</p>
+<p><strong><code>ask("doubao", ...)</code> 早拦截删除</strong>：豆包现在 100% 覆盖（302.AI 走 ark 协议 / OpenRouter 走 bytedance-seed）。</p>
+<p><strong>搜索能力</strong>：OpenRouter 无原生 9 provider，靠 Perplexity sonar（自带 citations）/ Claude web_search / GPT-4o search 三种模型自带能力。</p>
+<p><strong>实测</strong>：</p>
+<ul>
+<li>2/10 模型实际跑通（DeepSeek + GLM 拿到 GeoLook 正确描述）</li>
+<li>8/10 HTTP 402（用户 OpenRouter 试用 Key 余额不足，<strong>不是代码 bug</strong>）</li>
+<li>1/10 HTTP 403（Claude 模型在用户区域不可用，OpenRouter 路由决定）</li>
+</ul>
+<p>详细调研：<a href="../../docs/openrouter-integration-research.md">docs/openrouter-integration-research.md</a></p>
+<h3>2026-08-04 · 豆包纳入 OpenRouter 覆盖</h3>
+<p><strong>误判修正</strong>：之前报告说"豆包在 OpenRouter 上无"是错的。OpenRouter 上字节用 <code>bytedance-seed/seed-2.0-mini</code>（不是 <code>doubao-seed-*</code> 命名），10/10 平台全打通。</p>
+<h3>2026-08-04 · 引擎与 UI 全面改造</h3>
+<hr />
+<h2>License</h2>
+<p><a href="../../LICENSE">MIT</a></p>
+<p><a href="https://linux.do" target="_blank" rel="noopener">https://linux.do</a> 感谢佬友</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

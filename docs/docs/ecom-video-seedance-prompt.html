@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>带货爆款视频复刻器 · 使用文档 | AI 工具集</title>
+<meta name="description" content="带货爆款视频复刻器">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">带货爆款视频复刻器</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>带货爆款视频复刻器</h1>
+      <p class="lead">带货爆款视频复刻器</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/ecom-video-seedance-prompt" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/P75gbKNTRoMvOqxoYgmcCbpHn5H" target="_blank" rel="noopener">📦 国内下载压缩包（1.5 MB）</a><a class="btn" href="../../ecom-video-seedance-prompt.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/ecom-video-seedance-prompt/01.png" alt="带货爆款视频复刻器">
+    
+
+    <article class="readme" id="content">
+      
+<p>这是一个基于deepseek-v4-flash-vision 视觉deepseek大模型的复刻带货爆款视频Skill, 会生成复刻效果的seedance提示词！</p>
+<blockquote>
+<p>你刷到一条带货爆款视频，想让 AI 照着再来一条——本 skill 就是那个"翻译官"：
+它把视频<strong>看懂</strong>（拆成一张张镜头卡片），再把卡片<strong>翻译</strong>成即梦（Seedance）
+能直接执行的提示词。你拿到手的，是一套可以直接粘贴进即梦的完整提示词包。</p>
+</blockquote>
+<p><strong>它能回答三个问题：</strong></p>
+<ol>
+<li>这条视频是<strong>怎么拍出来的</strong>？（镜头怎么切、光怎么打、动作怎么排、卖点怎么放）</li>
+<li>我要<strong>复刻它</strong>，提示词该<strong>怎么写</strong>？（每镜头一条 + 整片一条 + 负面词 + 参考图清单）</li>
+<li>我想<strong>改风格</strong>（自然流种草 / 千川付费流），提示词要<strong>怎么变</strong>？</li>
+</ol>
+<hr />
+<h2>一、它是怎么想问题的：先把"感觉"变成"参数"</h2>
+<p>参考的 6 篇‘点金手丰年’实战方法论文档 反复讲一个核心观点：</p>
+<blockquote>
+<p>你写"拍一个好看的视频"，AI 给你一坨废片；你写"25 岁亚洲女性，黑色齐肩长发，
+缓慢转身，嘴角微微上扬，暖光侧逆光，中景缓慢推镜，4K 高清，面部不变形"——
+一次出片。<strong>差距不在模型，在提示词。</strong></p>
+</blockquote>
+<p>方法论把一条好提示词拆成了五个必填项，叫 <strong>S-A-C-S-C</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>通俗解释</th>
+<th>例子（头发护理广告）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong>ubject 主体</td>
+<td>画面里是谁/是什么产品，长什么样</td>
+<td>"两位深棕肤色女性，黑色长直发，深灰/米白运动背心"</td>
+</tr>
+<tr>
+<td><strong>A</strong>ction 动作</td>
+<td>在做什么，<strong>按时间顺序一步步写</strong></td>
+<td>"双手伸入→分开头发→向下滑动→滑至发尾"</td>
+</tr>
+<tr>
+<td><strong>C</strong>ontext 场景</td>
+<td>在哪里，光怎么打，有什么细节</td>
+<td>"美发沙龙，镜前柔光侧逆光"</td>
+</tr>
+<tr>
+<td><strong>S</strong>hot 镜头</td>
+<td>景别/视角/景深/运镜</td>
+<td>"特写，平视，浅景深，固定镜头"</td>
+</tr>
+<tr>
+<td><strong>C</strong>olor 情绪</td>
+<td>色调/饱和度/对比度</td>
+<td>"冷色调，高饱和，对比适中"</td>
+</tr>
+</tbody>
+</table>
+<p>五项缺一个，AI 就在那个维度"自由发挥"——而 AI 的自由发挥通常就是翻车现场
+（六根手指、脸崩、头发粘成一块）。</p>
+<p><strong>本 skill 做的事，就是让视觉大模型替你完成这套"人肉拆解"</strong>：以前编导要逐帧
+看视频、手填分镜表，现在 10 秒视频 16 秒拆完，而且每一步产出都存档、可检查、
+可反复用。</p>
+<h2>二、两阶段工作流（先拆解，后生成）</h2>
+<h3>阶段一：<code>analyze.py</code> —— 把视频拆成"分镜表"（每视频一次，缓存）</h3>
+<pre><code>带货视频
+   │ 1fps 抽帧 + ffmpeg 场景切换检测
+   ▼
+镜头切分（切换点=剪辑点）── 10.1 秒广告 → 切成 4 个镜头
+   │ 每镜头取 首/中/尾 关键帧，交给视觉模型
+   ▼
+镜头卡 × 4（S-A-C-S-C 逐镜头拆解）
+   │ 每镜头中间帧 + 全部卡片摘要，再做一次综合分析
+   ▼
+全局分析（产品/品类/带货框架/自然流还是付费流/钩子/卖点/节奏）
+   │
+   ▼ storyboard.json（缓存，永不重复拆）
+</code></pre>
+<p><strong>镜头卡长什么样？</strong>（下面是 jimeng 广告镜头 B 的真实拆解，一字未改）</p>
+<pre><code class="language-json">{&quot;shot_type&quot;: &quot;特写&quot;,
+ &quot;angle&quot;: &quot;平视，从人物背后拍摄，聚焦于头发&quot;,
+ &quot;camera_move&quot;: &quot;固定镜头&quot;,
+ &quot;lighting&quot;: &quot;冷光柔光，顶光，头发有明显高光&quot;,
+ &quot;color&quot;: &quot;冷色调，高饱和，对比适中&quot;,
+ &quot;subject_person&quot;: &quot;女性，肤色偏深，深灰色运动背心，背对镜头，黑长直发顺滑有光泽&quot;,
+ &quot;action_steps&quot;: [&quot;人物背对镜头，双手从两侧伸入画面，手指分开头发&quot;,
+                  &quot;手指从头发中段向下滑动，展示顺滑和光泽&quot;,
+                  &quot;手指继续向下移动，头发在手指间流畅滑过&quot;],
+ &quot;interaction&quot;: &quot;手指与头发接触，轻轻分开并向下滑动，头发顺滑无打结&quot;,
+ &quot;onscreen_text&quot;: &quot;左上角有 AI生成 水印&quot;,
+ &quot;selling_point&quot;: &quot;头发的顺滑、光泽和健康&quot;,
+ &quot;purpose&quot;: &quot;卖点展示&quot;}
+</code></pre>
+<p>注意这些细节：<strong>动作被拆成了带箭头的时序链</strong>（方法论要求"写慢、写连续、写过程"）、
+<strong>表情用物理描述</strong>、<strong>水印被如实记录</strong>（后面生成时会作为"不可复刻元素"排除）。
+全局分析还会判断：这是美发产品、展示型框架、自然流、钩子是"长发飘逸慢动作"。</p>
+<h3>阶段二：<code>replicate.py</code> —— 分镜表 → 提示词包（可反复生成）</h3>
+<pre><code>storyboard.json
+   + 风格开关（忠实复刻 / 自然流 / 付费流）
+   + 产品补充信息（--product，你比 AI 更懂你卖的东西）
+   ▼ 一次推理调用（system = 整套编导规则知识库）
+提示词包：
+   ① 每镜头提示词（各 ≤200 字，带时间锚点，@参考图占位）
+   ② 完整版整段（≤800 字，直接粘贴即梦）
+   ③ 负面提示词（中英双语）
+   ④ @参考图清单（产品图/人物图怎么拍）
+   ⑤ 与原片的差异说明 + 升级建议
+   ▼
+markdown + 自包含 HTML（每条提示词旁边就摆着原片关键帧，逐镜对照）
+</code></pre>
+<h2>三、实测全程回放（jimeng 商业广告，10.1 秒）</h2>
+<p><strong>输入</strong>：<code>jimeng-2026-06-28-5508-Cinematic commercial featuring identical.mp4</code>
+（834×1112 竖屏，两位深棕肤色女性，甩发+手指梳理长发+运动服造型展示）</p>
+<p><strong>拆解结果</strong>：4 镜头（0-2.6s 双人甩发 / 2.6-4.6s 背影手指梳发特写 /
+4.6-7.4s 别墅暖光造型展示 / 7.4-10.1s 互动甩发），全部镜头卡见上节示例。</p>
+<p><strong>忠实复刻版</strong>生成的镜头 A 提示词（真实产出）：</p>
+<blockquote>
+<p>@人物参考图1 与 @人物参考图2 并排站立，深棕肤色，长黑直发；左侧穿深灰色运动
+背心和紧身裤，右侧穿米白色运动背心和紧身裤，嘴角微微上扬。缓慢连续动作：
+自然垂发→左侧甩头，发丝向右飘起→右侧甩头，发丝向左飘起→发缓缓落下。场景：
+美发沙龙，镜前柔光侧逆光。固定镜头，中景浅景深，冷调高饱和。头发飘逸与空气
+交互自然，发丝根根分明。人物服装发型一致，五官对称无变形，画面无抖动模糊。</p>
+</blockquote>
+<p>对照着看：原片拆解卡里的每个字段（人物四层、动作时序、光影、景别、色彩）都被
+翻译进了提示词，时间锚点从 10 秒等比放大到 15 秒成片，并在差异说明里注明
+"AI 水印不复刻"。</p>
+<p><strong>自然流改版</strong>（<code>--product "假发/接发产品，主打真发质感与牢固自然"</code>）更能看出
+这个 skill 不只是抄：它判断"原片没有促单环节"，于是<strong>自动新增了镜头 E</strong>——
+手持假发片的特写促单镜头，负面词也换成了"接口脱离真人头、假发片分界生硬"
+这类产品专属约束。这就是方法论说的"学习迁移，不是照搬"。</p>
+<h2>四、快速上手</h2>
+<p>在你的 codex/workbuddy 等agent，直接下载skill，然后告诉ai 你的deepseek key 则可以 对话使用！</p>
+<pre><code class="language-bash"># 前置：pip install openai；ffmpeg 在 PATH；
+#       key 写在 ~/.deepseek_api_key 首行（或环境变量 DEEPSEEK_API_KEY）
+
+# 1. 拆解（每份视频只跑一次，10 秒视频约 16 秒）
+python scripts/analyze.py &quot;爆款视频.mp4&quot;
+
+# 2. 生成提示词（三种风格任选，可反复跑）
+python scripts/replicate.py &quot;爆款视频.mp4&quot;                          # 忠实复刻
+python scripts/replicate.py &quot;爆款视频.mp4&quot; --style organic          # 自然流种草版
+python scripts/replicate.py &quot;爆款视频.mp4&quot; --style paid             # 千川付费流版
+
+# 3. 推荐：带上产品信息（AI 只能猜，你说了才算）
+python scripts/replicate.py &quot;爆款视频.mp4&quot; --style paid \
+       --product &quot;XX品牌精华液，主打烟酰胺美白，蓝色玻璃瓶身&quot;
+
+# 4. 只对某个镜头不满意？单独重出，不动其他镜头
+python scripts/replicate.py &quot;爆款视频.mp4&quot; --shot B
+</code></pre>
+<p><strong>参数速查</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>取值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--style</code></td>
+<td><code>faithful</code>（默认）/ <code>organic</code> / <code>paid</code></td>
+<td>忠实复刻 / 自然流种草 / 付费流转化</td>
+</tr>
+<tr>
+<td><code>--product</code></td>
+<td>自由文本</td>
+<td>品牌、卖点、色号等，以此为准覆盖 AI 的猜测</td>
+</tr>
+<tr>
+<td><code>--duration</code></td>
+<td>4-15，默认 15</td>
+<td>目标成片时长，镜头时间锚点自动等比缩放</td>
+</tr>
+<tr>
+<td><code>--shot</code></td>
+<td>如 <code>A,C</code></td>
+<td>只重出指定镜头</td>
+</tr>
+<tr>
+<td><code>--out</code></td>
+<td>默认 <code>seedance-out/</code></td>
+<td>产出目录</td>
+</tr>
+</tbody>
+</table>
+<p>产出两个文件：<code>&lt;视频名&gt;_&lt;风格&gt;_提示词.md</code>（纯文本，方便复制）和
+<code>&lt;视频名&gt;_&lt;风格&gt;_提示词.html</code>（<strong>双击浏览器打开</strong>：每条镜头提示词旁边就是原片
+关键帧，肉眼核对拆解准不准）。</p>
+<h2>五、三种风格有什么区别</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>faithful 忠实复刻</th>
+<th>organic 自然流</th>
+<th>paid 付费流</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标</td>
+<td>最大程度还原原片</td>
+<td>抖音自然流种草出单</td>
+<td>千川投放强转化</td>
+</tr>
+<tr>
+<td>镜头</td>
+<td>照原片</td>
+<td>中景跟拍、平视、贴近日常</td>
+<td>极致特写、视觉冲击</td>
+</tr>
+<tr>
+<td>光影</td>
+<td>照原片</td>
+<td>自然光柔光暖色调</td>
+<td>硬光侧逆光、电影级</td>
+</tr>
+<tr>
+<td>叙事</td>
+<td>照原片</td>
+<td>痛点/种草，节奏舒缓</td>
+<td>奇观钩子、快节奏、行动号召</td>
+</tr>
+<tr>
+<td>会做什么调整</td>
+<td>只替换不可控元素</td>
+<td>常会补促单镜头、真实化场景</td>
+<td>强化钩子、加对比结构</td>
+</tr>
+</tbody>
+</table>
+<h2>六、拿到提示词之后怎么用（即梦实操）</h2>
+<ol>
+<li>按"<strong>@参考图清单</strong>"准备素材：产品图 1-3 张（正面/侧面/细节，自然光+纯色背景
+   +抠图锐化）；要用真人脸参考时，照片需打码/抠脸/转手绘风过审</li>
+<li>打开即梦网页版 → 视频生成 → <strong>全能参考</strong>模式上传素材</li>
+<li>粘贴"<strong>完整版提示词</strong>" + 基础参数段；英文负面词贴到负向栏</li>
+<li>场景简单（≤2 分镜）可先用 <strong>Seedance 2.0 fast</strong> 省积分</li>
+<li>效果不对 → 用"单变量修改法"：回本 skill 只改一处（换 <code>--product</code> 或 <code>--style</code>
+   或单镜头 <code>--shot</code>），别全推重来</li>
+<li>建议 720P 出小样验证逻辑，再上 1080P 成片（省一半积分）</li>
+</ol>
+<h2>七、目录结构</h2>
+<pre><code>ecom-video-seedance-prompt/
+├── SKILL.md                      # agent 用的工作流（触发词、步骤、交付规范）
+├── README.md                     # 本文件
+├── scripts/
+│   ├── ds_client.py              # API 客户端（重试/推理开关/JSON修复/密钥加载）
+│   ├── analyze.py                # 阶段一：抽帧→镜头切分→镜头卡→全局分析→storyboard.json
+│   └── replicate.py              # 阶段二：分镜表+风格+产品 → 提示词包 → md+HTML
+├── references/
+│   ├── seedance-knowledge.md     # 编导规则知识库（6 篇文档蒸馏：S-A-C-S-C/字数法则/
+│   │                             #   自然流vs付费流五维表/品类优化词/负面词模板/避坑清单）
+│   └── storyboard-schema.md      # 分镜表与提示词包的字段定义
+└── .cache/&lt;视频sha前16位&gt;/       # 拆解缓存（storyboard.json + frames/），可随时删
+</code></pre>
+<h2>八、成本账</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>API 调用</th>
+<th>耗时（10s 视频实测）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拆解 analyze</td>
+<td>镜头数 + 1 次（关推理）</td>
+<td>16 秒</td>
+</tr>
+<tr>
+<td>生成 replicate</td>
+<td>1 次（开推理，max_tokens 32768）</td>
+<td>24-69 秒</td>
+</tr>
+<tr>
+<td>换风格/改产品再生成</td>
+<td>每版 1 次</td>
+<td>同上（分镜表直接复用缓存）</td>
+</tr>
+<tr>
+<td>单镜头重出 <code>--shot B</code></td>
+<td>1 次</td>
+<td>更快</td>
+</tr>
+</tbody>
+</table>
+<p>拆解一次永久缓存；同一条视频出"忠实+自然流+付费流"三版，只花 1 次拆解 + 3 次生成。</p>
+<h2>九、常见问题</h2>
+<p><strong>Q：为什么不把视频直接丢给模型要提示词，要分两步？</strong>
+一次调用做不到两件事：既要逐镜头看清楚（每镜头单独关键帧分析），又要按编导规则
+约束输出（知识库作为 system 注入）。分两步还有个好处——中间产物分镜表可以人工
+检查纠错，生成可以局部重跑，而不是每次全凭运气。</p>
+<p><strong>Q：提示词里的品牌名/产品外观靠谱吗？</strong>
+AI 只能从画面猜产品。用 <code>--product</code> 告诉它真实信息（品牌、卖点、色号），生成会
+以此为准；具体产品外观用 <code>@产品参考图</code> 占位 + "1:1 还原"约束，不要指望文字描述
+还原品牌 LOGO——差异说明里会明确列出哪些元素不可控。</p>
+<p><strong>Q：口播文案是原片原话吗？</strong>
+不是。模型没有音频模态，口播内容是从字幕和画面推断的（产出中已标注"推断"）。
+准确口播建议自己补：15 秒视频配 120 字左右，正好符合方法论的最佳字数。</p>
+<p><strong>Q：能处理多长的视频？</strong>
+拆解按 1fps（&gt;2 分钟自动降 0.5fps），镜头多时拆解调用数=镜头数+1。几分钟的
+视频几十秒拆完；超长素材建议先切出要复刻的片段。</p>
+<p><strong>Q：和另外两个 skill 什么关系？</strong>
+同一套视觉理解技术的三兄弟：<code>deepseek-v4-flash-vision-rag</code> 管 PDF 问答，
+<code>deepseek-v4-flash-vision-video-rag</code> 管视频问答，本 skill 管带货视频→提示词生产。
+密钥机制、API 封装完全一致。</p>
+<h2>十、已知局限</h2>
+<ul>
+<li>无音频分析：口播/BGM 只能从画面推断</li>
+<li>剧烈动作、多人复杂交互的视频：拆解照常，但生成会按编导规则主动降速降复杂度
+  （这是刻意为之——方法论实测这类元素极易翻车，稳定优先）</li>
+<li>OCR 对画面小字（&lt;20px）可靠性一般，只作辅助线索</li>
+<li>非带货类视频也能拆解生成，但"钩子/促单"等带货字段的建议参考意义有限</li>
+</ul>
+<h2>特别感谢</h2>
+<p>https://linux.do 社区支持</p>
+<p>《万字长文：如何生成高质量SeeDance电商带货视频》 点金手丰年 思路参考学习</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

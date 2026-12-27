@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seedance 脚本分镜对话应用 · 使用文档 | AI 工具集</title>
+<meta name="description" content="Seedance 脚本分镜对话应用">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">Seedance 脚本分镜对话应用</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>Seedance 脚本分镜对话应用</h1>
+      <p class="lead">Seedance 脚本分镜对话应用</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/claudesdk-seedance-chat" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/ElEmbDgcRou7C1xNvCjcURD5nvc" target="_blank" rel="noopener">📦 国内下载压缩包（213 KB）</a><a class="btn" href="../../claudesdk-seedance-chat.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/claudesdk-seedance-chat/01.png" alt="Seedance 脚本分镜对话应用">
+    
+
+    <article class="readme" id="content">
+      
+<p>通过自然语言对话生成专业 Seedance 2.0 视频脚本和分镜提示词的 Web 应用。基于 Claude Agent SDK 构建，内置完整的视频脚本创作技能，支持从故事分析到分镜脚本的全流程 AI 创作。</p>
+<h2>功能特性</h2>
+<ul>
+<li><strong>自然语言创作</strong> — 描述你想制作的视频内容，AI 自动生成剧本和分镜</li>
+<li><strong>全流程输出</strong> — 一次性生成完整剧本、素材清单、Seedance 2.0 分镜提示词</li>
+<li><strong>16+ 提示词模板</strong> — 涵盖叙事故事、产品展示、角色动作、风景旅拍、口播、音乐卡点等场景</li>
+<li><strong>文件上传</strong> — 支持 TXT/MD 文本上传，AI 直接读取小说或故事素材</li>
+<li><strong>文件管理与预览</strong> — 左侧文件栏管理生成的剧本/素材/分镜，支持预览和一键复制</li>
+<li><strong>创作模板引导</strong> — 提供小说改短剧、故事大纲→剧本、单集分镜、提示词优化四个快捷入口</li>
+</ul>
+<h2>工作流程</h2>
+<p>AI 按 5 步专业工作流执行创作：</p>
+<ol>
+<li><strong>分析输入</strong> — 确定输入类型，提取角色、冲突、叙事弧线</li>
+<li><strong>确认参数</strong> — 视觉风格、时长、画幅、基调、核心梗</li>
+<li><strong>生成剧本</strong> — 标准 △ 镜头格式 + 对白 + OS/VO + 闪回 + 字幕</li>
+<li><strong>创建素材计划</strong> — 角色(C)/场景(S)/道具(P) 编号和图像生成提示词</li>
+<li><strong>生成分镜脚本</strong> — Seedance 2.0 时间轴格式提示词，可直接复制使用</li>
+</ol>
+<h2>技术栈</h2>
+<ul>
+<li><strong>前端</strong>: React 18 + TypeScript + Tailwind CSS 4 + Vite</li>
+<li><strong>后端</strong>: Express + WebSocket + multer (文件上传)</li>
+<li><strong>AI 引擎</strong>: Claude Agent SDK (<code>@anthropic-ai/claude-agent-sdk</code>)</li>
+<li><strong>创作技能</strong>: seedance-storyboard-generator (SKILL.md + 4 个参考文档)</li>
+</ul>
+<h2>环境要求</h2>
+<ul>
+<li>Node.js &gt;= 18</li>
+<li>Claude API Key（或兼容 Anthropic API 的第三方服务）</li>
+</ul>
+<h2>快速开始</h2>
+<h3>1. 安装依赖</h3>
+<pre><code class="language-bash">cd seedance-chat
+npm install
+</code></pre>
+<h3>2. 配置环境变量</h3>
+<p>编辑 <code>.env</code> 文件：</p>
+<pre><code class="language-env"># Claude API Key（必填）
+ANTHROPIC_API_KEY=your-api-key
+
+# API 基础地址（可选，用于第三方兼容接口）
+ANTHROPIC_BASE_URL=https://api.anthropic.com
+
+# 模型选择
+MODEL=sonnet
+
+# 服务端口
+PORT=3003
+</code></pre>
+<h3>3. 启动开发服务器</h3>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<p>启动后访问控制台显示的地址（通常为 http://localhost:5173），同时运行：
+- <strong>前端开发服务器</strong>（Vite，热更新）
+- <strong>后端 API + WebSocket 服务器</strong>（端口 3003）</p>
+<h3>4. 生产构建</h3>
+<pre><code class="language-bash">npm run build
+npm start
+</code></pre>
+<h2>使用方式</h2>
+<h3>快捷模板</h3>
+<p>页面提供 4 个创作模板入口：</p>
+<table>
+<thead>
+<tr>
+<th>模板</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小说改短剧</td>
+<td>上传小说文本，改编成 5-20 集 × 15 秒短剧</td>
+</tr>
+<tr>
+<td>故事大纲→剧本</td>
+<td>提供故事概念，生成完整剧本和分镜</td>
+</tr>
+<tr>
+<td>单集分镜生成</td>
+<td>描述一个场景，直接生成 Seedance 提示词</td>
+</tr>
+<tr>
+<td>优化已有提示词</td>
+<td>粘贴提示词，按万能公式优化质量</td>
+</tr>
+</tbody>
+</table>
+<h3>对话示例</h3>
+<pre><code>你: 帮我写一个15秒的Seedance分镜，古代侠客在枫叶林练剑，水墨动画风格，9:16竖屏
+
+AI: [触发创作技能，读取模板和参考]
+    [生成剧本 → 素材清单 → 分镜脚本]
+    [文件保存到 output/ 目录]
+
+你: 帮我再生成第2集，接续第1集结尾
+
+AI: [读取上一集结尾帧，生成连贯的第2集]
+</code></pre>
+<h3>文件上传</h3>
+<p>点击输入框旁的 📎 按钮或拖拽文件上传故事文本（支持 .txt / .md），AI 会自动读取并基于内容创作。</p>
+<h3>文件管理</h3>
+<p>左侧文件栏自动显示所有生成文件：
+- 🎬 <strong>剧本</strong> — 完整分镜头剧本
+- 🎨 <strong>素材</strong> — 角色/场景/道具生成提示词
+- 🎞️ <strong>分镜</strong> — Seedance 2.0 格式提示词</p>
+<p>点击文件可预览内容，点击「复制」可一键复制分镜提示词到 Seedance 平台使用。</p>
+<h2>项目结构</h2>
+<pre><code>seedance-chat/
+├── .claude/skills/
+│   └── seedance-storyboard-generator/   # 创作技能
+│       ├── SKILL.md                     # 5步工作流方法论
+│       └── references/
+│           ├── seedance-manual.md       # 16种提示词模板 + 镜头语言
+│           ├── 优化分镜.md              # 提示词优化万能公式
+│           ├── 好剧本.md                # 优质剧本范例
+│           └── 故事转视频脚本-转换工具.md # 通用转换方法论
+├── server/
+│   ├── index.ts                         # Express + WebSocket + 文件服务
+│   ├── agent-client.ts                  # Claude Agent SDK 封装
+│   ├── message-queue.ts                 # 异步消息队列
+│   └── logger.ts                        # 日志记录
+├── src/
+│   ├── App.tsx                          # 主应用（含文件侧栏、欢迎页、消息）
+│   ├── hooks/
+│   │   ├── useWebSocket.ts             # WebSocket 连接管理
+│   │   └── useFileUpload.ts            # 文件上传
+│   ├── types.ts                         # TypeScript 类型定义
+│   └── index.css                        # 样式
+├── output/                              # AI 生成的创作文件
+├── uploads/                             # 用户上传的故事素材
+├── logs/                                # 运行日志
+├── .env                                 # 环境变量
+├── package.json
+├── vite.config.ts
+└── tsconfig.json
+</code></pre>
+<h2>API 接口</h2>
+<table>
+<thead>
+<tr>
+<th>端点</th>
+<th>方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/ws</code></td>
+<td>WebSocket</td>
+<td>双向通信，消息推送</td>
+</tr>
+<tr>
+<td><code>/api/health</code></td>
+<td>GET</td>
+<td>健康检查</td>
+</tr>
+<tr>
+<td><code>/api/upload</code></td>
+<td>POST</td>
+<td>上传文本文件（multipart/form-data，限 10MB）</td>
+</tr>
+<tr>
+<td><code>/api/files</code></td>
+<td>GET</td>
+<td>获取已上传文件列表</td>
+</tr>
+<tr>
+<td><code>/api/output</code></td>
+<td>GET</td>
+<td>获取已生成的创作文件（含类型分类）</td>
+</tr>
+<tr>
+<td><code>/output/*</code></td>
+<td>GET</td>
+<td>静态文件服务（生成的剧本和分镜）</td>
+</tr>
+</tbody>
+</table>
+<h2>注意事项</h2>
+<ul>
+<li>复杂创作（多集短剧）可能需要较长响应时间（60-120 秒），请耐心等待</li>
+<li>Seedance 提示词建议控制在 300 字以内，过长可能导致指令遵循不一致</li>
+<li>分镜提示词中避免使用敏感词，Seedance 平台可能会拒绝生成</li>
+<li>剧本必须严格遵循 △ 镜头格式，每个镜头以 <code>△</code> 开头</li>
+<li>动作描述建议使用"缓缓""轻拂"等慢速词汇，避免画面崩坏</li>
+</ul>
+<h2>感谢和参考</h2>
+<p>https://linux.do/  感谢佬友，</p>
+<p>https://github.com/liangdabiao/claudesdk-skill  AI生成claude-agent-sdk 项目</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

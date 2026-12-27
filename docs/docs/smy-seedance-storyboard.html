@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>上美影风格短剧生成器 · 使用文档 | AI 工具集</title>
+<meta name="description" content="上美影风格短剧生成器">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">上美影风格短剧生成器</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>上美影风格短剧生成器</h1>
+      <p class="lead">上美影风格短剧生成器</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/smy-seedance-storyboard" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/GwlbbhFSvoRlqnxuqZ1cAzpqnMg" target="_blank" rel="noopener">📦 国内下载压缩包（100 KB）</a><a class="btn" href="../../smy-seedance-storyboard.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/smy-seedance-storyboard/01.png" alt="上美影风格短剧生成器">
+    
+
+    <article class="readme" id="content">
+      
+<blockquote>
+<p>一句话：<strong>你给一个故事，它还你一套能直接拿去出图、出视频的上美影短剧制作文档。</strong></p>
+</blockquote>
+<p>"上美影"= 上海美术电影制片厂，就是《大闹天宫》《天书奇谭》《九色鹿》那种复古手绘动画的味道——概括的造型、手工感的线条、大片平涂的矿物颜料色。</p>
+<p>测试效果：https://www.bilibili.com/video/BV1MhhG68EBH/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<p>增加  汉风工笔绘画视频skill: https://github.com/liangdabiao/han-gongbi-seedance-storyboard</p>
+<hr />
+<h2>我能用它做什么？</h2>
+<p>比如你说：</p>
+<blockquote>
+<p>"帮我做一个武松打虎的上美影短剧，5 集"</p>
+</blockquote>
+<p>然后它会依次给你五样东西，全部中文、复制就能用：</p>
+<table>
+<thead>
+<tr>
+<th>拿到什么</th>
+<th>干什么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 剧本</td>
+<td>5 集×15 秒的分镜剧本，带说书人旁白、台词、字幕卡点</td>
+</tr>
+<tr>
+<td>② 色盘</td>
+<td>这部剧专用的颜色清单（如：朱砂红/鎏金/墨黑/青瓷绿），从头用到尾防跑色</td>
+</tr>
+<tr>
+<td>③ 素材清单</td>
+<td>角色/场景/道具的出图提示词，贴到即梦/Seedream 就能出图</td>
+</tr>
+<tr>
+<td>④ 每集分镜</td>
+<td>Seedance 2.0 专用提示词（时间轴格式），整段粘贴即可出片</td>
+</tr>
+<tr>
+<td>⑤ 尾帧说明</td>
+<td>每集最后一帧的画面描述，下一集接着用，集与集无缝衔接</td>
+</tr>
+</tbody>
+</table>
+<h2>使用流程（三步）</h2>
+<p><strong>第一步：说人话提需求。</strong> 故事可以是一句话（"做一个夸父逐日"）、一篇小说、一个神话典故，都行。</p>
+<p><strong>第二步：回答几个小问题。</strong> 它会问你集数、画幅（竖屏/横屏）、基调。不想答就说"都用默认"。</p>
+<p><strong>第三步：照着文档去平台干活。</strong>
+1. 拿素材清单的提示词去<strong>出图</strong>（即梦/Seedream/豆包，中文直接用；Midjourney 用清单里的英文对照版）
+2. 拿每集分镜去 <strong>Seedance 2.0 出片</strong>（第一集直接生成，第二集起把上一集视频传上去选"延长"）
+3. 剪辑软件拼集、配旁白和锣鼓点，完片</p>
+<h2>画风怎么保证不跑偏？（通俗版）</h2>
+<p>三个实测有效的机关，<strong>都别改</strong>：</p>
+<ol>
+<li><strong>一段固定的"风格咒语"</strong>贴在每条提示词开头：<code>上美影风格（上海美术电影制片厂复古手绘动画）……</code></li>
+<li><strong>结尾两句狠命令</strong>：<code>必须纯2D平涂！绝对不要阴影、不要渐变、不要3D体积感！必须大面积留白！</code> —— 没有它，AI 很容易把画面渲染成油画感的"假上美影"（实测踩过坑）</li>
+<li><strong>一部剧一个色盘</strong>，所有提示词逐字引用同一串颜色名，跨集不跑色</li>
+</ol>
+<p>这些已在<strong>生图端和视频端双双实测通过</strong>。</p>
+<h2>想换个画风？</h2>
+<p>默认是"手绘平涂"主线。点名即可切换（一部剧只用一种）：</p>
+<table>
+<thead>
+<tr>
+<th>子风格</th>
+<th>什么味道</th>
+<th>参照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>石蓝淡墨绘本</td>
+<td>石蓝+淡墨，疏离怪谈绘本感，怪色点缀</td>
+<td>新中式绘本</td>
+</tr>
+<tr>
+<td>水墨淡彩</td>
+<td>淡雅写意，大量留白</td>
+<td>小蝌蚪找妈妈</td>
+</tr>
+<tr>
+<td>剪纸风</td>
+<td>分层剪影，对称纹样</td>
+<td>葫芦兄弟</td>
+</tr>
+<tr>
+<td>敦煌重彩</td>
+<td>壁画矿物色，飘带飞天</td>
+<td>九色鹿</td>
+</tr>
+</tbody>
+</table>
+<h2>示例项目（照着抄作业）</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>类型</th>
+<th>看点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>鲁智深醉闹五台山项目/</code></td>
+<td>醉闹喜剧</td>
+<td>打斗慢速夸张、动静对比、说书人旁白</td>
+</tr>
+</tbody>
+</table>
+<p>项目里包含：剧本、素材清单、E01-E05 分镜、使用指南，四件套齐全。</p>
+<h2>常见问题</h2>
+<p><strong>Q：出图变成 3D/有阴影渐变怎么办？</strong>
+检查提示词结尾的两句狠命令是不是被删了；还不行就追加负面词：<code>不要阴影，不要渐变，不要3D渲染，不要体积光，不要写实照片</code>。</p>
+<p><strong>Q：每集多长？多少集合适？</strong>
+每集 15 秒。故事紧凑用 5 集（75 秒），完整叙事 10-20 集。</p>
+<p><strong>Q：为什么提示词都是中文？</strong>
+默认面向即梦/Seedream/豆包等中文平台。用 Midjourney 时换素材清单里保留的英文对照版风格块即可。</p>
+<p><strong>Q：可以不用上美影风格吗？</strong>
+这个 skill 就是为上美影而生的，风格是立身之本。其他风格请用通用视频制作流程。</p>
+<h2>文件说明</h2>
+<pre><code>smy-seedance-storyboard/
+├── SKILL.md                      # 主流程（给 AI 看的工作说明书）
+├── README.md                     # 本文件（给人看的入门指南）
+└── references/                   # 细则手册（按需查阅）
+    ├── 上美影风格指南.md          # ★ 核心：风格块/色盘/造型规范/模板/翻车修复
+    ├── seedance-manual.md        # Seedance 2.0 平台手册（含模板十七）
+    ├── 好剧本.md                  # 剧本质量标准与示例
+    ├── 故事转视频脚本-转换工具.md  # 故事改编模板
+    ├── 优化分镜.md                # 提示词优化公式
+    ├── 分镜优化与声音设计.md       # 修图/配音/音效工具指南
+    └── 上美影原始提示词.txt        # 最初一批实测提示词（溯源用）
+</code></pre>
+<p>项目首发于linux.do社区，感谢佬友认同： https://linux.do</p>
+<h2>Repository Overview</h2>
+<p>This is a Chinese-language repository for <strong>上美影风格（Shanghai Animation Film Studio vintage hand-drawn animation style）AI short-drama production</strong>, combining Claude Code (script and storyboard generation), Midjourney / GPT-Image-2 / Seedream / Nano Banana Pro (asset generation), and Seedance 2.0 (video generation). The workflow transforms stories, myths, and novels into multi-episode AI video series with consistent 上美影 visual style (ink wash + gouache texture, traditional mineral pigment colors, bold simplified contours, film grain) and character design.</p>
+<h2>Core Workflow</h2>
+<p>The production process follows these steps:</p>
+<ol>
+<li><strong>Script Development</strong> - Converting source material into four-act structure scripts (说书人旁白体制 recommended)</li>
+<li><strong>色盘声明 (Palette Declaration)</strong> - Declaring the crew palette string (主四色 + 0-2 扩展色), quoted verbatim by all asset and storyboard prompts</li>
+<li><strong>Asset Generation Plan</strong> - Creating numbered prompts for characters (C01-C99), scenes (S01-S99), beasts (C-numbered, beast scene template), and props (P01-P99), all carrying the 上美影 style block</li>
+<li><strong>Image Generation</strong> - Using Midjourney / GPT-Image-2 / Seedream / Nano Banana Pro to generate visual assets with the unified 上美影 style block prefix</li>
+<li><strong>Storyboard Script Generation</strong> - Creating Seedance 2.0 prompts in time-axis format (0-3s, 3-6s, 6-9s, 9-12s, 12-15s), first line = fixed 上美影 style line + palette</li>
+<li><strong>Video Generation</strong> - Using Seedance 2.0 platform with video extension feature for episode chaining</li>
+</ol>
+<h2>Key File Patterns</h2>
+<ul>
+<li><code>[Title]_剧本.md</code> - Four-act script with episode breakdown (起承转合 structure)</li>
+<li><code>[Title]_素材清单.md</code> - Numbered asset generation prompts with English style prefixes</li>
+<li><code>[Title]_E[XX]_分镜.md</code> - Individual episode storyboard scripts for Seedance 2.0</li>
+</ul>
+<h2>Asset Numbering Convention</h2>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Range</th>
+<th>Type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C</td>
+<td>C01-C99</td>
+<td>Characters (multiple angles per character)</td>
+<td>C01 林冲·正面全身</td>
+</tr>
+<tr>
+<td>S</td>
+<td>S01-S99</td>
+<td>Scenes/Locations</td>
+<td>S01 沧州草料场·雪景</td>
+</tr>
+<tr>
+<td>P</td>
+<td>P01-P99</td>
+<td>Props/Objects</td>
+<td>P01 长枪</td>
+</tr>
+</tbody>
+</table>
+<h2>Seedance 2.0 Prompt Structure</h2>
+<p>Each episode script contains:</p>
+<ol>
+<li><strong>素材上传清单</strong> - Table mapping asset IDs to upload slots</li>
+<li><strong>Seedance Prompt</strong> - Time-axis format description:
+   - Style and atmosphere specification
+   - 0-3s: Scene establishment
+   - 3-6s: Subject introduction
+   - 6-9s: Development/conflict
+   - 9-12s: Climax/transition
+   - 12-15s: Conclusion
+   - Sound design (music + SFX + dialogue)
+   - Asset references (@图片X syntax)</li>
+<li><strong>尾帧描述</strong> - Final frame description for next episode continuity</li>
+</ol>
+<h2>Video Extension (Episode Chaining)</h2>
+<p>For episodes 2+, use video extension to maintain continuity:
+- Upload previous episode video as @视频1
+- Start prompt with: <code>将@视频1延长15s</code>
+- This creates seamless transitions between episodes</p>
+<h2>Style Consistency</h2>
+<p><strong>单一事实来源</strong>：<code>.claude/skills/smy-seedance-storyboard/references/上美影风格指南.md</code> defines the complete 上美影 style system (style blocks, hard constraint layer, negative prompts, palette, character design rules, asset templates). <strong>All asset prompts are written in Chinese by default</strong> (即梦/Seedream native); they begin with the unified CN style block and END with the CN hard constraint (实测：防止渐变/阴影/3D体积漂移). Default block:</p>
+<pre><code>上美影风格（上海美术电影制片厂复古手绘动画），中国传统手绘二维动画，传统矿物颜料纯平涂色块，大胆概括的轮廓线，带手工感的不完美笔触轮廓，装饰性平面背景纹样，模拟动画胶片颗粒感，浓郁的中国幻想美学，主色：[本剧色盘中文]。必须纯2D平涂！绝对不要阴影、不要渐变、不要3D体积感！必须大面积留白！
+</code></pre>
+<p>English counterpart (optional, Midjourney / GPT-Image only):</p>
+<pre><code>vintage Shanghai Animation Film Studio aesthetic, traditional Chinese hand-drawn 2D animation, flat color fields in traditional mineral pigment colors, bold and simplified contours, imperfect hand-drawn brushstroke outlines, decorative flat background patterns, simulated animated film grain, rich Chinese fantasy aesthetics, [本剧色盘英文], ultra-detailed, 8K. CRITICAL: 2D FLAT COLORS ONLY. ABSOLUTELY NO SHADING, NO GRADIENTS, NO 3D VOLUME. Vast empty negative space is MANDATORY.
+</code></pre>
+<p>Seedance video prompt first line (精简版):</p>
+<pre><code>上海美术电影制片厂经典手绘动画风格，手绘墨线轮廓，水粉平涂上色、保留颜料笔触与手工感，矿物颜料色（[本剧主色简写]），概括造型，胶片颗粒感，不要3D渲染、不要写实感、不要体积光
+</code></pre>
+<p>Character differentiation uses distinct color schemes (专属主色) and traditional decorative patterns (专属纹样), plus 怪色点缀 accents (muted red / dusty pink / gold brown, small areas only). Character proportions follow 上美影 rules (adults 5-7 heads tall, children 3-4, beasts exaggerated), NOT the realistic 二八比例. Lighting is expressed as 色块对比 (juxtaposed flat color fields), never as volumetric/soft lighting words.</p>
+<p><strong>禁用词</strong>：photorealistic、皮肤纹理、二八比例、anime、cel-shading、赛璐珞，以及 soft glow / bloom / volumetric lighting / airbrush / 渐变 / 晕染 / 色晕 / 柔光（破坏纯平涂）。</p>
+<p><strong>动画风格红利</strong>：上美影手绘动画风格天然规避写实真人脸部素材的审核限制。</p>
+<h2>Important Constraints</h2>
+<ul>
+<li><strong>Max 9 images</strong> per Seedance 2.0 generation</li>
+<li><strong>Max 3 videos</strong> (total 15s) as reference</li>
+<li><strong>Sensitive words</strong> may cause generation failures (e.g., "江湖人士")</li>
+<li><strong>Video editing</strong> capability is limited - regeneration required for most changes</li>
+<li><strong>Instruction following</strong> can be inconsistent with complex prompts (300+ words)</li>
+</ul>
+<h2>Camera Movement Keywords (Chinese)</h2>
+<ul>
+<li>推镜头/拉镜头 (Push/Pull)</li>
+<li>摇镜头 (Pan)</li>
+<li>移镜头 (Truck)</li>
+<li>跟镜头 (Follow)</li>
+<li>环绕镜头/360度旋转 (Orbit/360°)</li>
+<li>升降镜头 (Crane)</li>
+<li>希区柯克变焦 (Hitchcock zoom)</li>
+<li>一镜到底 (One shot)</li>
+<li>手持晃动 (Handheld shake)</li>
+</ul>
+<h2>Skill Usage</h2>
+<p>Invoke the custom skill for 上美影风格 video script generation:</p>
+<pre><code>/skill smy-seedance-storyboard
+</code></pre>
+<p>The skill handles: story analysis, four-act script structure (说书人旁白体制), palette declaration, asset planning with 上美影 templates, and Seedance 2.0 formatted prompts with fixed style line.</p>
+<h2>Reference Documentation</h2>
+<ul>
+<li><code>.claude/skills/smy-seedance-storyboard/SKILL.md</code> - Skill definition and workflow (上美影风格版)</li>
+<li><code>.claude/skills/smy-seedance-storyboard/references/上美影风格指南.md</code> - <strong>上美影风格单一事实来源</strong>（风格块/色盘/造型规范/资产模板/子风格模块）</li>
+<li><code>.claude/skills/smy-seedance-storyboard/references/上美影原始提示词.txt</code> - 原始实测提示词素材（山海经5条+水浒3条成品示例）</li>
+<li><code>.claude/skills/smy-seedance-storyboard/references/seedance-manual.md</code> - Complete Seedance 2.0 manual (含模板十七：上美影国风动画类)</li>
+<li><code>.claude/skills/smy-seedance-storyboard/references/故事转视频脚本-转换工具.md</code> - Story adaptation template</li>
+</ul>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepSeek V4-Flash 视觉RAG问答系统 · 使用文档 | AI 工具集</title>
+<meta name="description" content="DeepSeek V4-Flash 视觉RAG问答系统">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">DeepSeek V4-Flash 视觉RAG问答系统</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>DeepSeek V4-Flash 视觉RAG问答系统</h1>
+      <p class="lead">DeepSeek V4-Flash 视觉RAG问答系统</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/deepseek-v4-flash-vision-rag" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/MCiqbPCwwollBex3IfpcxCxVnIg" target="_blank" rel="noopener">📦 国内下载压缩包（41 KB）</a><a class="btn" href="../../deepseek-v4-flash-vision-rag.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/deepseek-v4-flash-vision-rag/01.png" alt="DeepSeek V4-Flash 视觉RAG问答系统">
+    
+
+    <article class="readme" id="content">
+      
+<blockquote>
+<p>让 AI <strong>真正"看懂"</strong> 一份 PDF，然后你对它提问：它告诉你答案、答案在第几页，
+并把那一页的原图展示出来给你核对。</p>
+</blockquote>
+<p>基于 DeepSeek 视觉大模型 <code>deepseek-flash</code>（DeepSeek-V4.1-Flash）的 PDF 深度问答与检索
+（vision RAG）agent skill。支持文字版 PDF，也支持<strong>扫描版</strong>；能看懂
+<strong>图表、表格、代码块、公式</strong>，而不只是认字。</p>
+<hr />
+<h2>一、它能做什么</h2>
+<table>
+<thead>
+<tr>
+<th>你说</th>
+<th>它做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"帮我读一下这份 120 页的手册"</td>
+<td>逐页视觉阅读，建立可检索的索引（约 2 分钟，只需一次）</td>
+</tr>
+<tr>
+<td>"审批策略出厂默认是什么？"</td>
+<td>给出答案，标注 <code>[第6页]</code>，并把第 6 页原图给你看</td>
+</tr>
+<tr>
+<td>"§05 在第几页？讲了什么？"</td>
+<td>定位章节起止页码 + 内容总结</td>
+</tr>
+<tr>
+<td>"这个概念在哪几页被提到？"</td>
+<td>找齐全书所有相关页（跨页召回）</td>
+</tr>
+<tr>
+<td>"给我看看第 72 页"</td>
+<td>高清渲染该页图片</td>
+</tr>
+<tr>
+<td>"对比一下 XX 和 YY"</td>
+<td>基于相关页内容做深度对比分析</td>
+</tr>
+</tbody>
+</table>
+<p>每次回答都会生成一个<strong>自包含 HTML 预览页</strong>（答案 + 全部引用页原图内嵌其中），
+双击浏览器打开即可查看，无需联网。</p>
+<h2>二、实测效果（120 页中文书，test.pdf）</h2>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建索引（一次性）</td>
+<td><strong>135 秒</strong>：上传 120 页图 18s + 仅 5 次模型调用完成全书阅读</td>
+</tr>
+<tr>
+<td>提问响应</td>
+<td>每次<strong>仅 2 次 API 调用</strong>，秒级~十几秒出答案</td>
+</tr>
+<tr>
+<td>定位准确性</td>
+<td>章节定位与人工核对的大纲<strong>完全吻合</strong>（§05→p33 起，§06→p42 起）</td>
+</tr>
+<tr>
+<td>跨页召回</td>
+<td>"审批策略"找齐分散在 p5/6/14/15/16 的全部 5 处提及</td>
+</tr>
+<tr>
+<td>重复提问</td>
+<td>索引缓存命中，零重建成本</td>
+</tr>
+</tbody>
+</table>
+<h2>三、工作原理（通俗版）</h2>
+<p>整个系统就做两件事，像人读一本书：</p>
+<h3>第一阶段：读一遍书，做笔记（ingest，一次性）</h3>
+<pre><code>PDF ──渲染──&gt; 每页一张图片 ──上传──&gt; DeepSeek 文件服务器
+                │                        │
+                └──抽取文字层──┐         ↓
+                               │   视觉模型逐页&quot;阅读&quot;
+                               │   （25 页打包进 1 个请求，
+                               │    吃满 100 万 token 上下文）
+                               ↓         ↓
+                          index.json（每页一张&quot;读书卡片&quot;）
+</code></pre>
+<p>模型每读一页，就写一张卡片——<strong>这就是 <code>index.json</code></strong>。第 22 页的真实卡片长这样：</p>
+<pre><code class="language-json">{&quot;page&quot;: 22,
+ &quot;type&quot;: &quot;正文&quot;,
+ &quot;headings&quot;: [{&quot;level&quot;: 1, &quot;text&quot;: &quot;§03 四种模式，人话版&quot;}],
+ &quot;summary&quot;: &quot;介绍四种模式：标准、PTC、极简、创造，并指出它们不在同一维度上，标准模式是默认。&quot;,
+ &quot;keywords&quot;: [&quot;四种模式&quot;, &quot;标准&quot;, &quot;PTC&quot;, &quot;极简&quot;, &quot;创造&quot;]}
+</code></pre>
+<p>120 张卡片 + 每页文字层 + 由标题派生的全书大纲，一起存进缓存。
+<strong>从此这本书就被"读过了"，这个步骤永远不用再做。</strong></p>
+<h3>第二阶段：按笔记翻书，回答问题（ask，每次提问）</h3>
+<pre><code>你的问题
+   ↓ ① 查卡片     本地在 index.json 里筛出最可能的 12 页（毫秒级，零费用）
+   ↓ ② 看图确认   模型看这 12 页截图，挑出真正相关的 4 页（第 1 次 API 调用）
+   ↓ ③ 深读作答   这 4 页 ± 前后邻页原图摊开，开推理模式仔细读（第 2 次 API 调用）
+   ↓
+答案（每个论点标 [第N页]）+ 引用页图片 + 自包含 HTML 预览
+</code></pre>
+<p><strong>为什么是三层漏斗？</strong>——便宜的方法粗定位、贵的眼睛做确认、最贵的推理只用在
+刀刃上。120 页 → 12 页（免费）→ 4 页（关推理，快）→ 深读（开推理，质量）。</p>
+<h3>① "查卡片"具体怎么查（本地检索，零 API 成本）</h3>
+<p>用经典的 TF-IDF 关键词打分，全程只是 Python 字符串运算：</p>
+<ol>
+<li><strong>分词</strong>：中文没有空格，就把每个连续中文段切成二字滑窗——
+   "审批策略" → <code>审批 / 批策 / 策略</code>；英文按整词取；再去掉"什么""怎么"这类停用词</li>
+<li><strong>造页面文档</strong>：每页 = 标题、摘要、关键词各重复 3 遍 + 整页文字层 1 遍
+   （重复 3 遍 = 权重×3：摘要里出现"审批"比正文顺嘴提一句重要 3 倍）</li>
+<li><strong>打分</strong>：<code>页面得分 = Σ 词的稀有度(idf) × min(出现次数, 8)</code>
+   - idf 让稀有词值钱：只出现在 1 页的词值 4.80，全书 35 页都有的"默认"只值 1.49
+     ——防止高频词让无关页霸榜
+   - 次数封顶 8：防止某页重复写 20 次"默认"就压过真正讲审批的页</li>
+<li><strong>排序取前 12 名</strong>，交给第 ② 步</li>
+</ol>
+<p>词面匹配有盲区（词对但主题不对的噪声页、主题对但用词不同的漏网页），所以
+第 ② 步必须让模型<strong>看图</strong>凭内容确认——两道关卡各司其职。</p>
+<h2>四、为什么不用更简单的方案</h2>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>每次提问的成本</th>
+<th>看得懂图表/扫描件吗</th>
+<th>页码引用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. 每次把整本 PDF 塞给模型</td>
+<td>约 12 万图片 token，几十秒</td>
+<td>能</td>
+<td>能</td>
+</tr>
+<tr>
+<td>B. 传统文本 RAG（只搜文字）</td>
+<td>便宜快</td>
+<td><strong>不能</strong></td>
+<td>常错</td>
+</tr>
+<tr>
+<td>C. PageIndex（本项目的参考原型）</td>
+<td>只生成目录树，<strong>没有问答</strong></td>
+<td>不能</td>
+<td>靠模型猜+修复循环</td>
+</tr>
+<tr>
+<td><strong>本 skill</strong></td>
+<td><strong>2 次调用、几千 token、秒级</strong></td>
+<td><strong>能</strong>（看的是页面图）</td>
+<td><strong>天然精确</strong></td>
+</tr>
+</tbody>
+</table>
+<p>页码为什么天然精确：每张图片就是"第 N 页"渲染出来的，卡片上标注 <code>[第N页]</code>
+标签后交给模型——页码来自物理事实，不需要模型猜。PageIndex 项目 80% 的代码
+花在"让文字模型猜章节页码 → 验证 → 修复"上，本方案让这个环节整体不存在。</p>
+<h2>五、快速上手</h2>
+<h3>环境要求</h3>
+<pre><code class="language-bash">pip install openai pymupdf   # 缺了先装
+</code></pre>
+<p>模型固定用 <code>deepseek-flash</code>（可用环境变量 <code>DEEPSEEK_MODEL</code> 覆盖）。
+API key 不内置：设置环境变量 <code>DEEPSEEK_API_KEY</code>，或把 key 写入 <code>~/.deepseek_api_key</code> 文件首行（仅本机）。</p>
+<h3>1. 建索引（每份 PDF 一次）</h3>
+<pre><code class="language-bash">python scripts/ingest.py &quot;你的文件.pdf&quot;
+</code></pre>
+<ul>
+<li>120 页约 2~3 分钟；重复运行直接命中缓存，瞬间返回</li>
+<li>常用参数：<code>--force</code> 重建索引｜<code>--limit 50</code> 先索引前 50 页试水｜<code>--clean</code> 清缓存</li>
+<li>大文档建议先 <code>--limit 30</code> 看看页型分布对不对，再跑全量</li>
+</ul>
+<h3>2. 提问</h3>
+<pre><code class="language-bash">python scripts/ask.py &quot;你的文件.pdf&quot; &quot;审批策略出厂默认是什么？&quot;
+</code></pre>
+<p>输出四段：<code>=== 答案 ===</code>（带 [第N页] 引用）、<code>=== 引用页 ===</code>、
+<code>=== 页面图片 ===</code>（PNG 已复制到 <code>./pdf-vision-out/</code>）、<code>=== 预览 ===</code>
+（HTML 文件路径，双击浏览器打开）。</p>
+<p>可调参数：<code>--top 4</code> 深读页数｜<code>--cands 12</code> 粗筛候选数｜<code>--no-images</code> 不出图片。</p>
+<h3>3. 看指定页</h3>
+<pre><code class="language-bash">python scripts/show.py &quot;你的文件.pdf&quot; --pages 6,33 [--dpi 220]
+</code></pre>
+<p>高清渲染指定页，无需先建索引。</p>
+<h2>六、目录结构</h2>
+<pre><code>deepseek-v4-flash-vision-rag/
+├── SKILL.md                  # skill 入口：触发条件 + agent 使用的工作流
+├── README.md                 # 本文件
+├── scripts/
+│   ├── ds_client.py          # API 客户端：推理开关/重试退避/JSON修复/上传
+│   ├── ingest.py             # 阶段一：渲染→上传→批量视觉索引→缓存
+│   ├── ask.py                # 阶段二：粗筛→精排→深读→HTML预览
+│   └── show.py               # 指定页高清渲染
+├── references/
+│   ├── api-notes.md          # DeepSeek API 实测要点与坑（改代码前必读）
+│   └── index-schema.md       # 索引 JSON 结构、提示词、缓存机制
+└── .cache/                   # 索引缓存（按 PDF 内容哈希分目录，可随时删）
+    └── &lt;sha256前16位&gt;/
+        ├── index.json        # 读书卡片 + 文字层 + 大纲
+        ├── files.json        # 页码 → Files API file_id 映射
+        └── pages/p0001.png   # 每页渲染图
+</code></pre>
+<h2>七、成本账</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>API 调用</th>
+<th>图片 token</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建索引（120 页）</td>
+<td>5 次批量 + 120 次上传</td>
+<td>约 12 万</td>
+<td>一次付费，永久复用</td>
+</tr>
+<tr>
+<td>提问</td>
+<td>2 次</td>
+<td>约 2~2.5 万</td>
+<td>精排 12 图 + 深读约 10 图（≈1000 token/页）</td>
+</tr>
+<tr>
+<td>看指定页</td>
+<td>0 次</td>
+<td>0</td>
+<td>纯本地渲染</td>
+</tr>
+</tbody>
+</table>
+<p><code>deepseek-flash</code> 单图 token 按像素面积计（≈宽×高/1600，封顶约 1000）：150dpi A4 页
+≈1000 token/页。所以成本随页数线性增长，与渲染分辨率基本无关（150dpi 再往上不会多扣）。
+按官方输入价（高峰 2 元 / 百万 token）算，120 页建一次索引约 0.24 元，一次提问约 0.05 元。</p>
+<h2>八、DeepSeek API 要点（实测踩坑记录，详版见 references/api-notes.md）</h2>
+<p>模型用 <code>deepseek-flash</code>（DeepSeek-V4.1-Flash，1M 上下文 / 单次输出上限 384K，支持文本+图像输入）；
+旧名 <code>deepseek-v4-flash-vision-exp</code> 已下线（仅剩兼容路由），不要再写旧名。</p>
+<ol>
+<li><strong>默认是思考模式</strong>（<code>effort</code> 默认 high）：reasoning 计入 <code>max_tokens</code>，预算小了会得到
+   <strong>空 content</strong> 且不报错。本 skill 对批量任务用 <code>extra_body={"thinking":{"type":"disabled"}}</code>
+   关思考（快/省/稳），深读回答时再打开（<code>reasoning_effort</code> 可调 low/high/max，默认 high）。
+   思考模式下 <code>temperature</code> 等采样参数不生效。</li>
+<li><strong>JSON Output 偶发空回复</strong>：所有调用都带重试 + 指数退避，不要绕过
+   <code>ds_client.py</code> 直接调 SDK。</li>
+<li><strong>Files API</strong>：页图上传一次永久复用（file_id），绕开 48MiB 请求体限制；
+   失效自动检测重传。</li>
+<li><strong>批量打包</strong>：25 页/请求（≈2.5 万 image token，1M 上下文绰绰有余），<code>[第N页]</code>
+   文本标签与图片交错排列，页码不会乱；截断自动对半拆批。</li>
+<li><strong>图片 token 按面积计</strong>：≈宽×高/1600，封顶约 1000/图；150dpi A4 页 ≈1000 token。
+   不要用 <code>detail=low</code>（≈200 token，但小字/细节会糊）。</li>
+</ol>
+<h2>九、常见问题</h2>
+<p><strong>Q：索引建到一半断了/换电脑了，要重来吗？</strong>
+页图上传支持断点续传（files.json 记录进度）；模型分析按批推进。重跑同一条
+命令会从断点继续。换电脑则服务端 file_id 仍在，只需拷走 <code>.cache/</code> 目录。</p>
+<p><strong>Q：PDF 改了一个字，索引会更新吗？</strong>
+缓存键是 PDF 内容哈希，内容变了会自动另建新缓存，不会读旧索引。旧缓存可用
+<code>--clean</code> 删（服务端文件配额 25GiB/1 万个，一般不用管）。</p>
+<p><strong>Q：扫描版（纯图片、无文字层）能用吗？</strong>
+能。索引靠的是视觉阅读；只是本地粗筛少了文字层加持，会更依赖摘要/关键词，
+通常多一两秒精排兜底，准确性不受影响。</p>
+<p><strong>Q：一本 500 页的书要建多久？</strong>
+大致线性外推：500 页约 10 分钟索引（21 次批量调用），之后每次提问仍是
+2 次调用秒级响应。</p>
+<p><strong>Q：为什么答案里的页码和 PDF 阅读器显示的页码有时差 1~2 页？</strong>
+本 skill 用的是<strong>物理页码</strong>（第 1 张图 = 第 1 页）。书有自己的印刷页码
+（正文从"第 1 页"起算），两者天然差一个前言偏移。答案统一按物理页码引用，
+展示的原图就是证据，不会有歧义。</p>
+<p><strong>Q：能同时索引多份 PDF 吗？</strong>
+可以，各自独立缓存。跨文档对比目前需手动分别提问。</p>
+<h2>十、已知局限</h2>
+<ul>
+<li>超长跨页内容（如一张表横跨 3 页）深读时只带 ±1 邻页，极端情况需手动
+  <code>show.py</code> 看全</li>
+<li>纯语音/视频型 PDF 不支持；加密 PDF 需先解密</li>
+<li>深读单次上限约 10 页上下文，问题涉及全书统计（"全书一共提到几次X"）时
+  精度会下降——这是 RAG 的固有权衡，换取的是秒级响应</li>
+</ul>
+<h2>特别感谢</h2>
+<p>https://linux.do 社区支持</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>i18n-helper-skills · 使用文档 | AI 工具集</title>
+<meta name="description" content="i18n-helper-skills">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">i18n-helper-skills</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>i18n-helper-skills</h1>
+      <p class="lead">i18n-helper-skills</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/i18n-helper-skills" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/HPurbNxeQoA9a5xbiuTcpwNlnng" target="_blank" rel="noopener">📦 国内下载压缩包（42 KB）</a><a class="btn" href="../../i18n-helper-skills.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/i18n-helper-skills/01.png" alt="i18n-helper-skills">
+    
+
+    <article class="readme" id="content">
+      
+<p>无论是静态网站还是动态网站，都能够识别和正确的翻译成国际化多语言，适合codex、claude code、workbuddy等 agent skills</p>
+<p>两个<strong>互补不重叠</strong>的国际化/本地化 skill，覆盖「静态内容站点」和「编程框架源码」两大场景。
+配套 AI 编码助手（ZCode / Claude / Trae 等）使用。</p>
+<hr />
+<h2>该用哪个？先看项目里有什么文件</h2>
+<table>
+<thead>
+<tr>
+<th>项目特征</th>
+<th>选哪个 skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只有 <code>.html</code> / <code>.css</code> / 图片，无源码、无构建配置</td>
+<td>✅ <strong>html-i18n</strong></td>
+</tr>
+<tr>
+<td>有 <code>.js</code> / <code>.jsx</code> / <code>.vue</code> / <code>.php</code> / <code>.py</code> / <code>.java</code> 等源码</td>
+<td>✅ <strong>i18n-helper</strong></td>
+</tr>
+<tr>
+<td>有 <code>package.json</code> / <code>composer.json</code> / <code>requirements.txt</code></td>
+<td>✅ <strong>i18n-helper</strong></td>
+</tr>
+<tr>
+<td>React / Vue / Angular / Laravel / Symfony / WordPress 项目</td>
+<td>✅ <strong>i18n-helper</strong></td>
+</tr>
+<tr>
+<td>书籍、文档站、博客、官网落地页（纯 HTML）</td>
+<td>✅ <strong>html-i18n</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>一句话区分</strong>：要在代码里写 <code>t()</code> / <code>__()</code> 翻译函数 → <code>i18n-helper</code>；
+要把 HTML 文件复制成多语言目录 → <code>html-i18n</code>。</p>
+</blockquote>
+<hr />
+<h2>1. html-i18n — 静态 HTML 站点翻译</h2>
+<p><strong>适用</strong>：书籍、文档站、博客、官网落地页等<strong>纯静态多页 HTML 站点</strong>。</p>
+<p><strong>做什么</strong>：
+- 扫描 HTML 提取可翻译文本（跳过代码块、URL、CSS）
+- 生成各语言独立 HTML 目录（<code>en/</code>、<code>ja/</code>、<code>zh-TW/</code> 等）
+- 共享 css 与图片资源，零 JS 依赖，SEO 友好
+- 原中文版 HTML <strong>零改动</strong></p>
+<p><strong>产出结构</strong>：</p>
+<pre><code>你的站点/
+├─ index.html        (原版，保持不动)
+├─ style.css         (多语言共享)
+├─ assets/           (图片等资源，多语言共享)
+├─ locales/
+│  ├─ zh-CN.json     (翻译源)
+│  ├─ en-US.json     (英文译文)
+│  └─ ...
+├─ en/               ← 英文站
+├─ ja/               ← 日文站
+└─ zh-TW/            ← 繁中站
+</code></pre>
+<p><strong>核心脚本</strong>（仅依赖 Python 标准库，无需 pip）：</p>
+<table>
+<thead>
+<tr>
+<th>脚本</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scripts/extract.py</code></td>
+<td>扫描 HTML → 生成翻译源 <code>zh-CN.json</code></td>
+</tr>
+<tr>
+<td><code>scripts/apply.py</code></td>
+<td>用译文回填 → 生成各语言 HTML 目录</td>
+</tr>
+<tr>
+<td><code>scripts/check.py</code></td>
+<td>检查翻译完整性（缺失/空值/完成度%）</td>
+</tr>
+<tr>
+<td><code>scripts/htmlscanner.py</code></td>
+<td>extract 与 apply 共用的扫描器</td>
+</tr>
+<tr>
+<td><code>scripts/zhconv.py</code></td>
+<td>简→繁转换（生成 zh-TW 用）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>使用</strong>：</p>
+<pre><code class="language-bash"># 1. 提取翻译源
+python skills/html-i18n/scripts/extract.py 你的站点/
+
+# 2. 复制 zh-CN.json 改名并填译文（如 en-US.json）
+
+# 3. 应用生成各语言目录
+python skills/html-i18n/scripts/apply.py 你的站点/ 你的站点/locales/en-US.json 你的站点/en --lang en
+
+# 4. 检查完整性
+python skills/html-i18n/scripts/check.py 你的站点/locales
+</code></pre>
+<hr />
+<h2>2. i18n-helper — 编程框架源码国际化</h2>
+<p><strong>适用</strong>：需要写翻译函数的<strong>源码项目</strong>。</p>
+<p><strong>支持的语言/框架</strong>：
+- <strong>前端</strong>：React (<code>react-intl</code>)、Vue (<code>vue-i18n</code>)、Angular (<code>@ngx-translate</code>)、i18next
+- <strong>PHP</strong>：Laravel (<code>__()</code> / <code>trans()</code>)、Symfony (<code>$translator-&gt;trans()</code>)、WordPress (<code>__()</code> / <code>_e()</code>)、原生 gettext
+- <strong>其它</strong>：Python (gettext / Flask-Babel)、Java (ResourceBundle / Spring)、Go (go-i18n)</p>
+<p><strong>做什么</strong>：
+- 扫描源码里的硬编码中/英文本
+- 按框架生成对应语言文件（JSON / YAML / PO / XLIFF / PHP 数组 / Properties）
+- 把硬编码替换成翻译函数调用（<code>t()</code> / <code>__()</code> / <code>trans()</code> 等）
+- 检查翻译完整性</p>
+<p><strong>PHP 各框架对照</strong>（详见 <code>references/php-i18n.md</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>框架</th>
+<th>替换函数</th>
+<th>语言文件</th>
+<th>提取命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Laravel</td>
+<td><code>__()</code> <code>trans()</code></td>
+<td>PHP 数组 / JSON</td>
+<td><code>php artisan lang:publish</code></td>
+</tr>
+<tr>
+<td>Symfony</td>
+<td><code>$translator-&gt;trans()</code></td>
+<td>XLIFF</td>
+<td><code>php bin/console translation:extract</code></td>
+</tr>
+<tr>
+<td>WordPress</td>
+<td><code>__()</code> <code>_e()</code> <code>_n()</code></td>
+<td>PO / MO</td>
+<td><code>wp i18n make-pot</code></td>
+</tr>
+<tr>
+<td>原生 gettext</td>
+<td><code>gettext()</code> <code>_()</code></td>
+<td>PO / MO</td>
+<td><code>xgettext</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>安装</h2>
+<p>将本仓库的两个 skill 目录复制到你的 skills 目录即可被自动发现：</p>
+<pre><code class="language-bash"># 方式一：用户级（所有项目可用）
+cp -r skills/html-i18n  ~/.agents/skills/
+cp -r skills/i18n-helper ~/.agents/skills/
+
+# 方式二：项目级（仅当前项目可用）
+cp -r skills/html-i18n  你的项目/.agents/skills/
+cp -r skills/i18n-helper 你的项目/.agents/skills/
+</code></pre>
+<p>支持的标准发现路径（优先级从高到低）：
+- <code>&lt;项目&gt;/.zcode/skills/&lt;name&gt;/SKILL.md</code>
+- <code>&lt;项目&gt;/.agents/skills/&lt;name&gt;/SKILL.md</code>
+- <code>~/.zcode/skills/&lt;name&gt;/SKILL.md</code>
+- <code>~/.agents/skills/&lt;name&gt;/SKILL.md</code></p>
+<hr />
+<h2>目录结构</h2>
+<pre><code>.claude/
+├─ README.md                          ← 本文件
+└─ skills/
+   ├─ html-i18n/                      ← 静态 HTML 站点翻译
+   │  ├─ SKILL.md
+   │  ├─ references/
+   │  │  ├─ extraction-rules.md       (提取规则 + 边界情况)
+   │  │  └─ glossary.md               (术语表)
+   │  └─ scripts/
+   │     ├─ extract.py
+   │     ├─ apply.py
+   │     ├─ check.py
+   │     ├─ htmlscanner.py
+   │     └─ zhconv.py
+   └─ i18n-helper/                    ← 编程框架源码国际化
+      ├─ SKILL.md
+      └─ references/
+         └─ php-i18n.md               (PHP 4 大模式详解)
+</code></pre>
+<hr />
+<h2>License</h2>
+<p>MIT</p>
+<h2>感谢</h2>
+<ul>
+<li>参考skill: https://github.com/laolaoshiren/claude-code-skills-zh/blob/main/skills/i18n-helper/SKILL.md</li>
+<li>Linux.do佬友支持: https://linux.do/</li>
+</ul>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>想把 AI Passport 变成自己的语音终端？它接的是自托管 Octop · 使用文档 | AI 工具集</title>
+<meta name="description" content="想把 AI Passport 变成自己的语音终端？它接的是自托管 Octop">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">想把 AI Passport 变成自己的语音终端？它接的是自托管 Octop</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>想把 AI Passport 变成自己的语音终端？它接的是自托管 Octop</h1>
+      <p class="lead">想把 AI Passport 变成自己的语音终端？它接的是自托管 Octop</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/octop-passport" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/GCjybo1UxoCaBAxz0tOcxL9bnr6" target="_blank" rel="noopener">📦 国内下载压缩包（11.7 MB）</a><a class="btn" href="../../octop-passport.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/octop-passport/01.jpg" alt="想把 AI Passport 变成自己的语音终端？它接的是自托管 Octop">
+    <div class="shots"><img src="../../assets/readme/octop-passport/02.jpg" alt="想把 AI Passport 变成自己的语音终端？它接的是自托管 Octop 截图" loading="lazy"><img src="../../assets/readme/octop-passport/03.jpg" alt="想把 AI Passport 变成自己的语音终端？它接的是自托管 Octop 截图" loading="lazy"><img src="../../assets/readme/octop-passport/04.jpg" alt="想把 AI Passport 变成自己的语音终端？它接的是自托管 Octop 截图" loading="lazy"><img src="../../assets/readme/octop-passport/05.jpg" alt="想把 AI Passport 变成自己的语音终端？它接的是自托管 Octop 截图" loading="lazy"><img src="../../assets/readme/octop-passport/06.jpg" alt="想把 AI Passport 变成自己的语音终端？它接的是自托管 Octop 截图" loading="lazy"><img src="../../assets/readme/octop-passport/07.jpg" alt="想把 AI Passport 变成自己的语音终端？它接的是自托管 Octop 截图" loading="lazy"></div>
+
+    <article class="readme" id="content">
+      
+<p align="right">
+  <a href="../../README.zh_CN.md">简体中文</a> · <strong>English</strong>
+</p>
+
+<p>Turn the AI Passport into a pocket voice terminal for <strong>your own self-hosted
+Octop</strong>: hold OK and speak, release, and the device uploads your recording for
+speech-to-text, sends the transcript to your own Octop agent, and streams the
+reply character by character onto the 240×320 screen with automatic paging for
+long articles.</p>
+<p>Built on <a href="https://github.com/FoloToy/ai-passport" target="_blank" rel="noopener">FoloToy AI Passport</a>
+hardware (ESP32-C3, 240×320 display, microphone, speaker, three buttons,
+520 mAh battery) and
+<a href="https://github.com/TencentCloud/Octop" target="_blank" rel="noopener">TencentCloud/Octop</a> (MIT, a
+self-hosted multi-user AI assistant platform). Not affiliated with or
+endorsed by Meta, Muse, or FoloToy.</p>
+<pre><code class="language-mermaid">flowchart LR
+    P[Device: hold OK and speak] &lt;-- BLE pairing --&gt; A[&quot;Phone (Octop app or web console)&quot;]
+    A &lt;-- phone network --&gt; S[Your VPS / home server: self-hosted Octop]
+</code></pre>
+<h2>What it does</h2>
+<table>
+<thead>
+<tr>
+<th>You</th>
+<th>Device</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hold OK and speak, release</strong></td>
+<td>Recording uploads for speech-to-text while you talk (no waiting), status shows Recording → Recognizing</td>
+</tr>
+<tr>
+<td>Wait a few seconds</td>
+<td>Your words become text and go to your Octop agent; the reply streams onto the screen</td>
+</tr>
+<tr>
+<td>Long replies</td>
+<td>Automatic paging, footer shows page x/y; UP/DOWN page through</td>
+</tr>
+<tr>
+<td>Punctuation</td>
+<td>Full GB2312 hanzi plus CJK symbol coverage — no missing-glyph boxes in Chinese text</td>
+</tr>
+<tr>
+<td>Continuous conversation</td>
+<td>One dedicated thread per device; the web console always has the full history</td>
+</tr>
+</tbody>
+</table>
+<p>Recognition quality is decided by the speech-to-text service you enable in
+your Octop console (see "Voice recognition setup" below).</p>
+<h2>What you need</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardware</td>
+<td>FoloToy AI Passport (8 MB flash), USB data cable</td>
+</tr>
+<tr>
+<td>Server</td>
+<td>Self-hosted <a href="https://github.com/TencentCloud/Octop" target="_blank" rel="noopener">Octop</a> at <code>http://IP:8088</code>, reachable from the phone/computer</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>A dedicated Octop user plus one agent</td>
+</tr>
+<tr>
+<td>Speech-to-text</td>
+<td>Any STT enabled in the Octop console voice settings (MiMo / Tencent Cloud / OpenAI, with key)</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Device and phone/computer on the same 2.4 GHz Wi-Fi, able to reach your Octop address</td>
+</tr>
+</tbody>
+</table>
+<h2>Three steps to start</h2>
+<ol>
+<li><strong>Hold the DOWN key for ~1 second</strong> — the device opens the provisioning
+   hotspot <code>OctopPassport</code></li>
+<li><strong>Join that hotspot with your phone</strong>, open <code>192.168.4.1</code> in a browser</li>
+<li>Fill the form: <strong>home Wi-Fi</strong> (pick SSID, enter password) → <strong>Octop server
+   address</strong> (e.g. <code>http://150.109.81.50:8088</code>, with or without <code>http://</code>) →
+   <strong>username/password</strong> (a dedicated account is recommended) → Connect</li>
+</ol>
+<p>The device verifies, reboots, and connects: the status bar shows <em>Octop
+connected</em> and you are ready. While there, enable a speech-to-text service
+for this account in the Octop console voice settings (MiMo STT / Tencent
+ASR / OpenAI Whisper — any one, with its key).</p>
+<h2>Buttons</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hold OK and speak, release</strong></td>
+<td>Record → recognize → the transcript is sent automatically (30 s cap; presses shorter than 0.4 s are discarded)</td>
+</tr>
+<tr>
+<td>Short OK while a reply streams</td>
+<td>Cancel the current reply</td>
+</tr>
+<tr>
+<td>UP / DOWN</td>
+<td>Page through the reply (page any time, even mid-stream)</td>
+</tr>
+<tr>
+<td>Hold DOWN 1 s</td>
+<td>Re-open provisioning (same hotspot)</td>
+</tr>
+</tbody>
+</table>
+<h2>Voice recognition setup (pick one)</h2>
+<p><strong>Option A: built into Octop (recommended — nothing to configure on the
+device).</strong> In the Octop console → Voice settings → enable any STT service
+with its key. The device uses it automatically; <strong>switching providers in the
+console later needs no action on the device</strong>.</p>
+<p><strong>Option B: a custom STT endpoint.</strong> Point the device at any endpoint that
+speaks the OpenAI <code>/v1/audio/transcriptions</code> shape via the <code>stt_url</code>/
+<code>stt_key</code> fields (portal form support is on the roadmap; the fields already
+exist in the device config store).</p>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>Status bar shows Connection failed · cannot reach server</strong>: the device is
+  retrying automatically. Check that your phone/computer can open the Octop
+  address; the device reconnects on its own once the server responds.</li>
+<li><strong>Recognition failed</strong>: check the STT service and key in the Octop voice
+  settings; when the server receives audio but recognition fails, no
+  transcript is shown.</li>
+<li><strong>Paging does nothing</strong>: the current reply is shorter than one page
+  (clamping at the last page is by design); long replies page normally.</li>
+<li><strong>Forgot Wi-Fi password / changing servers</strong>: hold DOWN to re-open
+  provisioning.</li>
+</ul>
+<h2>Updating the firmware</h2>
+<ul>
+<li><strong>Full image</strong> (<code>FoloToy-AI-Passport-full.bin</code>, written from <code>0x0</code>): erases
+  stored settings (Wi-Fi/Octop account) — re-provision after flashing. Use
+  this for first installation.</li>
+<li><strong>App-only update</strong> (writing only the <code>0x10000</code> app partition): keeps
+  stored settings; suitable for version upgrades within this project.</li>
+</ul>
+<h2>Privacy and security</h2>
+<ul>
+<li>Audio and text go only to <strong>your own Octop deployment</strong> (and its
+  speech-to-text service). No third-party relay.</li>
+<li>The Octop password is stored in device NVS <strong>unencrypted</strong>: before handing
+  the device to someone else, re-provision over the account or change the
+  password in Octop.</li>
+<li>Each device is an independent user/session in Octop; the console can view
+  and delete history at any time.</li>
+</ul>
+<h2>Building from source</h2>
+<p>ESP-IDF <strong>5.5.3</strong>, target <code>esp32c3</code>:</p>
+<pre><code class="language-sh">git clone &lt;this repository&gt; &amp;&amp; cd octop-passport
+source &lt;your ESP-IDF&gt;/export.sh
+idf.py set-target esp32c3
+idf.py build                # or ./tools/validate.sh for the full gate + release image
+</code></pre>
+<p>The Chinese font is derived by <code>tools/octop-passport/gen_font.py</code> from the
+source strings plus the full GB2312 charset (requires Node lv_font_conv and
+fontTools).</p>
+<h2>License and credits</h2>
+<ul>
+<li>Code licensed under the upstream <a href="../../LICENSE">Apache-2.0</a>; BSP and build
+  skeleton come from the FoloToy AI Passport family repositories.</li>
+<li>Wi-Fi provisioning component
+  <a href="https://github.com/78/esp-wifi-connect" target="_blank" rel="noopener">78/esp-wifi-connect</a>
+  (Apache-2.0), with this repository's portal-field extension patch.</li>
+<li>Chinese font: Noto Sans CJK SC subset (SIL Open Font License 1.1).</li>
+<li><a href="https://github.com/TencentCloud/Octop" target="_blank" rel="noopener">Octop</a> is Tencent's MIT-licensed
+  open-source project; this project is not affiliated with it.</li>
+</ul>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

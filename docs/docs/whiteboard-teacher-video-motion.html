@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手绘讲解还想加微动效？它把矢量图解逐笔生长做成视频 · 使用文档 | AI 工具集</title>
+<meta name="description" content="手绘讲解还想加微动效？它把矢量图解逐笔生长做成视频">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">手绘讲解还想加微动效？它把矢量图解逐笔生长做成视频</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>手绘讲解还想加微动效？它把矢量图解逐笔生长做成视频</h1>
+      <p class="lead">手绘讲解还想加微动效？它把矢量图解逐笔生长做成视频</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/whiteboard-teacher-video-motion" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/Qc5tbtoiyoQG6pxY2rNcc5ANn3b" target="_blank" rel="noopener">📦 国内下载压缩包（778 KB）</a><a class="btn" href="../../whiteboard-teacher-video-motion.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/whiteboard-teacher-video-motion/01.jpg" alt="手绘讲解还想加微动效？它把矢量图解逐笔生长做成视频">
+    <div class="shots"><img src="../../assets/readme/whiteboard-teacher-video-motion/02.jpg" alt="手绘讲解还想加微动效？它把矢量图解逐笔生长做成视频 截图" loading="lazy"></div>
+
+    <article class="readme" id="content">
+      
+<blockquote>
+<p>一个<strong>独立可用</strong>的手绘讲解视频 skill：把 AI 生成的原生 SVG 矢量图解，
+和 GIF 拆帧后的局部真实微动效，接进「讲到哪画到哪」的确定性时间轴。</p>
+</blockquote>
+<p>它解决的是一个很具体的问题：纯代码画的白板讲解片，音画对齐和确定性都很好，
+<strong>但图形质感粗糙、没有真实材质与光影的呼吸感</strong>。这个 skill 只补这一层，
+文字、箭头、强调、镜头仍然手绘。</p>
+<p>已完成并验收的正片：11 页 / 33 句 / 121.9 秒，11 个 SVG 逐笔生长 +
+10 个 GIF 拆帧循环，混排手绘机械运动、配比条、计数器、相机推镜。
+确定性校验 11/11 页像素一致。</p>
+<p>B站视频例子： https://www.bilibili.com/video/BV15SW76KEzJ/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<hr />
+<h2>它和上游项目的关系</h2>
+<p>与 <a href="https://github.com/liangdabiao/whiteboard-teacher-video" target="_blank" rel="noopener"><code>liangdabiao/whiteboard-teacher-video</code></a>
+同源，但它<strong>不是插件、不是补丁</strong>：运行时脚本、安装器、页面 API 手册、免费配音后端、
+离线样板全部随包提供。装了这一个就能跑，不需要先装上游项目。</p>
+<p>引擎都是 <a href="https://github.com/sitor-ai/frametell" target="_blank" rel="noopener">Frametell</a>（<code>AGPL-3.0-only</code>），
+由 <code>scripts/setup.py</code> 在安装时从上游 sparse checkout 拉取，<strong>不进本仓库</strong>。</p>
+<hr />
+<h2>快速开始（不联网、不花钱、不需要任何 API key）</h2>
+<p>仓库里 <code>examples/sample/</code> 已放好 1 个 SVG + 1 个 GIF 的原始素材。
+先跑通这条离线链路，确认环境没问题，再考虑生成新素材。</p>
+<pre><code class="language-bash"># 1) 安装
+git clone https://github.com/liangdabiao/whiteboard-teacher-video-motion.git
+cd whiteboard-teacher-video-motion
+python scripts/setup.py            # 拉引擎 ~16MB + npm 依赖 ~130MB
+pip install Pillow edge-tts        # GIF 拆帧 / 免费中文配音
+
+# 2) 复制样板到 skill 目录之外的项目位置（ftnew.py 会建引擎链接，项目不能放在 skill 里）
+cp -r examples/sample D:/films/my-sample          # Windows；macOS/Linux 换成任意路径
+python scripts/ftnew.py D:/films/my-sample --title &quot;矢量动效样板&quot; --style whiteboard
+
+# 3) 素材 → 配音 → 质检 → 确定性 → 成片
+python scripts/ftasset.py D:/films/my-sample --spec D:/films/my-sample/assets.json
+python scripts/ftvoice.py D:/films/my-sample
+python scripts/ftcheck.py D:/films/my-sample
+cd D:/films/my-sample &amp;&amp; node &lt;skill&gt;/scripts/ftdeterminism.mjs
+cd &lt;skill&gt; &amp;&amp; python scripts/ftrender.py D:/films/my-sample --fps 24
+</code></pre>
+<p><code>ftasset.py</code> 看到 <code>assets/raw/</code> 已有素材会<strong>直接复用、跳过 API</strong>，因此第 3 步零费用。
+成片在 <code>&lt;项目&gt;/out/</code>。</p>
+<blockquote>
+<p><code>ftnew.py</code> 检测到目录里已有 <code>script.js</code> 时会保留现有内容，只补 <code>engine</code> /
+<code>engine_modules</code> 链接 —— 所以先复制样板、再跑它是正确顺序。</p>
+</blockquote>
+<p>环境要求：Python 3.9+、Node ≥ 22.19、Chrome 或 Edge、git、ffmpeg（npm 依赖自带）。
+<code>setup.py</code> 会逐项自检并把缺失项打印出来。</p>
+<hr />
+<h2>生成自己的素材（可选的付费步骤）</h2>
+<p>只想用自带素材，可以整节跳过。</p>
+<ol>
+<li>安装 <a href="https://apiz.ai" target="_blank" rel="noopener"><code>apiz</code> CLI</a> 并配置好 API Key（<code>apiz auth</code> / <code>apiz account balance</code>）。</li>
+<li>在项目里写 <code>assets.json</code>：</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;defaults&quot;: { &quot;quality&quot;:&quot;low&quot;, &quot;complexity&quot;:&quot;low&quot;, &quot;aspect_ratio&quot;:&quot;1:1&quot;, &quot;size&quot;:&quot;1K&quot; },
+  &quot;svg&quot;: [ { &quot;name&quot;:&quot;bulb-line&quot;, &quot;prompt&quot;:&quot;...clean native SVG vector paths...&quot; } ],
+  &quot;gif&quot;: [ { &quot;name&quot;:&quot;bulb-pulse&quot;, &quot;prompt&quot;:&quot;...seamless loop...&quot;,
+             &quot;frame_count&quot;:9, &quot;frame_duration_ms&quot;:200 } ]
+}
+</code></pre>
+<ol start="3">
+<li><code>python scripts/ftasset.py &lt;项目&gt; --spec &lt;项目&gt;/assets.json</code></li>
+</ol>
+<p>模型固定用 <code>apiz/gpt-image-2.6-flare</code>。实测单价 <strong>SVG ≈ ¥0.23 / GIF ≈ ¥0.25</strong>
+（100 积分 = ¥1）；11 页正片的 21 个素材合计约 ¥2.75。
+素材是抽卡，<code>assets/raw/</code> 会保留原始下载并作为断点续用的依据——
+中断后重跑全量不会重复花钱。<code>--only &lt;name&gt;</code> 只做一个、<code>--force</code> 重抽、<code>--dry-run</code> 只看计划。</p>
+<p>⚠ <code>HTTP 429 — API Key 额度不足</code>：这是 <strong>API Key 自带的独立额度</strong>，
+<code>apiz account balance</code> 显示有钱也一样会报（串行调用同样会报，不是并发问题）。
+到控制台提高/重置该 Key 额度后重跑即可。详见 <code>references/vector-motion-guide.md</code> 坑 ⑥。</p>
+<hr />
+<h2>完整工作流</h2>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>命令 / 动作</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 分镜</td>
+<td>读 <code>references/storyboard-method.md</code>，写 <code>storyboard.json</code></td>
+<td><strong>停下来把分镜念给用户确认</strong>，这是唯一强制闸门</td>
+</tr>
+<tr>
+<td>② 口播</td>
+<td>写 <code>script.js</code>，<code>META.extras</code> 填四项</td>
+<td>顺序不能反，见下</td>
+</tr>
+<tr>
+<td>③ 建项目</td>
+<td><code>python scripts/ftnew.py &lt;项目&gt; --title "..." --style whiteboard</code></td>
+<td>项目放在 skill 目录之外</td>
+</tr>
+<tr>
+<td>④ 素材</td>
+<td><code>python scripts/ftasset.py &lt;项目&gt; --spec &lt;项目&gt;/assets.json</code></td>
+<td>离线复用或付费生成；<strong>素材必须本片主题专属，禁止整库复制上一部片子</strong></td>
+</tr>
+<tr>
+<td>⑤ 配音</td>
+<td><code>python scripts/ftvoice.py &lt;项目&gt;</code></td>
+<td>默认 edge 免费；可选 apiz / 自备音频</td>
+</tr>
+<tr>
+<td>⑥ 画面</td>
+<td>逐页写 <code>pages/pNN.js</code></td>
+<td><code>P.vector</code> / <code>P.clip</code> + 手绘混排</td>
+</tr>
+<tr>
+<td>⑦ 质检</td>
+<td><code>python scripts/ftcheck.py &lt;项目&gt;</code></td>
+<td>lint + 每页拼图，<strong>逐页看图核对图文一致</strong>（图不对题 lint 查不出）</td>
+</tr>
+<tr>
+<td>⑧ 终态</td>
+<td><code>cd &lt;项目&gt; &amp;&amp; node engine/tools/snap.mjs --only pNN &lt;讲完时刻&gt; --sheet pNN-final</code></td>
+<td>结尾才出现的元素拼图看不全</td>
+</tr>
+<tr>
+<td>⑨ 确定性</td>
+<td><code>cd &lt;项目&gt; &amp;&amp; node &lt;skill&gt;/scripts/ftdeterminism.mjs</code></td>
+<td>含 <code>P.clip</code> 必跑</td>
+</tr>
+<tr>
+<td>⑩ 成片</td>
+<td><code>python scripts/ftrender.py &lt;项目&gt; --fps 24</code></td>
+<td>产出有/无字幕 mp4 + srt</td>
+</tr>
+</tbody>
+</table>
+<p><code>META.extras</code> 四项（顺序固定）：</p>
+<pre><code class="language-js">extras: ['extras/svg-assets.js', 'extras/clips.js',
+         'extras/asset-manifest.js', 'extras/motion-svg.js']
+</code></pre>
+<p>页面里两种素材的写法：</p>
+<pre><code class="language-js">P.vector('bulb-line', 190, 260, 540, 540, {
+  at: P.c(0), dur: 2.6, mode: 'draw', stagger: 0.55, fillDelay: 0.62,
+});
+P.clip('bulb-pulse', 1100, 260, 540, 540, {
+  at: P.c(2), fps: 5, loop: true,          // 9 帧 × 200ms → 5fps
+});
+</code></pre>
+<p>完整 API 见 <code>references/page-api.md</code>，实测边界与 8 个坑见
+<code>references/vector-motion-guide.md</code>，skill 入口是 <code>SKILL.md</code>。</p>
+<hr />
+<h2>三条不能破的契约</h2>
+<ol>
+<li><strong>整片是时间的纯函数</strong>：<code>renderAt(t)</code> 与之前播放过什么无关。
+   所以 <code>.gif</code> 绝不能直接塞 <code>P.img</code>（浏览器按自己的时钟播），必须拆帧交给 <code>P.clip</code>。</li>
+<li><strong>SVG 里的动画/脚本/外链/位图必须剥掉</strong>，<code>ftasset.py</code> 落盘前自动处理；
+   页面里禁止 <code>Math.random()</code> / <code>Date.now()</code> / <code>rAF</code>。</li>
+<li><strong>素材变了，<code>extras/</code> 的哈希要跟着变</strong>：引擎分段缓存的 digest 不 hash <code>assets/</code>，
+   <code>ftasset.py</code> 写的 <code>asset-manifest.js</code> 就是让缓存感知素材变化的。</li>
+</ol>
+<p>生成不确定，<strong>渲染确定</strong>：素材抽卡是唯一不确定的环节，落盘后每一帧都可复现。</p>
+<hr />
+<h2>仓库结构</h2>
+<pre><code>SKILL.md                        skill 入口（AI 读这个）
+README.md                       本文件
+LICENSE                         MIT（仅自有代码）
+package.json / package-lock.json 引擎所需的最小 npm 依赖
+scripts/
+  setup.py / setup.ps1          安装：拉 AGPL 引擎 + npm install + 环境自检
+  ftnew.py / ftvoice.py / ftcheck.py / ftrender.py / ftlib.py / edge_tts_speak.py
+  ftasset.py                    ★ 素材链路：生成/下载/清洗/拆帧/写 extras
+  ftdeterminism.mjs             ★ 带帧解码等待的确定性校验
+lib/motion-svg.js               ★ P.vector() 时间驱动 SVG 组件
+references/                     页面 API、分镜、口播格式、风格包、TTS、排错、实测手册
+examples/sample/                离线单页样板（含 1 SVG + 1 GIF 原始素材）
+docs/                           示例画面
+vendor/ATTRIBUTION.md           第三方归属与许可说明
+</code></pre>
+<p><code>engine/</code> 与 <code>node_modules/</code> 不入库，由 <code>setup.py</code> 生成。</p>
+<hr />
+<h2>常见问题</h2>
+<p><strong><code>ftcheck.py --determinism</code> 报一堆 nondeterministic？</strong>
+引擎那条校验不等待 GIF 帧解码，会对帧序列误报（实测 11 页误报 8 页）。
+真实渲染 / 拼图 / 单帧三条路径都等待。请用 <code>scripts/ftdeterminism.mjs</code> 判定，别改引擎源码。</p>
+<p><strong>渲染长片崩了，chunks 里只有 <code>.jobs-*.json</code>、0 个 mp4？</strong>
+引擎默认 12 个浏览器 worker，11 页以上会 OOM。本仓库的 <code>ftrender.py</code>
+已把 <code>--workers</code> 默认设为 1，也可用 <code>--workers N</code> 调整。</p>
+<p><strong>AI 生成的 SVG 少了几笔？</strong>
+模型偶尔把未求值算式（<code>132+142.857…</code>）或英文单词写进数值属性，浏览器静默丢弃。
+<code>ftasset.py</code> 的清洗会就地求值 / 剔除坏路径；复用 <code>assets/raw/</code> 重跑不花钱。</p>
+<p><strong><code>P.svg is not a function</code>？</strong>
+组件方法叫 <code>P.vector()</code>，不叫 <code>P.svg</code> —— <code>Builder</code> 实例属性 <code>svg</code> 是画布 SVG 元素，
+会遮蔽同名原型方法。</p>
+<hr />
+<h2>许可</h2>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>许可</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本仓库脚本 / 组件 / 文档</td>
+<td><strong>MIT</strong></td>
+<td><code>LICENSE</code>，Copyright © 2026 liangdabiao</td>
+</tr>
+<tr>
+<td>Frametell 引擎</td>
+<td><strong>AGPL-3.0-only</strong>（Sitor Team）</td>
+<td>不在仓库内，<code>setup.py</code> 从上游拉取、独立进程调用</td>
+</tr>
+<tr>
+<td>npm 依赖</td>
+<td>各自许可</td>
+<td>见 <code>package.json</code></td>
+</tr>
+<tr>
+<td><code>examples/sample/</code> 内的 AI 素材</td>
+<td>随包提供，供离线验收使用</td>
+<td>由 GPT Image 2.6 Flare 生成</td>
+</tr>
+</tbody>
+</table>
+<p>第三方归属详见 <code>vendor/ATTRIBUTION.md</code>。
+<strong>请不要把 AGPL 引擎源码拷进本仓库或闭源项目。</strong></p>
+<hr />
+<p>作者：liangdabiao · <a href="../../&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#52;&#57;&#55;&#48;&#55;&#48;&#57;&#50;&#56;&#64;&#113;&#113;&#46;&#99;&#111;&#109;">&#52;&#57;&#55;&#48;&#55;&#48;&#57;&#50;&#56;&#64;&#113;&#113;&#46;&#99;&#111;&#109;</a></p>
+<p>特别致谢： https://linux.do 社区支持</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

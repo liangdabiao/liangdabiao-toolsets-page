@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>想让讲解稿变成手绘动画视频？它把图形一笔笔画出来 · 使用文档 | AI 工具集</title>
+<meta name="description" content="想让讲解稿变成手绘动画视频？它把图形一笔笔画出来">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">想让讲解稿变成手绘动画视频？它把图形一笔笔画出来</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>想让讲解稿变成手绘动画视频？它把图形一笔笔画出来</h1>
+      <p class="lead">想让讲解稿变成手绘动画视频？它把图形一笔笔画出来</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/whiteboard-teacher-video" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/GOpybAWehoGBDZxc3VqcYEaonhg" target="_blank" rel="noopener">📦 国内下载压缩包（164 KB）</a><a class="btn" href="../../whiteboard-teacher-video.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/whiteboard-teacher-video/01.png" alt="想让讲解稿变成手绘动画视频？它把图形一笔笔画出来">
+    
+
+    <article class="readme" id="content">
+      
+<p><strong>图文讲解视频 skill</strong> —— 把讲解稿变成「手绘会动的画面」讲解视频。</p>
+<p>图形由代码逐笔绘出、文字逐字写出、讲到哪画到哪。五套风格可选，本地 Chrome 渲染，<strong>零生图 API 成本</strong>，任何改动秒级重渲。</p>
+<p>B站效果：</p>
+<p>《GPS是怎么工作的》
+https://www.bilibili.com/video/BV1mpn96UE7B/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<p>《勾股定理证明》
+https://www.bilibili.com/video/BV1yYJ46PE5R/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<p>《九宫格数学》
+https://www.bilibili.com/video/BV1SFxg6VEZP/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<p>《财务报表解释》
+https://www.bilibili.com/video/BV1U2xY6gEto/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<p>《自己介绍自己》
+https://www.bilibili.com/video/BV1nHxY6tEwe/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<p>安装方法，直接给链接给你的ai就可以。 本项目不需要依赖其他api；edge-tts 已改走新域名（见 <code>references/tts-backends.md</code>），也可以装 https://apiz.ai 的 apiz-cli 作为备用语音后端。</p>
+<p>重大升级版（利用了最新的动效绘图技术）： https://github.com/liangdabiao/whiteboard-teacher-video-motion</p>
+<p>如果需要更简洁的版本： https://github.com/liangdabiao/whiteboard-explainer</p>
+<hr />
+<h2>它和普通 AI 生视频工具的区别</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>AI 生视频工具</th>
+<th>本 skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>画面怎么来</td>
+<td>模型生成像素</td>
+<td><strong>代码逐笔绘制</strong>（rough.js）</td>
+</tr>
+<tr>
+<td>改一句话</td>
+<td>整段重生成</td>
+<td>只重渲受影响片段（<strong>几秒</strong>）</td>
+</tr>
+<tr>
+<td>画面质量</td>
+<td>随机，有抖动</td>
+<td>确定性，同一时刻渲染两次像素一致</td>
+</tr>
+<tr>
+<td>API 成本</td>
+<td>按次付费</td>
+<td><strong>零</strong>（只付 TTS 的钱）</td>
+</tr>
+<tr>
+<td>能嵌真实数据</td>
+<td>难</td>
+<td>任意数字/图表/代码/真实网页截图</td>
+</tr>
+</tbody>
+</table>
+<p><strong>核心原理</strong>：整片是「时间的纯函数」——<code>renderAt(t)</code> 渲染第 t 秒的画面，与之前播放过什么无关。由此才能分段缓存、并行渲染、任意跳转、确定性校验。</p>
+<hr />
+<h2>依赖到底要下载什么</h2>
+<p><strong>是的，要下载。</strong> 但只有<strong>两步</strong>，都很轻。</p>
+<h3>第一步：取得引擎（约 16MB）</h3>
+<p>引擎<strong>不在 skill 包里</strong> —— 它有 16MB / 38 万个文件（主要是展开的 three.js），打进来会让分发变得很重。</p>
+<p>setup 自动从 GitHub 拉取，用 <strong>sparse checkout 只取引擎那一个目录</strong>（不会下载上游几百 MB 的 electron 和桌面端）：</p>
+<pre><code class="language-bash">git clone --filter=blob:none --no-checkout --depth 1 https://github.com/sitor-ai/frametell
+git -C frametell sparse-checkout init --cone
+git -C frametell sparse-checkout set packages/engine
+git -C frametell checkout
+</code></pre>
+<p>没装 git 也可以：手动下载仓库，把 <code>packages/engine</code> 整个目录复制到 skill 根目录下的 <code>engine/</code>。</p>
+<h3>第二步：第三方依赖（约 130MB）</h3>
+<p><code>npm install</code> 自动获取，共 10 个包：</p>
+<table>
+<thead>
+<tr>
+<th>包</th>
+<th>体积</th>
+<th>作用</th>
+<th>必须？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ffmpeg-static</code></td>
+<td>80 MB</td>
+<td>音视频编码（自带 ffmpeg 二进制）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>lxgw-wenkai-webfont</code></td>
+<td>30 MB</td>
+<td><strong>中文字体</strong>（缺了中文变豆腐块）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>playwright-core</code></td>
+<td>13 MB</td>
+<td>驱动本机 Chrome/Edge 截图</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>katex</code></td>
+<td>4.4 MB</td>
+<td>公式排版（<code>P.tex</code>）</td>
+<td>可选</td>
+</tr>
+<tr>
+<td><code>@iconify-json/logos</code> + <code>simple-icons</code></td>
+<td>~4 MB</td>
+<td>品牌 logo（<code>P.logo</code>）</td>
+<td>可选</td>
+</tr>
+<tr>
+<td><code>roughjs</code></td>
+<td>275 KB</td>
+<td><strong>手绘线条引擎</strong></td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>@fontsource/*</code>（3 个字体）</td>
+<td>少量</td>
+<td>英文手写体 / 圆体 / 等宽体</td>
+<td>可选</td>
+</tr>
+</tbody>
+</table>
+<p><strong>两点说明</strong>：
+- <code>playwright-core</code> <strong>不含浏览器</strong>，它只驱动你<strong>本机已装</strong>的 Chrome/Edge —— 不会额外下载几百 MB 的 Chromium
+- 依赖<strong>一律真实安装</strong>在 <code>&lt;skill&gt;/node_modules</code>，不做任何复用链接。复用必须建 junction，而那会形成目录环（详见 <code>references/troubleshooting.md</code>）——130MB 换来的代价是几十万文件和删不掉的目录，不值得</p>
+<h3>对照：上游 frametell 原版要 1.3GB</h3>
+<p>https://github.com/sitor-ai/frametell  , frametell 是优秀的项目，推荐给大家！ 而本项目利用了frametell的绘图引擎！</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>上游 monorepo</th>
+<th>本 skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>依赖包数</td>
+<td>590 个</td>
+<td><strong>10 个</strong></td>
+</tr>
+<tr>
+<td>安装体积</td>
+<td>1.3 GB</td>
+<td><strong>约 130 MB</strong></td>
+</tr>
+<tr>
+<td>安装耗时</td>
+<td><strong>24 分钟</strong></td>
+<td>1–3 分钟</td>
+</tr>
+<tr>
+<td>多余内容</td>
+<td>electron、React 面板、模型层、桌面端</td>
+<td>全砍掉</td>
+</tr>
+</tbody>
+</table>
+<p>省掉 90% 体积和 90% 时间，因为 skill 不需要桌面 App、图形面板、模型接入 —— <strong>干活的就是当前这个 agent</strong>。</p>
+<h3>许可提醒</h3>
+<p>引擎是 <strong>AGPL-3.0-only</strong>（Sitor Team）。它作为独立进程被调用，<strong>用本 skill 产出的视频不构成衍生作品</strong>；但<strong>不要把引擎源码复制进你自己的闭源项目</strong>。详见 <code>vendor/ATTRIBUTION.md</code>。</p>
+<hr />
+<h2>快速开始</h2>
+<h3>0. 克隆</h3>
+<pre><code class="language-bash">git clone https://github.com/liangdabiao/whiteboard-teacher-video.git
+cd whiteboard-teacher-video
+</code></pre>
+<h3>1. 安装</h3>
+<p><strong>前置要求</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>需要</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Node.js ≥ 22.19</strong></td>
+<td>渲染引擎依赖</td>
+</tr>
+<tr>
+<td><strong>Git</strong></td>
+<td>setup 用它从 GitHub 拉取引擎（无 git 可手动下载，见下）</td>
+</tr>
+<tr>
+<td><strong>Chrome 或 Edge</strong></td>
+<td>渲染时驱动它截图（<strong>不会</strong>替你下载 Chromium）</td>
+</tr>
+<tr>
+<td>Python 3.9+</td>
+<td>跑 skill 的脚本</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">python scripts/setup.py                                     # 跨平台（macOS / Linux / Windows）
+powershell -ExecutionPolicy Bypass -File scripts/setup.ps1   # Windows PowerShell
+</code></pre>
+<p>首次约 2–4 分钟：拉取引擎（约 16MB）+ 安装依赖（约 130MB）。<strong>装一次即可</strong>，之后所有渲染都复用。</p>
+<p>setup 会打印每个环境项的检查结果，标 ✗ 的项会说明怎么修。</p>
+<p><strong>没装 Git？</strong> 手动下载 https://github.com/sitor-ai/frametell ，把 <code>packages/engine</code> 整个目录复制到 skill 根目录下的 <code>engine/</code>，再跑一次 <code>scripts/setup.py</code>（它会跳过引擎那步，只装依赖）。</p>
+<h3>2. 五步做一支视频</h3>
+<pre><code class="language-bash"># ① 建项目
+python scripts/ftnew.py D:/films/relativity --title &quot;相对论入门&quot; --style whiteboard
+
+# ② 写口播 → 编辑 D:/films/relativity/script.js（每页 2-3 句）
+#    画画面 → 编辑 D:/films/relativity/pages/p01.js … pNN.js
+
+# ③ 配音（逐句合成，自动缓存）
+python scripts/ftvoice.py D:/films/relativity
+
+# ④ 质检（lint + 每页拼图）—— 修到「没明显错误」即可，别追求完美
+python scripts/ftcheck.py D:/films/relativity
+#    ★ 然后用 Read 工具打开 out/snap/pNN.jpg 逐页看
+
+# ⑤ 先出一个快版粗片给你看
+python scripts/ftrender.py D:/films/relativity --fps 24 --skip-subs
+</code></pre>
+<p>产物在 <code>D:/films/relativity/out/</code>：成片 mp4（有/无字幕两版）+ <code>字幕.srt</code> + 每页拼图。</p>
+<h3>3. 看一个真实成品</h3>
+<p>《总统的证明：一块梯形证出勾股定理》—— <strong>103.5 秒 / 8 页 / 黑板粉笔风</strong>，讲加尔菲尔德 1876 年的那个证明。</p>
+<p>https://www.bilibili.com/video/BV1yYJ46PE5R/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<p>它的价值在于示范了<strong>一条贯穿全片的意象</strong>（那块梯形）怎么用：</p>
+<table>
+<thead>
+<tr>
+<th>页</th>
+<th>手法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p03</td>
+<td>纸堆打叉收成一块梯形 —— <strong>主角在这里登场</strong></td>
+</tr>
+<tr>
+<td>p04</td>
+<td>梯形放大，标出三个直角标记与 a / b / c</td>
+</tr>
+<tr>
+<td>p05 p06 p07</td>
+<td><strong>复用同一套归一化坐标</strong>，只换高亮的边和填色，观众一眼认出是同一块</td>
+</tr>
+<tr>
+<td>p08</td>
+<td>划掉 ab，绿字 a²+b²=c² 落在梯形正中收束</td>
+</tr>
+</tbody>
+</table>
+<p>对应的分镜在 <code>assets/storyboard-总统的证明.json</code>。</p>
+<h3>4. 节奏建议：先出片，再打磨</h3>
+<p><strong>这是用好这个 skill 最重要的一条。</strong></p>
+<p>用户要的是视频，不是完美的视频。建议这样推进：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>做什么</th>
+<th>耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>粗片</strong></td>
+<td>lint 无 error + 看一眼拼图没明显 bug → <code>--fps 24 --skip-subs</code> 渲染 → <strong>交付</strong></td>
+<td>约 15 分钟</td>
+</tr>
+<tr>
+<td><strong>正式版</strong></td>
+<td>看用户反馈 + 自己再修一轮 → 正常渲染 → 交付</td>
+<td>改单页约 1 分钟</td>
+</tr>
+</tbody>
+</table>
+<p>因为引擎有<strong>分段缓存</strong>，改一页只重渲受影响的片段（一分钟），所以「先交付再迭代」几乎零成本——<strong>攒着改完再交付反而让用户多等。</strong></p>
+<h3>5. 配音可选后端</h3>
+<pre><code class="language-bash">python scripts/ftvoice.py &lt;项目&gt; --backend edge    --voice mature  # 默认：edge（免费）
+python scripts/ftvoice.py &lt;项目&gt; --backend apiz   --voice mature  # 付费备选
+python scripts/ftvoice.py &lt;项目&gt; --backend edge   --voice mature  # 免费：走新域名
+python scripts/ftvoice.py &lt;项目&gt; --backend user   --user-audio D:/my-audios
+python scripts/ftvoice.py &lt;项目&gt; --backend edge --probe          # 只测可用性
+</code></pre>
+<blockquote>
+<p><strong>edge 免费可用</strong>（2026-10-22 实测）：旧域名 <code>speech.platform.bing.com</code> 在部分地区 403，
+但 skill 的 helper 已改走 <code>api.msedgeservices.com</code> —— 同一个服务、同一套 token，无需 API key。
+不用 <code>edge-tts</code> CLI，<code>ftvoice.py --backend edge</code> 直接调 Python 包。详见 <code>references/tts-backends.md</code>。</p>
+</blockquote>
+<hr />
+<h2>五套风格</h2>
+<p>在 <code>script.js</code> 的 <code>META.style</code> 改一个词即可，页面代码不动。</p>
+<table>
+<thead>
+<tr>
+<th>风格</th>
+<th>气质</th>
+<th>适合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>study</code>（默认）</td>
+<td>安静书卷、暖纸底</td>
+<td>通用，拿不准就用它</td>
+</tr>
+<tr>
+<td><code>whiteboard</code></td>
+<td>白板马克笔、逐笔画出</td>
+<td>数学推导、流程、逐步讲解</td>
+</tr>
+<tr>
+<td><code>chalkboard</code></td>
+<td>深绿板岩、粉笔颗粒</td>
+<td>公式、课堂板书感</td>
+</tr>
+<tr>
+<td><code>warm-story</code></td>
+<td>暖色扁平插画</td>
+<td>比喻叙事（理财、成长、心理）</td>
+</tr>
+<tr>
+<td><code>tech-dark</code></td>
+<td>石墨深色、青色强调</td>
+<td>软件、架构、终端、代码</td>
+</tr>
+</tbody>
+</table>
+<p><strong>换的不只是配色，构图节奏和动画语法一起换</strong> —— 每个风格包都带一份 <code>GRAMMAR.md</code>（做什么/不做什么）。</p>
+<hr />
+<h2>内置能力</h2>
+<ul>
+<li><strong>29 个可复用组件</strong>：图表（柱/线/雷达/仪表/矩阵）、流程图、终端、卡片、对话框、3D 点云</li>
+<li><strong>真实素材</strong>：可嵌截图、视频片段、<strong>真实网页截图窗口</strong>（适合讲开源项目/产品）</li>
+<li><strong>公式</strong>：KaTeX 排版</li>
+<li><strong>品牌 logo</strong>：内置 simple-icons + iconify</li>
+<li><strong>竖屏</strong>：加 <code>--portrait</code>（1080×1920）</li>
+<li><strong>字幕</strong>：自动生成 SRT，可选烧录进画面</li>
+<li><strong>音画对齐</strong>：关键数字用 <code>P.cw(i, '词')</code> 卡在「念到这个词的瞬间」</li>
+</ul>
+<hr />
+<h2>工作目录结构</h2>
+<p>一个视频 = 一个普通文件夹，纯文本代码 + 音频，没有任何二进制格式：</p>
+<pre><code>&lt;项目&gt;/
+├── script.js       唯一事实来源：风格 + 口播 + 分页
+├── voice.js        配音真实时间戳（ftvoice.py 自动生成）
+├── audio/          每句一个音频切片
+├── pages/pNN.js    每页画面（独立文件，可单独重渲）
+├── storyboard.json 分镜
+├── out/            成片、字幕、拼图、质检报告
+└── engine →        引擎链接（junction，引擎自己建的）
+</code></pre>
+<blockquote>
+<p>⚠ <strong>删项目目录前，先摘掉这个 <code>engine</code> 链接</strong>（<code>rm &lt;项目&gt;/engine</code>，不要加 <code>-r</code>）。
+带 <code>-r</code> 的递归删除会顺链接钻进 skill 的引擎里把它删掉。</p>
+</blockquote>
+<hr />
+<h2>脚本一览</h2>
+<table>
+<thead>
+<tr>
+<th>脚本</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scripts/ftnew.py</code></td>
+<td>建项目（铺骨架 + 建链接 + 写模板）</td>
+</tr>
+<tr>
+<td><code>scripts/ftvoice.py</code></td>
+<td>配音 → audio/ + voice.js + 字幕.srt（多后端 + 缓存）</td>
+</tr>
+<tr>
+<td><code>scripts/ftcheck.py</code></td>
+<td>质检（lint + 每页拼图 + 结构化报告）</td>
+</tr>
+<tr>
+<td><code>scripts/ftrender.py</code></td>
+<td>渲染 + 成片校验</td>
+</tr>
+<tr>
+<td><code>scripts/ftlib.py</code></td>
+<td>公共库（路径、Windows 适配、音频探测）</td>
+</tr>
+</tbody>
+</table>
+<p>常用参数：</p>
+<pre><code class="language-bash">ftcheck.py  &lt;项目&gt; --only p03         # 只查一页
+ftcheck.py  &lt;项目&gt; --no-sheets        # 只跑 lint 不出图
+ftcheck.py  &lt;项目&gt; --determinism      # 加确定性检查
+ftrender.py &lt;项目&gt; --fps 24 --skip-subs   # 快速预览
+ftrender.py &lt;项目&gt; --portrait         # 竖屏
+ftvoice.py  &lt;项目&gt; --from 5           # 从第 5 条重配（前缀不动）
+</code></pre>
+<hr />
+<h2>常用环境变量</h2>
+<p>多数情况<strong>不需要设任何环境变量</strong>。这些是特殊情况下的出口：</p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FRAMETELL_ENGINE</code></td>
+<td>引擎装在别处时指定它（如你想共用一份引擎）</td>
+</tr>
+<tr>
+<td><code>CHROME_PATH</code></td>
+<td>指定浏览器可执行文件（默认自动探测系统 Chrome/Edge）</td>
+</tr>
+<tr>
+<td><code>FFMPEG_PATH</code></td>
+<td>指定 ffmpeg（默认用 <code>ffmpeg-static</code> 内置的）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>性能参考（本机实测）</h2>
+<p>做一条 8 页 / 87 秒的片子（示例源码见 <code>assets/example-relativity/</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首次安装（引擎 + 依赖）</td>
+<td>约 2–4 分钟（16MB + 130MB）</td>
+</tr>
+<tr>
+<td>配音 26 句</td>
+<td>约 1.5 分钟</td>
+</tr>
+<tr>
+<td>质检（lint + 8 页拼图）</td>
+<td>约 1 分钟</td>
+</tr>
+<tr>
+<td>渲染（首次，12 worker 并行）</td>
+<td>约 2 分 45 秒</td>
+</tr>
+<tr>
+<td>渲染（改单页后，缓存命中）</td>
+<td><strong>约 1 分钟</strong></td>
+</tr>
+<tr>
+<td>渲染（<code>--fps 24 --skip-subs</code> 快版）</td>
+<td>约 1 分 40 秒</td>
+</tr>
+</tbody>
+</table>
+<p><strong>从建项目到第一条成片约 15 分钟</strong>，其中大头是写页面代码的人力。
+迭代单页一分钟——所以<strong>「先交付粗片再改」几乎没有成本</strong>。</p>
+<blockquote>
+<p>示例：相对论那条片子（87.6 秒 / 8 页 / 1920×1080）的<strong>源码</strong>在 <code>assets/example-relativity/</code>，
+分镜在 <code>assets/storyboard-相对论.json</code>——可以照着做自己的第一支片子。</p>
+</blockquote>
+<hr />
+<h2>许可与归属</h2>
+<p><strong>本 skill 分发时不含引擎源码</strong> —— 引擎在用户 <code>setup</code> 时从上游 GitHub 获取（与 <code>whiteboard-explainer</code> 的 vendor 策略一致）。</p>
+<ul>
+<li><strong>引擎</strong>：Frametell · Sitor Team · <strong>AGPL-3.0-only</strong> · https://github.com/sitor-ai/frametell</li>
+<li><strong>本 skill 自有部分</strong>：<code>SKILL.md</code>、<code>scripts/</code>、<code>references/</code>、<code>setup.*</code>、<code>assets/</code> 均为原创</li>
+<li><strong>npm 依赖</strong>：10 个包，各自宽松许可（详见 <code>vendor/ATTRIBUTION.md</code>）</li>
+<li><strong>字体</strong>：霞鹜文楷 LXGW WenKai · SIL OFL-1.1（允许商用与再分发）</li>
+</ul>
+<p><strong>AGPL 影响</strong>：
+- 引擎作为<strong>独立进程</strong>被调用，用本 skill 产出的视频<strong>不构成衍生作品</strong>
+- ⚠️ <strong>不要把引擎源码复制进你自己的闭源项目</strong> —— 那会让你的项目整体变成 AGPL
+- 需要非 AGPL 方案请另寻渲染引擎，或联系 Sitor Team 取得商业授权</p>
+<p>完整归属与授权详见 <code>vendor/ATTRIBUTION.md</code>。</p>
+<hr />
+<h2>文档</h2>
+<table>
+<thead>
+<tr>
+<th>读什么</th>
+<th>打开</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>第一次用（强烈建议）</strong></td>
+<td><code>assets/example-relativity/</code> —— 一条真实成片的完整源码（8 页，含可复用写法）</td>
+</tr>
+<tr>
+<td>画页面前必读</td>
+<td><code>references/page-api.md</code>（绘图 API + 三个高频坑 + 自检清单）</td>
+</tr>
+<tr>
+<td>定分镜、写口播</td>
+<td><code>references/storyboard-method.md</code>（五段式 + 分镜 lint + 禁忌）</td>
+</tr>
+<tr>
+<td>选风格、配色</td>
+<td><code>references/style-packs.md</code></td>
+</tr>
+<tr>
+<td><code>script.js</code> 字段</td>
+<td><code>references/script-format.md</code></td>
+</tr>
+<tr>
+<td>配音报错、换 TTS</td>
+<td><code>references/tts-backends.md</code></td>
+</tr>
+<tr>
+<td>报错查这里</td>
+<td><code>references/troubleshooting.md</code>（按症状索引）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>★ 两件最重要的事</h2>
+<p><strong>一、lint 全绿 ≠ 画面是对的</strong></p>
+<p><code>lint</code> 只管机器能判的硬错误（出界/重叠/字号/密度），这些它<strong>一律不管</strong>：</p>
+<ul>
+<li>构图好不好、元素挤不挤</li>
+<li>文字有没有被色块盖住</li>
+<li>图形符不符合本意（画出来像不像地球）</li>
+<li>NaN 导致的图形静默消失</li>
+</ul>
+<p>所以 <code>ftcheck.py</code> 出拼图后，<strong>必须用 Read 工具打开 <code>out/snap/pNN.jpg</code> 看一眼</strong>。</p>
+<blockquote>
+<p>实测：p07 那一页 lint 报 <strong>0 错误</strong>，但看拼图才发现「7 微秒」的「微秒」被荧光笔完全盖住，只剩一个红色的「7」——观众根本读不出单位。</p>
+</blockquote>
+<p><strong>二、先出片，再打磨</strong></p>
+<p>用户要的是视频，不是完美的视频。粗片也是片。</p>
+<p>因为引擎有分段缓存，<strong>改一页只重渲受影响片段（约 1 分钟）</strong>，所以「先交付粗片 → 收反馈 → 再迭代」几乎没有成本；而<strong>攒着改完再交付，只会让用户干等</strong>。</p>
+<hr />
+<h2>三个高频坑（新手必看）</h2>
+<p>都来自实测制作一条 8 页影片的过程，<strong>都不会报错，但会让画面不对</strong>：</p>
+<pre><code class="language-js">// ① 文字居中：不给 w 时 x 是左边缘，不是中心
+P.text('站台', { x: 420, y: 640, w: 280, align: 'c', size: 46 });   // ✓ 中心在 420
+P.text('站台', { x: 420, y: 640, size: 46 });                     // ✗ 从 420 向右铺开
+
+// ② check/cross 的第三参数是「尺寸」，不是配置对象
+P.cross(970, 716, 64, { color: 'red', at: t });   // ✓
+P.cross(970, 716, { color: 'red', at: t });      // ✗ sz = [object Object] → NaN
+
+// ③ liveRough 的回调参数别叫 R；且 R 只有 box/circle/line/path
+const R = 1400;                                    // ← 会被回调参数覆盖
+P.liveRough((lt, R) =&gt; (xL + R) / 2);              // ✗ NaN
+P.liveRough((lt, rough) =&gt; [rough.box(x, y, w, h, { color: 'ink' })]);  // ✓
+</code></pre>
+<p>另外两条不算坑但会翻车：</p>
+<ul>
+<li><strong>lint 报 off-canvas / 压字幕带，而坐标看着没问题</strong> → 是相机 <code>P.push</code> 放大造成的，换成 <code>P.pan</code> 即可</li>
+<li><strong><code>P.mark()</code> 荧光笔会盖住文字</strong> → 荧光笔高度给到字号的 0.4 倍、放在基线下方。实测 p07 的「微秒」被完全盖住，lint 却全绿</li>
+</ul>
+<hr />
+<h2>★ lint 全绿 ≠ 画面是对的</h2>
+<p><code>lint</code> 只管机器能判的硬错误（出界/重叠/字号/密度），<strong>下面这些它一律不管</strong>：</p>
+<ul>
+<li>构图好不好、元素挤不挤</li>
+<li>文字有没有被色块盖住</li>
+<li>图形符不符合本意（画出来像不像地球）</li>
+<li>NaN 导致的图形静默消失</li>
+</ul>
+<p>所以 <code>ftcheck.py</code> 出拼图后，<strong>必须用 Read 工具逐页打开 <code>out/snap/pNN.jpg</code> 看一眼</strong>。这是整个流程里最不能省的一步。</p>
+<hr />
+<h2>已知限制</h2>
+<ul>
+<li>不做写实照片/三维实拍风格（那是生图工具的领域）</li>
+<li>不自动配乐（<code>page.sfx</code> 能做，但要自己准备音频文件）</li>
+<li>逐句合成配音 → 整页语调略不连贯（要连贯需用火山/ElevenLabs 的字级时间戳方案）</li>
+<li>建议 ≤ 12 页（每页都要写代码）</li>
+</ul>
+<h2>特别致谢</h2>
+<p>https://linux.do 社区支持</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

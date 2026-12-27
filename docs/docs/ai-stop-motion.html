@@ -1,233 +1,211 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI 定格动画生成器 - 使用指南</title>
-    <link rel="stylesheet" href="../styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 定格动画生成器 · 使用文档 | AI 工具集</title>
+<meta name="description" content="一个令人惊艳的定格动画生成器，基于单张图片创建流畅的动画效果！ 使用 Gemini Nano AI 技术生成姿势序列和动画帧，让你的照片动起来。">
+<link rel="stylesheet" href="../styles.css">
 </head>
-<body>
-    <div class="container">
-        <!-- 侧边栏 -->
-        <aside class="sidebar">
-            <div class="logo">
-                <h2>📚 AI工具文档中心</h2>
-            </div>
-            <nav class="main-nav">
-                <h3>全部AI工具</h3>
-                <ul id="project-list">
-                    <!-- 项目列表将通过JavaScript动态生成 -->
-                </ul>
-            </nav>
-        </aside>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">AI 定格动画生成器</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
 
-        <!-- 主内容区域 -->
-        <main class="main-content">
-            <header class="top-bar">
-                <div class="nav-buttons">
-                    <a href="../index.html" class="back-button">← 文档首页</a>
-                    <a href="../../" class="back-button" style="margin-left: 10px;">🏠 主站</a>
-                </div>
-                <div class="search-box">
-                    <input type="text" id="search-input" placeholder="搜索文档...">
-                    <button id="search-button">🔍</button>
-                </div>
-            </header>
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
 
-            <article class="doc-content">
-                <h1>AI 定格动画生成器</h1>
-                
-                <div class="product-info">
-                    <p>一个令人惊艳的定格动画生成器，基于单张图片创建流畅的动画效果！使用 Gemini Nano AI 技术生成姿势序列和动画帧，让你的照片动起来。</p>
-                    
-                    <div class="product-tags">
-                        <span class="product-tag">AI工具</span>
-                        <span class="product-tag">定格动画</span>
-                        <span class="product-tag">Gemini Nano</span>
-                        <span class="product-tag">Next.js</span>
-                        <span class="product-tag">开源项目</span>
-                    </div>
-                    
-                    <div class="difficulty-level">
-                        <strong>难度等级：</strong>中等
-                    </div>
-                    
-                    <div class="github-link">
-                        <a href="https://github.com/liangdabiao/ai-make-face-meme" target="_blank">📁 访问GitHub项目页面</a>
-                        <a href="https://gitee.com/liangdabiao/ai-make-face-meme" target="_blank">📁 访问Gitee项目页面</a>
-                    </div>
-                </div>
-                
-                <h2>目录</h2>
-                <ul>
-                    <li><a href="#introduction">1. 项目介绍</a></li>
-                    <li><a href="#installation">2. 安装配置</a></li>
-                    <li><a href="#usage">3. 使用方法</a></li>
-                    <li><a href="#features">4. 功能详解</a></li>
-                    <li><a href="#examples">5. 使用示例</a></li>
-                    <li><a href="#troubleshooting">6. 常见问题</a></li>
-                    <li><a href="#resources">7. 相关资源</a></li>
-                </ul>
-                
-                <h2 id="introduction">1. 项目介绍</h2>
-                <p>AI 定格动画生成器是一款先进的AI工具，旨在基于单张图片创建令人惊艳的定格动画。该项目利用Next.js、Gemini Nano、Framer Motion、React、TypeScript等技术，为用户提供从静态图片生成流畅动画的解决方案。</p>
-                
-                <h3>核心特性</h3>
-                <ul>
-                    <li>🎬 单图生成动画：基于单张图片创建流畅的定格动画，让静态照片变成生动有趣的动态效果</li>
-                    <li>🤖 Gemini Nano 驱动：使用 Gemini Nano AI 生成分离的姿势序列，基于每个姿势生成高质量的动画帧</li>
-                    <li>⚡ 实时进度反馈：流式响应技术实时返回生成进度，支持长时任务处理，提供详细的生成状态信息</li>
-                    <li>🎮 动画播放控制：支持帧间导航、播放/暂停、帧率调节（1-30 FPS），让你完全控制动画效果</li>
-                    <li>📥 GIF 导出功能：多种导出方案（gifencoder → ZIP → 单帧回退），支持生成高质量 GIF 动画</li>
-                    <li>🛠️ 帧管理系统：完整的帧管理功能，支持帧的添加、删除、移动和预览，精细控制每个动画细节</li>
-                </ul>
-                
-                <h2 id="installation">2. 安装配置</h2>
-                <p>在开始使用 AI 定格动画生成器 之前，您需要完成以下准备工作：</p>
-                
-                <h3>系统要求</h3>
-                <ul>
-                    <li>操作系统：Windows, macOS 或 Linux</li>
-                    <li>内存：至少 4GB RAM（推荐 8GB 或以上）</li>
-                    <li>存储空间：至少 500MB 可用空间</li>
-                    <li>其他：Node.js v16 或更高版本，pnpm 包管理器</li>
-                </ul>
-                
-                <h3>安装步骤</h3>
-                <ol>
-                    <li>克隆项目仓库：
-                        <pre><code>git clone https://github.com/liangdabiao/ai-make-face-meme</code></pre>
-                    </li>
-                    <li>进入项目目录：
-                        <pre><code>cd ai-make-face-meme</code></pre>
-                    </li>
-                    <li>安装依赖：
-                        <pre><code>npm install -g pnpm
-pnpm install</code></pre>
-                    </li>
-                    <li>配置环境变量（如需要）：
-                        <pre><code># 重命名 .env.example 为 .env
-# 在 .env 文件中添加你的 Gemini API key
-GEMINI_API_KEY=your_gemini_api_key_here</code></pre>
-                    </li>
-                </ol>
-                
-                <h2 id="usage">3. 使用方法</h2>
-                <p>AI 定格动画生成器 提供了多种使用方式，您可以根据需求选择最适合的方法：</p>
-                
-                <h3>基本使用</h3>
-                <pre><code># 启动开发服务器
-pnpm dev
-
-# 构建生产版本
-pnpm build
-
-# 启动生产服务器
-pnpm start</code></pre>
-                
-                <h3>高级功能</h3>
-                <p>对于更复杂的使用场景，您可以：</p>
-                <ul>
-                    <li>调整动画参数，如帧率（1-30 FPS）</li>
-                    <li>自定义生成的动画长度和效果</li>
-                    <li>使用不同的AI模型生成不同风格的动画</li>
-                    <li>批量处理多张图片生成动画</li>
-                </ul>
-                
-                <h2 id="features">4. 功能详解</h2>
-                <p>AI 定格动画生成器 包含以下核心功能模块：</p>
-                
-                <h3>前端页面 (/src/app/page.tsx)</h3>
-                <ul>
-                    <li>文件上传与预览：支持拖放上传，显示上传图片预览</li>
-                    <li>动画生成控制：调用后端API生成动画帧，提供实时进度反馈</li>
-                    <li>动画播放器：支持帧间导航、播放/暂停、帧率调节(1-30 FPS)</li>
-                    <li>GIF导出功能：多种导出方案(gifencoder → ZIP → 单帧回退)</li>
-                    <li>帧管理：支持帧的添加、删除、移动和预览</li>
-                </ul>
-                
-                <h3>后端API (/src/app/api/stop-motion/route.ts)</h3>
-                <ul>
-                    <li>图像分析：接收用户上传图片，调用AI生成12个姿势序列</li>
-                    <li>流式响应：实时返回生成进度，支持长时任务(800秒超时)</li>
-                    <li>逐帧生成：基于姿势描述，调用Gemini Nano生成图片帧</li>
-                    <li>错误处理：单帧错误不中断整体生成，提供详细错误信息</li>
-                    <li>数据返回：通过流式API向前端传输base64图片数据</li>
-                </ul>
-                
-                <h2 id="examples">5. 使用示例</h2>
-                <p>以下是一些典型的使用场景和示例：</p>
-                
-                <h3>示例 1：基础动画生成</h3>
-                <p>上传一张静态图片，生成流畅的定格动画效果</p>
-                <pre><code>1. 访问应用界面
-2. 拖放或选择一张图片上传
-3. 点击"生成动画"按钮
-4. 等待AI处理完成
-5. 预览并导出GIF动画</code></pre>
-                
-                <h3>示例 2：自定义帧率设置</h3>
-                <p>根据需要调整动画播放速度</p>
-                <pre><code>1. 生成动画后，在播放器中找到帧率控制
-2. 调整帧率滑块（1-30 FPS）
-3. 预览不同帧率下的动画效果
-4. 选择满意的帧率并导出</code></pre>
-                
-                <h2 id="troubleshooting">6. 常见问题</h2>
-                <h3>Q: 为什么生成动画需要很长时间？</h3>
-                <p>A: 动画生成涉及AI处理，每帧都需要单独生成。整个过程可能需要几分钟，请耐心等待。流式响应会显示实时进度。</p>
-                
-                <h3>Q: 如何获得更好的动画效果？</h3>
-                <p>A: 选择清晰、正面的人像图片通常能获得更好的效果。避免过于复杂或模糊的背景。</p>
-                
-                <h3>Q: 生成的GIF质量如何？</h3>
-                <p>A: 应用支持高质量GIF导出，但文件大小可能会较大。可以根据需要调整帧率来平衡质量和文件大小。</p>
-                
-                <h2 id="resources">7. 相关资源</h2>
-                <ul>
-                    <li><a href="https://github.com/liangdabiao/ai-make-face-meme" target="_blank">GitHub 项目页面</a></li>
-                    <li><a href="https://gitee.com/liangdabiao/ai-make-face-meme" target="_blank">Gitee 项目页面</a></li>
-                    <li><a href="https://github.com/liangdabiao/ai-make-face-meme/issues" target="_blank">问题反馈</a></li>
-                    <li><a href="https://github.com/madhurjain/nanomotion" target="_blank">基础思路和代码继承项目</a></li>
-                    <li><a href="https://gemini.google.com/" target="_blank">Google Gemini 官方网站</a></li>
-                    <li><a href="https://nextjs.org/docs" target="_blank">Next.js 官方文档</a></li>
-                </ul>
-            </article>
-        </main>
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>AI 定格动画生成器</h1>
+      <p class="lead">一个令人惊艳的定格动画生成器，基于单张图片创建流畅的动画效果！ 使用 Gemini Nano AI 技术生成姿势序列和动画帧，让你的照片动起来。</p>
+      <div class="tags"><span class="tag">AI工具</span><span class="tag">定格动画</span><span class="tag">Gemini Nano</span><span class="tag">Next.js</span><span class="tag">开源项目</span></div>
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/ai-make-face-meme" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/R0l6bhWrBoSrHaxqNm9ciqglnJb" target="_blank" rel="noopener">📦 国内下载压缩包（4.6 MB）</a><a class="btn" href="../../ai-stop-motion.html">🔍 在主站查看项目页</a>
+      </div>
     </div>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>AI工具文档中心</h3>
-                    <p>提供详细的AI工具使用指南，帮助您快速上手并充分利用这些强大的AI产品。</p>
-                </div>
-                <div class="footer-section">
-                    <h4>快速链接</h4>
-                    <ul>
-                        <li><a href="../../">主站点</a></li>
-                        <li><a href="../">文档首页</a></li>
-                        <li><a href="../../#products">产品中心</a></li>
-                        <li><a href="../../#contact">联系我们</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>相关文档</h4>
-                    <ul>
-                        <li><a href="../">所有文档</a></li>
-                        <li><a href="./">当前文档</a></li>
-                        <li><a href="../../product.html">产品详情</a></li>
-                        <li><a href="https://github.com/liangdabiao/ai-make-face-meme">GitHub仓库</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 AI工具文档中心. 保留所有权利.</p>
-            </div>
-        </div>
-    </footer>
+    <img class="hero-shot" src="../../assets/ai-stop-motion/01.png" alt="AI 定格动画生成器">
+    
 
-    <script src="../script.js"></script>
+    <article class="readme" id="content">
+      
+<blockquote>
+<p>一张图片，生成一段定格动画。</p>
+</blockquote>
+<p>NanoMotion 是一个基于 Next.js 15 的 Web 应用：上传一张图片，自动通过 <a href="https://api.apiz.ai" target="_blank" rel="noopener">apiz.ai</a>（<code>fal-ai/nano-banana-2</code>）并行生成 12 帧定格动画。在浏览器内即可预览、调速、拖拽重排、并一键导出 GIF——全程无需后端二次处理。</p>
+<h2>特性</h2>
+<ul>
+<li><strong>一图生成 12 帧</strong> — 内置 6 段基础姿势 + 6 段自动变体，循环展开为 12 帧序列。</li>
+<li><strong>并行生成</strong> — 12 帧通过 <code>Promise.allSettled</code> 同时提交，单帧失败不会阻塞其他帧。</li>
+<li><strong>流式进度</strong> — API 以 NDJSON-ish 事件流式回传每一帧结果，前端实时刷新。</li>
+<li><strong>浏览器内预览</strong> — 帧率 1–30 FPS 可调，时间线支持拖拽排序和单帧删除。</li>
+<li><strong>一键导出 GIF</strong> — 完全在浏览器端通过 <a href="https://www.npmjs.com/package/gifencoder" target="_blank" rel="noopener">gifencoder</a> 生成，无需往返服务端。</li>
+<li><strong>参考图床可替换</strong> — apiz 要求 <code>image_urls</code> 必须是 HTTP/HTTPS URL，默认使用 <a href="https://uguu.se" target="_blank" rel="noopener">uguu.se</a>，可通过环境变量切换为自托管服务或 Vercel Blob。</li>
+</ul>
+<h2>快速开始</h2>
+<pre><code class="language-bash"># 1. 安装依赖（推荐 pnpm）
+pnpm install
+
+# 2. 准备环境变量
+cp .env.example .env
+# 编辑 .env，填入你的 APIZ_API_KEY
+
+# 3. 启动开发服务器
+pnpm dev
+</code></pre>
+<p>打开 <a href="http://localhost:3000" target="_blank" rel="noopener">http://localhost:3000</a>，拖入一张图片，点击 <strong>Generate Animation</strong> 即可。</p>
+<h2>环境变量</h2>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>必填</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>APIZ_API_KEY</code></td>
+<td>✅</td>
+<td>—</td>
+<td>apiz.ai 的 API Key</td>
+</tr>
+<tr>
+<td><code>APIZ_API_BASE_URL</code></td>
+<td>❌</td>
+<td><code>https://api.apiz.ai/api/v3</code></td>
+<td>API 基础地址</td>
+</tr>
+<tr>
+<td><code>APIZ_MODEL</code></td>
+<td>❌</td>
+<td><code>fal-ai/nano-banana-2</code></td>
+<td>图像生成模型</td>
+</tr>
+<tr>
+<td><code>APIZ_POLL_INTERVAL_MS</code></td>
+<td>❌</td>
+<td><code>3000</code></td>
+<td>任务状态轮询间隔（毫秒）</td>
+</tr>
+<tr>
+<td><code>APIZ_TIMEOUT_MS</code></td>
+<td>❌</td>
+<td><code>300000</code></td>
+<td>单个任务超时时间（毫秒）</td>
+</tr>
+<tr>
+<td><code>APIZ_REFERENCE_UPLOAD_URL</code></td>
+<td>❌</td>
+<td><code>https://uguu.se/upload</code></td>
+<td>公网参考图床地址，用于满足 apiz 对 <code>image_urls</code> 的 HTTP/HTTPS 要求</td>
+</tr>
+<tr>
+<td><code>APIZ_REFERENCE_UPLOAD_FIELD</code></td>
+<td>❌</td>
+<td><code>files[]</code></td>
+<td>图床期望的 form-data 字段名</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>apiz 的 <code>image_urls</code> 字段只接受 HTTP/HTTPS URL，因此参考图必须先上传到公网图床。
+如果不想使用 uguu.se，可以把 <code>APIZ_REFERENCE_UPLOAD_URL</code> 指向 Vercel Blob、S3 或自建端点。</p>
+</blockquote>
+<h2>架构</h2>
+<pre><code>浏览器  (src/app/page.tsx)
+  │
+  │  POST /api/stop-motion  (multipart/form-data: image)
+  ▼
+Next.js API 路由  (src/app/api/stop-motion/route.ts)
+  │
+  │  1. 从 6 段姿势模板生成 12 帧序列            ← src/lib/poses.ts
+  │
+  │  2. 对每帧（并行执行）：
+  │     a. 上传参考图到公网图床（uguu.se）       ← src/lib/ai.ts
+  │     b. POST /tasks/create 提交生成任务
+  │     c. 轮询 POST /tasks/query 直到完成
+  │     d. 下载结果图片，存到 public/generated/  ← src/lib/frame-store.ts
+  │
+  │  3. 以 `frame` 事件把 `/generated/xxx.png` URL 流式回传给前端
+  │
+  ▼
+浏览器： 原生加载（无 CORS、无 base64 膨胀）
+</code></pre>
+<h3>关键设计</h3>
+<ul>
+<li><strong>单 Provider AI 层</strong>（<a href="#">src/lib/ai.ts</a>）— 一个 <code>generateImage(prompt, buffer, options)</code> 函数封装了 apiz 的异步任务 API。要接入其他 Provider，只需在此文件内扩展，路由层无需感知。</li>
+<li><strong>并行任务扇出</strong> — 12 个 Promise 通过 <code>Promise.allSettled</code> 同时跑，得到统一的批次错误模型和可预测的延迟。</li>
+<li><strong>自定义分隔符的流式响应</strong> — <code>\n---CHUNK_END---\n</code> 把 JSON 事件拼起来，前端用 <code>String.split</code> 即可解析，并且能正常穿越 Next.js 路由层。</li>
+<li><strong>结果存盘为静态文件</strong>（<a href="#">src/lib/frame-store.ts</a>）— apiz 返回的 <code>cdn-hk.51sux.com</code> 域名没有 CORS 头，浏览器无法直接拉取。服务端把图片下载后写到 <code>public/generated/</code>，前端用普通 `` 加载，零中间产物、零 base64 膨胀。LRU 上限 60 张，自动清理旧文件。</li>
+</ul>
+<h2>项目结构</h2>
+<pre><code>.
+├── src/
+│   ├── app/
+│   │   ├── api/stop-motion/route.ts   # 流式生成端点
+│   │   ├── layout.tsx                 # 根布局 + Geist 字体
+│   │   ├── page.tsx                   # 上传、时间线、播放、导出
+│   │   └── globals.css                # Tailwind 入口
+│   └── lib/
+│       ├── ai.ts                      # apiz.ai 客户端（提交、轮询、存盘）
+│       ├── frame-store.ts             # 生成图本地存盘 + LRU 清理
+│       └── poses.ts                   # 姿势模板 + 帧 prompt 构造器
+├── types/
+│   └── gifencoder.d.ts                # 第三方类型补丁
+├── .env.example
+├── .gitignore
+├── LICENSE                            # MIT
+├── next.config.ts
+├── eslint.config.mjs
+├── tsconfig.json
+└── package.json
+</code></pre>
+<h2>常用命令</h2>
+<pre><code class="language-bash">pnpm dev         # 启动开发服务器（Turbopack，http://localhost:3000）
+pnpm build       # 生产构建
+pnpm start       # 运行生产构建
+pnpm lint        # ESLint
+pnpm typecheck   # tsc --noEmit
+</code></pre>
+<h2>实际效果</h2>
+<blockquote>
+<p>在本地跑一遍 <code>pnpm dev</code> 即可看到完整效果。截屏和示例 GIF 后续可上传到 <code>docs/</code> 目录并在 README 引用。</p>
+</blockquote>
+<h2>已知限制</h2>
+<ul>
+<li>apiz 单帧约 30 秒（1K 分辨率、4:3，默认模型 32 积分/帧），12 帧并行通常 40–50 秒完成整批。</li>
+<li>公网图床是外部依赖。如果 uguu.se 不可用或被屏蔽，将 <code>APIZ_REFERENCE_UPLOAD_URL</code> 切到自托管地址。</li>
+<li>GIF 导出最多取时间线前 12 帧；如需更长动画，修改 <a href="#">src/app/page.tsx</a> 中的 <code>MAX_GIF_FRAMES</code>。</li>
+<li>生成的图片会落到 <code>public/generated/</code> 目录，LRU 上限 60 张；服务端重启或部署到 serverless 环境时会被清空。</li>
+</ul>
+<h2>致谢</h2>
+<p>原始的定格动画流水线思路来自 <a href="https://github.com/madhurjain/nanomotion" target="_blank" rel="noopener">madhurjain/nanomotion</a>。当前实现是基于 apiz.ai 单一图像生成服务的全新重写。</p>
+<p>图像生成由 <a href="https://api.apiz.ai" target="_blank" rel="noopener">apiz.ai</a> 提供支持。</p>
+<h2>许可证</h2>
+<p>MIT — 见 <a href="#">LICENSE</a>。</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
 </body>
 </html>

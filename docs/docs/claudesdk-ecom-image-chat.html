@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcomImageChat · 使用文档 | AI 工具集</title>
+<meta name="description" content="EcomImageChat">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">EcomImageChat</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>EcomImageChat</h1>
+      <p class="lead">EcomImageChat</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/claudesdk-ecom-image-chat" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/Ud9HbBhtvoj6jNxNelBcRhGRnyz" target="_blank" rel="noopener">📦 国内下载压缩包（234 KB）</a><a class="btn" href="../../claudesdk-ecom-image-chat.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/claudesdk-ecom-image-chat/01.png" alt="EcomImageChat">
+    
+
+    <article class="readme" id="content">
+      
+<p>基于 <strong>Claude Agent SDK</strong> 构建的 AI 电商视觉创作 Web 应用。用户通过自然语言描述产品信息，AI 自动匹配 25 个电商场景模板，生成专业的图片 Prompt，并可选调用 GPT-Image-2 API 直接生成商品图片。</p>
+<h2>架构</h2>
+<pre><code>用户浏览器 (React + Tailwind)
+    ↕ WebSocket + REST API
+Express Server (port 3006)
+    ↕ Claude Agent SDK
+Claude AI + ecom-details-image Skill
+    ↕ Bash (Python 脚本)
+GPT-Image-2 API (apimart.ai / OpenAI 兼容)
+</code></pre>
+<h2>核心功能</h2>
+<ul>
+<li><strong>25 个场景模板</strong> — 白底主图、场景图、平铺图、细节微距、海报、社媒、UGC、模特展示、信息图、爆炸图等</li>
+<li><strong>两种模式</strong> — Prompt 模式（只输出 Prompt）+ Generate 模式（调用 API 直接生图）</li>
+<li><strong>GPT-Image-2 铁律</strong> — hex 颜色码、数字占比、显式留白、否定清单、平台预留空间</li>
+<li><strong>Campaign Style Lock</strong> — 多图任务自动锁定色板、冷暖调、字体、背景、光线，确保风格一致</li>
+<li><strong>转化驱动力诊断</strong> — 商品/营销任务自动判断视觉驱动/痛点驱动/情感驱动型</li>
+<li><strong>完整 PDP 图片包</strong> — 5 张主图 + 7-9 张详情页信息图，一键生成</li>
+<li><strong>图片画廊</strong> — 左侧边栏展示生成图片的缩略图，点击放大预览</li>
+<li><strong>参考产品图</strong> — 上传产品照片传入 <code>--image</code> 参数，提升生图一致性</li>
+<li><strong>执行日志</strong> — 右侧面板显示工具调用实时状态</li>
+</ul>
+<h2>25 个场景模板</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>模板</th>
+<th>触发词</th>
+<th>#</th>
+<th>模板</th>
+<th>触发词</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>白底主图</td>
+<td>白底图、主图</td>
+<td>14</td>
+<td>套装组合</td>
+<td>套装、组合</td>
+</tr>
+<tr>
+<td>02</td>
+<td>场景图</td>
+<td>场景图、lifestyle</td>
+<td>15</td>
+<td>直播图</td>
+<td>直播</td>
+</tr>
+<tr>
+<td>03</td>
+<td>平铺图</td>
+<td>平铺图、俯拍</td>
+<td>16</td>
+<td>虚拟试穿</td>
+<td>试穿、融入</td>
+</tr>
+<tr>
+<td>04</td>
+<td>细节微距</td>
+<td>细节图、微距</td>
+<td>17</td>
+<td>爆炸图</td>
+<td>拆解图、爆炸图</td>
+</tr>
+<tr>
+<td>05</td>
+<td>海报横幅</td>
+<td>海报、banner</td>
+<td>18</td>
+<td>隐形模特</td>
+<td>隐形模特、3D服装</td>
+</tr>
+<tr>
+<td>06</td>
+<td>社交媒体</td>
+<td>小红书、Instagram</td>
+<td>19</td>
+<td>多角度网格</td>
+<td>多角度、网格</td>
+</tr>
+<tr>
+<td>07</td>
+<td>UGC风格</td>
+<td>UGC、买家秀</td>
+<td>20</td>
+<td>杂志封面</td>
+<td>杂志、editorial</td>
+</tr>
+<tr>
+<td>08</td>
+<td>模特展示</td>
+<td>模特、人物展示</td>
+<td>21</td>
+<td>季节营销</td>
+<td>季节、campaign</td>
+</tr>
+<tr>
+<td>09</td>
+<td>前后对比</td>
+<td>对比、before after</td>
+<td>22</td>
+<td>奢华氛围</td>
+<td>奢华、氛围</td>
+</tr>
+<tr>
+<td>10</td>
+<td>包装礼盒</td>
+<td>包装、礼盒</td>
+<td>23</td>
+<td>设备模型</td>
+<td>mockup、SaaS</td>
+</tr>
+<tr>
+<td>11</td>
+<td>信息图</td>
+<td>A+、详情页</td>
+<td>24</td>
+<td>店铺空间</td>
+<td>店铺、门面</td>
+</tr>
+<tr>
+<td>12</td>
+<td>创意概念</td>
+<td>创意、概念</td>
+<td>25</td>
+<td>运动健身</td>
+<td>运动、健身</td>
+</tr>
+<tr>
+<td>13</td>
+<td>尺寸规格</td>
+<td>尺寸、规格</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>技术栈</h2>
+<ul>
+<li><strong>后端</strong>: Express + WebSocket + Claude Agent SDK</li>
+<li><strong>前端</strong>: React 18 + Tailwind CSS 4 + Vite 6</li>
+<li><strong>AI</strong>: Claude Agent SDK（支持 DeepSeek API 兼容模式）</li>
+<li><strong>图片生成</strong>: GPT-Image-2 (apimart.ai 异步 / OpenAI 兼容同步)</li>
+<li><strong>模板</strong>: 25 个 JSON 场景模板</li>
+<li><strong>脚本</strong>: Python 3 图片生成脚本</li>
+</ul>
+<h2>快速开始</h2>
+<h3>1. 安装依赖</h3>
+<pre><code class="language-bash">cd ecom-image-chat
+npm install
+</code></pre>
+<h3>2. 配置环境变量</h3>
+<p>项目根目录 <code>.env</code>（Claude API）：</p>
+<pre><code class="language-env">ANTHROPIC_API_KEY=your-api-key
+ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+MODEL=deepseek-v4-flash
+PORT=3006
+</code></pre>
+<p>图片生成 API 配置 <code>.claude/skills/ecom-details-image/.env</code>：</p>
+<pre><code class="language-env"># 方案 A：apimart.ai（GPT-Image-2，异步轮询）
+IMG_BASE_URL=https://api.apimart.ai/v1
+IMG_MODEL=gpt-image-2
+IMG_API_KEY=your-apimart-api-key
+
+# 方案 B：OpenAI 兼容 API（同步模式）
+# IMG_BASE_URL=https://api.openai.com/v1
+# IMG_MODEL=gpt-image-1.5
+# IMG_API_KEY=your-openai-api-key
+</code></pre>
+<blockquote>
+<p>即使不配置图片 API，Prompt 模式仍可正常使用，AI 会输出可执行 Prompt 供你手动运行。</p>
+</blockquote>
+<h3>3. 启动开发服务器</h3>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<p>浏览器访问 Vite 显示的地址（自动代理到 3006 端口）。</p>
+<h3>4. 生产构建</h3>
+<pre><code class="language-bash">npm run build
+npm start
+</code></pre>
+<h2>项目结构</h2>
+<pre><code>ecom-image-chat/
+├── .claude/skills/
+│   └── ecom-details-image/          # AI 电商视觉创作技能
+│       ├── SKILL.md                  # 技能定义（Prompt 工程体系）
+│       ├── .env                      # 图片生成 API 配置
+│       ├── scripts/
+│       │   └── generate_image.py     # 统一图片生成脚本
+│       └── references/
+│           └── templates/            # 25 个场景模板 (JSON)
+├── server/
+│   ├── index.ts                      # Express + WebSocket (port 3006)
+│   ├── agent-client.ts               # SDK 封装 + systemPrompt
+│   ├── message-queue.ts              # 异步消息队列
+│   └── logger.ts                     # 文件日志
+├── src/
+│   ├── App.tsx                       # 三栏布局（图片画廊+对话+执行日志）
+│   ├── types.ts                      # TypeScript 类型定义
+│   └── hooks/
+│       ├── useWebSocket.ts           # WebSocket 连接管理
+│       └── useFileUpload.ts          # 文件上传管理
+├── generated-images/                 # 生成图片输出（自动创建）
+├── uploads/                          # 上传文件（自动创建）
+└── package.json
+</code></pre>
+<h2>使用方法</h2>
+<ol>
+<li>打开浏览器，看到欢迎页面和 4 个模板卡片</li>
+<li>描述你的产品和图片需求，例如：
+   - 「帮我设计一款蓝牙耳机的白底主图」
+   - 「帮我生成完整的咖啡杯 PDP 详情页图片」
+   - 「帮我做一组小红书风格的护肤品产品图」</li>
+<li>AI 会先做转化驱动力诊断，匹配场景模板，输出 Prompt</li>
+<li>如需直接生图，明确说「帮我生图」或「生成图片」</li>
+<li>左侧图片画廊自动展示生成的图片，点击可放大预览</li>
+<li>可上传产品参考照片（jpg/png），AI 会用 <code>--image</code> 参数提升一致性</li>
+</ol>
+<h2>支持的图片尺寸</h2>
+<p><code>1:1</code>、<code>3:2</code>、<code>2:3</code>、<code>4:3</code>、<code>3:4</code>、<code>5:4</code>、<code>4:5</code>、<code>16:9</code>、<code>9:16</code>、<code>2:1</code>、<code>1:2</code>、<code>21:9</code>、<code>9:21</code></p>
+<h2>注意事项</h2>
+<ul>
+<li>图片生成脚本需要 Python 3 环境</li>
+<li>即使不配置图片 API，Prompt 模式仍可正常使用</li>
+<li>生图 API 使用 apimart.ai 异步模式，单张图约 15-30 秒，整套 PDP 可能需要数分钟</li>
+<li>中文字在图片中准确率约 95%，建议放大 200% 核对笔画，复杂字换简单同义字</li>
+<li>详情页图片为电商信息图格式（含标题、图标、标签、卖点），非纯产品照片</li>
+</ul>
+<h2>感谢和参考</h2>
+<p>https://linux.do/  感谢佬友，</p>
+<p>https://github.com/liangdabiao/claudesdk-skill  AI生成claude-agent-sdk 项目</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,284 +1,477 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>简历匹配器 - 使用指南</title>
-    <link rel="stylesheet" href="../styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>简历匹配器 · 使用文档 | AI 工具集</title>
+<meta name="description" content="AI驱动的简历优化平台，通过逆向工程招聘算法，帮助求职者精准定制简历，提供关键词匹配、格式优化和ATS筛选建议，提高简历通过率。">
+<link rel="stylesheet" href="../styles.css">
 </head>
-<body>
-    <div class="container">
-        <!-- 侧边栏 -->
-        <aside class="sidebar">
-            <div class="logo">
-                <h2>📚 AI工具文档中心</h2>
-            </div>
-            <nav class="main-nav">
-                <h3>全部AI工具</h3>
-                <ul id="project-list">
-                    <!-- 项目列表将通过JavaScript动态生成 -->
-                </ul>
-            </nav>
-        </aside>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">简历匹配器</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
 
-        <!-- 主内容区域 -->
-        <main class="main-content">
-            <header class="top-bar">
-                <div class="nav-buttons">
-                    <a href="../index.html" class="back-button">← 文档首页</a>
-                    <a href="../../" class="back-button" style="margin-left: 10px;">🏠 主站</a>
-                </div>
-                <div class="search-box">
-                    <input type="text" id="search-input" placeholder="搜索文档...">
-                    <button id="search-button">🔍</button>
-                </div>
-            </header>
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
 
-            <article class="doc-content">
-                <h1>简历匹配器</h1>
-                
-                <div class="product-info">
-                    <p>AI驱动的简历优化平台，通过逆向工程招聘算法，帮助求职者精准定制简历，提供关键词匹配、格式优化和ATS筛选建议，提高简历通过率。模拟HR筛选简历的过程，提前展示筛选结论，帮助您优化简历，提高通过ATS系统的可能性。</p>
-                    
-                    <div class="product-tags">
-                        <span class="product-tag">简历优化</span>
-                        <span class="product-tag">ATS筛选</span>
-                        <span class="product-tag">求职工具</span>
-                        <span class="product-tag">AI简历分析</span>
-                        <span class="product-tag">关键词匹配</span>
-                        <span class="product-tag">求职助手</span>
-                        <span class="product-tag">简历匹配</span>
-                    </div>
-                    
-                    <div class="difficulty-level">
-                        <strong>难度等级：</strong>中等
-                    </div>
-                    
-                    <div class="github-link">
-                        <a href="https://github.com/liangdabiao/resume-matcher-agent-cn" target="_blank">📁 访问GitHub项目页面</a>
-                        <a href="https://gitee.com/liangdabiao/resume-matcher-agent-cn" target="_blank">📁 访问Gitee项目页面</a>
-                    </div>
-                </div>
-                
-                <h2>目录</h2>
-                <ul>
-                    <li><a href="#introduction">1. 项目介绍</a></li>
-                    <li><a href="#installation">2. 安装配置</a></li>
-                    <li><a href="#usage">3. 使用方法</a></li>
-                    <li><a href="#features">4. 功能详解</a></li>
-                    <li><a href="#examples">5. 使用示例</a></li>
-                    <li><a href="#troubleshooting">6. 常见问题</a></li>
-                    <li><a href="#resources">7. 相关资源</a></li>
-                </ul>
-                
-                <h2 id="introduction">1. 项目介绍</h2>
-                <p>简历匹配器是一个AI驱动的平台，旨在逆向工程招聘算法，向您展示如何精准定制简历。该项目利用Next.js 15+、React 19、FastAPI、Python 3.12+、TypeScript、Tailwind CSS 4.x、Ollama 0.6.7、SQLite 3.x、OpenAI API、LlamaIndex、SQLAlchemy、Pydantic等技术，为用户提供从简历上传到优化建议的完整解决方案。</p>
-                
-                <h3>核心特性</h3>
-                <ul>
-                    <li>📄 简历分析：支持上传PDF或DOCX格式的简历进行智能分析，提取关键信息并进行结构化处理</li>
-                    <li>📋 职位描述解析：深度解析职位描述，提取关键要求、技能需求和企业文化特征</li>
-                    <li>🤖 AI驱动洞察：基于职位要求提供个性化简历改进建议，帮助求职者精准优化简历内容</li>
-                    <li>🔑 关键词匹配：识别对ATS（申请人跟踪系统）重要的缺失关键词，提高自动筛选通过率</li>
-                    <li>📊 结构化数据提取：将非结构化的简历和职位数据转换为结构化JSON格式，便于分析和处理</li>
-                    <li>🔒 本地AI处理：支持Ollama本地AI模型，确保数据隐私安全，也可选择OpenAI云端处理</li>
-                </ul>
-                
-                <h2 id="installation">2. 安装配置</h2>
-                <p>在开始使用 简历匹配器 之前，您需要完成以下准备工作：</p>
-                
-                <h3>系统要求</h3>
-                <ul>
-                    <li>操作系统：Windows, macOS 或 Linux</li>
-                    <li>内存：至少 4GB RAM（推荐 8GB 或以上）</li>
-                    <li>存储空间：至少 1GB 可用空间</li>
-                    <li>其他：Python 3.12+, Node.js 18+, SQLite 3.x, Ollama 0.6.7+</li>
-                </ul>
-                
-                <h3>安装步骤</h3>
-                <ol>
-                    <li>克隆项目仓库：
-                        <pre><code>git clone https://github.com/liangdabiao/resume-matcher-agent-cn.git
-cd resume-matcher-agent-cn</code></pre>
-                    </li>
-                    <li>后端设置：
-                        <pre><code>cd backend
-pip install -r requirements.txt</code></pre>
-                    </li>
-                    <li>环境配置：
-                        <pre><code>cp .env.example .env
-# 编辑 .env 文件配置AI提供商
-LLM_PROVIDER="ollama"
-LL_MODEL="gemma3:4b"
-EMBEDDING_PROVIDER="ollama"
-EMBEDDING_MODEL="dengcao/Qwen3-Embedding-0.6B:Q8_0"</code></pre>
-                    </li>
-                    <li>启动后端：
-                        <pre><code>uvicorn app.main:app --reload</code></pre>
-                        <p>后端服务将在 http://localhost:8000 启动</p>
-                    </li>
-                    <li>前端设置：
-                        <pre><code>cd frontend
-npm install
-# 或使用 yarn
-yarn install</code></pre>
-                    </li>
-                    <li>启动前端：
-                        <pre><code>npm run dev
-# 或使用 yarn
-yarn dev</code></pre>
-                        <p>前端应用将在 http://localhost:3000 启动</p>
-                    </li>
-                </ol>
-                
-                <h2 id="usage">3. 使用方法</h2>
-                <p>简历匹配器 提供了多种使用方式，您可以根据需求选择最适合的方法：</p>
-                
-                <h3>基本使用</h3>
-                <p>按照三步工作流程使用系统：</p>
-                <ol>
-                    <li><strong>上传简历和职位</strong>：上传您的简历（PDF/DOCX格式）和目标职位描述
-                        <ul>
-                            <li>支持多种文档格式</li>
-                            <li>智能文本提取</li>
-                            <li>快速上传处理</li>
-                        </ul>
-                    </li>
-                    <li><strong>AI智能分析</strong>：系统自动分析简历与职位的匹配度，识别关键差异
-                        <ul>
-                            <li>关键词匹配分析</li>
-                            <li>技能差距评估</li>
-                            <li>格式优化建议</li>
-                        </ul>
-                    </li>
-                    <li><strong>获取优化建议</strong>：获得详细的简历优化建议，提高ATS筛选通过率
-                        <ul>
-                            <li>个性化改进建议</li>
-                            <li>关键词补充方案</li>
-                            <li>格式调整指导</li>
-                        </ul>
-                    </li>
-                </ol>
-                
-                <h3>高级功能</h3>
-                <p>对于更复杂的使用场景，您可以：</p>
-                <ul>
-                    <li>自定义AI模型参数以获得更精准的分析结果</li>
-                    <li>使用API接口进行批量处理</li>
-                    <li>调整匹配算法的权重和阈值</li>
-                    <li>集成到现有的求职工具链中</li>
-                </ul>
-                
-                <h2 id="features">4. 功能详解</h2>
-                <p>简历匹配器 包含以下核心功能模块：</p>
-                
-                <h3>技术架构</h3>
-                <ul>
-                    <li><strong>前端层</strong>：Next.js 15+, React 19, TypeScript, Tailwind CSS 4.x, Radix UI</li>
-                    <li><strong>后端层</strong>：FastAPI 0.115.12, Python 3.12+, SQLAlchemy, Pydantic, Uvicorn</li>
-                    <li><strong>AI层</strong>：OpenAI API, Ollama 0.6.7, LlamaIndex, MarkItDown, 自定义提示模板</li>
-                    <li><strong>数据层</strong>：SQLite 3.x, 本地存储, 异步数据库, 数据迁移, 日志系统</li>
-                </ul>
-                
-                <h3>数据库结构</h3>
-                <ul>
-                    <li><strong>resumes</strong>：存储原始简历内容
-                        <ul>
-                            <li>文件名和路径</li>
-                            <li>上传时间</li>
-                            <li>原始文本内容</li>
-                            <li>文件类型</li>
-                        </ul>
-                    </li>
-                    <li><strong>processed_resumes</strong>：存储结构化简历数据
-                        <ul>
-                            <li>个人信息</li>
-                            <li>工作经历</li>
-                            <li>教育背景</li>
-                            <li>技能列表</li>
-                        </ul>
-                    </li>
-                    <li><strong>jobs</strong>：存储原始职位描述
-                        <ul>
-                            <li>职位标题</li>
-                            <li>公司信息</li>
-                            <li>原始描述</li>
-                            <li>发布时间</li>
-                        </ul>
-                    </li>
-                    <li><strong>processed_jobs</strong>：存储结构化职位数据
-                        <ul>
-                            <li>技能要求</li>
-                            <li>经验要求</li>
-                            <li>关键词列表</li>
-                            <li>匹配规则</li>
-                        </ul>
-                    </li>
-                </ul>
-                
-                <h3>API接口</h3>
-                <ul>
-                    <li><strong>职位管理</strong>：
-                        <ul>
-                            <li>POST /api/v1/job/upload - 上传并处理职位描述</li>
-                            <li>GET /api/v1/job/ - 根据职位ID检索职位数据</li>
-                        </ul>
-                    </li>
-                    <li><strong>简历管理</strong>：
-                        <ul>
-                            <li>POST /api/v1/resume/upload - 上传并处理简历（PDF/DOCX）</li>
-                            <li>POST /api/v1/resume/improve - 获取简历改进建议</li>
-                        </ul>
-                    </li>
-                </ul>
-                
-                <h2 id="examples">5. 使用示例</h2>
-                <p>以下是一些典型的使用场景和示例：</p>
-                
-                <h3>示例 1：上传简历</h3>
-                <p>通过API上传PDF格式的简历</p>
-                <pre><code>curl -X POST "http://localhost:8000/api/v1/resume/upload" \
-  -H "Content-Type: multipart/form-data" \
-  -F "file=@resume.pdf"</code></pre>
-                
-                <h3>示例 2：上传职位描述</h3>
-                <p>上传目标职位的描述信息</p>
-                <pre><code>curl -X POST "http://localhost:8000/api/v1/job/upload" \
-  -H "Content-Type: multipart/form-data" \
-  -F "job_description=@job_desc.txt"</code></pre>
-                
-                <h3>示例 3：获取简历改进建议</h3>
-                <p>获取针对特定职位的简历优化建议</p>
-                <pre><code>curl -X POST "http://localhost:8000/api/v1/resume/improve" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "resume_id": "resume123",
-    "job_id": "job456"
-  }'</code></pre>
-                
-                <h2 id="troubleshooting">6. 常见问题</h2>
-                <h3>Q: 如何开始使用 简历匹配器？</h3>
-                <p>A: 首先确保已安装Python 3.12+、Node.js 18+和必要的依赖包，然后克隆项目并配置环境变量，分别启动后端和前端服务即可开始使用。</p>
-                
-                <h3>Q: 支持哪些简历格式？</h3>
-                <p>A: 系统支持PDF和DOCX格式的简历文件，能够智能提取其中的关键信息并进行结构化处理。</p>
-                
-                <h3>Q: 如何确保数据隐私？</h3>
-                <p>A: 系统支持Ollama本地AI模型处理，所有数据都在本地处理，确保数据隐私安全。也可以选择云端AI服务进行处理。</p>
-                
-                <h2 id="resources">7. 相关资源</h2>
-                <ul>
-                    <li><a href="https://github.com/liangdabiao/resume-matcher-agent-cn" target="_blank">GitHub 项目页面</a></li>
-                    <li><a href="https://gitee.com/liangdabiao/resume-matcher-agent-cn" target="_blank">Gitee 项目页面</a></li>
-                    <li><a href="https://github.com/liangdabiao/resume-matcher-agent-cn/issues" target="_blank">问题反馈</a></li>
-                    <li><a href="https://github.com/liangdabiao/resume-matcher-agent-cn/pulls" target="_blank">贡献代码</a></li>
-                    <li><a href="https://nextjs.org/docs" target="_blank">Next.js 官方文档</a></li>
-                    <li><a href="https://fastapi.tiangolo.com/" target="_blank">FastAPI 官方文档</a></li>
-                </ul>
-            </article>
-        </main>
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>简历匹配器</h1>
+      <p class="lead">AI驱动的简历优化平台，通过逆向工程招聘算法，帮助求职者精准定制简历，提供关键词匹配、格式优化和ATS筛选建议，提高简历通过率。</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/resume-matcher-agent-cn" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/GN9ob6qzqo0lofxFP2Fc2OLXnzf" target="_blank" rel="noopener">📦 国内下载压缩包（15.5 MB）</a><a class="btn" href="../../resume-matcher-agent-cn.html">🔍 在主站查看项目页</a>
+      </div>
     </div>
 
-    <script src="../script.js"></script>
+    <img class="hero-shot" src="../../assets/readme/resume-matcher-agent-cn/01.jpg" alt="简历匹配器">
+    <div class="shots"><img src="../../assets/readme/resume-matcher-agent-cn/02.jpg" alt="简历匹配器 截图" loading="lazy"></div>
+
+    <article class="readme" id="content">
+      
+<p>﻿# HR批评简历</p>
+<p>HR批评简历是一个面向中文用户的 AI 简历深度优化工具。上传简历并粘贴目标岗位 JD 后，系统会解析简历与岗位要求，生成岗位匹配分析、HR 视角审计报告和可执行的简历修改建议。</p>
+<p>本项目采用 <strong>Flask + JSON 文件存储</strong> 的极简架构——无需安装任何数据库、零数据库运维，简历与 JD 直接存为 JSON 文件。适合个人/小团队本地使用、轻量服务器部署、Docker 容器化交付。</p>
+<p>本项目整合了阿真的开源简历编辑器 a4cv：https://github.com/irenerachel/a4cv</p>
+<h2>目录</h2>
+<ul>
+<li><a href="#核心功能">核心功能</a></li>
+<li><a href="#技术栈">技术栈</a></li>
+<li><a href="#实际效果">实际效果</a></li>
+<li><a href="#目录结构">目录结构</a></li>
+<li><a href="#环境要求">环境要求</a></li>
+<li><a href="#快速开始">快速开始</a></li>
+<li><a href="#方式-adocker-compose推荐">方式 A：Docker Compose（推荐）</a></li>
+<li><a href="#方式-b本地源码运行适合开发">方式 B：本地源码运行（适合开发）</a></li>
+<li><a href="#环境变量">环境变量</a></li>
+<li><a href="#常用命令">常用命令</a></li>
+<li><a href="#验证安装">验证安装</a></li>
+<li><a href="#使用流程">使用流程</a></li>
+<li><a href="../../docs/SERVER_DEPLOY.md"><strong>服务器部署</strong> ➜</a> ⭐️️</li>
+<li>完整的 Linux 部署指南（12 章 / ~900 行）：Docker、源码、systemd、Nginx、HTTPS、备份、监控、调优、排查</li>
+<li><a href="../../docs/BAOTA_DEPLOY.md"><strong>宝塔面板部署</strong> ➜</a></li>
+<li><a href="#api-概览">API 概览</a></li>
+<li><a href="#端到端测试">端到端测试</a></li>
+<li><a href="#可视化编辑器集成a4cv">可视化编辑器集成（a4cv）</a></li>
+<li><a href="#常见问题">常见问题</a></li>
+<li><a href="#说明与致谢">说明与致谢</a></li>
+</ul>
+<h2>核心功能</h2>
+<ul>
+<li>上传 PDF / DOCX 简历并提取文本</li>
+<li>粘贴岗位 JD 并解析岗位职责、要求和关键词</li>
+<li>使用 OpenAI 兼容 API 进行结构化抽取与简历审计</li>
+<li>生成中文 HR 视角的深度简历分析报告</li>
+<li>根据岗位要求输出简历优化方向和示例改写</li>
+<li>一键把优化后的简历送入 a4cv 可视化编辑器二次微调</li>
+<li>流式输出分析进度（SSE），不卡顿</li>
+<li>前端界面已中文化，适合中文求职场景</li>
+</ul>
+<h2>技术栈</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>技术</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前端</td>
+<td>Next.js 15、React 19、TypeScript、Tailwind CSS</td>
+</tr>
+<tr>
+<td>后端</td>
+<td>Flask、Gunicorn（同步，宝塔/服务器原生支持，无 ASGI 坑）</td>
+</tr>
+<tr>
+<td>存储</td>
+<td><strong>JSON 文件</strong>（无数据库，零运维，原子写）</td>
+</tr>
+<tr>
+<td>AI 接入</td>
+<td>任意 OpenAI 兼容 API（智谱、DeepSeek、Tencent TokenHub 等）</td>
+</tr>
+<tr>
+<td>默认模型</td>
+<td><code>glm-5.1</code>，可在 <code>.env</code> 改 <code>LLM_MODEL</code> / <code>LLM_BASE_URL</code></td>
+</tr>
+<tr>
+<td>文档解析</td>
+<td><code>pdfminer.six</code> 解析 PDF，标准库解析 DOCX（支持双列布局）</td>
+</tr>
+<tr>
+<td>部署</td>
+<td>Docker Compose / 源码 + Nginx + systemd</td>
+</tr>
+</tbody>
+</table>
+<h2>实际效果</h2>
+<h2>目录结构</h2>
+<pre><code class="language-text">.
+├── apps/
+│   ├── backend/              # Flask 后端（极简，7 个文件）
+│   │   ├── app.py            # Flask 应用 + 全部路由（7 endpoints + /ping）
+│   │   ├── config.py         # 配置（os.getenv + dotenv）
+│   │   ├── llm.py            # OpenAI 调用 + 平衡括号 JSON 解析
+│   │   ├── parser.py         # PDF/DOCX 文本提取
+│   │   ├── prompts.py        # 3 个提示词模板
+│   │   ├── store.py          # JSON 文件存储（原子写、None 回退）
+│   │   ├── run.py            # 本地开发启动入口
+│   │   ├── data/             # JSON 数据（自动生成）
+│   │   ├── .env.sample       # 后端环境变量示例
+│   │   └── requirements.txt  # 仅 5 个依赖
+│   └── frontend/             # Next.js 前端
+│       ├── app/              # 页面路由
+│       ├── components/       # UI 与业务组件
+│       ├── lib/api/          # 前端 API 客户端
+│       └── public/a4cv/      # a4cv 编辑器静态资源
+├── docs/
+│   ├── BAOTA_DEPLOY.md       # 宝塔部署指南
+│   └── a4cv-integration/     # a4cv 集成资料
+├── docker-compose.yml
+├── .dockerignore
+└── package.json
+</code></pre>
+<h2>环境要求</h2>
+<h3>Docker 方式</h3>
+<ul>
+<li>Docker Desktop 或 Docker Engine 20.10+</li>
+<li>Docker Compose v2（<code>docker compose</code> 命令，非旧版 <code>docker-compose</code>）</li>
+<li>一个 OpenAI 兼容 API Key</li>
+</ul>
+<h3>本地源码方式</h3>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>最低版本</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node.js</td>
+<td>20 LTS+</td>
+<td>前端构建</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.12+</td>
+<td>后端运行</td>
+</tr>
+<tr>
+<td>pip</td>
+<td>随 Python 自带</td>
+<td>装后端依赖</td>
+</tr>
+<tr>
+<td>npm</td>
+<td>随 Node 自带</td>
+<td>装前端依赖</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>后端只用标准 <code>pip install -r requirements.txt</code>，不需要 uv / poetry 等包管理器。</p>
+</blockquote>
+<h2>快速开始</h2>
+<h3>方式 A：Docker Compose（推荐）</h3>
+<pre><code class="language-bash">cp apps/backend/.env.sample apps/backend/.env
+</code></pre>
+<p>编辑 <code>apps/backend/.env</code>，至少填写：</p>
+<pre><code class="language-env">ENV=&quot;production&quot;
+SESSION_SECRET_KEY=&quot;change-me-to-a-random-string&quot;
+LLM_API_KEY=&quot;your-llm-api-key&quot;
+LLM_BASE_URL=&quot;https://open.bigmodel.cn/api/paas/v4/&quot;
+LLM_MODEL=&quot;glm-5.1&quot;
+</code></pre>
+<blockquote>
+<p><strong>必填</strong>：<code>LLM_API_KEY</code>。生产部署（<code>ENV=production</code>）下，<code>LLM_API_KEY</code> 为空或 <code>SESSION_SECRET_KEY</code> 仍为 <code>change-me</code> 时，后端会<strong>拒绝启动</strong>。</p>
+<p>💡 <strong>小贴士</strong>：<code>.env</code> 里的值带不带引号都行（如 <code>LLM_API_KEY="sk-xxx"</code> 和 <code>LLM_API_KEY=sk-xxx</code> 等效），Docker Compose 和本地都能正确识别。若不建 <code>.env</code> 直接启动，后端会以 <code>ENV=local</code> 运行（可正常跑，但建议填 Key 以使用 AI 功能）。</p>
+</blockquote>
+<p>启动：</p>
+<pre><code class="language-bash">docker compose up --build -d
+</code></pre>
+<p>访问：</p>
+<ul>
+<li>前端：http://localhost:3000</li>
+<li>后端：http://localhost:8000</li>
+<li>健康检查：http://localhost:8000/ping （返回 <code>{"message":"pong",...}</code>）</li>
+</ul>
+<blockquote>
+<p>后端容器健康检查用 Python 探测 <code>/ping</code>（slim 镜像无 curl）。<code>STATUS</code> 显示 <code>healthy</code> 即服务就绪；启动初期可能短暂显示 <code>health: starting</code>，属正常。</p>
+</blockquote>
+<p>查看日志 / 停止：</p>
+<pre><code class="language-bash">docker compose logs -f          # 跟日志
+docker compose logs backend     # 只看后端
+docker compose down             # 停止（数据保留在 named volumes）
+docker compose down -v          # 停止并删除数据
+</code></pre>
+<p>Docker 把数据 / 日志保存在 named volumes：<code>backend-data</code>、<code>backend-logs</code>。</p>
+<h3>方式 B：本地源码运行（适合开发）</h3>
+<pre><code class="language-bash">cp apps/backend/.env.sample apps/backend/.env
+cp apps/frontend/.env.sample apps/frontend/.env
+</code></pre>
+<p>编辑 <code>apps/backend/.env</code> 填 <code>LLM_API_KEY</code>。本地开发时 <code>apps/frontend/.env</code> 默认即可：</p>
+<pre><code class="language-env">NEXT_PUBLIC_API_URL=&quot;http://127.0.0.1:8000&quot;
+</code></pre>
+<pre><code class="language-bash">npm run setup     # 装根目录 + 前端 + 后端依赖
+npm run dev       # 同时启前后端
+</code></pre>
+<ul>
+<li>前端：http://localhost:3000</li>
+<li>后端：http://localhost:8000</li>
+</ul>
+<blockquote>
+<p><strong>自定义前端端口</strong>：默认 3000，修改用 <code>npm run dev:frontend -- -p 3001</code>，后端 CORS 默认放行 3000-3002。</p>
+</blockquote>
+<h2>环境变量</h2>
+<h3>后端：<code>apps/backend/.env</code></h3>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>必填</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ENV</code></td>
+<td>否</td>
+<td><code>local</code></td>
+<td><code>local</code> / <code>production</code>；production 强制校验 Key/密钥</td>
+</tr>
+<tr>
+<td><code>SESSION_SECRET_KEY</code></td>
+<td>production 必填</td>
+<td><code>change-me</code></td>
+<td>Session 签名密钥，production 下不能是默认值</td>
+</tr>
+<tr>
+<td><code>LLM_API_KEY</code></td>
+<td><strong>是</strong></td>
+<td>空</td>
+<td>OpenAI 兼容 API Key</td>
+</tr>
+<tr>
+<td><code>LLM_BASE_URL</code></td>
+<td>是</td>
+<td>智谱 API</td>
+<td>OpenAI 兼容 API Base URL</td>
+</tr>
+<tr>
+<td><code>LLM_MODEL</code></td>
+<td>是</td>
+<td><code>glm-5.1</code></td>
+<td>模型名称（兼容 <code>LL_MODEL</code> 老命名）</td>
+</tr>
+<tr>
+<td><code>BACKEND_PORT</code></td>
+<td>否</td>
+<td><code>8000</code></td>
+<td>本地 <code>run.py</code> 监听端口</td>
+</tr>
+<tr>
+<td><code>ALLOWED_ORIGINS</code></td>
+<td>否</td>
+<td>本地端口</td>
+<td>CORS 来源，逗号分隔；同源反代留空</td>
+</tr>
+<tr>
+<td><code>LOG_DIR</code></td>
+<td>否</td>
+<td><code>apps/backend/logs</code></td>
+<td>日志目录，服务器建议用绝对路径</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>兼容说明：<code>LL_MODEL</code>（历史命名）仍可识别，建议用 <code>LLM_MODEL</code>（标准命名）。</p>
+</blockquote>
+<h3>前端：<code>apps/frontend/.env</code></h3>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>示例</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NEXT_PUBLIC_API_URL</code></td>
+<td><code>http://127.0.0.1:8000</code></td>
+<td>浏览器请求后端 API 的基础地址</td>
+</tr>
+</tbody>
+</table>
+<p>取值规则：</p>
+<ul>
+<li><strong>未设置或空字符串</strong> → 走相对路径 <code>/api/...</code>，<strong>适合 Docker / nginx 同源反代</strong></li>
+<li>显式设值 → 走绝对 URL，适合跨域调试</li>
+</ul>
+<blockquote>
+<p>跨域部署时：把前端实际域名加进后端 <code>ALLOWED_ORIGINS</code>。同源反代部署则不需要 CORS 配置。</p>
+</blockquote>
+<h2>常用命令</h2>
+<pre><code class="language-bash">npm run setup            # 安装根目录、前端和后端依赖
+npm run dev              # 同时启动前端和后端开发服务
+npm run dev:frontend     # 只启动前端
+npm run dev:backend      # 只启动后端
+npm run build            # 构建前端 + 后端编译检查
+npm run start            # 生产模式启动前后端
+npm run lint             # 前端 ESLint
+npm run test:e2e:fast    # 后端快速冒烟测试（不调用 LLM）
+npm run test:e2e         # 后端完整 E2E（会调用 LLM）
+npm run docker:up        # docker compose up
+npm run docker:down      # docker compose down
+</code></pre>
+<h2>验证安装</h2>
+<pre><code class="language-bash">curl http://127.0.0.1:8000/ping
+</code></pre>
+<p>代码检查：</p>
+<pre><code class="language-bash">npm run lint
+npm run build
+cd apps/backend &amp;&amp; python -m compileall app.py config.py llm.py parser.py prompts.py run.py store.py
+</code></pre>
+<h2>使用流程</h2>
+<ol>
+<li>打开前端页面。</li>
+<li>上传 PDF 或 DOCX 简历。</li>
+<li>页面跳转到岗位描述输入页。</li>
+<li>粘贴目标岗位 JD。</li>
+<li>点击"下一步"提交岗位描述。</li>
+<li>点击"开始优化"生成分析结果（流式进度条）。</li>
+<li>查看岗位解析、简历审计报告和优化建议。</li>
+<li>点击"在可视化编辑器中继续优化"，送入 a4cv 编辑器继续微调。</li>
+</ol>
+<hr />
+<h2>服务器部署</h2>
+<blockquote>
+<p>完整的 Linux 服务器部署指南（Docker / 源码 / Nginx / HTTPS / 备份 / 监控 / 升级 / 性能调优 / 排查）已抽出到独立文档：</p>
+<p>👉 <strong><a href="../../docs/SERVER_DEPLOY.md"><code>docs/SERVER_DEPLOY.md</code></a></strong> — 12 个章节、约 900 行实操指南。</p>
+<p>宝塔面板用户请看 <strong><a href="../../docs/BAOTA_DEPLOY.md"><code>docs/BAOTA_DEPLOY.md</code></a></strong>。</p>
+</blockquote>
+<p>下方仅列出<strong>最关键的 5 步快速上线</strong>（生产环境强烈建议看完整文档）：</p>
+<pre><code class="language-bash"># 1. 准备环境（Ubuntu 22.04 为例）
+sudo apt update &amp;&amp; sudo apt install -y python3.12 python3.12-venv nodejs npm nginx
+curl -fsSL https://get.docker.com | sudo sh
+
+# 2. 拉代码并配置
+sudo mkdir -p /opt/resume-matcher &amp;&amp; sudo chown ${USER}:${USER} /opt/resume-matcher
+cd /opt/resume-matcher &amp;&amp; git clone &lt;仓库地址&gt; .
+cp apps/backend/.env.sample apps/backend/.env &amp;&amp; vim apps/backend/.env
+
+# 3. 启动（Docker 方式最快）
+docker compose up -d --build
+
+# 4. 验证
+curl http://127.0.0.1:8000/ping
+curl -I http://127.0.0.1:3000
+
+# 5. Nginx 反代 + HTTPS：详见 SERVER_DEPLOY.md 第 5 节
+</code></pre>
+<p>详细：硬件要求、systemd 服务化、Let's Encrypt、防火墙、备份、日志、监控、升级回滚、性能调优、问题排查 → <strong><a href="../../docs/SERVER_DEPLOY.md"><code>docs/SERVER_DEPLOY.md</code></a></strong></p>
+<hr />
+<h2>API 概览</h2>
+<h3>简历接口</h3>
+<ul>
+<li><code>POST /api/v1/resumes/upload</code>：上传并解析简历（multipart/form-data，字段名 <code>file</code>）</li>
+<li><code>GET  /api/v1/resumes?resume_id=...</code>：获取简历数据</li>
+<li><code>POST /api/v1/resumes/improve</code>：根据岗位描述生成简历分析与优化建议</li>
+<li><code>POST /api/v1/resumes/improve?stream=true</code>：流式返回分析过程（SSE）</li>
+<li><code>POST /api/v1/resumes/improved-markdown</code>：提取或重建可导入 a4cv 的 Markdown</li>
+</ul>
+<h3>岗位接口</h3>
+<ul>
+<li><code>POST /api/v1/jobs/upload</code>：上传并解析岗位描述</li>
+<li><code>GET  /api/v1/jobs?job_id=...</code>：获取岗位解析结果</li>
+</ul>
+<h3>系统接口</h3>
+<ul>
+<li><code>GET  /ping</code>：健康检查</li>
+</ul>
+<h2>端到端测试</h2>
+<p>后端内置 stdlib-only 的端到端冒烟测试。</p>
+<p>运行前提：</p>
+<ul>
+<li>后端已在 <code>http://127.0.0.1:8000</code> 运行。</li>
+<li>项目根目录存在默认样本简历 <code>苏明远2-简历-20260615.docx</code>，或通过参数指定其他简历。</li>
+<li>完整测试需要可用的 <code>LLM_API_KEY</code>。</li>
+</ul>
+<p>快速测试（不调 LLM）：</p>
+<pre><code class="language-bash">npm run test:e2e:fast
+</code></pre>
+<p>完整测试：</p>
+<pre><code class="language-bash">npm run test:e2e
+</code></pre>
+<p>自定义参数：</p>
+<pre><code class="language-bash">python apps/backend/test_e2e.py \
+  --base-url http://127.0.0.1:8001 \
+  --frontend-url http://127.0.0.1:3001 \
+  --resume-file /path/to/your.docx
+</code></pre>
+<h2>可视化编辑器集成（a4cv）</h2>
+<p><a href="https://github.com/irenerachel/a4cv" target="_blank" rel="noopener">a4cv</a> 是一个独立的中文可视化简历编辑器。本项目将编辑器静态资源放在 <code>apps/frontend/public/a4cv/</code>，由 Next.js 同源托管。</p>
+<p>数据流：</p>
+<pre><code class="language-text">dashboard 点击按钮
+   └─► POST /api/v1/resumes/improved-markdown
+         └─► 从 analysis_result 抽取 Markdown 或重建 fallback
+   └─► sessionStorage.setItem('pendingResumeMD', md)
+   └─► window.open('/a4cv/index.html?pickup=session')
+         └─► a4cv 读取 sessionStorage 并渲染
+</code></pre>
+<h2>常见问题</h2>
+<h3><code>LLM_API_KEY</code> 为空或模型调用失败</h3>
+<p>确认已经复制 <code>apps/backend/.env.sample</code> 到 <code>apps/backend/.env</code>，并填写了有效 Key。Docker 方式也读取同一个文件。</p>
+<h3>前端提示连接后端失败</h3>
+<p>本地开发检查 <code>apps/frontend/.env</code>：</p>
+<pre><code class="language-env">NEXT_PUBLIC_API_URL=&quot;http://127.0.0.1:8000&quot;
+</code></pre>
+<p>服务器部署时，<code>NEXT_PUBLIC_API_URL</code> 必须是浏览器能访问到的地址；同源 nginx 反代部署则设为空字符串。</p>
+<h3>浏览器控制台报 CORS</h3>
+<p>如果前后端不同源访问，需要把前端域名加入后端 <code>ALLOWED_ORIGINS</code>。同源 nginx 反代部署不需要 CORS。</p>
+<h3>a4cv 编辑器打开后是空白</h3>
+<p>确认路径是 <code>/a4cv/index.html?pickup=session</code>，并检查浏览器 console 是否提示未找到 <code>pendingResumeMD</code>。</p>
+<h3><code>npm run lint</code> 扫描构建产物</h3>
+<p>当前 ESLint 已忽略 <code>.next/</code>、<code>out/</code> 和 <code>public/a4cv/</code>。如果仍报构建产物错误，先删除 <code>apps/frontend/.next</code> 后重试。</p>
+<h2>说明与致谢</h2>
+<p>本项目基于开源项目 <code>srbhr/Resume-Matcher</code> 二次开发，针对中文求职和国内模型调用场景做了调整：</p>
+<ul>
+<li>移除本地 Ollama / 本地 embedding provider</li>
+<li>移除 MarkItDown 等重依赖</li>
+<li>默认使用智谱 OpenAI 兼容 API</li>
+<li><strong>存储改用 JSON 文件</strong>（替代原 SQLite，零数据库运维）</li>
+<li>前端界面中文化</li>
+<li>重构后端为 Flask 极简架构（7 个文件、5 个依赖）</li>
+<li>集成 a4cv 可视化编辑器</li>
+</ul>
+<p>提示词模板参考中文 HR / 面试官视角的简历审计风格，用于输出更直接、更适合修改简历的建议。</p>
+<p>感谢 a4cv 项目和 https://linux.do 社区佬友支持。</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
 </body>
 </html>

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM-Wiki Agentic RAG · 使用文档 | AI 工具集</title>
+<meta name="description" content="LLM-Wiki Agentic RAG">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">LLM-Wiki Agentic RAG</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>LLM-Wiki Agentic RAG</h1>
+      <p class="lead">LLM-Wiki Agentic RAG</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/llm-wiki-claude-agent-sdk-agentic-rag" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/V2c1bXV89oSqDOxEddycVSZln1c" target="_blank" rel="noopener">📦 国内下载压缩包（2.3 MB）</a><a class="btn" href="../../llm-wiki-agentic-rag.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/llm-wiki-agentic-rag/01.jpg" alt="LLM-Wiki Agentic RAG">
+    <div class="shots"><img src="../../assets/readme/llm-wiki-agentic-rag/02.jpg" alt="LLM-Wiki Agentic RAG 截图" loading="lazy"><img src="../../assets/readme/llm-wiki-agentic-rag/03.jpg" alt="LLM-Wiki Agentic RAG 截图" loading="lazy"></div>
+
+    <article class="readme" id="content">
+      
+<p>本项目基础是基于开源项目：https://github.com/kenneth-liao/claude-agent-sdk-intro ， 前6个课程是属于原项目， 而我基于项目进一步发展成：Claude Agent SDK + LLM-wiki，最强大的agentic RAG 。
+本项目主要展示了我制作的 llm-wiki 怎样通过 Claude Agent SDK 转为 agentic rag， 效果非常好的。
+核心文件是： 7_wiki_writer.py ， wiki_writer_api.py 。</p>
+<h2>🤔 什么是 LLM-wiki？</h2>
+<p>LLM Wiki：用大语言模型把你的零散知识，自动整理成一部结构化的“个人百科全书”。传统的做法是，每次你想问 AI 一个问题，AI 都要重新翻一遍你的所有资料，找到相关的再回答你（这叫 RAG，检索增强生成）。这就好比你每次问图书管理员一个问题，他都要把整个图书馆的书重新翻一遍。Karpathy 说，这太蠢了。正确的做法是：让 AI 当一个“知识编译器”，先把你的所有资料读一遍，整理成一本结构清晰、彼此关联的百科全书。以后你再提问，AI 直接翻这本百科书就行了。</p>
+<p>原来的RAG系统的完整链路是这样的：ingest → chunk → index → retrieve → rerank → prompt-pack → generate → cite ，
+Karpathy 大神的确非常深刻，过去几年最重要的ai概念都是他总结出来，都是看起来很简单，但是达到了最本质。llm wiki被大大低估了，这个东西就是开发ai的根。
+我给你看看， 其实k大神的意思是这些， 这个wiki格式是非常重要，ai就是靠这个组织了整个知识
+所以，它一下子解决了rag全部问题，我已经不再用rag了，因为这个才是答案。
+除了rag，它可以一键生成wiki网站，真正的知识库
+幸好我测试多个，现在知道这个好东西，基于这个东西，我可以搞很多厉害的项目，因为 理解越深，生成越深，本质就是这样搞ai 。
+目前项目的wiki文件夹就是放wiki资料的地方，我暂时放了 鱼皮大牛 写的一些开源文章，用来测试效果。</p>
+<h2>🤔 什么是 Claude Agent SDK？</h2>
+<p>简单说，这是一个<strong>让AI拥有"手脚"的工具箱</strong>：
+- <strong>普通AI</strong> = 只会给建议的顾问
+- <strong>Agent SDK加持的AI</strong> = 能直接帮你干活的工程师</p>
+<p>它能让Claude不仅会"思考"，还能"动手做事"——比如读取文件、修改代码、运行命令等。</p>
+<h2>🧐 Claude Agent SDK vs Claude Code</h2>
+<h3>核心区别</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Claude Code</th>
+<th>Claude Agent SDK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>本质</strong></td>
+<td>交互式CLI工具</td>
+<td>编程开发SDK</td>
+</tr>
+<tr>
+<td><strong>使用方式</strong></td>
+<td>终端命令行交互</td>
+<td>代码中调用</td>
+</tr>
+<tr>
+<td><strong>适用场景</strong></td>
+<td>日常开发、快速原型</td>
+<td>构建自动化系统、集成到产品</td>
+</tr>
+<tr>
+<td><strong>灵活性</strong></td>
+<td>预设工作流</td>
+<td>完全自定义工作流</td>
+</tr>
+<tr>
+<td><strong>控制粒度</strong></td>
+<td>粗粒度（任务级）</td>
+<td>细粒度（步骤级）</td>
+</tr>
+</tbody>
+</table>
+<h3>详细对比</h3>
+<h4>🖥️ Claude Code - 交互式开发助手</h4>
+<p><strong>作用</strong>：作为日常开发的AI助手，帮助你快速完成编码任务</p>
+<p><strong>特点</strong>：
+- 🎯 <strong>交互式体验</strong>：直接在终端或IDE中对话
+- ⚡ <strong>快速上手</strong>：无需编程，输入命令即可使用
+- 🛠️ <strong>内置工具</strong>：默认支持读文件、写代码、运行命令
+- 🧠 <strong>智能决策</strong>：自主判断下一步该做什么</p>
+<p><strong>适用场景</strong>：
+- 快速编写代码片段
+- 修复简单的Bug
+- 生成文档和注释
+- 日常开发辅助</p>
+<h4>🧰 Claude Agent SDK - 构建自动化系统</h4>
+<p><strong>作用</strong>：将Claude的能力集成到你的应用程序中，构建自动化系统</p>
+<p><strong>特点</strong>：
+- 🚀 <strong>可编程</strong>：用代码完全控制AI的行为
+- 🧩 <strong>可扩展</strong>：自定义工具和工作流
+- 🎯 <strong>精准控制</strong>：细粒度控制每一步操作
+- 🔌 <strong>可集成</strong>：嵌入到现有系统中</p>
+<p><strong>适用场景</strong>：
+- 构建AI驱动的自动化工具
+- 集成到产品中提供AI功能
+- 构建复杂的多Agent系统
+- 批量处理任务</p>
+<h3>🤝 协作关系</h3>
+<p>Claude Agent SDK 是 Claude Code 的编程接口包装：
+- Claude Code 是引擎，提供核心AI能力
+- Agent SDK 是驱动程序，让你能在代码中调用引擎
+- 两者结合，既可以快速交互，也可以构建复杂系统</p>
+<blockquote>
+<p>来源：<a href="https://juejin.cn/post/7628424522785996850" target="_blank" rel="noopener">掘金文章</a>、<a href="https://docs.anthropic.com/zh-CN/docs/claude-code/overview" target="_blank" rel="noopener">Anthropic文档</a></p>
+</blockquote>
+<h2>🎯 基础的1-6章节将学到什么</h2>
+<h3>核心技能</h3>
+<ul>
+<li>✅ 让AI自动<strong>读文件、写代码、改文档</strong></li>
+<li>✅ 构建能记住上下文的<strong>对话式AI助手</strong></li>
+<li>✅ 让AI学会使用<strong>外部工具</strong>（比如浏览器、数据库）</li>
+</ul>
+<h3>项目实战</h3>
+<ul>
+<li>🚀 实战：学习使用 <code>7_wiki_writer.py</code>：命令行版Wiki文章rag生成器</li>
+<li>🌐 学习使用 <code>wiki_writer_api.py</code>：API版Wiki文章rag生成服务</li>
+<li>⚙️ 精细控制AI的行为（比如只允许读特定目录）</li>
+<li>🧩 组合多个AI完成更复杂的工作流</li>
+</ul>
+<h2>🛠️ 前置要求</h2>
+<h3>必装工具</h3>
+<ol>
+<li><strong>Python 3.13+</strong>：编程语言</li>
+<li><strong>uv</strong>：Python 包管理器（替代 pip）
+   <code>bash
+   # 安装 uv
+   curl -LsSf https://astral.sh/uv/install.sh | sh</code></li>
+<li><strong>Claude Code</strong>：AI Agent 核心引擎
+   <code>bash
+   npm install -g @anthropic-ai/claude-code</code></li>
+</ol>
+<h3>可选工具（高级功能需要）</h3>
+<ul>
+<li><strong>Chrome 浏览器</strong>：用于网页交互（模块 5-6）</li>
+<li><strong>Node.js</strong>：用于运行浏览器自动化（模块 5-6）</li>
+</ul>
+<h3>API 密钥（二选一）</h3>
+<ol>
+<li><strong>Anthropic API 密钥</strong>：官方 API（在 <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> 获取）</li>
+<li><strong>第三方 API</strong>：比如 DeepSeek（免费额度更高），兼容 claude api则可以。</li>
+</ol>
+<h2>🚀 快速开始</h2>
+<h3>1. 克隆项目</h3>
+<pre><code class="language-bash">git clone https://github.com/liangdabiao/llm-wiki-claude-agent-sdk-agentic-rag
+cd llm-wiki-claude-agent-sdk-agentic-rag
+</code></pre>
+<h3>2. 一键安装依赖</h3>
+<pre><code class="language-bash"># 创建虚拟环境并安装所有依赖
+uv sync
+</code></pre>
+<h3>3. 激活虚拟环境</h3>
+<pre><code class="language-bash"># Windows PowerShell
+\.venv\Scripts\Activate.ps1
+
+# Linux/Mac
+source .venv/bin/activate
+</code></pre>
+<h2>🎯 核心项目介绍</h2>
+<h3>1. <code>7_wiki_writer.py</code> - 命令行版Wiki文章rag生成器</h3>
+<h4>📋 功能特点</h4>
+<ul>
+<li><strong>Agentic工作方式</strong>：不需要手动指定调用流程，Claude会自主判断并调用Skill</li>
+<li><strong>交互式模式</strong>：支持实时对话，输入需求即可生成Wiki文章</li>
+<li><strong>命令行模式</strong>：适合批量处理和脚本集成</li>
+<li><strong>自动调用Skill</strong>：自动识别并调用llm-wiki-skill查询知识库</li>
+</ul>
+<h4>🚀 使用方法</h4>
+<pre><code class="language-bash"># 交互式模式（推荐）
+python 7_wiki_writer.py --interactive
+
+# 命令行模式
+python 7_wiki_writer.py --request &quot;查询关于DeepSeek使用技巧的内容&quot;
+</code></pre>
+<h4>💡 RAG工作原理</h4>
+<ol>
+<li>分析用户请求，判断是否需要调用llm-wiki-skill</li>
+<li>自动搜索wiki目录中的相关内容</li>
+<li>读取并整理相关文件</li>
+<li>生成结构化的回答</li>
+</ol>
+<hr />
+<h3>2. <code>wiki_writer_api.py</code> - API版Wiki文章RAG生成服务</h3>
+<h4>📋 功能特点</h4>
+<ul>
+<li><strong>FastAPI服务</strong>：基于FastAPI构建的高性能HTTP服务</li>
+<li><strong>SSE流式响应</strong>：支持Server-Sent Events，实时返回生成进度</li>
+<li><strong>同步响应</strong>：支持直接返回完整结果</li>
+<li><strong>健康检查</strong>：内置健康检查端点</li>
+<li><strong>跨域支持</strong>：配置CORS，支持前端调用</li>
+</ul>
+<h4>🚀 启动服务</h4>
+<pre><code class="language-bash"># 开发模式（自动重载）
+uvicorn wiki_writer_api:app --host 0.0.0.0 --port 8000 --reload
+
+# 生产模式
+uvicorn wiki_writer_api:app --host 0.0.0.0 --port 8000
+</code></pre>
+<h4>📡 API端点</h4>
+<pre><code>GET  /health                    - 健康检查
+POST /api/v1/wiki/generate      - 流式生成 (SSE)
+POST /api/v1/wiki/generate/sync - 同步生成 (JSON)
+</code></pre>
+<h4>📝 请求示例</h4>
+<pre><code class="language-bash"># 流式生成请求
+curl -X POST &quot;http://localhost:8000/api/v1/wiki/generate&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+      &quot;request&quot;: &quot;查询关于DeepSeek使用技巧的内容&quot;,
+      &quot;model&quot;: &quot;deepseek-chat&quot;,
+      &quot;stream&quot;: true
+  }'
+
+# 同步生成请求
+curl -X POST &quot;http://localhost:8000/api/v1/wiki/generate/sync&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+      &quot;request&quot;: &quot;查询关于DeepSeek使用技巧的内容&quot;,
+      &quot;model&quot;: &quot;deepseek-chat&quot;
+  }'
+</code></pre>
+<h2>🔑 .env 配置 API 密钥（二选一）</h2>
+<h4>方案 A：使用官方 Anthropic API</h4>
+<pre><code class="language-bash"># 创建 .env 文件
+ANTHROPIC_API_KEY=your_anthropic_api_key
+</code></pre>
+<h4>方案 B：使用第三方 API（推荐 DeepSeek）</h4>
+<p>DeepSeek 提供免费额度更高的 API，配置示例：</p>
+<pre><code class="language-bash"># DeepSeek API 配置
+ANTHROPIC_AUTH_TOKEN=sk-your_deepseek_api_key
+ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+MODEL=deepseek-v4-flash
+</code></pre>
+<h3>📝 关键配置说明</h3>
+<h4>1. 环境变量区别</h4>
+<ul>
+<li><strong><code>ANTHROPIC_AUTH_TOKEN</code></strong>：用于第三方 API（如 DeepSeek）</li>
+<li><strong><code>ANTHROPIC_API_KEY</code></strong>：仅用于官方 Anthropic API</li>
+</ul>
+<h4>2. DeepSeek 模型选择</h4>
+<table>
+<thead>
+<tr>
+<th>模型名称</th>
+<th>特点</th>
+<th>推荐场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deepseek-v4-flash</code></td>
+<td>快速、经济</td>
+<td>日常使用（推荐）</td>
+</tr>
+<tr>
+<td><code>deepseek-v4-pro</code></td>
+<td>性能更强</td>
+<td>复杂任务</td>
+</tr>
+<tr>
+<td><code>deepseek-chat</code></td>
+<td>兼容旧版</td>
+<td>迁移项目</td>
+</tr>
+<tr>
+<td><code>deepseek-reasoner</code></td>
+<td>推理模式</td>
+<td>需要深度思考的任务</td>
+</tr>
+</tbody>
+</table>
+<h3>3. 环境变量加载问题</h3>
+<p>如果系统已存在同名环境变量，<code>.env</code> 文件中的值可能被覆盖。解决方法：</p>
+<pre><code class="language-python">from dotenv import load_dotenv
+import os
+
+# 强制从 .env 文件加载，覆盖系统环境变量
+load_dotenv(override=True)
+
+# 读取配置
+MODEL = os.getenv(&quot;MODEL&quot;, &quot;haiku&quot;)
+AUTH_TOKEN = os.getenv(&quot;ANTHROPIC_AUTH_TOKEN&quot;)
+BASE_URL = os.getenv(&quot;ANTHROPIC_BASE_URL&quot;, &quot;https://api.anthropic.com&quot;)
+
+# 创建 Agent 配置
+options = ClaudeAgentOptions(
+    model=MODEL,
+    env={
+        &quot;ANTHROPIC_AUTH_TOKEN&quot;: AUTH_TOKEN,
+        &quot;ANTHROPIC_BASE_URL&quot;: BASE_URL,
+    }
+)
+</code></pre>
+<h3>4. 验证配置</h3>
+<p>使用 curl 测试 DeepSeek API 是否可访问：</p>
+<pre><code class="language-bash">curl -X POST &quot;https://api.deepseek.com/anthropic/v1/messages&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;x-api-key: sk-your_deepseek_api_key&quot; \
+  -d '{&quot;model&quot;: &quot;deepseek-chat&quot;, &quot;max_tokens&quot;: 100, &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hi&quot;}]}'
+</code></pre>
+<h3>5. 版本要求</h3>
+<p>确保 Claude Code CLI 版本 &gt;= 2.0.0：</p>
+<pre><code class="language-bash">claude --version
+</code></pre>
+<h3>6. 项目配置说明</h3>
+<p>本项目所有 Python 文件已优化为支持第三方 API：
+- ✅ 使用 <code>load_dotenv(override=True)</code> 确保 <code>.env</code> 配置优先
+- ✅ 模型从环境变量读取，支持 <code>MODEL</code> 环境变量
+- ✅ 兼容官方和第三方 API 格式</p>
+<h2>🎉 第一个 Agent 示例</h2>
+<pre><code class="language-python"># 20行代码创建一个自动修Bug的AI
+from claude_agent_sdk import query, ClaudeAgentOptions
+
+async def fix_bug():
+    async for message in query(
+        prompt=&quot;找到并修复auth.py中的bug&quot;,
+        options=ClaudeAgentOptions(
+            allowed_tools=[&quot;Read&quot;, &quot;Edit&quot;, &quot;Bash&quot;]  # 允许读文件、改代码、运行命令
+        )
+    ):
+        print(message)  # AI会自动读取文件、找到bug、修复它
+</code></pre>
+<h2>📚 学习路径</h2>
+<h3>入门阶段</h3>
+<ol>
+<li>运行 <code>7_wiki_writer.py</code> 熟悉Agentic工作方式</li>
+<li>尝试不同的查询请求，观察AI如何调用Skill</li>
+<li>理解llm-wiki-skill的工作原理</li>
+</ol>
+<h3>进阶阶段</h3>
+<ol>
+<li>启动 <code>wiki_writer_api.py</code> 服务</li>
+<li>使用Postman或curl测试API接口</li>
+<li>尝试集成到前端项目中</li>
+</ol>
+<h3>高级阶段</h3>
+<ol>
+<li>自定义llm-wiki-skill的功能</li>
+<li>添加新的工具和能力</li>
+<li>构建复杂的多Agent工作流</li>
+</ol>
+<h4>跨平台适配</h4>
+<ul>
+<li><strong>macOS</strong>：默认配置即可</li>
+<li><strong>Linux</strong>：将 <code>afplay</code> 替换为 <code>aplay</code>、<code>paplay</code> 或 <code>play</code></li>
+<li><strong>Windows</strong>：使用 PowerShell 命令播放声音
+  <code>json
+  "command": "powershell -c (New-Object Media.SoundPlayer \"C:\\Windows\\Media\\notify.wav\").PlaySync()"</code></li>
+</ul>
+<h3>5. 运行你的第一个模块</h3>
+<pre><code class="language-bash">python 0_querying.py
+</code></pre>
+<h2>模块概述</h2>
+<h3>模块 0：查询基础</h3>
+<p><strong>文件：</strong> <code>0_querying.py</code></p>
+<p>学习与 Claude 交互的两种基本方式：<code>query()</code> 用于一次性任务，<code>ClaudeSDKClient</code> 用于持续对话。了解何时使用每种方式以及如何配置基本 Agent 选项。</p>
+<h3>模块 1：消息处理</h3>
+<p><strong>文件：</strong> <code>1_messages.py</code></p>
+<p>掌握解析和显示 SDK 中不同消息类型。学习使用 Rich 创建清晰的 CLI 界面，提供格式化的输出和状态指示器。</p>
+<h3>模块 2：自定义工具</h3>
+<p><strong>文件：</strong> <code>2_tools.py</code></p>
+<p>通过创建产品搜索函数构建你的第一个自定义工具。学习三步流程：定义工具、创建 MCP 服务器、配置 Agent。了解工具命名约定和集成模式。</p>
+<h3>模块 3：Agent 选项</h3>
+<p><strong>文件：</strong> <code>3_options.py</code></p>
+<p>使用 <code>ClaudeAgentOptions</code> 配置 Agent 行为。控制工具权限、设置自定义系统提示词、选择模型、管理文件访问。尝试不同的选项组合以了解它们如何交互。</p>
+<h3>模块 4：对话循环</h3>
+<p><strong>文件：</strong> <code>4_convo_loop.py</code></p>
+<p>构建用户与 Agent 来回对话的持续对话界面。学习如何在多个回合中保持上下文并创造自然的对话体验。</p>
+<h3>模块 5：模型上下文协议（MCP）</h3>
+<p><strong>文件：</strong> <code>5_mcp.py</code> | <strong>文档：</strong> <a href="../../docs/module-5-mcp.md">module-5-mcp.md</a></p>
+<p>通过 MCP 服务器集成外部工具。连接 Playwright 实现浏览器自动化，使你的 Agent 能够导航网站、截图并与网页交互。探索 MCP 生态系统并了解如何添加内置工具之外的强大功能。</p>
+<p><strong>前置要求：</strong> Node.js 和 Chrome 浏览器</p>
+<h3>模块 6：子 Agent</h3>
+<p><strong>文件：</strong> <code>6_subagents.py</code> | <strong>文档：</strong> <a href="../../docs/module-6-subagents.md">module-6-subagents.md</a></p>
+<p>创建专门处理特定任务的专用 AI Agent。学习将工作委托给具有隔离上下文和受限工具访问权限的专家子 Agent。构建可以并行研究主题、分析数据和协调复杂工作流的多 Agent 系统。</p>
+<p><strong>前置要求：</strong> 模块 5（使用 MCP 工具）</p>
+<h3>模块 7：Wiki 文章生成器（CLI 版本）</h3>
+<p><strong>文件：</strong> <code>7_wiki_writer.py</code></p>
+<p>使用 Claude Skill 的 Agentic 工作方式，基于 Wiki 知识库自动生成文章。学习如何：
+- 配置 <code>setting_sources</code> 和 <code>allowed_tools</code> 让 Claude 自动调用 Skill
+- 使用 <code>permission_mode="acceptEdits"</code> 自动接受编辑操作
+- 通过 <code>cwd</code> 参数设置工作目录，让 Skill 正确找到 <code>.wiki-schema.md</code>
+- 实现交互式模式和命令行模式两种使用方式</p>
+<p><strong>核心功能：</strong>
+- 自动识别并调用 <code>llm-wiki-skill</code> 处理用户请求
+- 支持流式输出和工具调用显示
+- 基于知识库实体生成综合文章</p>
+<p><strong>运行方式：</strong></p>
+<pre><code class="language-bash"># 交互式模式
+python 7_wiki_writer.py -i
+
+# 命令行模式
+python 7_wiki_writer.py -r &quot;帮我写一篇关于乐高建筑技巧的文章&quot;
+</code></pre>
+<h3>模块 8：Wiki 文章生成器 API（HTTP 服务）</h3>
+<p><strong>文件：</strong> <code>wiki_writer_api.py</code> | <strong>文档：</strong> <a href="../../wiki_writer_api_docs.md">wiki_writer_api_docs.md</a></p>
+<p>基于 FastAPI 的 HTTP API 服务，将 <code>7_wiki_writer.py</code> 的功能封装为 RESTful API。学习如何：
+- 使用 FastAPI 构建生产级 API 服务
+- 实现 SSE (Server-Sent Events) 流式响应
+- 设计清晰的 API 端点和 Pydantic 模型
+- 编写完整的 API 测试脚本</p>
+<p><strong>API 端点：</strong>
+- <code>GET /health</code> - 健康检查
+- <code>POST /api/v1/wiki/generate</code> - 流式生成（SSE）
+- <code>POST /api/v1/wiki/generate/sync</code> - 同步生成（JSON）</p>
+<p><strong>启动服务：</strong></p>
+<pre><code class="language-bash"># 启动 API 服务
+.venv\Scripts\uvicorn.exe wiki_writer_api:app --host 0.0.0.0 --port 8000
+
+# 运行测试
+.venv\Scripts\python.exe test_wiki_api.py
+</code></pre>
+<p><strong>测试脚本：</strong> <code>test_wiki_api.py</code> - 包含 4 个测试用例的完整测试套件</p>
+<h2>运行模块</h2>
+<p>每个模块都可以独立运行：</p>
+<pre><code class="language-bash"># 使用默认的 Haiku 模型运行（快速、经济）
+python &lt;module_file&gt;.py
+
+# 使用 Sonnet 模型运行（平衡的性能）
+python &lt;module_file&gt;.py --model claude-sonnet-4-20250514
+
+# 使用 Opus 模型运行（最大能力）
+python &lt;module_file&gt;.py --model claude-opus-4-20250514
+</code></pre>
+<p>注意：模块 0-2 的模型是硬编码的。模块 3-6 支持 <code>--model</code> 参数。</p>
+<h2>项目结构</h2>
+<pre><code>claude-agent-sdk-intro/
+├── 0_querying.py                  # 基本查询模式
+├── 1_messages.py                  # 消息解析和显示
+├── 2_tools.py                     # 自定义工具创建
+├── 3_options.py                   # Agent 配置
+├── 4_convo_loop.py                # 对话循环
+├── 5_mcp.py                       # MCP 集成
+├── 6_subagents.py                 # 多 Agent 系统
+├── 7_wiki_writer.py               # Wiki 文章生成器（CLI）
+├── wiki_writer_api.py             # Wiki 文章生成器（API 服务）
+├── test_wiki_api.py               # API 测试脚本
+├── wiki_writer_api_docs.md        # API 详细文档
+├── cli_tools.py                   # CLI 辅助函数
+├── main.py                        #（可选）主入口
+├── db/                            # 工具示例数据
+├── docs/                          # 详细模块文档
+├── wiki/                          # Wiki 知识库目录
+│   ├── entities/                 # 实体文件
+│   └── .wiki-schema.md           # Wiki 结构定义
+└── .claude/                       # Claude agent 配置
+    └── skills/                    # Skill 定义
+        └── llm-wiki-skill/        # Wiki Skill
+</code></pre>
+<h2>额外资源</h2>
+<ul>
+<li><a href="https://docs.claude.com/en/api/agent-sdk/python" target="_blank" rel="noopener">Agent SDK 文档（Python）</a></li>
+<li><a href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener">MCP 服务器目录</a></li>
+<li><a href="https://docs.anthropic.com" target="_blank" rel="noopener">Anthropic API 文档</a></li>
+</ul>
+<h2>学习建议</h2>
+<ol>
+<li><strong>按顺序学习</strong> - 每个模块都建立在前面模块的概念之上</li>
+<li><strong>动手实验</strong> - 修改代码，尝试不同的提示词，观察结果</li>
+<li><strong>阅读文档</strong> - 模块 5 和 6 包含带示例的详细文档</li>
+<li><strong>从简单开始</strong> - 使用 Haiku 进行测试，升级到 Sonnet 用于生产</li>
+<li><strong>查看源码</strong> - <code>cli_tools.py</code> 中的辅助函数展示了有用的模式</li>
+</ol>
+<h2>常见问题</h2>
+<p><strong>导入错误：</strong> 确保已运行 <code>uv sync</code> 并激活了虚拟环境</p>
+<p><strong>API 错误：</strong> 验证 <code>.env</code> 中的 <code>ANTHROPIC_API_KEY</code> 设置正确</p>
+<p><strong>模块 5-6 不工作：</strong> 确保已安装 Node.js 和 Chrome 以使用 Playwright</p>
+<p><strong>声音/通知错误：</strong> 更新 <code>.claude/settings.json</code> 中的文件路径以匹配你的系统声音文件，或删除声音命令</p>
+<h3>第三方 API（DeepSeek等）常见问题</h3>
+<p><strong>401 Authentication Failed 错误：</strong>
+- 确认使用 <code>ANTHROPIC_AUTH_TOKEN</code> 而非 <code>ANTHROPIC_API_KEY</code>
+- 检查 API Key 是否正确且未过期
+- 验证账户是否有足够余额</p>
+<p><strong>模型不存在错误（"模型不存在，请检查模型代码"）：</strong>
+- 确认模型名称正确：<code>deepseek-v4-flash</code>、<code>deepseek-v4-pro</code>、<code>deepseek-chat</code>
+- 检查 <code>ANTHROPIC_BASE_URL</code> 是否正确：<code>https://api.deepseek.com/anthropic</code>（注意没有 <code>/v1</code> 后缀）</p>
+<p><strong>环境变量被覆盖：</strong>
+- 检查系统环境变量：<code>echo $ANTHROPIC_AUTH_TOKEN</code> (Linux/Mac) 或 <code>$env:ANTHROPIC_AUTH_TOKEN</code> (PowerShell)
+- 使用 <code>load_dotenv(override=True)</code> 强制从 <code>.env</code> 文件加载
+- 直接在代码中硬编码测试：
+  <code>python
+  options = ClaudeAgentOptions(
+      model="deepseek-chat",
+      env={
+          "ANTHROPIC_AUTH_TOKEN": "sk-your_actual_key_here",
+          "ANTHROPIC_BASE_URL": "https://api.deepseek.com/anthropic",
+      }
+  )</code></p>
+<p><strong>请求超时或长时间无响应：</strong>
+- 检查网络连接是否能访问 <code>api.deepseek.com</code>
+- 使用 curl 测试 API 连通性
+- 检查是否使用了正确的 base URL 格式</p>
+<p><strong>调试技巧：</strong></p>
+<pre><code class="language-python"># 打印环境变量确认加载正确
+from dotenv import load_dotenv
+import os
+
+load_dotenv(override=True)
+print(&quot;ANTHROPIC_AUTH_TOKEN:&quot;, os.getenv(&quot;ANTHROPIC_AUTH_TOKEN&quot;))
+print(&quot;ANTHROPIC_BASE_URL:&quot;, os.getenv(&quot;ANTHROPIC_BASE_URL&quot;))
+print(&quot;MODEL:&quot;, os.getenv(&quot;MODEL&quot;))
+</code></pre>
+<h2>下一步</h2>
+<p>完成所有模块后：</p>
+<ul>
+<li>为特定任务构建你自己的专用 Agent</li>
+<li>探索 MCP 生态系统以获取更多工具</li>
+<li>结合概念创建复杂的多 Agent 工作流</li>
+<li>与社区分享你的作品</li>
+</ul>
+<p>快乐构建！ 🚀</p>
+<h2>Claude Agent SDK 通俗易懂介绍</h2>
+<p>Claude Agent SDK 是一个<strong>让AI智能体拥有"手脚"的工具箱</strong>。简单说，它能让Claude不仅会"思考"，还能"动手做事"——比如读取文件、修改代码、运行命令等。</p>
+<h2>🧩 通俗理解：给AI装上"工具箱"</h2>
+<p>想象一下：
+- <strong>普通Claude</strong> = 一个很聪明的顾问，只能给你提建议
+- <strong>Agent SDK加持的Claude</strong> = 一个能直接帮你干活的工程师</p>
+<h2>🔧 核心功能：AI的"超能力"</h2>
+<h3>1. <strong>内置工具集</strong>（开箱即用）</h3>
+<pre><code class="language-python"># 20行代码创建一个自动修Bug的AI
+from claude_agent_sdk import query, ClaudeAgentOptions
+
+async def fix_bug():
+    async for message in query(
+        prompt=&quot;找到并修复auth.py中的bug&quot;,
+        options=ClaudeAgentOptions(
+            allowed_tools=[&quot;Read&quot;, &quot;Edit&quot;, &quot;Bash&quot;]  # 允许读文件、改代码、运行命令
+        )
+    ):
+        print(message)  # AI会自动读取文件、找到bug、修复它
+</code></pre>
+<p>这个AI能自动完成：读取代码 → 分析问题 → 修改文件 → 测试运行 的全过程。</p>
+<h3>2. <strong>智能体循环</strong>（自主决策）</h3>
+<p>AI不是一次性的，而是能持续工作：</p>
+<pre><code>用户：帮我优化这个网站的性能
+AI：1. 读取网站代码 → 2. 运行性能测试 → 3. 分析瓶颈 → 4. 修改代码 → 5. 再次测试...
+</code></pre>
+<h2>📚 实际案例：能做什么？</h2>
+<h3>案例1：自动代码审查机器人</h3>
+<pre><code class="language-python"># 创建一个代码质量检查AI
+options = ClaudeAgentOptions(
+    system_prompt=&quot;你是一个严格的代码审查专家&quot;,
+    allowed_tools=[&quot;Read&quot;, &quot;Bash&quot;],
+    cwd=&quot;/path/to/project&quot;  # 指定工作目录
+)
+
+# AI会自动扫描整个项目，找出代码问题
+async for message in query(&quot;检查这个Python项目的代码质量&quot;, options):
+    print(message)
+</code></pre>
+<p><strong>效果</strong>：AI能自动检查代码风格、安全漏洞、性能问题，并给出具体修改建议。</p>
+<h3>案例2：24小时值班SRE助手</h3>
+<pre><code class="language-python"># 创建一个运维监控AI
+async def handle_alert(alert_message):
+    async for step in query(
+        prompt=f&quot;生产环境告警：{alert_message}，请诊断并修复&quot;,
+        options=ClaudeAgentOptions(
+            allowed_tools=[&quot;Read&quot;, &quot;Bash&quot;, &quot;Search&quot;],
+            permission_mode='acceptEdits'  # 允许直接修改配置文件
+        )
+    ):
+        # AI会：1. 查看日志 2. 分析监控数据 3. 重启服务 4. 修复配置
+        send_to_slack(step)
+</code></pre>
+<p><strong>效果</strong>：半夜收到服务器告警时，AI能自动诊断问题并尝试修复，无需人工干预。</p>
+<h3>案例3：个人文档助手</h3>
+<pre><code class="language-python"># 创建一个文档处理AI
+async def process_document():
+    async for result in query(
+        &quot;从这些PDF中提取数据，生成Excel报表&quot;,
+        options=ClaudeAgentOptions(
+            allowed_tools=[&quot;Read&quot;, &quot;Edit&quot;],
+            system_prompt=&quot;你是一个专业的文档处理专家&quot;
+        )
+    ):
+        save_to_excel(result)
+</code></pre>
+<p><strong>效果</strong>：自动处理各种文档格式，提取信息并生成报告。</p>
+<h2>🎯 适合谁用？</h2>
+<table>
+<thead>
+<tr>
+<th>使用场景</th>
+<th>具体用途</th>
+<th>节省时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>开发者</strong></td>
+<td>自动修Bug、代码审查、生成测试</td>
+<td>每天2-3小时</td>
+</tr>
+<tr>
+<td><strong>运维工程师</strong></td>
+<td>故障排查、配置管理、监控响应</td>
+<td>紧急情况快速响应</td>
+</tr>
+<tr>
+<td><strong>数据分析师</strong></td>
+<td>数据清洗、报表生成、自动化分析</td>
+<td>重复工作自动化</td>
+</tr>
+<tr>
+<td><strong>内容创作者</strong></td>
+<td>文档处理、格式转换、内容整理</td>
+<td>批量处理效率提升</td>
+</tr>
+</tbody>
+</table>
+<h2>💡 核心价值</h2>
+<ol>
+<li><strong>降低门槛</strong>：不用懂复杂的AI编排框架，20行代码就能创建智能体</li>
+<li><strong>安全可控</strong>：可以精细控制AI能做什么（比如只允许读特定目录）</li>
+<li><strong>生产就绪</strong>：内置错误处理、会话管理、性能优化</li>
+<li><strong>可扩展</strong>：可以添加自定义工具，让AI学会新技能</li>
+</ol>
+<h2>🚀 快速开始</h2>
+<pre><code class="language-bash"># 1. 安装（就一个包）
+pip install claude-agent-sdk
+
+# 2. 设置API密钥
+export ANTHROPIC_API_KEY=&quot;你的密钥&quot;
+
+# 3. 运行第一个智能体
+python your_agent.py
+</code></pre>
+<p><strong>一句话总结</strong>：Claude Agent SDK就是<strong>让AI从"顾问"变成"执行者"</strong>的工具箱，你告诉它目标，它自己会想办法完成，还能调用各种工具来帮忙。</p>
+<p>如果你有具体的使用场景（比如想自动化什么工作），我可以给你更针对性的代码示例！</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

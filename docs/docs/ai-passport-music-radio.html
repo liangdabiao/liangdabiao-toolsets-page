@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三键小机器也能听网络电台？它塞进了 18 个纯音乐台 · 使用文档 | AI 工具集</title>
+<meta name="description" content="三键小机器也能听网络电台？它塞进了 18 个纯音乐台">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">三键小机器也能听网络电台？它塞进了 18 个纯音乐台</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>三键小机器也能听网络电台？它塞进了 18 个纯音乐台</h1>
+      <p class="lead">三键小机器也能听网络电台？它塞进了 18 个纯音乐台</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/ai-passport-music-radio" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/ScZwbJYjdoNvSsxBwfpcrezknXb" target="_blank" rel="noopener">📦 国内下载压缩包（11.2 MB）</a><a class="btn" href="../../ai-passport-music-radio.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/ai-passport-music-radio/01.jpg" alt="三键小机器也能听网络电台？它塞进了 18 个纯音乐台">
+    <div class="shots"><img src="../../assets/readme/ai-passport-music-radio/02.jpg" alt="三键小机器也能听网络电台？它塞进了 18 个纯音乐台 截图" loading="lazy"><img src="../../assets/readme/ai-passport-music-radio/03.jpg" alt="三键小机器也能听网络电台？它塞进了 18 个纯音乐台 截图" loading="lazy"><img src="../../assets/readme/ai-passport-music-radio/04.jpg" alt="三键小机器也能听网络电台？它塞进了 18 个纯音乐台 截图" loading="lazy"><img src="../../assets/readme/ai-passport-music-radio/05.jpg" alt="三键小机器也能听网络电台？它塞进了 18 个纯音乐台 截图" loading="lazy"><img src="../../assets/readme/ai-passport-music-radio/06.jpg" alt="三键小机器也能听网络电台？它塞进了 18 个纯音乐台 截图" loading="lazy"><img src="../../assets/readme/ai-passport-music-radio/07.jpg" alt="三键小机器也能听网络电台？它塞进了 18 个纯音乐台 截图" loading="lazy"></div>
+
+    <article class="readme" id="content">
+      
+<p align="right">
+  <a href="../../README.zh_CN.md">简体中文</a> · <strong>English</strong>
+</p>
+
+<p>A music-only internet radio for the FoloToy AI Passport, sourced from
+<strong><a href="https://www.qtfm.cn/" target="_blank" rel="noopener">Qingting FM</a></strong> (蜻蜓 FM), one of China's largest radio
+platforms: eighteen curated all-music stations — Shanghai's Dynamic 101 and
+Love Radio, the AsiaFM family, classic hits, and provincial music broadcasters
+— grouped in four cycles (Pop / Classics / Asia / Local). Every stream was
+verified alive (plain-HTTP GET, real bytes received) before being baked into
+the firmware.</p>
+<p>Tap Up/Down to tune, OK to play or pause, hold Up/Down for volume. A retro
+dial with a sliding needle — in a neon-indigo theme, the third skin of the
+family's radio trio (amber "Net Radio", China-red "CNR Radio", and this one).</p>
+<table>
+<thead>
+<tr>
+<th>Title</th>
+<th>Tuning screen</th>
+<th>Volume overlay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nameplate, network state, decorative dial.</td>
+<td>Dial with a needle per station, station name, live status and bitrate, dancing tuning bars while playing.</td>
+<td>Hold Up/Down; auto-hides after 1.6 s.</td>
+</tr>
+</tbody>
+</table>
+<h2>Stations</h2>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Stations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pop 流行</td>
+<td>Dynamic 101 动感101, Love Radio, 动听音乐台, 星河音乐, 清晨音乐台</td>
+</tr>
+<tr>
+<td>Classics 经典</td>
+<td>怀旧好声音, 江苏经典流行音乐, 两广之声音乐台</td>
+</tr>
+<tr>
+<td>Asia 亚洲</td>
+<td>AsiaFM HD, 亚洲天空台, 亚洲粤语台, 亚洲经典台</td>
+</tr>
+<tr>
+<td>Local 省市</td>
+<td>广东音乐之声, 顺德音乐之声, 怀集音乐之声, 苏州音乐广播, 河北音乐广播, 哈尔滨音乐广播</td>
+</tr>
+</tbody>
+</table>
+<p>Streams are plain-HTTP MP3 (<code>lhttp.qtfm.cn/live/{id}/64k.mp3</code>) — the same
+two-generations-proven pipeline as the sibling apps, so no TLS is needed on
+this PSRAM-less device. Station list lives in <code>main/mr_station.c</code>; regenerate
+the CJK font subsets with <code>tools/music-radio/gen_font.py</code> after editing names.</p>
+<h2>Getting started</h2>
+<ol>
+<li>First run: title screen → hold <strong>OK</strong> → join the device hotspot
+   <strong>MusicRadio</strong> → open <code>192.168.4.1</code> → enter your home Wi-Fi (2.4 GHz).
+   The device joins and remembers it.</li>
+<li><strong>OK</strong> opens the tuning screen; <strong>OK</strong> again plays. Tap Up/Down to tune
+   across the four groups; hold Up/Down for volume (0–100, ten steps).</li>
+<li>Press OK during playback to pause; hold OK to stop and return to the title
+   screen. The last station and volume survive reboots.</li>
+</ol>
+<h2>Build</h2>
+<p>An <a href="https://github.com/espressif/esp-idf" target="_blank" rel="noopener">ESP-IDF</a> 5.5.3 project for the FoloToy
+AI Passport (ESP32-C3, 240×320 ST7789, three-key ADC input, ES8311 codec).</p>
+<pre><code class="language-bash">idf.py build
+idf.py flash monitor
+./tools/validate.sh
+</code></pre>
+<h2>Licence and credits</h2>
+<p>Station data and streams belong to Qingting FM (蜻蜓 FM); this project is for
+personal study. A FoloToy AI Passport family app — sibling of Net Radio (amber)
+and CNR Radio (China-red), and of twelve more. The MP3 streaming pipeline is
+the family-proven one (raw-socket HTTP → ring buffer → Helix fixed-point MP3 →
+mono downmix → ES8311); Wi-Fi provisioning comes from the family-verified
+esp-wifi-connect component; the board support package and repository tools are
+the family-shared platform layer (MIT, see <a href="../../LICENSE"><code>LICENSE</code></a>).</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

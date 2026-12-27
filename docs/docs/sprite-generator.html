@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎮 AI精灵图生成器 · 使用文档 | AI 工具集</title>
+<meta name="description" content="🎮 AI精灵图生成器">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">🎮 AI精灵图生成器</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>🎮 AI精灵图生成器</h1>
+      <p class="lead">🎮 AI精灵图生成器</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/302Sprite" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/EcYkb7dnHomjXwxPZ8Jc9empnEd" target="_blank" rel="noopener">📦 国内下载压缩包（7.3 MB）</a><a class="btn" href="../../sprite-generator.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/sprite-generator/01.jpg" alt="🎮 AI精灵图生成器">
+    <div class="shots"><img src="../../assets/readme/sprite-generator/02.gif" alt="🎮 AI精灵图生成器 截图" loading="lazy"></div>
+
+    <article class="readme" id="content">
+      
+<p>根据单个文本提示生成游戏就绪的精灵图动画。基于 <a href="https://302.ai" target="_blank" rel="noopener">302.ai</a> 构建 — 一个 API key 驱动所有功能。
+特别感谢 linux.do 社区 ： <a href="https://linux.do/t/topic/1261270" target="_blank" rel="noopener">linux.do</a></p>
+<h2>功能介绍</h2>
+<p>输入角色描述，选择网格大小，挑选动画动作 — 302Sprite 即可生成完整的精灵图序列，支持透明背景和动画预览。</p>
+<p><strong>处理流程（全部在 302.ai 上完成）：</strong>
+- <strong>nano-banana-2</strong> — 图像生成（精灵图）
+- <strong>OpenRouter LLM</strong>（通过 fal 调用 GPT-4o-mini）— 智能提示词重写，包含角色设计和动作编排
+- <strong>BRIA</strong> — 自动背景去除</p>
+<h2>功能特性</h2>
+<ul>
+<li><strong>可配置网格</strong>：2x2、3x3、4x4、5x5、6x6 可选</li>
+<li><strong>多动作选择</strong>：每行网格可选择多个动画动作（待机、行走、奔跑、攻击、施法、跳跃、舞蹈、死亡、闪避，或自定义动作）</li>
+<li><strong>LLM 提示词重写</strong>：简单的提示词会自动变成详细的角色设计和动作方向</li>
+<li><strong>自动背景去除</strong>：BRIA 自动移除背景</li>
+<li><strong>实时预览</strong>：逐帧动画预览，支持 FPS 控制</li>
+<li><strong>多种下载格式</strong>：精灵图 PNG、透明背景 PNG、动态 GIF</li>
+<li><strong>参考图上传</strong>：上传参考图引导生成</li>
+<li><strong>展示示例</strong>：精选动画 GIF 示例</li>
+</ul>
+<h2>项目展示</h2>
+<h2>快速开始</h2>
+<pre><code class="language-bash">git clone https://github.com/liangdabiao/302Sprite.git
+cd 302Sprite
+npm install
+npm run dev
+</code></pre>
+<p>在浏览器打开 <a href="http://localhost:8787" target="_blank" rel="noopener">http://localhost:8787</a></p>
+<p>你需要获取一个 <strong>302.ai API key</strong> — 在 <a href="https://302.ai/dashboard/keys" target="_blank" rel="noopener">302.ai/dashboard/keys</a> 获取。该 key 可同时用于三个服务（图像生成、LLM、背景去除）。</p>
+<h2>部署到 Vercel</h2>
+<pre><code class="language-bash">npm i -g vercel
+vercel
+</code></pre>
+<p>项目已在 <code>api/</code> 目录中包含 Vercel 适配的无服务器函数，<code>public/</code> 目录包含静态资源。</p>
+<h2>项目结构</h2>
+<pre><code>├── public/           前端静态文件
+│   ├── index.html    主应用页面
+│   ├── app.js        前端逻辑
+│   ├── styles.css    样式文件
+│   ├── showcase/     示例 GIF
+│   └── select.html   示例 curation 工具
+├── api/              Vercel 无服务器函数
+│   ├── generate.mjs  精灵图生成接口
+│   ├── upload.mjs    图片上传接口
+│   └── fal/media.mjs 媒体代理接口
+├── lib/fal.mjs       共享的 FAL API 辅助函数
+├── server.mjs        本地开发服务器
+├── batch-generate.mjs  批量生成工具（开发用）
+└── process-showcase.mjs 示例处理器（开发用）
+</code></pre>
+<h2>技术栈</h2>
+<ul>
+<li><strong>前端</strong>：原生 JavaScript，无框架，无需构建步骤</li>
+<li><strong>后端</strong>：Node.js（开发用原生 HTTP 服务器，生产用 Vercel 无服务器）</li>
+<li><strong>AI</strong>：全部通过 302.ai API（nano-banana-2、OpenRouter、BRIA）</li>
+<li><strong>GIF</strong>：gif.js（浏览器端）+ gifenc（服务端批量处理）</li>
+</ul>
+<h2>许可证</h2>
+<p>MIT</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

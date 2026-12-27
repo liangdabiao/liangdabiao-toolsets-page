@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不会写代码也能分析表格？上传 CSV 让它自己写 Python 出图 · 使用文档 | AI 工具集</title>
+<meta name="description" content="不会写代码也能分析表格？上传 CSV 让它自己写 Python 出图">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">不会写代码也能分析表格？上传 CSV 让它自己写 Python 出图</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>不会写代码也能分析表格？上传 CSV 让它自己写 Python 出图</h1>
+      <p class="lead">不会写代码也能分析表格？上传 CSV 让它自己写 Python 出图</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/claudesdk-data-chat" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/IlyXbBmEwo9aKhxBhLrc4e0zn3g" target="_blank" rel="noopener">📦 国内下载压缩包（2.4 MB）</a><a class="btn" href="../../claudesdk-data-chat.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/claudesdk-data-chat/01.jpg" alt="不会写代码也能分析表格？上传 CSV 让它自己写 Python 出图">
+    <div class="shots"><img src="../../assets/readme/claudesdk-data-chat/02.jpg" alt="不会写代码也能分析表格？上传 CSV 让它自己写 Python 出图 截图" loading="lazy"><img src="../../assets/readme/claudesdk-data-chat/03.jpg" alt="不会写代码也能分析表格？上传 CSV 让它自己写 Python 出图 截图" loading="lazy"><img src="../../assets/readme/claudesdk-data-chat/04.jpg" alt="不会写代码也能分析表格？上传 CSV 让它自己写 Python 出图 截图" loading="lazy"><img src="../../assets/readme/claudesdk-data-chat/05.png" alt="不会写代码也能分析表格？上传 CSV 让它自己写 Python 出图 截图" loading="lazy"><img src="../../assets/readme/claudesdk-data-chat/06.jpg" alt="不会写代码也能分析表格？上传 CSV 让它自己写 Python 出图 截图" loading="lazy"><img src="../../assets/readme/claudesdk-data-chat/07.jpg" alt="不会写代码也能分析表格？上传 CSV 让它自己写 Python 出图 截图" loading="lazy"></div>
+
+    <article class="readme" id="content">
+      
+<p>通过自然语言对话完成专业数据分析的 Web 应用。基于 Claude Agent SDK 构建，内置 19 个数据分析技能，支持上传 CSV/Excel 文件，AI 自主编写并执行 Python 代码，输出图表和分析报告。</p>
+<h2>功能特性</h2>
+<ul>
+<li><strong>自然语言交互</strong> — 用中文描述分析需求，AI 自动选择合适的分析方法</li>
+<li><strong>文件上传</strong> — 支持 CSV / Excel 数据文件上传（最大 50MB）</li>
+<li><strong>19 个专业分析技能</strong> — 涵盖 AB 测试、归因分析、漏斗分析、RFM 分群、LTV 预测、留存分析、推荐系统等</li>
+<li><strong>可视化输出</strong> — AI 生成图表和交互式可视化，结果直接在页面展示</li>
+<li><strong>6 阶段分析框架</strong> — 数据质量检查 → 探索性分析 → 假设生成 → 可视化 → 代码生成 → 综合报告</li>
+</ul>
+<h2>内置分析技能</h2>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>internet-data-analysis</td>
+<td>入口统筹技能，引导选择合适的分析方法</td>
+</tr>
+<tr>
+<td>data-analysis</td>
+<td>6 阶段通用数据分析框架</td>
+</tr>
+<tr>
+<td>data-explorer / data-exploration-visualization</td>
+<td>探索性数据分析 (EDA)</td>
+</tr>
+<tr>
+<td>ab-testing-analyzer</td>
+<td>AB 测试设计与统计检验</td>
+</tr>
+<tr>
+<td>funnel-analysis</td>
+<td>用户漏斗与转化分析</td>
+</tr>
+<tr>
+<td>retention-analysis</td>
+<td>留存分析与流失预测</td>
+</tr>
+<tr>
+<td>rfm-customer-segmentation</td>
+<td>RFM 客户分群</td>
+</tr>
+<tr>
+<td>ltv-predictor</td>
+<td>客户生命周期价值 (LTV) 预测</td>
+</tr>
+<tr>
+<td>attribution-analysis-modeling</td>
+<td>多触点归因分析（马尔可夫链、Shapley 值）</td>
+</tr>
+<tr>
+<td>growth-model-analyzer</td>
+<td>增长模型与 Uplift 建模</td>
+</tr>
+<tr>
+<td>regression-analysis-modeling</td>
+<td>回归分析与预测建模</td>
+</tr>
+<tr>
+<td>recommender-system</td>
+<td>推荐系统构建与评估</td>
+</tr>
+<tr>
+<td>content-analysis</td>
+<td>文本内容与情感分析</td>
+</tr>
+<tr>
+<td>visualization-specialist</td>
+<td>数据可视化与仪表盘</td>
+</tr>
+<tr>
+<td>code-generator</td>
+<td>生成可复用的分析代码 (Python/R/SQL)</td>
+</tr>
+<tr>
+<td>hypothesis-generator</td>
+<td>假设生成与实验设计</td>
+</tr>
+<tr>
+<td>report-writer</td>
+<td>综合分析报告生成</td>
+</tr>
+<tr>
+<td>quality-assurance</td>
+<td>数据质量校验与结果验证</td>
+</tr>
+</tbody>
+</table>
+<h2>技术栈</h2>
+<ul>
+<li><strong>前端</strong>: React 18 + TypeScript + Tailwind CSS 4 + Vite</li>
+<li><strong>后端</strong>: Express + WebSocket + multer (文件上传)</li>
+<li><strong>AI 引擎</strong>: Claude Agent SDK (<code>@anthropic-ai/claude-agent-sdk</code>)</li>
+<li><strong>分析执行</strong>: Python (pandas, numpy, matplotlib, scipy, scikit-learn 等)</li>
+</ul>
+<h2>环境要求</h2>
+<ul>
+<li>Node.js &gt;= 18</li>
+<li>Python &gt;= 3.8（含科学计算库）</li>
+<li>Claude API Key（或兼容 Anthropic API 的第三方服务）</li>
+</ul>
+<h2>快速开始</h2>
+<h3>1. 安装 Node.js 依赖</h3>
+<pre><code class="language-bash">cd data-chat
+npm install
+</code></pre>
+<h3>2. 安装 Python 依赖</h3>
+<pre><code class="language-bash">pip install pandas numpy matplotlib seaborn scipy scikit-learn plotly xgboost lifelines
+</code></pre>
+<h3>3. 配置环境变量</h3>
+<p>复制 <code>.env</code> 文件并填写必要配置：</p>
+<pre><code class="language-env"># Claude API Key（必填）
+ANTHROPIC_API_KEY=your-api-key
+
+# API 基础地址（可选，用于第三方兼容接口）
+ANTHROPIC_BASE_URL=https://api.anthropic.com
+
+# 模型选择
+MODEL=sonnet
+
+# 服务端口
+PORT=3002
+</code></pre>
+<h3>4. 启动开发服务器</h3>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<p>启动后访问 http://localhost:3002，同时会运行：
+- <strong>前端开发服务器</strong>（Vite，热更新）
+- <strong>后端 API + WebSocket 服务器</strong>（tsx watch，自动重启）</p>
+<h3>5. 生产构建</h3>
+<pre><code class="language-bash">npm run build
+npm start
+</code></pre>
+<h2>使用方式</h2>
+<ol>
+<li><strong>上传数据</strong> — 点击聊天界面的上传按钮，选择 CSV 或 Excel 文件</li>
+<li><strong>描述需求</strong> — 用自然语言描述分析目标，例如：
+   - "分析这个电商数据，找出用户流失原因"
+   - "对这两组用户做 AB 测试，看转化率是否有显著差异"
+   - "用 RFM 模型对客户分群，找出高价值用户"
+   - "预测这些客户的 LTV，给出 Top 20% 高价值客户列表"</li>
+<li><strong>查看结果</strong> — AI 会自动执行分析流程，生成图表和文字报告</li>
+</ol>
+<h2>项目结构</h2>
+<pre><code>data-chat/
+├── .claude/skills/          # 19 个数据分析技能
+├── server/
+│   ├── index.ts             # Express + WebSocket + 文件上传
+│   ├── agent-client.ts      # Claude Agent SDK 封装
+│   ├── message-queue.ts     # 异步消息队列
+│   └── logger.ts            # 日志记录
+├── src/
+│   ├── App.tsx              # 主应用组件
+│   ├── hooks/
+│   │   ├── useWebSocket.ts  # WebSocket 连接管理
+│   │   └── useFileUpload.ts # 文件上传逻辑
+│   ├── types.ts             # TypeScript 类型定义
+│   └── index.css            # 样式
+├── uploads/                 # 用户上传的数据文件
+├── analysis_output/         # AI 生成的分析结果和图表
+├── logs/                    # 运行日志
+├── .env                     # 环境变量配置
+├── package.json
+├── vite.config.ts
+├── tsconfig.json
+└── tsconfig.server.json
+</code></pre>
+<h2>API 接口</h2>
+<table>
+<thead>
+<tr>
+<th>端点</th>
+<th>方法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/ws</code></td>
+<td>WebSocket</td>
+<td>双向通信，消息推送</td>
+</tr>
+<tr>
+<td><code>/api/health</code></td>
+<td>GET</td>
+<td>健康检查</td>
+</tr>
+<tr>
+<td><code>/api/upload</code></td>
+<td>POST</td>
+<td>上传数据文件（multipart/form-data）</td>
+</tr>
+<tr>
+<td><code>/api/files</code></td>
+<td>GET</td>
+<td>获取已上传文件列表</td>
+</tr>
+<tr>
+<td><code>/output/*</code></td>
+<td>GET</td>
+<td>静态文件服务（分析结果图表）</td>
+</tr>
+</tbody>
+</table>
+<h2>注意事项</h2>
+<ul>
+<li>首次使用需确保 Python 科学计算库已正确安装</li>
+<li>matplotlib 中文显示需系统安装中文字体（如 SimHei）</li>
+<li>AI 在分析过程中会自动执行 Python 代码，请确保运行环境安全</li>
+<li>复杂分析可能需要较多 API 调用轮次，建议关注用量</li>
+</ul>
+<h2>感谢和参考</h2>
+<p>https://linux.do/  感谢佬友，</p>
+<p>https://github.com/liangdabiao/claudesdk-skill  AI生成claude-agent-sdk 项目</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>

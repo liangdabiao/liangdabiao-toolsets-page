@@ -1,202 +1,277 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>小红书商业创意验证器 - 使用指南</title>
-    <link rel="stylesheet" href="../styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小红书商业创意验证器 · 使用文档 | AI 工具集</title>
+<meta name="description" content="基于小红书数据的智能市场验证系统，通过数据抓取和 AI 分析来解析市场需求、用户痛点及竞争格局，生成专业市场验证报告。">
+<link rel="stylesheet" href="../styles.css">
 </head>
-<body>
-    <div class="container">
-        <!-- 侧边栏 -->
-        <aside class="sidebar">
-            <div class="logo">
-                <h2>📚 AI工具文档中心</h2>
-            </div>
-            <nav class="main-nav">
-                <h3>全部AI工具</h3>
-                <ul id="project-list">
-                    <!-- 项目列表将通过JavaScript动态生成 -->
-                </ul>
-            </nav>
-        </aside>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">小红书商业创意验证器</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
 
-        <!-- 主内容区域 -->
-        <main class="main-content">
-            <header class="top-bar">
-                <div class="nav-buttons">
-                    <a href="../index.html" class="back-button">← 文档首页</a>
-                    <a href="../../" class="back-button" style="margin-left: 10px;">🏠 主站</a>
-                </div>
-                <div class="search-box">
-                    <input type="text" id="search-input" placeholder="搜索文档...">
-                    <button id="search-button">🔍</button>
-                </div>
-            </header>
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
 
-            <article class="doc-content">
-                <h1>小红书商业创意验证器</h1>
-
-                <div class="product-info">
-                    <p>基于小红书数据的智能市场验证系统，通过数据抓取和 AI 分析来解析市场需求、用户痛点及竞争格局，生成专业市场验证报告。</p>
-
-                    <div class="product-tags">
-                        <span class="product-tag">小红书</span>
-                        <span class="product-tag">市场验证</span>
-                        <span class="product-tag">MCP架构</span>
-                        <span class="product-tag">数据分析</span>
-                        <span class="product-tag">商业调研</span>
-                        <span class="product-tag">AI分析</span>
-                    </div>
-
-                    <div class="difficulty-level">
-                        <strong>难度等级：</strong>进阶
-                    </div>
-
-                    <div class="github-link">
-                        <a href="https://github.com/liangdabiao/XHS_Business_Idea_Validator" target="_blank">📁 访问GitHub项目页面</a>
-                        <a href="https://gitee.com/liangdabiao/XHS_Business_Idea_Validator" target="_blank">📁 访问Gitee项目页面</a>
-                    </div>
-                </div>
-
-                <h2>目录</h2>
-                <ul>
-                    <li><a href="#introduction">1. 项目介绍</a></li>
-                    <li><a href="#installation">2. 安装配置</a></li>
-                    <li><a href="#usage">3. 使用方法</a></li>
-                    <li><a href="#features">4. 功能详解</a></li>
-                    <li><a href="#examples">5. 使用示例</a></li>
-                    <li><a href="#troubleshooting">6. 常见问题</a></li>
-                    <li><a href="#resources">7. 相关资源</a></li>
-                </ul>
-
-                <h2 id="introduction">1. 项目介绍</h2>
-                <p>小红书商业创意验证器 是一款先进的AI工具，旨在帮助创业者通过小红书数据验证商业创意。该项目利用 Python、MCP Protocol、OpenAI、TikHub、小红书API、Agent架构、数据抓取 等技术，为用户提供基于小红书数据的市场验证解决方案。</p>
-
-                <h3>核心特性</h3>
-                <ul>
-                    <li>📱 小红书数据抓取：自动抓取相关笔记和评论数据，使用用户输入作为搜索关键词</li>
-                    <li>🧠 AI 内容分析：使用 LLM 分析用户痛点和市场需求</li>
-                    <li>📊 自动化报告生成：生成专业的 HTML 格式市场验证报告</li>
-                    <li>🔗 MCP 服务器架构：基于 Model Context Protocol 的模块化设计</li>
-                    <li>🤝 三智能体协作：Scraper Agent（数据抓取）、Analyzer Agent（数据分析）、Reporter Agent（报告生成）</li>
-                    <li>⭐ 互动评分系统：点赞×1、收藏×2、分享×3、评论×3的加权策略</li>
-                    <li>🔥 热点分析：识别热门话题、痛点和需求趋势</li>
-                    <li>💾 Checkpoint 机制：保存每个阶段的执行状态，支持断点续传</li>
-                </ul>
-
-                <h2 id="installation">2. 安装配置</h2>
-                <p>在开始使用 小红书商业创意验证器 之前，您需要完成以下准备工作：</p>
-
-                <h3>系统要求</h3>
-                <ul>
-                    <li>操作系统：Windows, macOS 或 Linux</li>
-                    <li>内存：至少 4GB RAM（推荐 8GB 或以上）</li>
-                    <li>存储空间：至少 200MB 可用空间</li>
-                    <li>其他：Python 3.7+，小红书API访问权限，OpenAI API密钥</li>
-                </ul>
-
-                <h3>安装步骤</h3>
-                <ol>
-                    <li>克隆项目仓库：
-                        <pre><code>git clone https://github.com/liangdabiao/XHS_Business_Idea_Validator</code></pre>
-                    </li>
-                    <li>进入项目目录：
-                        <pre><code>cd XHS_Business_Idea_Validator</code></pre>
-                    </li>
-                    <li>安装依赖：
-                        <pre><code>pip install -r requirements.txt</code></pre>
-                    </li>
-                    <li>配置环境变量：
-                        <pre><code># 创建 .env 文件
-# 配置小红书API和OpenAI API密钥
-XIAOHONGSHU_COOKIE=your_xiaohongshu_cookie
-OPENAI_API_KEY=your_openai_api_key</code></pre>
-                    </li>
-                </ol>
-
-                <h2 id="usage">3. 使用方法</h2>
-                <p>小红书商业创意验证器 提供了多种使用方式，您可以根据需求选择最适合的方法：</p>
-
-                <h3>基本使用</h3>
-                <pre><code># 运行商业创意验证
-python main.py --idea "美妆护肤产品" --keywords "护肤,美容,化妆品" --limit 50</code></pre>
-
-                <h3>高级功能</h3>
-                <p>对于更复杂的使用场景，您可以：</p>
-                <ul>
-                    <li>自定义搜索关键词和范围</li>
-                    <li>调整抓取数量和分析深度</li>
-                    <li>配置AI分析参数和报告格式</li>
-                    <li>使用不同的评分权重策略</li>
-                </ul>
-
-                <h2 id="features">4. 功能详解</h2>
-                <p>小红书商业创意验证器 包含以下核心功能模块：</p>
-
-                <h3>小红书数据抓取</h3>
-                <ul>
-                    <li>自动抓取相关笔记数据</li>
-                    <li>获取用户评论信息</li>
-                    <li>支持关键词搜索</li>
-                </ul>
-
-                <h3>AI内容分析</h3>
-                <ul>
-                    <li>用户痛点识别</li>
-                    <li>市场需求分析</li>
-                    <li>竞争格局评估</li>
-                </ul>
-
-                <h3>自动化报告生成</h3>
-                <ul>
-                    <li>HTML格式的专业报告</li>
-                    <li>互动评分和热度分析</li>
-                    <li>市场机会和风险评估</li>
-                </ul>
-
-                <h2 id="examples">5. 使用示例</h2>
-                <p>以下是一些典型的使用场景和示例：</p>
-
-                <h3>示例 1：美妆产品市场验证</h3>
-                <p>验证美妆护肤产品的市场潜力</p>
-                <pre><code>1. 准备商业创意："天然有机面膜产品"
-2. 选择相关关键词："护肤,面膜,天然,有机,美容"
-3. 运行验证命令：
-   python main.py --idea "天然有机面膜产品" --keywords "护肤,面膜,天然,有机,美容" --limit 100
-4. 分析生成的市场验证报告</code></pre>
-
-                <h3>示例 2：母婴用品市场调研</h3>
-                <p>对母婴用品市场进行深入分析</p>
-                <pre><code>1. 定义研究主题："婴儿辅食产品"
-2. 选择相关关键词："育儿,辅食,婴儿食品,营养"
-3. 设置大量数据抓取：
-   python main.py --idea "婴儿辅食产品" --keywords "育儿,辅食,婴儿食品,营养" --limit 200
-4. 查看详细的市场验证报告</code></pre>
-
-                <h2 id="troubleshooting">6. 常见问题</h2>
-                <h3>Q: 如何获取小红书API访问权限？</h3>
-                <p>A: 需要通过合法途径获取小红书Cookie或API访问权限，遵守小红书的使用条款和数据政策。</p>
-
-                <h3>Q: 数据抓取速度慢怎么办？</h3>
-                <p>A: 小红书有反爬虫机制，请遵守合理的请求频率，避免被限制访问。可以使用代理IP或降低请求频率。</p>
-
-                <h3>Q: 如何提高AI分析的准确性？</h3>
-                <p>A: 提供更具体和相关的搜索关键词，增加数据样本量，调整AI模型参数或使用更高级的模型。</p>
-
-                <h2 id="resources">7. 相关资源</h2>
-                <ul>
-                    <li><a href="https://github.com/liangdabiao/XHS_Business_Idea_Validator" target="_blank">GitHub 项目页面</a></li>
-                    <li><a href="https://gitee.com/liangdabiao/XHS_Business_Idea_Validator" target="_blank">Gitee 项目页面</a></li>
-                    <li><a href="https://github.com/liangdabiao/XHS_Business_Idea_Validator/issues" target="_blank">问题反馈</a></li>
-                    <li><a href="https://www.xiaohongshu.com/" target="_blank">小红书官方网站</a></li>
-                    <li><a href="https://platform.openai.com/docs" target="_blank">OpenAI API 文档</a></li>
-                    <li><a href="https://github.com/liangdabiao" target="_blank">开发者其他项目</a></li>
-                </ul>
-            </article>
-        </main>
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>小红书商业创意验证器</h1>
+      <p class="lead">基于小红书数据的智能市场验证系统，通过数据抓取和 AI 分析来解析市场需求、用户痛点及竞争格局，生成专业市场验证报告。</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/XHS_Business_Idea_Validator" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/RHCjbZv2horrXxxEf9NcCOhXnTb" target="_blank" rel="noopener">📦 国内下载压缩包（506 KB）</a><a class="btn" href="../../xhs-business-idea-validator.html">🔍 在主站查看项目页</a>
+      </div>
     </div>
 
-    <script src="../script.js"></script>
+    <img class="hero-shot" src="../../assets/xhs-business-idea-validator/01.png" alt="小红书商业创意验证器">
+    
+
+    <article class="readme" id="content">
+      
+<h2>📋 项目概述</h2>
+<p>小红书收集和分析数据来解析市场需求用户痛点及竞争格局 
+深度！ 评论分析！用户画像！找商机！
+都在说这些，但是感觉都没有人开源，那么我开源一个：</p>
+<p>为什么找市场机会小红书？
+商机在具体的问题里</p>
+<p>小红书这里汇聚着包罗万象的生活问题和经验分享，“遇事不决小红书”成为年轻人常用的决策路径，他们相信能在这里找到答案。</p>
+<p>对商家而言，要想深入了解今年的消费者在苦恼些什么、真正需要些什么，小红书是必经之路。</p>
+<p>消费者不是没有需求，而是需求太具体。</p>
+<p>skill版本：https://github.com/liangdabiao/xhs-business-validator-skill</p>
+<p>agent线上版本：https://xhs-business.liangdabiao.com/</p>
+<h3>核心功能</h3>
+<ul>
+<li>📊 <strong>小红书数据抓取</strong>: 自动抓取相关笔记和评论数据（使用用户输入作为搜索关键词，已移除关键词生成功能）</li>
+<li>🤖 <strong>AI 内容分析</strong>: 使用 LLM 分析用户痛点和市场需求</li>
+<li>📄 <strong>自动化报告生成</strong>: 生成专业的市场验证报告</li>
+</ul>
+<h3>系统流程图</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              系统入口                                         │
+│                    python run_agent.py &quot;业务创意&quot;                              │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                           │
+                                           ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                           环境配置与初始化                                      │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐           │
+│  │  Config     │  │ Context     │  │ MCP Clients │  │ Storage     │           │
+│  │  Manager    │  │  Store      │  │             │  │  Server     │           │
+│  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘           │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                           │
+                                           ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        Orchestrator Agent 启动                                │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │ 任务: validate_business_idea                                           │   │
+│  │ 业务创意: &quot;用户输入的业务创意&quot;                                          │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                           │
+                                           ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        1. 数据抓取阶段 (Scraper Agent)                         │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │ 任务: scrape_data                                                     │   │
+│  │ - 使用业务创意作为搜索关键词                                           │   │
+│  │ - 通过 XHS MCP Server 抓取小红书笔记和评论                             │   │
+│  │ - 保存 checkpoint: scraping_complete.json                             │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                           │
+                                           ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        2. 数据分析阶段 (Analyzer Agent)                        │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │ 任务: analyze_data                                                    │   │
+│  │ ├── analyze_posts: 分析笔记内容，提取用户痛点和需求                    │   │
+│  │ ├── analyze_comments: 分析评论情感和用户反馈                           │   │
+│  │ ├── comments_tag_analysis: 评论标签分析                                │   │
+│  │ └── combined_analysis: 综合分析生成市场验证评分                        │   │
+│  │ 保存 checkpoint: analysis_complete.json, comments_tag_analysis_complete.json│ │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                           │
+                                           ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        3. 报告生成阶段 (Reporter Agent)                        │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │ 任务: generate_and_save_report                                        │   │
+│  │ ├── generate_html_report: 生成 HTML 格式报告                          │   │
+│  │ ├── save_report: 保存报告到 reports/ 目录                            │   │
+│  │ └── 保存 checkpoint: report_saved.json                               │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                           │
+                                           ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        4. 结果输出与存储                                      │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │ 输出文件:                                                             │   │
+│  │ ├── reports/{business_idea}_{timestamp}.html                          │   │
+│  │ ├── agent_context/checkpoints/{run_id}/                               │   │
+│  │ │   ├── scraping_complete.json                                        │   │
+│  │ │   ├── analysis_complete.json                                        │   │
+│  │ │   ├── comments_tag_analysis_complete.json                           │   │
+│  │ │   ├── combined_analysis_complete.json                               │   │
+│  │ │   └── report_saved.json                                             │   │
+│  │ └── 小提示: 相关资料请到 agent_context/checkpoints/{run_id}/ 目录下查看 │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                           │
+                                           ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              任务完成                                         │
+│                    返回 TaskResult 包含执行结果                                │
+└─────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3>快速开始</h3>
+<pre><code class="language-bash"># 安装依赖
+cd XHS_Business_Idea_Validator
+pip install -r requirements.txt
+
+# 配置 API 密钥 (编辑 agent_system/.env 文件)
+# OPENAI_API_KEY=your_key
+# TIKHUB_TOKEN=your_token
+
+# 运行验证
+python run_agent.py 在深圳卖陈皮
+</code></pre>
+<p>👉 <strong>详细使用指南</strong>: <a href="../../USER_GUIDE.md">USER_GUIDE.md</a></p>
+<h2>📁 目录结构</h2>
+<pre><code>agent_system/
+├── models/                          # 数据模型
+│   ├── __init__.py
+│   ├── agent_models.py              # TaskResult, ProgressUpdate, ExecutionPlan
+│   ├── context_models.py            # RunContext, ContextQuery
+│   └── business_models.py           # KeywordModel, XhsNoteModel, etc.
+│
+├── agents/                          # Agent 核心
+│   ├── __init__.py
+│   ├── base_agent.py                # Agent 基类
+│   ├── context_store.py             # 上下文存储
+│   ├── config.py                    # 配置管理（支持 .env）
+│   ├── orchestrator.py              # ✅ 主编排 Agent
+│   ├── subagents/                   # ✅ 子 Agents
+│   │   ├── __init__.py
+│   │   ├── scraper_agent.py         # 数据抓取 Agent
+│   │   ├── analyzer_agent.py        # 数据分析 Agent
+│   │   └── reporter_agent.py        # 报告生成 Agent
+│   └── skills/                      # ✅ Skills
+│       ├── __init__.py
+│       ├── scraper_skills.py
+│       ├── analyzer_skills.py
+│       └── reporter_skills.py
+│
+├── mcp_servers/                     # MCP 服务器
+│   ├── __init__.py
+│   ├── xhs_server.py                # 小红书 MCP 服务 ✅
+│   ├── llm_server.py                # LLM MCP 服务 ✅
+│   └── storage_server.py            # 存储服务 ✅
+│
+└── tests/                           # 测试
+    ├── __init__.py
+    ├── test_integration.py          # 集成测试 ✅
+    └── test_e2e.py                  # 端到端测试 ✅
+</code></pre>
+<h2>📊 指标利用情况总结</h2>
+<h3>1. <strong>liked_count (点赞数)</strong> ✅ 已利用</h3>
+<ul>
+<li><strong>用途</strong>：计算互动评分、热门帖子排序</li>
+<li><strong>计算公式</strong>：<code>total_engagement = liked + collected * 2 + shared * 3 + comments</code></li>
+<li><strong>位置</strong>：<a href="#">analyzer_skills.py:1784</a>, <a href="#">analyzer_agent.py:591</a></li>
+</ul>
+<h3>2. <strong>collected_count (收藏数)</strong> ✅ 已利用（加权 2 倍）</h3>
+<ul>
+<li><strong>用途</strong>：计算互动评分，权重更高（×2）</li>
+<li><strong>计算公式</strong>：<code>collected * 2</code></li>
+<li><strong>位置</strong>：<a href="#">analyzer_agent.py:592</a></li>
+<li><strong>理由</strong>：收藏代表更强的用户认可度</li>
+</ul>
+<h3>3. <strong>shared_count (分享数)</strong> ✅ 已利用（加权 3 倍）</h3>
+<ul>
+<li><strong>用途</strong>：计算互动评分，权重最高（×3）</li>
+<li><strong>计算公式</strong>：<code>shared * 3</code></li>
+<li><strong>位置</strong>：<a href="#">analyzer_agent.py:593</a></li>
+<li><strong>理由</strong>：分享代表传播价值最高</li>
+</ul>
+<h3>4. <strong>comments_count (评论数)</strong> ✅ 已利用</h3>
+<ul>
+<li><strong>用途</strong>：计算互动评分、分析评论数量</li>
+<li><strong>计算公式</strong>：<code>comments * 3</code> (在 analyzer_skills.py 中)</li>
+<li><strong>位置</strong>：<a href="#">analyzer_skills.py:1784</a>, <a href="#">analyzer_agent.py:594</a></li>
+</ul>
+<h3>5. <strong>publish_time (发布时间)</strong> ✅ 已利用</h3>
+<ul>
+<li><strong>用途</strong>：分析最近 30 天活跃度</li>
+<li><strong>计算逻辑</strong>：统计 30 天内发布的帖子数量</li>
+<li><strong>位置</strong>：<a href="#">analyzer_agent.py:607-611</a></li>
+</ul>
+<hr />
+<h2>🎯 核心计算逻辑</h2>
+<h3><strong>互动评分 (engagement_score)</strong></h3>
+<pre><code class="language-python">total_engagement = liked + collected * 2 + shared * 3 + comments * 3
+
+if total_engagement &gt; 1000:
+    engagement_score = 10
+elif total_engagement &gt; 500:
+    engagement_score = 8
+elif total_engagement &gt; 100:
+    engagement_score = 6
+elif total_engagement &gt; 50:
+    engagement_score = 4
+else:
+    engagement_score = 2
+</code></pre>
+<h3><strong>加权策略</strong></h3>
+<ul>
+<li>点赞：权重 1×</li>
+<li>收藏：权重 2×（用户认可度高）</li>
+<li>分享：权重 3×（传播价值最高）</li>
+<li>评论：权重 3×（参与度高）</li>
+</ul>
+<hr />
+<h2>📈 指标应用场景</h2>
+<ol>
+<li><strong>热门帖子排序</strong>：按 <code>total_engagement</code> 降序排列，取 TOP 3</li>
+<li><strong>平均互动评分</strong>：所有相关帖子的 <code>engagement_score</code> 平均值</li>
+<li><strong>报告展示</strong>：在 HTML 报告中显示平均互动评分</li>
+<li><strong>活跃度分析</strong>：统计最近 30 天发布的帖子比例</li>
+</ol>
+<hr />
+<h2>💡 总结</h2>
+<p>✅ <strong>所有重要指标都已充分利用</strong>，包括：
+- 点赞、收藏、分享、评论数都参与了互动评分计算
+- 不同指标有合理的权重分配
+- 发布时间用于分析内容活跃度
+- 计算结果用于排序、评分和报告展示</p>
+<p>系统对这些指标的利用是<strong>完整且合理</strong>的。</p>
+<h2>特别感谢</h2>
+<p>https://linux.do 社区支持</p>
+<p>https://github.com/liangdabiao/xhs-business-validator-skill  skill版本 </p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
 </body>
 </html>

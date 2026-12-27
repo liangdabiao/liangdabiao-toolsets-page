@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>boardgame.io 开发技能 · 使用文档 | AI 工具集</title>
+<meta name="description" content="boardgame.io 开发技能">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="doc-page">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../">🧰 <span>梁大壮 AI 工具集</span></a>
+    <nav class="crumbs"><a href="../">文档中心</a><span>/</span><span class="cur">boardgame.io 开发技能</span></nav>
+    <a class="home-btn" href="../../">← 返回主站</a>
+  </div>
+</header>
+
+<div class="doc-layout">
+  <aside class="doc-side">
+    <a class="side-link" href="../">📚 全部文档</a>
+    <div class="side-block">
+      <div class="side-title">本页目录</div>
+      <nav id="toc" class="toc"></nav>
+    </div>
+  </aside>
+
+  <main class="doc-main">
+    <div class="doc-hero">
+      <h1>boardgame.io 开发技能</h1>
+      <p class="lead">boardgame.io 开发技能</p>
+      
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="https://github.com/liangdabiao/boardgame-io-skill" target="_blank" rel="noopener">📂 GitHub 仓库</a><a class="btn" href="https://gzn3awouny.feishu.cn/file/HQY0biCowo2p33xTcRDcoqgPn1f" target="_blank" rel="noopener">📦 国内下载压缩包（18.9 MB）</a><a class="btn" href="../../boardgame-io-skill.html">🔍 在主站查看项目页</a>
+      </div>
+    </div>
+
+    <img class="hero-shot" src="../../assets/readme/boardgame-io-skill/01.jpg" alt="boardgame.io 开发技能">
+    <div class="shots"><img src="../../assets/readme/boardgame-io-skill/02.jpg" alt="boardgame.io 开发技能 截图" loading="lazy"><img src="../../assets/readme/boardgame-io-skill/03.jpg" alt="boardgame.io 开发技能 截图" loading="lazy"><img src="../../assets/readme/boardgame-io-skill/04.jpg" alt="boardgame.io 开发技能 截图" loading="lazy"><img src="../../assets/readme/boardgame-io-skill/05.jpg" alt="boardgame.io 开发技能 截图" loading="lazy"><img src="../../assets/readme/boardgame-io-skill/06.jpg" alt="boardgame.io 开发技能 截图" loading="lazy"></div>
+
+    <article class="readme" id="content">
+      
+<p>一个指导 Codex/Workbuddy/ZCode 等Agent 使用 <a href="https://boardgame.io" target="_blank" rel="noopener">boardgame.io</a>（v0.50.x）开发回合制
+游戏的 skill。触发后，模型会按照经过实战验证的工作流、API 精要和项目模板
+来创建游戏，而不是凭训练记忆写代码——避免过时 API、隐蔽的状态管理坑和
+不可用的 UI 接线。</p>
+<p>注意：如果需要画图生图生视频等功能，可以配合apiz skill: https://github.com/liangdabiao/apiz-skill</p>
+<h2>覆盖范围</h2>
+<ul>
+<li><strong>棋盘 / 卡牌 / 骰子类回合制游戏</strong>：状态设计、moves、回合/阶段、
+  胜负判定、AI 对手</li>
+<li><strong>隐藏信息游戏</strong>：<code>playerView</code> 秘密状态、server-only moves</li>
+<li><strong>多人模式</strong>：本地热座、<code>Local()</code> 双视角、SocketIO 联机、服务端与
+  大厅（创建/加入对局）</li>
+<li><strong>工程化</strong>：无头规则测试、整局自动化对局测试、TypeScript 模式、调试面板</li>
+</ul>
+<h2>目录结构</h2>
+<pre><code>boardgame-io/
+├── SKILL.md              # 模型加载的主指令：8 条黄金法则 + 5 步工作流 + 检查清单
+├── references/           # 按需加载的深度参考
+│   ├── game-definition.md   # Game 对象全量 API：moves 长短形式、阶段/舞台/
+│   │                        # setActivePlayers、回合顺序、events 钩子矩阵、
+│   │                        # 秘密状态、Bot/AI（框架 bots 与脚本机器人两种模式）
+│   ├── client-server.md     # React 客户端、纯 JS 客户端、Local/SocketIO、
+│   │                        # 服务端、大厅 REST API、导入路径与静态资产注意事项
+│   ├── advanced.md          # random API、撤销策略、四级测试法（含整局自动
+│   │                        # 对局）、TypeScript、调试面板、性能
+│   └── game-feel.md         # 游戏演出层：状态差分 FX 引擎、行动演出铁律、
+│                            # Web Audio 合成音效、BGM 生成、CSS 动效集、
+│                            # 调试与协作经验
+└── assets/templates/     # 开箱即用的项目骨架
+    ├── minimal/          # 井字棋：快速起步的棋盘游戏骨架
+    └── card-game/        # 卡牌对战：隐藏手牌/牌库/祭品战斗的完整模板（美术就绪）
+</code></pre>
+<h2>使用方式</h2>
+<p><strong>自动触发</strong>：任何涉及"用 boardgame.io 做个游戏 / 回合制 / 棋牌 / 桌游 /
+multiplayer / phases / moves"的请求（中英文皆可），skill 的 description
+会命中并加载 SKILL.md。</p>
+<p><strong>手动触发</strong>：<code>/skill boardgame-io &lt;你的需求&gt;</code></p>
+<p><strong>模板路由</strong>（SKILL.md 内建的选择逻辑）：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>起点模板</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>简单棋盘游戏（井字棋/五子棋/跳棋类）</td>
+<td><code>assets/templates/minimal/</code></td>
+</tr>
+<tr>
+<td>卡牌对战、隐藏手牌、回合内子阶段（抽牌/主要/战斗）</td>
+<td><code>assets/templates/card-game/</code></td>
+</tr>
+</tbody>
+</table>
+<h2>针对 v0.50.x 的关键事实（本 skill 的价值核心）</h2>
+<p>所有 API 均对照 boardgame.io 0.50.2 源码逐项核实：</p>
+<ol>
+<li><strong>回调签名</strong>：一切回调（moves/setup/hooks/endIf/playerView）的首参数为
+   解构对象 <code>({ G, ctx, playerID, events, random }, ...args)</code>；旧版
+   <code>(G, ctx)</code> 双参写法已过时</li>
+<li><strong>阶段语义</strong>：phase 结峰会<strong>强制结束当前回合</strong>——回合内子流程
+   （如卡牌游戏的主要/战斗阶段）应使用 <code>G.step</code> + moves 守卫，而不是
+   flow phases</li>
+<li><strong>导入路径</strong>：0.50.x 无 Node <code>exports</code> 映射，<code>boardgame.io/client</code>
+   等子路径仅打包器可解析；纯 Node（测试/脚本）需深层导入
+   <code>boardgame.io/dist/esm/*.js</code>；服务端只有 CJS 入口（<code>require</code>）。
+   <strong>静态资源同理</strong>：<code>.jpg</code> 等资产的静态 import 仅打包器可用，双环境
+   兼容写法是 <code>new URL(file, import.meta.url).href</code>（模板已内置）</li>
+<li><strong>确定性随机</strong>：必须用注入的 <code>random.*</code> API（<code>D6</code>/<code>Die</code>/<code>Shuffle</code>…），
+   禁 <code>Math.random</code>；使用 random 的 move 自动变为服务端权威</li>
+<li><strong><code>unsetStage</code> 已移除</strong>：用 <code>endStage</code>；事件在 move 内是排队执行，
+   G 变更先于事件生效</li>
+</ol>
+<h2>质量保障历程</h2>
+<p>这个 skill 不是写完就发布，而是走完了完整的迭代闭环：</p>
+<ol>
+<li><strong>API 核实</strong>：结合本地仓库源码 + DeepWiki 交叉验证所有签名与行为</li>
+<li><strong>对照测试</strong>：测试代理仅凭 skill 文件（禁看框架仓库）完成四子棋，
+   暴露出 Node ESM 导入缺陷后修复并复测</li>
+<li><strong>实战检验一</strong>：用该 skill 开发类游戏王卡牌游戏（duel-monsters），
+   经真实浏览器点击测试与 5 局全自动整局对局验证；期间发现的 UI 可玩性
+   问题（空槽无点击处理、静默拒绝非法操作、调试面板拦截点击、
+   hover 位移、控件低于折叠线等）全部修复</li>
+<li><strong>实战检验二</strong>：从 card-game 模板一晚搭出西游记题材《西游斗法》
+   （journey-west，apiz 生成 13 张卡面图 + 国风 BGM），28/28 测试通过
+   ——模板化复用生效，前期教训零复发；新增的静态资产导入经验已回灌</li>
+<li><strong>实战检验三</strong>：西游斗法加入 AI 对手（脚本机器人共享 Local master）、
+   Web Audio 合成音效、动效与行动演出层。演出方案经多轮用户反馈最终
+   定版为三级事件通知架构（对决卡图弹窗 / 召唤法术卡图弹窗 / 其余
+   文字弹框），期间踩出若干硬核教训（动态类名碰撞、延迟弹窗时序
+   错乱、攻击者死亡的检测盲区、HMR 旧代码假象），全部沉淀为
+   <code>references/game-feel.md</code> 与 SKILL.md 的 game feel 清单</li>
+<li><strong>经验回灌</strong>：所有教训沉淀为 SKILL.md 的"UI 可玩性清单"、"game
+   feel 清单"、静态资产导入模式、整局自动对局测试模式、双 bot 模式，
+   以及 card-game 模板的"接入卡面图"章节（模板代码已美术就绪）</li>
+<li><strong>模板独立验证</strong>：两个模板分别在干净目录安装/测试/构建通过</li>
+</ol>
+<h2>维护指南</h2>
+<ul>
+<li><strong>升级 boardgame.io 时</strong>：重点复查三处——回调签名、<code>exports</code> 映射
+  （若官方加上，<code>references/client-server.md</code> 的导入注意事项和两个模板
+  的深层导入可以简化为普通子路径）、events API 列表</li>
+<li><strong>新增游戏类型模板</strong>：放入 <code>assets/templates/&lt;name&gt;/</code>，并在 SKILL.md
+  的模板路由表中登记；模板必须自带测试且在干净目录验证过</li>
+<li><strong>保持 SKILL.md &lt; 500 行</strong>：新的领域细节放进 <code>references/</code>，
+  SKILL.md 只保留工作流与路由</li>
+</ul>
+<h2>特别感谢</h2>
+<p>https://linux.do 社区支持</p>
+  
+    </article>
+
+    <div class="doc-foot">
+      本文档内容整理自项目 GitHub README，命令与配置请以仓库最新版本为准。
+      <a href="https://github.com/liangdabiao" target="_blank" rel="noopener">查看更多项目 →</a>
+    </div>
+  </main>
+</div>
+
+<script src="../app.js"></script>
+</body>
+</html>
