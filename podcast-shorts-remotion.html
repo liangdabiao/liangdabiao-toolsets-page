@@ -62,6 +62,7 @@
         <div class="hero-badge">Whisper转录 + Remotion渲染 + 1080×1920竖屏</div>
         <h1>播客短视频生成器</h1>
         <p>将播客/配音音频一键转换为1080×1920竖屏短视频的Remotion Skill，自动生成中文字幕、章节场景、底部进度条和主题配色，一站式流水线。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/podcast-shorts-remotion/01.png" alt="播客短视频生成器" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">5</span><span class="stat-label">场景类型</span></div>
             <div class="stat-item"><span class="stat-number">6</span><span class="stat-label">主题配色</span></div>
@@ -187,6 +188,286 @@
             <div class="category-content">A: 540×960预渲染约比1080×1920最终渲染快4倍，可作为最终剪辑的参考，确认无误后再做最终渲染。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/podcast-shorts-remotion" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>Agent skill : 把一段播客/口播音频，变成<strong>1080×1920 竖屏短视频</strong>：中文字幕、章节场景、底部进度条、主题化配色。一条流水线直达预览成片。</p>
+<blockquote>
+<p>真正的播客转视频，核心不是多复杂的动效，而是<strong>字幕对、场景全、出片快</strong>——剪完就能发。</p>
+</blockquote>
+<hr />
+<h2>这是什么</h2>
+<p>一套用 Whisper 转写 + Remotion 渲染的视频生产 <strong>skill</strong>。适合做：</p>
+<ul>
+<li>🎙️ 开源项目安利播客（GitHub 项目介绍、工具测评）</li>
+<li>📊 行业干货口播（AI 产品、市场调研、外贸技巧）</li>
+<li>🧠 知识科普节目（把一段讲清楚一个主题）</li>
+<li>📱 短视频号量产（同一批音频批量转竖屏成片）</li>
+</ul>
+<p><strong>已验证案例</strong>（全部 1080×1920 竖屏）：</p>
+<p>https://www.bilibili.com/video/BV1TTMd6sEE7/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<p>https://www.bilibili.com/video/BV1XgMX6REpy/</p>
+<hr />
+<h2>怎样配置使用</h2>
+<p>前置条件很少——不需要任何生图/配音 API key，纯本地：</p>
+<ul>
+<li><strong>Python 3.10+</strong>，<code>pip install openai-whisper</code>（本地转写，免费）</li>
+<li><strong>Node.js 16+</strong>（Remotion 4 + React 19）</li>
+<li><strong>FFmpeg</strong>（mp3→m4a、时长探测）</li>
+<li><strong>本机 Chrome</strong>（渲染用，避免下载 113MB 的 Headless Shell）</li>
+</ul>
+<p>在 codex / claude code / workbuddy 里：</p>
+<blockquote>
+<p>❯ podcast-shorts-remotion skill 制作：把这段播客做成竖屏短视频： <code>播客音频.mp3</code></p>
+</blockquote>
+<p>把音频和逐字稿放进项目目录，剩下的交给流水线。</p>
+<hr />
+<h2>核心原理：为什么必须"快"</h2>
+<p>很多人做播客转视频，逐帧精修每个场景、反复渲染抽帧验收。<strong>这样能出片，但太慢。</strong></p>
+<p>真正的播客短视频，把每个环节都做减法，只有渲染时间是硬件地板：</p>
+<pre><code>并行启动(ffmpeg + whisper + npm install)    ← 三件事同时跑，互不等待
+    ↓
+一次写对字幕(写时就加逗号拆行)              ← 不靠&quot;超宽报告&quot;再回头改
+    ↓
+跳过冗余校验(compositions / tsc / 逐张stills) ← bundling 已含类型检查
+    ↓
+直达预览渲染(preview-low.mp4)                ← 12-13 fps 是唯一瓶颈
+</code></pre>
+<p><strong>速度来自流程裁剪，不是硬件。</strong> 实测单核并发渲染最快（Chrome headless 截图是单线程瓶颈），多 worker 反而互相争抢变慢——详见下方基准表。</p>
+<hr />
+<h2>工具链</h2>
+<p>一条本地视频流水线，每个工具承担明确职责：</p>
+<pre><code>播客音频(voice.mp3)
+        │
+        ├─→ ffmpeg → voice.m4a              (AAC 渲染用音频)
+        │
+        ├─→ Whisper base → 转写原始字幕
+        │       └─ 01_transcribe.py
+        │            ↓
+        │       人工校正 + 自动拆行(≤20视觉宽)
+        │       └─ 02_build_aligned.py       ★核心
+        │
+        ├─→ 关键词强调 → captions.array.ts
+        │       └─ 03_gen_ts_captions.py
+        │
+        └─→ Remotion (React) 场景/字幕/进度条 → 渲染 MP4
+                └─ 04_gen_demodata.py → src/demoData.ts
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>职责</th>
+<th>必需</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FFmpeg / ffprobe</strong></td>
+<td>mp3→m4a、时长探测</td>
+<td>✅ 核心</td>
+</tr>
+<tr>
+<td><strong>Whisper base</strong></td>
+<td>本地中文转写（无需任何 API key）</td>
+<td>✅ 核心</td>
+</tr>
+<tr>
+<td><strong>Python 3</strong></td>
+<td>校正/拆行/关键词/生成 demoData（4 个脚本）</td>
+<td>✅ 核心</td>
+</tr>
+<tr>
+<td><strong>Remotion 4 + React 19</strong></td>
+<td>场景/字幕/进度条渲染 MP4</td>
+<td>✅ 核心</td>
+</tr>
+<tr>
+<td><strong>系统 Chrome</strong></td>
+<td>逐帧截图渲染（跳过 Headless Shell 下载）</td>
+<td>✅ 核心</td>
+</tr>
+</tbody>
+</table>
+<p><strong>字幕校正原则</strong>：以逐字稿为准修正 ASR 错误（<code>Code Code→Claude Code</code>、<code>调言→调研</code>、<code>Appache→Apache</code>），<strong>保留 Whisper 的时间戳</strong>，只改文字不改时间——这是音画同步的保证。</p>
+<p><strong>前置条件</strong>：</p>
+<ul>
+<li>Python 3.10+，<code>pip install openai-whisper</code>（首次会下载 base 模型 ~140MB）</li>
+<li>Node.js 16+，Remotion 4（<code>npm install</code>）</li>
+<li>本机已装 Chrome</li>
+<li>逐字稿/脚本（强烈建议，用于校正 ASR 和切章节）</li>
+</ul>
+<hr />
+<h2>快速开始（5 步）</h2>
+<h3>1. 脚手架</h3>
+<pre><code class="language-bash">python3 .claude/skills/podcast-shorts-remotion/scripts/scaffold_podcast_shorts_project.py \
+  --project-dir &quot;video/新项目/hf&quot; \
+  --audio &quot;播客.mp3&quot; \
+  --script &quot;播客脚本.md&quot; \
+  --title &quot;视频标题&quot;
+</code></pre>
+<p>脚手架自动放好音频、播种 4 个字幕脚本和 Remotion 模板，写 <code>manifest.json</code> 告诉你下一步。</p>
+<h3>2. 并行启动（省 2 分钟）</h3>
+<pre><code class="language-bash">ffmpeg -y -i public/assets/audio/voice.mp3 -c:a aac -b:a 128k public/assets/audio/voice.m4a &amp;
+python work/captions/01_transcribe.py &amp;
+npm install &amp;
+</code></pre>
+<p>三个命令<strong>同时跑</strong>，互不依赖。</p>
+<h3>3. 填字幕（一次写对）</h3>
+<p>转写期间读逐字稿，把 <code>02_build_aligned.py</code> 的 <code>SEGMENTS</code> 一次填好：</p>
+<pre><code class="language-python">SEGMENTS = [
+    (8.14, 15.72, &quot;今天刷 GitHub 时，挖到个特别实用的小项目，才 115 星。&quot;),
+    ...
+]
+</code></pre>
+<p><strong>写的时候就加逗号</strong>。每行 ≤20 视觉宽（中文=1、ASCII=0.6），天然停顿处的逗号让长句自动拆成合规行——别等超宽报告再回头改。</p>
+<pre><code class="language-bash">python work/captions/02_build_aligned.py     # 看 &quot;Lines over 20 width: 0&quot;
+</code></pre>
+<h3>4. 关键词 + 场景</h3>
+<pre><code class="language-bash"># 03_gen_ts_captions.py 填 ACCENT 关键词 → 跑出 captions.array.ts
+# 04_gen_demodata.py 填 chapters + scenes → 跑出 src/demoData.ts
+python work/captions/03_gen_ts_captions.py
+python work/captions/04_gen_demodata.py
+</code></pre>
+<p>顺手改 <code>src/theme.ts</code> 配色（每项目一个主题，SKILL.md 有 6 套现成方案）。</p>
+<h3>5. 渲染 + 交付</h3>
+<pre><code class="language-bash">TEMP=D:/video-spec-builder-main/.tmp npm run render:preview   # out/preview-low.mp4
+</code></pre>
+<p><strong>预览即成片</strong>（540×960）。用户明确要高清才跑 <code>npm run render</code>（1080×1920）。</p>
+<hr />
+<h2>目录结构</h2>
+<pre><code>podcast-shorts-remotion/
+├── README.md                         ← 本文件（入口介绍）
+├── SKILL.md                          ← 执行指令（给 agent：fast-mode 流水线 + 基准数据 + 已知坑）
+├── scripts/
+│   └── scaffold_podcast_shorts_project.py  一键脚手架（音频/脚本/字幕脚本全播种）
+├── templates/
+│   ├── caption-pipeline/             ← 4 个字幕脚本（带 EDIT 注释）
+│   │   ├── 01_transcribe.py           whisper 转写（改 initial_prompt 项目词表）
+│   │   ├── 02_build_aligned.py  ★     校正 + 拆行（≤20 视觉宽）
+│   │   ├── 03_gen_ts_captions.py      关键词强调
+│   │   └── 04_gen_demodata.py         scenes/chapters → demoData.ts
+│   └── remotion-project/             ← 竖屏模板（1080×1920）
+│       ├── package.json               remotion 4 + react 19（render:preview 已配 concurrency=1）
+│       ├── remotion.config.ts         系统 Chrome + jpeg（已配好）
+│       └── src/
+│           ├── StudioTalkingHead.tsx  🔒所有场景+字幕渲染器
+│           ├── demoData.ts            ✏️数据（04_gen_demodata.py 生成）
+│           └── theme.ts               ✏️每项目配色（6 套现成方案）
+</code></pre>
+<p><strong>🔑 关键纪律</strong>：🔒 <code>StudioTalkingHead.tsx</code> 是渲染器，改它影响所有项目；✏️ 数据层面只改 <code>demoData.ts</code> 和 <code>theme.ts</code>。</p>
+<hr />
+<h2>关键概念速查</h2>
+<h3>字幕拆行规则（最常遇到）</h3>
+<p>每行 <strong>≤20 视觉宽</strong>：中文=1、ASCII 字符=0.6（所以 <code>GitHub</code>、<code>API</code> 这类英文占得少）。</p>
+<pre><code>MAX_CHARS = 20
+&quot;你直接查小红书上你关注的某个品牌最近的热度走势。&quot;  ← 24 宽，超了
+&quot;你直接查小红书上，你关注的某个品牌最近的热度走势。&quot; ← 加逗号 → 拆成 11+13 两行 ✓
+</code></pre>
+<p>拆行脚本按标点拆、长度不足 5 的段会并入相邻段、过长的行再按空格拆。<strong>写字幕时就预防，比事后修快得多。</strong></p>
+<h3>场景类型（demoData 里可用）</h3>
+<table>
+<thead>
+<tr>
+<th>kind</th>
+<th>内容</th>
+<th>典型位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cover</code></td>
+<td>大标题（titleLines 多行）+ 副标题</td>
+<td>片头</td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td>小标题 + 3 项（index/label/value），逐项进场</td>
+<td>主体章节</td>
+</tr>
+<tr>
+<td><code>stat</code></td>
+<td>大数字 + 3 指标（适合"8 个技能""12 平台"）</td>
+<td>强调数字</td>
+</tr>
+<tr>
+<td><code>compare</code></td>
+<td>二选一对比（适合 vs 型内容）</td>
+<td>对比章节</td>
+</tr>
+<tr>
+<td><code>outro</code></td>
+<td>收尾标题 + 副标题</td>
+<td>片尾</td>
+</tr>
+</tbody>
+</table>
+<p>每项 <code>appearAt</code> 控制进场时刻（秒，相对场景起点），第三项通常 <code>tone: "accent"</code> 高亮。</p>
+<h3>cover 标题长度</h3>
+<p>每行视觉宽 ≤8 中文（或 8-10 英文含空格）。英文长名拆 3-4 行：</p>
+<pre><code>TikHub API
+Skill
+一键调 12 平台 社交数据
+</code></pre>
+<hr />
+<h2>FAQ</h2>
+<p><strong>Q: 为什么 <code>--concurrency=1</code> 反而最快？</strong>
+A: 实测基准（i5-12450H / 16GB，540×960 预览）：</p>
+<table>
+<thead>
+<tr>
+<th>并发</th>
+<th>300帧耗时</th>
+<th>帧率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>c1</strong></td>
+<td><strong>44s</strong></td>
+<td><strong>12.5</strong></td>
+</tr>
+<tr>
+<td>c4</td>
+<td>51s</td>
+<td>9.7</td>
+</tr>
+<tr>
+<td>c8</td>
+<td>54s</td>
+<td>8.8</td>
+</tr>
+</tbody>
+</table>
+<p>Chrome headless 逐帧截图是单线程瓶颈，多 worker 互相争抢变慢。<strong>模板已默认 concurrency=1。</strong></p>
+<p><strong>Q: 一个 7 分钟播客要渲多久？</strong>
+A: 渲染 ~10-13 fps 是硬件地板，7.5 分钟音频 = 13710 帧 ≈ <strong>18 分钟</strong>。这是正常速度，不是卡住。3 分钟音频 ≈ 8 分钟。流程裁剪只能省那 3-5 分钟的启动/校验开销，渲染本身省不了。</p>
+<p><strong>Q: 为什么有时候长视频越渲越慢？</strong>
+A: C 盘 99% 满时 Chrome 临时文件写满导致降速（实测 300帧 12.5fps → 900帧 10.2fps）。渲染时加 <code>TEMP=D:/video-spec-builder-main/.tmp</code> 绕开，并提醒用户清理 C 盘。</p>
+<p><strong>Q: 为什么跳过 <code>tsc --noEmit</code> 和逐张 stills？</strong>
+A: Remotion 渲染时 bundling 会做类型检查（报错会失败）；stills 每张都要重启 Chrome 浪费 ~5s。fast-mode 只在 cover/outro 各抽一帧看标题，或直接看预览片。</p>
+<p><strong>Q: 转写错得离谱怎么办？</strong>
+A: Whisper base 对中文专业名词错得很固定（<code>EduLab→EduLab</code>、<code>sympy→SIMPIE</code>）。两个办法：① <code>01_transcribe.py</code> 的 <code>initial_prompt</code> 写满项目词表（人名/技术栈/数字，效果立竿见影）；② 转写后对照逐字稿逐段校正 <code>02_build_aligned.py</code> 的 SEGMENTS——<strong>保留时间戳只改文字</strong>。</p>
+<p><strong>Q: 能复用已有项目的模板吗？</strong>
+A: 能。每个新项目都从同一模板脚手架，主题色按 SKILL.md 的 6 套现成方案挑一个微调，场景结构照 demoData 的 list/stat 套路写。已验证 6 个项目全走同一条流水线。</p>
+<hr />
+<h2>进一步阅读</h2>
+<ul>
+<li><strong>执行指令</strong>（给 agent）：<a href="SKILL.md"><code>SKILL.md</code></a> — fast-mode 流水线 + 实测基准 + 已知坑</li>
+<li><strong>模板 README</strong>：<code>templates/remotion-project/README.md</code> — 项目内各脚本怎么跑</li>
+<li><strong>字幕流水线脚本</strong>：<code>templates/caption-pipeline/</code> — 4 个脚本带 EDIT 注释</li>
+<li><strong>已验证案例</strong>：<code>video/股票/hf</code>、<code>geo-skill/hf</code>、<code>外贸ai/hf</code>、<code>edulab/hf</code>、<code>tikhub项目/hf</code>（各项目的 <code>out/preview-low.mp4</code> 即成品）</li>
+</ul>
+<hr />
+<h2>适用范围</h2>
+<p>只要输入是一段播客/口播音频 + 一份能切章节的内容，就能用这套流程。不限于开源安利——产品介绍、知识科普、行业干货、课程讲解都适用。真正让播客短视频能发出去的，不是多复杂的动效，而是字幕对得上、场景跟得上、出片赶得上热点。</p>
+<p>感谢 https://linux.do 社区支持</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

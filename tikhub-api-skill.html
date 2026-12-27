@@ -328,6 +328,7 @@
         <div style="font-size: 4em; margin-bottom: 20px;">🔌</div>
         <h1>TikHub API Helper</h1>
         <p>通过对话轻松调用12+主流社交媒体平台API，实现全网数据的自动化调研，零门槛掌握450+ API端点</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/tikhub-api-skill/01.png" alt="TikHub API Helper" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">12+</span>
@@ -735,6 +736,103 @@
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/tikhub_api_skill" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>一个 Agent Skill：用中文或英文搜到需要的 TikHub API 端点，查清参数，然后直接调用。覆盖抖音、TikTok、小红书、B 站、微博、知乎、快手、Instagram、YouTube、X/Twitter、Reddit 等平台的公开数据（用户资料、作品、评论、搜索、热榜、趋势）。</p>
+<p>仓库：https://github.com/liangdabiao/tikhub_api_skill
+内置规范：V5.3.1，1067 个端点 / 51 个分类。</p>
+<h2>安装</h2>
+<p><strong>这个仓库的根目录就是 Skill 目录</strong>，clone 到你的 skills 目录即可，不用再找子目录：</p>
+<pre><code class="language-bash"># Claude Code
+git clone https://github.com/liangdabiao/tikhub_api_skill.git ~/.claude/skills/tikhub-api-helper
+
+# WorkBuddy 项目级（在项目根目录执行）
+git clone https://github.com/liangdabiao/tikhub_api_skill.git .workbuddy/skills/tikhub-api-helper
+</code></pre>
+<p>只想当命令行工具用也行，clone 到任意目录后直接跑下面的命令。</p>
+<p>目录里就 5 个文件：<code>SKILL.md</code>（Skill 定义）、<code>api_searcher.py</code>（搜端点）、<code>api_client.py</code>（发请求）、<code>openapi.json</code>（API 规范）、<code>README.md</code>。<strong>运行时只读同目录的 <code>openapi.json</code></strong>，不联网下载文档，也不依赖目录外的任何文件。</p>
+<h2>配置 Token</h2>
+<p>源码里不含任何 Token。到 <a href="https://user.tikhub.io" target="_blank" rel="noopener">TikHub User</a> 左侧 API Keys 生成，然后任选一种：</p>
+<pre><code class="language-bash">export TIKHUB_API_TOKEN=&quot;你的 Token&quot;     # Git Bash / macOS / Linux
+set TIKHUB_API_TOKEN=你的 Token         # Windows CMD
+python api_client.py GET ... --token 你的 Token   # 单次临时传
+</code></pre>
+<p>没配 Token 时脚本会直接报错退出，不会发出空鉴权请求。公开的免鉴权端点（如健康检查）可以加 <code>--no-auth</code>。</p>
+<blockquote>
+<p>大陆访问不了默认域名时加 <code>--china</code>（走 https://api.tikhub.dev）。</p>
+</blockquote>
+<h2>三步用法</h2>
+<pre><code class="language-bash"># 1. 搜端点：中英文、多个词、自然语言都行，按相关度排序
+python api_searcher.py &quot;tiktok user profile&quot;
+python api_searcher.py &quot;视频评论&quot; --limit 10
+python api_searcher.py tags                     # 列出全部 51 个分类
+python api_searcher.py tag:TikTok-Web-API       # 看某个分类下的所有端点
+
+# 2. 查详情：必填项、类型、返回结构，以及一条可直接复制的调用命令
+python api_searcher.py detail:/api/v1/tiktok/web/fetch_user_profile
+
+# 3. 调用
+python api_client.py GET /api/v1/health/check --no-auth
+python api_client.py GET /api/v1/tiktok/web/fetch_user_profile &quot;uniqueId=tiktok&quot;
+python api_client.py POST /api/v1/douyin/search/fetch_general_search_v1 --body '{&quot;keyword&quot;:&quot;乐高&quot;}'
+</code></pre>
+<p>参数写成 <code>k=v</code>；POST 时 <code>k=v</code> 进 query、JSON 进 body。大响应用 <code>--summary</code>（只看结构）或 <code>--output result.json</code>（存文件），别把整段结果灌回对话。完整参数见 <code>SKILL.md</code> 或 <code>--help</code>。</p>
+<h2>常用例子</h2>
+<table>
+<thead>
+<tr>
+<th>想做什么</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TikTok 用户资料</td>
+<td><code>python api_client.py GET /api/v1/tiktok/web/fetch_user_profile "uniqueId=tiktok"</code></td>
+</tr>
+<tr>
+<td>TikTok 视频搜索</td>
+<td><code>python api_client.py GET /api/v1/tiktok/web/fetch_search_video "keyword=gaming" "count=10"</code></td>
+</tr>
+<tr>
+<td>抖音综合搜索</td>
+<td><code>python api_client.py POST /api/v1/douyin/search/fetch_general_search_v1 --body '{"keyword":"乐高"}'</code></td>
+</tr>
+<tr>
+<td>小红书笔记搜索</td>
+<td><code>python api_client.py GET /api/v1/xiaohongshu/app_v2/search_notes "keyword=美食"</code></td>
+</tr>
+<tr>
+<td>YouTube 视频搜索</td>
+<td><code>python api_client.py GET /api/v1/youtube/web/search_video "search_query=music"</code></td>
+</tr>
+</tbody>
+</table>
+<p>端点路径和参数名会随官方版本变化，<strong>调用前先用 <code>detail:</code> 核对</strong>。注意抖音用户资料用 <code>sec_user_id</code>，TikTok 用 <code>uniqueId</code> / <code>secUid</code>，别混用。</p>
+<h2>注意</h2>
+<ul>
+<li>TikHub 按次计费，脚本<strong>默认不自动重试</strong>（避免重复扣费）；确实需要时显式加 <code>--retries N</code>。</li>
+<li><code>/api/v1/demo/...</code> 返回缓存的示例数据，调研真实数据不要用。</li>
+<li>不要把 Token 写进仓库文件；本仓库不含 <code>.gitignore</code>，用环境变量最安全。</li>
+<li>限流约 QPS 10/端点：遇到 <code>429</code> 稍等再试；<code>422</code> 多半是参数名不对，用 <code>detail:</code> 查。</li>
+<li><code>HTTP 400</code> 时服务端给的原因和文档链接会打到 stderr；V5.3.1 有少数端点本身不可用，清单见 <code>SKILL.md</code>。</li>
+<li>各端点单价不同，用 <code>GET /api/v1/tikhub/user/get_endpoint_info "endpoint=/api/v1/..."</code> 查；账户接口不计费，4xx 通常也不扣费。</li>
+<li>跨平台批量统计时先确认响应字段路径（TikTok 搜索结果在 <code>search_item_list</code>、Reddit 评论在 <code>commentForest</code>、YouTube 给的是相对时间），细节见 <code>SKILL.md</code>。</li>
+</ul>
+<h2>链接</h2>
+<ul>
+<li>仓库：https://github.com/liangdabiao/tikhub_api_skill</li>
+<li>TikHub 官网 https://www.tikhub.io · API 文档 https://api.tikhub.io · 用户后台 https://user.tikhub.io</li>
+<li>感谢社区 https://linux.do</li>
+</ul>
+<p>仅供学习和参考使用。</p>
+  </div>
+</section>
+
     <footer style="background: #1e293b; color: white; padding: 60px 20px; text-align: center;">
         <div style="max-width: 1200px; margin: 0 auto;">
             <h3 style="margin-bottom: 20px;">AI工具集合</h3>

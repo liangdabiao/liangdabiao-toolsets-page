@@ -223,6 +223,7 @@
         <div class="hero-badge">Claude Agent SDK + Skill 系统</div>
         <h1>ClaudeSDK Skill</h1>
         <p>探索 Claude Agent SDK 能力的实验项目。通过 Skill 系统让 AI 理解 SDK 文档，进而自主构建了一个 TikHub 社交媒体数据对话助手。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/claudesdk-skill/01.jpg" alt="ClaudeSDK Skill" loading="eager"></div>
         <div style="margin-top: 40px;">
             <a href="https://github.com/liangdabiao/claudesdk-skill" class="btn btn-primary" style="background: white; color: #06b6d4;">查看 GitHub</a><!-- dl-cta --><a href="https://gzn3awouny.feishu.cn/file/EQbAb1s3aool6LxgN7FcPwt7n5t" target="_blank" rel="noopener" class="btn btn-primary" style="background:#e8543f;color:#fff;border-color:#e8543f;">📦 国内下载压缩包（973 KB）</a>
             <a href="https://gitee.com/liangdabiao/claudesdk-skill" class="btn btn-primary" style="background: white; color: #06b6d4;">查看 Gitee</a>
@@ -472,6 +473,474 @@ npm run dev</pre>
             <div class="tech-item">TikHub API</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/claudesdk-skill/02.jpg" alt="ClaudeSDK Skill" loading="lazy"><figcaption>截图 2</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/claudesdk-skill" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>探索 Claude Agent SDK 能力的实验项目。通过 Skill 系统让 AI 理解 SDK 文档，进而自主构建了一个 TikHub 社交媒体数据对话助手。</p>
+<p>本项目展示了利用skill: <code>.claude/skills/claude-agent-sdk</code> 建立新的 claude-agent-sdk 项目<code>tikhub-chat</code>， <code>tikhub-chat</code>项目是基于 https://github.com/liangdabiao/tikhub_api_skill  tikhub skill 封装成 webapp 社交媒体数据对话助手。</p>
+<hr />
+<h2>解决问题：怎样利用skill 一键建立 skill 转 webapp ?</h2>
+<p>在claude code/ codex 中： </p>
+<p>❯ 复制本项目的 skill: <code>.claude/skills/claude-agent-sdk</code> 到你的新建文件夹。</p>
+<p>❯ ask AI:::利用 claude-agent-sdk 建立一个 能够chat对话的 webapp, 而对接的功能参考skill： tikhub-api-helper/
+  ,请你先深度研究出一个技术方案，写在文档给我检查.</p>
+<h3>最后进行端对端测试：</h3>
+<p>（注意：要有充分的调试log，让AI能够得到反馈信息）</p>
+<p>❯ ask AI:::你需要检查，端对端测试，检查调试log，流程和功能是否完成和正常，agent探索的路径是否正常，探索的文件应该是 skill内部的文件，例如里面的api文档等等</p>
+<h3>harness 原则：</h3>
+<ul>
+<li>理解： 给了全面的文档和案例代码 ，在我开发的 skill: claude-agent-sdk skill</li>
+<li>约束： 提示语要求 claude-agent-sdk， 和python或者typescript</li>
+<li>验证： 要求ai端对端进行测试，充分利用了playwright 和 调试log，自己测试自己发现问题自己想办法解决。</li>
+</ul>
+<h3>使用步骤：</h3>
+<p>1， 把你的skills 放在根目录</p>
+<p>2， 把我的 sdk skill 放进你的codex/claude code</p>
+<p>3， 命令ai ： 利用 claude-agent-sdk 建立一个 能够chat对话的 webapp,
+而对接和利用的skills功能参考： 你的skills/
+,请你先深度研究出一个技术方案，技术方案要以skills技术为核心。写在文档给我检查</p>
+<p>4， ❯ 检查了，很好，就是这样。 而 .env我也给你了，请你一步一步认真完成工作</p>
+<p>5, 端到端测试， 注意检查agent有没有利用好 skill技术</p>
+<p>6， 自己测试一下，那么就完成了！ [任何skill转为对外开放agent]</p>
+<h2>项目背景</h2>
+<h3>起因</h3>
+<p>Claude Agent SDK 是 Anthropic 推出的用于构建 AI Agent 应用的框架。为了让 AI 理解这个 SDK 的能力和用法，我们利用 SDK 自身的 <strong>Skill 系统</strong> 来实现"AI 自学 SDK"：</p>
+<pre><code>.claude/skills/claude-agent-sdk/    ← AI 阅读这份文档来理解 SDK
+├── SKILL.md                         SDK 核心概念、API、代码示例
+├── references/                      补充参考文档
+└── scripts/                         辅助脚本
+</code></pre>
+<p>AI（Claude Code）在对话中自动发现这个 Skill，读取 <code>SKILL.md</code> 中的 SDK 文档，理解了 <code>query()</code>、<code>settingSources</code>、<code>allowedTools</code>、<code>MessageQueue</code> 等 API，然后基于这些知识设计了技术方案并实现了 <code>tikhub-chat/</code> 项目。</p>
+<h3>开发过程</h3>
+<pre><code>1. 准备知识源
+   .claude/skills/claude-agent-sdk/SKILL.md  →  AI 理解 SDK 能力
+
+2. 准备业务能力
+   tikhub-chat/.claude/skills/tikhub-api-helper/  →  AI 获得调用 TikHub API 的能力
+   ├── SKILL.md              API 使用指南
+   ├── api_searcher.py       搜索 API 端点
+   ├── api_client.py         发起 API 请求
+   └── openapi.json          完整 API 规格
+
+3. AI 自主设计方案
+   → 研读 SDK 文档 → 输出 TECHNICAL_PROPOSAL.md
+
+4. 逐步实现
+   → 后端 (Express + WebSocket + SDK)
+   → 前端 (React + Vite + Tailwind)
+   → 集成测试 → 调试 → 完成
+</code></pre>
+<hr />
+<h2>核心原理：Skill 系统</h2>
+<p>整个项目的关键在于理解 Claude Agent SDK 的 <strong>Skill 机制</strong>：</p>
+<h3>什么是 Skill？</h3>
+<p>Skill 是放置在 <code>.claude/skills/</code> 目录下的 <code>SKILL.md</code> 文件。SDK 通过 <code>settingSources: ["project"]</code> 配置自动扫描并加载这些文件。AI 在对话中会根据用户需求自主决定是否使用某个 Skill。</p>
+<h3>Skill 不等于 MCP Tool</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Custom MCP Tool</th>
+<th>Skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>定义方式</strong></td>
+<td>编写 TypeScript 代码注册 tool</td>
+<td>写一个 <code>SKILL.md</code> 文件</td>
+</tr>
+<tr>
+<td><strong>调用方式</strong></td>
+<td><code>mcp__server__tool_name</code></td>
+<td>AI 读 SKILL.md → 用 Bash/Read 等内置工具执行</td>
+</tr>
+<tr>
+<td><strong>灵活性</strong></td>
+<td>固定接口，参数预定义</td>
+<td>AI 自主探索，决定如何使用</td>
+</tr>
+<tr>
+<td><strong>维护成本</strong></td>
+<td>需同步维护代码和底层脚本</td>
+<td>只维护 SKILL.md 和底层脚本</td>
+</tr>
+<tr>
+<td><strong>适用场景</strong></td>
+<td>确定性操作</td>
+<td>开放式、需要 AI 判断的任务</td>
+</tr>
+</tbody>
+</table>
+<h3>本项目如何使用 Skill</h3>
+<pre><code>用户: &quot;小红书今天热门&quot;
+  ↓
+AI 判断需要调用 TikHub API
+  ↓
+触发 tikhub-api-helper Skill
+  ↓
+AI 读取 SKILL.md，理解工作流程
+  ↓
+AI 自主决定执行:
+  1. Bash: python api_searcher.py &quot;小红书&quot;     → 搜索端点
+  2. Bash: python api_searcher.py detail:xxx   → 查看参数
+  3. Bash: python api_client.py POST /api/...  → 调用 API
+  4. 整理结果，中文回复用户
+</code></pre>
+<p>AI 不是机械地调用预定义接口，而是像一个真实的开发者一样：阅读文档 → 搜索方案 → 尝试调用 → 遇到问题调试 → 最终解决。</p>
+<hr />
+<h2>项目结构</h2>
+<pre><code>claudesdk-skill/
+├── .claude/skills/
+│   └── claude-agent-sdk/         # SDK 知识源（让 AI 理解 SDK）
+│       ├── SKILL.md
+│       ├── references/
+│       └── scripts/
+│
+├── tikhub-chat/                   # 主项目：TikHub AI Chat Webapp
+│   ├── .claude/skills/
+│   │   └── tikhub-api-helper/    # 业务 Skill（让 AI 能操作 TikHub API）
+│   │       ├── SKILL.md
+│   │       ├── api_searcher.py
+│   │       ├── api_client.py
+│   │       └── openapi.json
+│   │
+│   ├── server/                    # 后端
+│   │   ├── index.ts              # Express + WebSocket 服务
+│   │   ├── agent-client.ts       # SDK 核心配置（Skill 加载、工具授权）
+│   │   ├── message-queue.ts      # 异步消息队列（流式输入）
+│   │   └── logger.ts             # 文件日志系统
+│   │
+│   ├── src/                       # 前端 (React + Vite + Tailwind)
+│   │   ├── App.tsx
+│   │   ├── components/           # 聊天 UI 组件
+│   │   ├── hooks/useWebSocket.ts # WebSocket 连接管理
+│   │   └── types.ts
+│   │
+│   ├── logs/                      # 运行日志（自动生成）
+│   ├── .env                       # 环境变量
+│   ├── README.md                  # 项目详细文档
+│   └── TECHNICAL_PROPOSAL.md     # 技术方案（AI 生成）
+│
+└── README.md                      # ← 本文件
+</code></pre>
+<hr />
+<h2>tikhub-chat 使用方法</h2>
+<h3>前置要求</h3>
+<ul>
+<li>Node.js 20+</li>
+<li>Python 3.x（标准库即可）</li>
+<li>Claude Code CLI（SDK 依赖，<code>claude --version</code> 检查）</li>
+<li>有效的 Anthropic API Key 或兼容接口</li>
+</ul>
+<h3>快速开始</h3>
+<pre><code class="language-bash">cd tikhub-chat
+npm install
+
+# 配置环境变量
+# 编辑 .env，填入：
+#   ANTHROPIC_API_KEY=xxx        # AI 模型 API Key
+#   ANTHROPIC_BASE_URL=           # 可选，第三方兼容接口地址
+#   MODEL=sonnet                 # 模型名称
+#   TIKHUB_TOKEN=xxx             # TikHub API Token
+
+# 启动
+npm run dev
+</code></pre>
+<p>访问 http://localhost:5173 ，用自然语言提问即可。</p>
+<h3>可用命令</h3>
+<pre><code class="language-bash">npm run dev          # 开发模式（前后端同时启动）
+npm run dev:server   # 仅后端
+npm run dev:client   # 仅前端
+npm run build        # 构建
+</code></pre>
+<h3>示例对话</h3>
+<table>
+<thead>
+<tr>
+<th>你说</th>
+<th>AI 做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"TikHub 支持哪些平台"</td>
+<td>搜索 API tags，列出 55 个平台</td>
+</tr>
+<tr>
+<td>"搜索 TikTok 上游戏的视频"</td>
+<td>搜索 API → 调用 search_video</td>
+</tr>
+<tr>
+<td>"抖音美食热门视频"</td>
+<td>搜索 API → 调用抖音搜索</td>
+</tr>
+<tr>
+<td>"小红书今天热门"</td>
+<td>搜索 API → 调用首页推荐</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>调试指南</h2>
+<h3>查看日志</h3>
+<p>所有 AI 行为记录在 <code>tikhub-chat/logs/chat-YYYY-MM-DD.log</code>：</p>
+<pre><code>[02:24:28][ToolCall] Bash {&quot;command&quot;:&quot;python api_searcher.py \&quot;xiaohongshu\&quot;&quot;,&quot;description&quot;:&quot;...&quot;}
+[02:25:04][ToolCall] Bash {&quot;command&quot;:&quot;python api_client.py POST /api/v1/xiaohongshu/web/get_home_recommend '{}'&quot;,&quot;timeout&quot;:30000}
+[02:25:55][AI] 找到了！小红书有获取首页推荐的 API...
+[02:26:44][Result] error_max_turns cost: 0.65 duration: 261649ms
+</code></pre>
+<p>每条日志包含：AI 回复、工具调用（含完整参数和命令）、执行结果、费用。</p>
+<h3>健康检查</h3>
+<pre><code class="language-bash">curl http://localhost:3001/api/health
+</code></pre>
+<p>返回模型配置、API Key 状态、会话数等信息。</p>
+<hr />
+<h2>技术栈</h2>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>技术</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI 框架</td>
+<td>Claude Agent SDK (<code>@anthropic-ai/claude-agent-sdk</code>)</td>
+</tr>
+<tr>
+<td>后端</td>
+<td>Express.js + WebSocket (ws)</td>
+</tr>
+<tr>
+<td>前端</td>
+<td>React 18 + Vite + Tailwind CSS</td>
+</tr>
+<tr>
+<td>Skill - 知识</td>
+<td>claude-agent-sdk (SDK 文档)</td>
+</tr>
+<tr>
+<td>Skill - 业务</td>
+<td>tikhub-api-helper (Python, 零依赖)</td>
+</tr>
+<tr>
+<td>API</td>
+<td>TikHub API (40+ 社交媒体平台)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>常见问题</h3>
+<p><strong>AI 不回复</strong>：检查 <code>.env</code> 中 API Key 是否有效，看 <code>logs/</code> 中是否有 SDK 错误。</p>
+<p><strong>Skill 未触发</strong>：确认 <code>.claude/skills/tikhub-api-helper/SKILL.md</code> 存在，且 <code>settingSources: ["project"]</code> 已配置。</p>
+<p><strong>Token 认证失败</strong>：Agent 会自主尝试调试（读源码、换域名、检查环境变量）。如果反复失败，需更换有效的 TikHub Token。</p>
+<hr />
+<p>开发 tikhub-chat 过程中遇到的所有问题</p>
+<ol>
+<li>环境变量被系统覆盖</li>
+</ol>
+<p>现象：.env 写了 ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic，但 SDK 实际用的是
+  https://api.siliconflow.cn/，API Key 也不同。</p>
+<p>根因：系统环境变量（用户全局设置的 ANTHROPIC_*）优先级高于 .env 文件。dotenv.config()
+  默认不覆盖已有的 env var。</p>
+<p>解决：dotenv.config({ override: true }) 强制 .env 优先。</p>
+<p>建议写入 SKILL：
+  ## Common Gotchas - 环境变量覆盖
+  当系统已设置 ANTHROPIC_API_KEY、ANTHROPIC_BASE_URL 等环境变量时，dotenv 默认不会覆盖。
+  如果项目使用 .env 文件管理配置，必须使用 dotenv.config({ override: true })。
+  否则 SDK 会使用系统环境变量而非 .env 中的值，导致连接到错误的 API 端点。</p>
+<hr />
+<ol start="2">
+<li>React 18 StrictMode 导致重复 WebSocket 连接</li>
+</ol>
+<p>现象：前端显示每条 AI 消息出现两次。服务端日志显示 4 个客户端订阅了同一 session。</p>
+<p>根因：React 18 的 <StrictMode> 在开发模式下会双重挂载组件，useEffect 执行两次，创建两个
+  WebSocket 连接。</p>
+<p>解决：用 mountedRef 守卫防止重复连接，cleanup 时正确关闭旧连接。</p>
+<p>建议写入 SKILL：
+  ## WebSocket 聊天应用模式 - React StrictMode 问题
+  React 18 StrictMode 在开发模式双重挂载组件，导致 WebSocket 连接重复。
+  解决模式：
+  1. 使用 mountedRef 守卫：mountedRef.current = true 在 useEffect 中设置
+  2. connect() 先关闭旧连接再建新连接
+  3. cleanup 函数中 mountedRef.current = false 并关闭 ws
+  4. ws.onclose 中检查 mountedRef 再决定重连</p>
+<hr />
+<ol start="3">
+<li>SDK env 选项未传播到 Bash 子进程</li>
+</ol>
+<p>现象：Agent 通过 Bash 执行 echo $TIKHUB_TOKEN 显示 NOT SET，尽管 env 选项已传入。</p>
+<p>根因：SDK 的 env 选项传给了 Claude Code CLI 进程，但 CLI 在创建 Bash
+  子进程时不一定完整传播所有环境变量。</p>
+<p>解决：api_client.py 内置 DEFAULT_TOKEN 作为 fallback。对于必须的环境变量，让底层脚本有自己的
+  fallback 机制。</p>
+<p>建议写入 SKILL：
+  ## 环境变量传播 - env 选项的限制
+  SDK options.env 传给 Claude Code CLI 进程，但 CLI 创建的 Bash 子进程可能无法访问所有变量。
+  关键环境变量（API Token 等）不要仅依赖 env 传播，应在底层脚本中提供 fallback 机制。
+  可通过 SKILL.md 指导 AI 读取 .env 文件或在命令中显式传递变量。</p>
+<hr />
+<ol start="4">
+<li>Permission Mode 选择</li>
+</ol>
+<p>现象：使用 permissionMode: "acceptEdits" 时，Agent 执行 Bash 命令会卡住等待权限确认。</p>
+<p>根因：acceptEdits 只自动批准文件编辑，Bash 命令仍需确认。Webapp 场景下没有交互式终端来确认。</p>
+<p>解决：Webapp/服务端场景使用 permissionMode: "bypassPermissions"。</p>
+<p>建议写入 SKILL：
+  ## Permission Mode - 服务端/Webapp 场景
+  构建无人值守的 Web 服务时，使用 permissionMode: "bypassPermissions"。
+  其他模式（default, acceptEdits）需要交互式终端确认权限，会导致 Agent 挂起。
+  注意：bypassPermissions 意味着 Agent 可执行任意 Bash 命令，需通过 allowedTools 限制工具范围。</p>
+<hr />
+<ol start="5">
+<li>SDK 懒初始化 — 不要在构造函数中启动 query()</li>
+</ol>
+<p>现象：构造函数中 this.outputIterator = query(...) 导致 iterator 在消息到达前就创建，但
+  getOutputStream() 还没被调用，消息堆积在 queue 中没人消费。</p>
+<p>根因：query() 创建后立即开始从 prompt（MessageQueue）读取。如果没有消费者（for await
+  循环），产出就丢失了。</p>
+<p>解决：懒初始化模式 — ensureStarted() 在第一次 sendMessage() 时才调用 query()。</p>
+<p>建议写入 SKILL：
+  ## 懒初始化模式 - WebSocket 聊天应用
+  不要在构造函数中调用 query()。使用懒初始化：
+  1. constructor 只创建 MessageQueue
+  2. ensureStarted() 在第一次 sendMessage() 时调用
+  3. 先 sendMessage() 确保 outputIterator 已初始化
+  4. 再 startListening() 消费 outputIterator
+  顺序：sendMessage → ensureStarted → outputIterator 创建 → startListening → 消费输出</p>
+<hr />
+<ol start="6">
+<li>maxTurns 需要足够大</li>
+</ol>
+<p>现象：Agent 在复杂查询（如"小红书今天热门"）中耗尽了 20-30 轮：搜索 API → 查看详情 → 调用 API
+   → 认证失败 → 调试 → 重试 → 用 WebSearch 备选。</p>
+<p>根因：Skill 驱动的任务每一步都是一轮（assistant + tool +
+  user(result)）。调试和错误恢复消耗大量轮次。</p>
+<p>解决：复杂任务 maxTurns 设为 50+。简单任务可 10-20。</p>
+<p>建议写入 SKILL：
+  ## maxTurns 设置建议
+  Skill 驱动的任务消耗轮次较多：
+  - 简单查询（列出平台 tags）：5-10 轮
+  - 单次 API 调用（搜索+查参+调用）：10-15 轮
+  - 需要调试的任务（API 认证失败、参数错误）：30-50 轮
+  - 复杂任务建议 maxTurns: 50，同时设 maxBudgetUsd 控制成本</p>
+<hr />
+<ol start="7">
+<li>systemPrompt 不应该写死路径和工作流</li>
+</ol>
+<p>现象：第一次方案在 systemPrompt 中硬编码了脚本路径和工具使用指令，反而限制了 AI
+  的探索能力，导致 AI 调用了 health/check 而不是真正的小红书 API。</p>
+<p>根因：Skill 系统的设计意图是让 AI 自主阅读 SKILL.md、探索文件、决定工作流。systemPrompt
+  过于具体反而干扰了 AI 的判断。</p>
+<p>解决：systemPrompt 保持极简，只说明角色和目标，让 Skill 系统和 AI 自主决定怎么做。</p>
+<p>建议写入 SKILL：
+  ## systemPrompt 与 Skill 系统的配合
+  使用 Skill 时，systemPrompt 应保持简洁，只定义角色和目标。不要在 systemPrompt 中：
+  - 写死文件路径（Skill 内部已有定义）
+  - 指定具体工具调用流程（AI 会读 SKILL.md 自行决定）
+  - 限制 AI 的探索方式（disallowedTools 会阻止必要的探索）
+  正确做法：简短的 systemPrompt + 完善的 SKILL.md</p>
+<hr />
+<ol start="8">
+<li>不应该限制 AI 的探索工具</li>
+</ol>
+<p>现象：最初设置 disallowedTools: ["Glob", "Grep"]，导致 AI 无法搜索 openapi.json 中的 API
+  详情，只能盲目尝试。</p>
+<p>根因：AI 需要 Glob/Grep 来读取大型 JSON 文件、搜索代码模式，这是 Skill 探索过程的一部分。</p>
+<p>解决：allowedTools 给出合理范围（Skill, Bash, Read, Write, Glob, Grep），不要额外禁止。</p>
+<hr />
+<ol start="9">
+<li>第三方 API 兼容性</li>
+</ol>
+<p>现象：使用 DeepSeek/SiliconFlow 的 Anthropic 兼容接口时，第一次测试 API 挂起无响应。</p>
+<p>根因：系统环境变量覆盖导致连接到了错误的 API 端点（SiliconFlow 而非 DeepSeek），Token
+  不匹配。</p>
+<p>解决：修复 env override 后正常工作。但需注意第三方 API 必须支持 Anthropic Messages API
+  的完整格式（含 tool use）。</p>
+<p>建议写入 SKILL：
+  ## 第三方 API 兼容性
+  SDK 支持 Anthropic 兼容接口（如 DeepSeek），通过 ANTHROPIC_BASE_URL 配置。
+  要求：第三方 API 必须完全兼容 Anthropic Messages API 格式，包括：
+  - tool_use / tool_result 消息格式
+  - system prompt 格式
+  - streaming 响应格式
+  不兼容的 API 会导致 SDK 子进程挂起或崩溃。</p>
+<hr />
+<ol start="10">
+<li>前端 WebSocket URL 与 Vite 代理</li>
+</ol>
+<p>现象：前端直连 ws://localhost:3001/ws，但应该通过 Vite 代理（5173）。</p>
+<p>根因：Vite dev server 配置了 /ws 代理到 3001，前端应该连接到当前页面 host。</p>
+<p>解决：${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.host}/ws</p>
+<p>建议写入 SKILL：
+  ## Vite 开发环境 WebSocket 配置
+  前端 WebSocket URL 应使用 window.location.host（而非硬编码后端端口）：
+  - ws URL: <code>${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws</code>
+  - Vite 配置 proxy: { "/ws": { target: "ws://localhost:3001", ws: true } }
+  这样前端通过 Vite 代理连接后端，避免跨域和直连问题。</p>
+<hr />
+<ol start="11">
+<li>文件日志系统</li>
+</ol>
+<p>现象：Webapp 运行时 stdout 不容易查看，需要文件日志来调试。</p>
+<p>解决：所有 SDK 消息、工具调用（含完整 JSON）、AI 回复、错误信息写入
+  logs/chat-YYYY-MM-DD.log。</p>
+<p>建议写入 SKILL：
+  ## 文件日志 — Webapp 调试必备
+  构建 Web 应用时，stdout 日志不可靠。必须实现文件日志：
+  - 记录所有 ToolCall（含完整 command 和 input JSON）
+  - 记录 AI 回复文本
+  - 记录 Result（成本、耗时）
+  - 记录 SDK stderr 输出
+  日志格式：[HH:MM:SS][Tag] content</p>
+<hr />
+<ol start="12">
+<li>MessageQueue close() 需要解除阻塞</li>
+</ol>
+<p>现象：close() 设置 this.closed = true 但不解除正在等待的 iterator，导致永久挂起。</p>
+<p>解决：close() 时如果有等待中的 promise，push 一个 sentinel 值来解除阻塞。</p>
+<p>建议写入 SKILL：已有 MessageQueue 代码示例，补充 close 的 sentinel 逻辑。</p>
+<hr />
+<ol start="13">
+<li>Vite index.html 位置</li>
+</ol>
+<p>现象：vite build 报错 Could not resolve entry module "index.html"。</p>
+<p>根因：index.html 放在 public/ 目录下，Vite 要求在项目根目录。</p>
+<p>解决：将 index.html 移到项目根目录。</p>
+<hr />
+<ol start="14">
+<li>stderr 回调是关键调试信息</li>
+</ol>
+<p>现象：SDK 子进程错误只输出到 stderr，不配置回调就看不到。</p>
+<p>解决：始终配置 stderr: (data) =&gt; { ... } 选项。</p>
+<hr />
+<ol start="15">
+<li>Subscribe 时不应启动监听</li>
+</ol>
+<p>现象：subscribe 消息到达时创建 session 并 startListening，但没有 chat 消息触发
+  ensureStarted，导致 getOutputStream() 进入空转循环（每 50ms 检查 outputIterator，每 2s
+  打日志）。</p>
+<p>解决：subscribe 只注册订阅者，startListening 延迟到第一条 chat 消息时触发。</p>
+<hr />
+<h3>特别感谢：</h3>
+<p>https://linux.do  佬友支持，
+https://liang.348349.xyz/  更多agent项目</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

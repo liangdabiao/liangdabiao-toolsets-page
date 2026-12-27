@@ -75,6 +75,7 @@
         <div class="hero-badge">工具与杂项类 · 44 star</div>
         <h1>想让 AI 调用红狐数据？28 类 201 个接口一次查清</h1>
         <p>RedFoxHub（红狐数据）API 助手。覆盖抖音、小红书、公众号、B站、快手、视频号、TikTok、YouTube、X、Instagram、微博、知乎、汽车与电商平台、全网热点榜、AI 搜索、图片/视频生成等 28 类共 201 个端点。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/redfox_api_skill/01.png" alt="想让 AI 调用红狐数据？28 类 201 个接口一次查清" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">44</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🛠️</span><span class="stat-label">工具与杂项类</span></div>
@@ -204,6 +205,99 @@
             <div class="category-content">A: 它是给 Agent 用的 Skill，不是数据平台本身；正式调用需要 RedFoxHub 的 API Key。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/redfox_api_skill" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>一个 Agent Skill：让 AI 能查到并调用 <a href="https://redfox.hk/apis" target="_blank" rel="noopener">RedFoxHub（红狐数据）</a> 的接口。覆盖抖音、小红书、公众号、B站、快手、视频号、今日头条、TikTok、YouTube、X、Instagram、微博、知乎、汽车/电商、全网热点榜、AI 搜索、图片视频生成等 <strong>28 类共 201 个端点</strong>。</p>
+<p>仓库：https://github.com/liangdabiao/redfox_api_skill</p>
+<p><strong>这个仓库的根目录就是 Skill 目录</strong>，下载下来直接放进你的 skills 目录即可用，不需要额外安装 Python 依赖（只用标准库）。</p>
+<h2>安装</h2>
+<p>把整个仓库目录放进 skills 目录即可（目录名建议 <code>redfox-api-helper</code>）：</p>
+<pre><code class="language-bash"># Claude Code
+git clone https://github.com/liangdabiao/redfox_api_skill.git ~/.claude/skills/redfox-api-helper
+
+# WorkBuddy 项目级
+git clone https://github.com/liangdabiao/redfox_api_skill.git .workbuddy/skills/redfox-api-helper
+</code></pre>
+<p>或者直接把本目录的文件拷进一个文件夹（<code>README.md</code> 可选）。</p>
+<h2>配置 Key</h2>
+<p>去 https://redfox.hk/settings/api-keys 生成 key，然后二选一：</p>
+<pre><code class="language-bash">export REDFOX_API_KEY=&quot;ak_xxxxxx&quot;
+</code></pre>
+<p>或在<strong>本目录外面</strong>放一个 <code>.env</code>，写入 <code>REDFOX_API_KEY=ak_xxxxxx</code>。没配 key 时脚本会明确报错，不会静默发请求。别把 key 提交进仓库。</p>
+<h2>三步用法</h2>
+<pre><code class="language-bash"># 1. 找端点
+python api_searcher.py &quot;抖音 账号 搜索&quot;
+python api_searcher.py platforms                    # 看有哪些平台
+python api_searcher.py platform:xiaohongshu         # 看某平台全部端点
+
+# 2. 查参数（给出真实字段名、必填项、可直接执行的命令）
+python api_searcher.py detail:douyin.search_users
+
+# 3. 调用
+python api_client.py POST /story/api/dyData/searchUser &quot;keyword=乐高&quot;
+</code></pre>
+<p><code>code: 2000</code> 表示成功，数据在 <code>data</code> 里。<code>3203/3801</code> 且文案是「未查询到数据 / 未收录 / 暂无作品」时属于<strong>查无数据</strong>，不是失败，退出码 0；其他 code 才是错误（退出码 1，原因打到 stderr）。</p>
+<h2>常用例子</h2>
+<table>
+<thead>
+<tr>
+<th>想做什么</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查余额</td>
+<td><code>python api_client.py GET /story/web/points/api-key/balance</code></td>
+</tr>
+<tr>
+<td>搜抖音账号</td>
+<td><code>python api_client.py POST /story/api/dyData/searchUser "keyword=乐高"</code></td>
+</tr>
+<tr>
+<td>搜小红书笔记</td>
+<td><code>python api_client.py POST /story/api/xhsUser/searchArticle "keyword=积木"</code></td>
+</tr>
+<tr>
+<td>抖音热点榜</td>
+<td><code>python api_client.py GET /story/api/hotSpot/getListByPlatform "platform=2" "startDate=2026-11-13" "endDate=2026-11-14"</code></td>
+</tr>
+<tr>
+<td>全网热搜（数组参数）</td>
+<td><code>python api_client.py POST /story/api/hotSpot/getListByPlatformWithKeyword --body '{"keywords":["三星"],"startDate":"2026-11-01","endDate":"2026-11-14"}'</code></td>
+</tr>
+<tr>
+<td>大响应存文件</td>
+<td><code>python api_client.py POST /story/api/dyData/searchUser "keyword=乐高" --output result.json</code></td>
+</tr>
+<tr>
+<td>只看结构</td>
+<td><code>python api_client.py POST /story/api/dyData/searchUser "keyword=乐高" --summary</code></td>
+</tr>
+</tbody>
+</table>
+<h2>几点注意</h2>
+<ul>
+<li><strong>POST 的 <code>k=v</code> 进 JSON body，GET 的进 query</strong>。字段名用 <code>detail:</code> 里的 <code>api_name</code>（如 <code>sortType</code>），不是 SDK 文档的 snake_case。</li>
+<li>有些参数 SDK 标成可选、服务端却要求必填（<code>page</code>、<code>offset</code>、<code>sourceType</code> 等）。<code>detail:</code> 给出的 <code>example_call</code> 已经带好默认值，<strong>照抄就不会报 <code>1002</code>/<code>3203</code></strong>。</li>
+<li>有些端点是「几个 ID 里至少传一个」：抖音作品列表 <code>accountId</code>、小红书 <code>redId</code>/<code>userid</code>、B站 <code>mid</code>。<code>example_call</code> 里带 <code>&lt;...&gt;</code> 占位符，换成真实 ID 再跑。抖音 / 小红书作品列表优质库覆盖有限，多个真实账号会返回「暂未收录」，不等于接口坏了。</li>
+<li>鉴权只用请求头，别把 key 拼进 URL。</li>
+<li>值写成 <code>["a","b"]</code>、<code>{"x":1}</code>、数字或 <code>true</code> 会自动按对应类型发送；中文和链接会正确编码。</li>
+<li>按次计费（最低约 ¥0.02/次），默认不重试以免重复扣费；需要时用 <code>--retries 2</code>。</li>
+<li>AI 搜索、图片/视频生成是「提交任务 → 查结果」两步，提交就会计费；AI 搜索返回的是模型生成文本，事实类结论要交叉验证。</li>
+<li>遇到 <code>400/1001</code> 用 <code>detail:</code> 核对参数；<code>401/3103/3105</code> 检查 key；<code>3201</code> 是积分不足；<code>4004</code> 是触发限流，稍等再试。</li>
+<li><code>3203/3801</code> 看文案：「未查询到数据 / 暂未收录 / 资源在平台上未找到」属正常空结果（退出码 0），若写的是参数问题（如关键词超过 6 个字），仍按参数错误处理。<strong>退出码 0 不代表免费</strong>——<code>3203</code> 常写明「积分未扣除」，<code>3801</code> 会写明「已扣除 0.600 积分」。</li>
+<li>账号搜索是模糊匹配，中文复合词容易串到无关行业（实测搜「MOC设计师」返回的多是室内 / 服装设计师）；命中后按简介和作品再筛。</li>
+<li>批量做跨平台统计时，先确认字段路径再抽数：TikTok 结果用 <code>content</code> / <code>statsData</code> / <code>publishTime</code>，评论端点参数是 <code>aweme_id</code>；YouTube 给的是 <code>"19 hours ago"</code> 这类相对时间，要先换算。</li>
+</ul>
+<p>官方文档：https://redfox.hk/apis ｜ 状态码：https://redfox.hk/api-codes  - 感谢社区 https://linux.do</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

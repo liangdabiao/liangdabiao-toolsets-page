@@ -75,6 +75,7 @@
         <div class="hero-badge">硬件与掌机类 · 2 star</div>
         <h1>把全球 4 万多个电台装进口袋？它接了 radio-browser 数据库</h1>
         <p>AI Passport 上的全球电台浏览器：接 radio-browser.info 的 4 万多个电台直播流地址，无需注册，搜索即可播放。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/ai-passport-radio-browser/01.jpg" alt="把全球 4 万多个电台装进口袋？它接了 radio-browser 数据库" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">2</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🎮</span><span class="stat-label">硬件与掌机类</span></div>
@@ -204,6 +205,191 @@
             <div class="category-content">A: 这是硬件应用仓库，含给 Agent 用的开发说明；电台可用性取决于外部数据源。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/ai-passport-radio-browser/02.jpg" alt="把全球 4 万多个电台装进口袋？它接了 radio-browser 数据库" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/ai-passport-radio-browser/03.jpg" alt="把全球 4 万多个电台装进口袋？它接了 radio-browser 数据库" loading="lazy"><figcaption>截图 3</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/ai-passport-radio-browser/04.jpg" alt="把全球 4 万多个电台装进口袋？它接了 radio-browser 数据库" loading="lazy"><figcaption>截图 4</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/ai-passport-radio-browser/05.jpg" alt="把全球 4 万多个电台装进口袋？它接了 radio-browser 数据库" loading="lazy"><figcaption>截图 5</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/ai-passport-radio-browser/06.jpg" alt="把全球 4 万多个电台装进口袋？它接了 radio-browser 数据库" loading="lazy"><figcaption>截图 6</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/ai-passport-radio-browser/07.jpg" alt="把全球 4 万多个电台装进口袋？它接了 radio-browser 数据库" loading="lazy"><figcaption>截图 7</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/ai-passport-radio-browser/08.jpg" alt="把全球 4 万多个电台装进口袋？它接了 radio-browser 数据库" loading="lazy"><figcaption>截图 8</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/ai-passport-radio-browser" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p align="right">
+  <a href="README.zh_CN.md">简体中文</a> · <strong>English</strong>
+</p>
+
+<p>A pocket internet radio for the FoloToy AI Passport: 26 curated stations
+(news, music, crosstalk &amp; storytelling, kids' stories, world music) streamed
+over plain HTTP and decoded on the device itself. Tune with Up/Down, play or
+pause with OK, hold Up/Down for volume. A retro dial with a sliding needle
+shows where you are.</p>
+<p>All station URLs come from <strong><a href="https://www.radio-browser.info" target="_blank" rel="noopener">radio-browser.info</a></strong> —
+the largest community-maintained radio database in the world, with <strong>40,000+
+live stream URLs</strong>, no account needed, free to search and preview. You can add
+any station you like: see <a href="#add-your-own-stations">Add your own stations</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Title</th>
+<th>Tuning screen</th>
+<th>Volume overlay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nameplate, network state, decorative dial.</td>
+<td>Dial with a needle per station, station name, live status and bitrate, dancing tuning bars while playing.</td>
+<td>Hold Up/Down; auto-hides after 1.6 s.</td>
+</tr>
+</tbody>
+</table>
+<h2>Where the stations come from — radio-browser.info</h2>
+<p><a href="https://www.radio-browser.info" target="_blank" rel="noopener">radio-browser.info</a> is a community-run, global
+radio directory. It indexes more than 40,000 stations with their direct stream
+URLs and metadata (country, language, tags, codec, bitrate, vote count).</p>
+<ul>
+<li><strong>No sign-up.</strong> Open the site, type a station name, press play.</li>
+<li><strong>Direct stream URLs.</strong> Every station exposes the raw stream address the
+  device needs — usually ending in <code>.mp3</code>, <code>.aac</code> or <code>.pls</code>.</li>
+<li><strong>Free and open data</strong>, plus a public API if you want to script your own
+  station list.</li>
+</ul>
+<p>The 26 stations baked into this firmware were picked from radio-browser's
+Chinese and international listings and then <strong>probed one by one</strong> with
+<code>tools/station_http.py</code> (8-second HTTP GET, at least 32 KB received) so a dead
+stream does not ship inside the firmware.</p>
+<h2>Add your own stations</h2>
+<p>Everything lives in one table — <code>main/nr_station.c</code>. Three steps:</p>
+<p><strong>1. Find a stream URL on radio-browser.info</strong></p>
+<p>Open <a href="https://www.radio-browser.info" target="_blank" rel="noopener">https://www.radio-browser.info</a>, search for the station name (or browse by
+country / tag), and open the station page. Copy its <strong>stream URL</strong>.</p>
+<p>Two rules matter for this device:</p>
+<ul>
+<li><strong>It must be plain <code>http://</code>, not <code>https://</code>.</strong> The ESP32-C3 has no PSRAM; TLS
+  is deliberately out of scope, so https-only stations cannot play.</li>
+<li><strong>It should be MP3.</strong> The decoder is a fixed-point MP3 decoder (Helix). AAC/OGG
+  streams are not supported yet.</li>
+</ul>
+<p>Not sure whether a URL works? Probe it from your computer first:</p>
+<pre><code class="language-bash">curl -s -o /dev/null --max-time 8 -w &quot;%{http_code} %{content_type}\n&quot; \
+  &quot;http://your-station-url/stream.mp3&quot;
+</code></pre>
+<p>A working stream answers <code>200 audio/mpeg</code> and keeps downloading. To probe a whole
+candidate list at once, use the bundled script (it also filters and logs results):</p>
+<pre><code class="language-bash">python tools/station_scan.py     # search radio-browser by category and probe
+python tools/station_http.py     # force plain http and measure real bytes received
+</code></pre>
+<p><strong>2. Add a row to the table</strong></p>
+<pre><code class="language-c">// main/nr_station.c
+const nr_station_t NR_STATIONS[] = {
+    // ... existing stations ...
+    { &quot;My Station&quot;, &quot;http://example.com/live.mp3&quot;, NR_CAT_MUSIC },
+};
+</code></pre>
+<p>Field rules:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Shown on screen</td>
+<td>Keep it short: ≤7 CJK characters or ≤13 ASCII characters (24 px, one line). Characters must exist in the font subset (see below).</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>Stream address</td>
+<td>Plain <code>http://</code>, MP3.</td>
+</tr>
+<tr>
+<td><code>cat</code></td>
+<td>Category</td>
+<td><code>NR_CAT_NEWS</code>, <code>NR_CAT_MUSIC</code>, <code>NR_CAT_QUYI</code>, <code>NR_CAT_STORY</code>, <code>NR_CAT_WORLD</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. If you changed the number of stations, update two places</strong></p>
+<ul>
+<li><code>main/nr_station.h</code>: <code>#define NR_STATION_COUNT</code> — compile-time asserted
+  against the table, so a mismatch is a build error, not a runtime surprise.</li>
+<li>Regenerate the Chinese font subset so new characters render (missing glyphs
+  would show as empty boxes):</li>
+</ul>
+<pre><code class="language-bash">python tools/net-radio/gen_font.py          # needs fontTools + lv_font_conv
+</code></pre>
+<p>Then build and flash as usual. Removing a station is just deleting its row
+(the saved station index is validated on boot, so an out-of-range value falls
+back to the first station).</p>
+<h2>Using the radio</h2>
+<ol>
+<li>First run: title screen → hold <strong>OK</strong> → join the device hotspot
+   <strong>NetRadio</strong> with your phone → open <code>192.168.4.1</code> → enter your home Wi-Fi
+   (2.4 GHz). The device joins and remembers it.</li>
+<li><strong>OK</strong> enters the tuning screen; <strong>OK</strong> again plays/pauses the current
+   station. Short <strong>Up/Down</strong> tunes to the previous/next station (switching
+   streams live while playing). Hold <strong>Up/Down</strong> to change volume (0–100 in ten
+   steps, with an on-screen overlay). Hold <strong>OK</strong> to return to the title screen
+   and stop playback.</li>
+<li>The last station and volume survive reboots. Nothing plays automatically on
+   boot — press OK when you want sound.</li>
+</ol>
+<h2>Build</h2>
+<p>An <a href="https://github.com/espressif/esp-idf" target="_blank" rel="noopener">ESP-IDF</a> 5.5.3 project targeting the
+FoloToy AI Passport (ESP32-C3, 240×320 ST7789, three-key ADC input, ES8311
+mono codec).</p>
+<pre><code class="language-bash">idf.py build
+idf.py flash monitor
+./tools/validate.sh          # static checks + host tests + firmware gate
+</code></pre>
+<p>Streaming pipeline: raw-socket HTTP GET (chunked and plain bodies, redirects,
+<code>icy</code> metadata) → 12 KB ring buffer → Helix fixed-point MP3
+(<code>components/libhelix_mp3</code>, RPSL/RCSL licences included) → downmix to mono →
+ES8311 via I2S. Reconnects automatically (1 s / 2 s / 4 s backoff).</p>
+<h2>Layout</h2>
+<pre><code>main/nr_station.c     station table — the only file you need to edit
+main/nr_player.c      HTTP streaming, ring buffer, MP3 decode, I2S output
+main/nr_page_*.c      title / tuning / Wi-Fi screens
+main/nr_app.c         navigation, volume, persisted state
+components/libhelix_mp3   MP3 decoder (vendored, RPSL/RCSL)
+tools/station_scan.py     search + probe radio-browser candidates
+tools/station_http.py     force-http probe with real-byte threshold
+tools/net-radio/gen_font.py   regenerate the CJK font subsets
+</code></pre>
+<h2>Documentation</h2>
+<ul>
+<li><a href="AGENTS.md"><code>AGENTS.md</code></a> — repository rules for AI-assisted work.</li>
+<li><a href="assets/README.md"><code>assets/README.md</code></a> — font provenance and licence.</li>
+<li><a href="docs/reference/liangdabiao/net-radio/README.md"><code>docs/reference/liangdabiao/net-radio/README.md</code></a> — application record.</li>
+</ul>
+<h2>Licence and credits</h2>
+<p>Station data and search: <a href="https://www.radio-browser.info" target="_blank" rel="noopener">radio-browser.info</a>
+(community-maintained, free and open). MP3 decoding: RealNetworks Helix,
+RPSL/RCSL, licence files kept inside <code>components/libhelix_mp3</code>. Wi-Fi
+provisioning comes from the family-verified <code>esp-wifi-connect</code> component; the
+board support package and repository tools are the family-shared platform layer
+(MIT, see <a href="LICENSE"><code>LICENSE</code></a>).</p>
+<p>A FoloToy AI Passport family app — sibling of Sanzijing, Daodejing Daily,
+Qiaopi Quiz, Weiqi Quest, Art Magazine, Gomoku Duel, Seven Bridges, Chinese
+Checkers, A-Share Watchlist, IQ Challenge, MBTI Test and Nalan Poetry.</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

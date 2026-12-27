@@ -75,6 +75,7 @@
         <div class="hero-badge">工具与杂项类 · 51 star</div>
         <h1>生图提示词老写不好？它用 JSON 结构化地生成和修改</h1>
         <p>结构化 JSON 提示词生成与修改 Skill。一句话生成完整 JSON 绘图提示词，也能对已有提示词做最小化修改、从参考图反推提示词；内置字段规范、下拉词库、9 套预设和 apiz-cli 生图手册。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/image-prompt-studio/01.jpg" alt="生图提示词老写不好？它用 JSON 结构化地生成和修改" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">51</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🛠️</span><span class="stat-label">工具与杂项类</span></div>
@@ -204,6 +205,349 @@
             <div class="category-content">A: 它是给 Agent 用的 Skill，不是绘图工具；实际生图依赖 apiz-cli 和对应模型账号。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/image-prompt-studio/02.jpg" alt="生图提示词老写不好？它用 JSON 结构化地生成和修改" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/image-prompt-studio/03.jpg" alt="生图提示词老写不好？它用 JSON 结构化地生成和修改" loading="lazy"><figcaption>截图 3</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/image-prompt-studio/04.jpg" alt="生图提示词老写不好？它用 JSON 结构化地生成和修改" loading="lazy"><figcaption>截图 4</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/image-prompt-studio/05.jpg" alt="生图提示词老写不好？它用 JSON 结构化地生成和修改" loading="lazy"><figcaption>截图 5</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/image-prompt-studio/06.jpg" alt="生图提示词老写不好？它用 JSON 结构化地生成和修改" loading="lazy"><figcaption>截图 6</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/image-prompt-studio/07.jpg" alt="生图提示词老写不好？它用 JSON 结构化地生成和修改" loading="lazy"><figcaption>截图 7</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/image-prompt-studio" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>简单一句话： 复刻图片风格，模仿风格生图！
+结构化 JSON 提示词生成与修改 skill —— 用 <strong>JSON 而非长段自然语言</strong> 控制 AI 生图，实现精准定制、模块化复用与系列作品一致性。提示词同时兼容 <strong>Nano Banana 与 GPT-Image 双模型家族</strong>，生图统一走 <strong>apiz-cli</strong>，识图分析由<strong>运行时 agent</strong> 直接完成。</p>
+<hr />
+<h2>实测示例 1 · 参考图 → 提示词 → 双模型出图</h2>
+<blockquote>
+<p>测试日期：2026-10-14 ｜ 测试图：<code>E:\三国seedance\_3_LLHAN_来自小红书网页版.jpg</code>（911×954）</p>
+</blockquote>
+<h3>第 1 步 · 参考图（运行时 agent 直接读图分析）</h3>
+<p>不调用任何外部视觉模型 API，由 agent 用自身多模态能力打开图片，按四个维度提取特征：角色特征、场景环境、画面风格、构图与镜头角度。</p>
+<p><strong>分析结论</strong>：夸张讽刺漫画风——粗黑描边 + 平涂赛璐璐上色，米黄暖调打底、朱红点缀；狂笑武将骑米白色驴马、手持双矛冲锋，身后插撕裂红战旗；纯白背景抠图式独立呈现，近方形构图。</p>
+<h3>第 2 步 · 生成的结构化提示词（校验通过）</h3>
+<p>完整 JSON 见 <a href="assets/examples/prompt.json"><code>assets/examples/prompt.json</code></a>，结构如下：</p>
+<pre><code class="language-json">{
+  &quot;风格模式&quot;: &quot;夸张讽刺漫画风格, 粗黑描边, 平涂赛璐璐上色, 三国连环画, 国潮漫画&quot;,
+  &quot;画面气质&quot;: &quot;滑稽, 狂放, 诙谐, 荒诞, 动感十足&quot;,
+  &quot;场景&quot;: {
+    &quot;环境&quot;: {
+      &quot;地点设定&quot;: &quot;纯白背景，无任何环境元素，角色与坐骑以抠图式独立呈现&quot;,
+      &quot;光线&quot;: &quot;均匀平光，无投影，仅靠粗描边与固有色塑造体积&quot;,
+      &quot;天气氛围&quot;: &quot;无场景氛围，画面完全聚焦角色本身&quot;
+    },
+    &quot;主体&quot;: {
+      &quot;整体描述&quot;: &quot;三国猛将骑乘驴马挥矛冲锋的夸张漫画形象，人物与坐骑构成滑稽的双人组合&quot;,
+      &quot;外形特征&quot;: { &quot;身材&quot;: &quot;五短精悍，上身粗壮，头身比夸张&quot;, &quot;面部&quot;: &quot;圆脸大鼻头，咧开大嘴狂笑……&quot;, &quot;头发&quot;: &quot;头戴三国风格战盔……&quot;, &quot;眼睛&quot;: &quot;双眼瞪圆放光……&quot; },
+      &quot;表情与动作&quot;: { &quot;情绪&quot;: &quot;狂喜，癫狂，意气风发&quot;, &quot;动作&quot;: &quot;右手高举长矛作突刺状，左手横握短矛，双腿大张跨骑坐骑……&quot; },
+      &quot;服装&quot;: { &quot;穿着&quot;: &quot;褐红与米黄配色的三国武将甲，鱼鳞纹胸甲配金色护心镜……&quot;, &quot;细节&quot;: &quot;甲片以粗描边加平涂表现……&quot; },
+      &quot;配饰&quot;: &quot;手中长矛与短矛各一，身后插着旗杆与撕裂飘动的红色战旗；坐骑为米白色驴马，眼睛圆凸滑稽……&quot;
+    },
+    &quot;背景&quot;: { &quot;描述&quot;: &quot;纯白留白背景，无任何场景元素，突出角色与坐骑的完整剪影轮廓&quot;, &quot;景深&quot;: &quot;无景深，全图等焦……&quot; }
+  },
+  &quot;相机&quot;: { &quot;机位角度&quot;: &quot;正面平视，略带仰角……&quot;, &quot;构图&quot;: &quot;方形构图，角色与坐骑完整居中……&quot;, &quot;镜头特性&quot;: &quot;标准镜头感……&quot;, &quot;传感器画质&quot;: &quot;8K 超高清分辨率……&quot; },
+  &quot;审美控制&quot;: {
+    &quot;呈现意图&quot;: &quot;三国题材夸张漫画插画，连环画与讽刺漫画风格……&quot;,
+    &quot;材质真实度&quot;: [&quot;粗黑描边加平涂的漫画质感……&quot;, &quot;甲片与布料以线条纹理表现……&quot;, &quot;整体带轻微纸张印刷质感……&quot;],
+    &quot;色彩风格&quot;: { &quot;整体色调&quot;: &quot;米黄暖调打底，朱红与墨褐点缀……&quot;, &quot;对比度&quot;: &quot;高对比度，深褐描边与浅色块形成强烈分割……&quot;, &quot;特殊效果&quot;: &quot;线条飞白与速度线……&quot; }
+  }
+}
+</code></pre>
+<h3>第 3 步 · 同一份 JSON，双模型出图（apiz-cli）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">GPT-Image（默认路线）</th>
+<th style="text-align: center;">Nano Banana（备选路线）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>apiz/gpt-image-2.5-flare</code> ｜ quality=low ｜ 1:1 ｜ 1024×1024 ｜ <strong>10 积分</strong></td>
+<td style="text-align: center;"><code>service-inference/gemini-nano-banana-2.1</code> ｜ 1:1 ｜ 1024×1024 ｜ <strong>19 积分</strong></td>
+</tr>
+</tbody>
+</table>
+<p>两条路线命令：</p>
+<pre><code class="language-bash"># GPT-Image 路线（默认，low 档 10 积分/张）
+apiz generate &quot;$(cat prompt.json)&quot; --model apiz/gpt-image-2.5-flare \
+  --aspect-ratio 1:1 --params '{&quot;quality&quot;: &quot;low&quot;}' --wait --json
+
+# Nano Banana 路线
+apiz generate &quot;$(cat prompt.json)&quot; --model service-inference/gemini-nano-banana-2.1 \
+  --aspect-ratio 1:1 --wait --json
+</code></pre>
+<p><strong>结论</strong>：同一份结构化 JSON 被两个模型家族正确消费，均还原出漫画描边、狂笑武将、双矛、张字大旗与滑稽坐骑，纯白背景与近方形构图也准确保留——<strong>双模型兼容性实测成立</strong>。</p>
+<hr />
+<h2>实测示例 2 · 最小化修改（路径 B）：骑驴武将 → 诸葛亮坐大象</h2>
+<blockquote>
+<p>测试日期：2026-10-14 ｜ 输入：示例 1 的 <code>prompt.json</code> ｜ 修改指令（共 8 个字）：<strong>「改成 诸葛亮坐在大象」</strong></p>
+</blockquote>
+<p>这一节专门验证路径 B 的核心纪律——<strong>精准打击 + 完全冻结</strong>。用户只说了主体是谁、骑什么，其余一切参数都不许动。</p>
+<h3>第 1 步 · 字段级 diff 核验（程序化比对，非人眼抽查）</h3>
+<p>把修改前后的两份 JSON 展平成 26 个叶子字段逐一比对：</p>
+<pre><code>总字段数: 26
+改动字段: 11 / 冻结字段: 15 (冻结率 58%)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>改动字段（11 个，全部落在「场景.主体」子树 + 1 条联动语句）</th>
+<th>改动内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>场景.主体.整体描述</code></td>
+<td>猛将骑驴马挥矛冲锋 → 诸葛亮端坐大象</td>
+</tr>
+<tr>
+<td><code>场景.主体.外形特征.身材</code></td>
+<td>五短精悍上身粗壮 → 修长清瘦肩背挺直</td>
+</tr>
+<tr>
+<td><code>场景.主体.外形特征.面部</code></td>
+<td>圆脸大鼻头狂笑 → 清癯长面、三缕长须、沉静含威</td>
+</tr>
+<tr>
+<td><code>场景.主体.外形特征.头发</code></td>
+<td>三国战盔 → 青白纶巾 + 高髻</td>
+</tr>
+<tr>
+<td><code>场景.主体.外形特征.眼睛</code></td>
+<td>瞪圆放光癫狂 → 细长凤眼、沉静睿智</td>
+</tr>
+<tr>
+<td><code>场景.主体.表情与动作.情绪</code></td>
+<td>狂喜癫狂 → 从容悠然、胸有成竹</td>
+</tr>
+<tr>
+<td><code>场景.主体.表情与动作.动作</code></td>
+<td>举矛突刺、跨骑冲锋 → 正襟端坐、轻摇羽扇；坐骑改为四足踏地、长鼻上扬</td>
+</tr>
+<tr>
+<td><code>场景.主体.服装.穿着</code></td>
+<td>褐红武将甲 + 护心镜 → 鹤氅道袍 + 八卦纹长褂</td>
+</tr>
+<tr>
+<td><code>场景.主体.服装.细节</code></td>
+<td>甲片以粗描边平涂 → 宽大衣袖垂坠、衣摆绶带轻扬</td>
+</tr>
+<tr>
+<td><code>场景.主体.配饰</code></td>
+<td>长矛短矛 + 米白驴马 → 白羽扇 + 灰褐巨象（象牙/大耳/绿金鞍毯逐字沿用）</td>
+</tr>
+<tr>
+<td><code>相机.机位角度</code></td>
+<td><strong>唯一联动改动</strong>：<code>略带仰角以强化冲锋气势</code> → <code>…以强化端坐的威仪气势</code>（主体已由"冲锋"变"端坐"，属逻辑冲突修正）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>逐字冻结的 15 个字段（改动率为 0）</strong>：<code>风格模式</code>、<code>画面气质</code>、<code>环境</code> 全部 3 项（地点设定/光线/天气氛围）、<code>背景</code> 全部 2 项、<code>相机.构图</code>、<code>相机.镜头特性</code>、<code>相机.传感器画质</code>、<code>审美控制</code> 全部 5 项（呈现意图/材质真实度/色彩风格 3 项）。</p>
+<blockquote>
+<p>关键点：用户没提画风，于是「夸张讽刺漫画风格, 粗黑描边, 平涂赛璐璐」「滑稽, 狂放, 诙谐」全部原样留用；用户没提背景，于是「纯白背景抠图式独立呈现」原样留用；连「绿金配色鞍毯缀流苏，配红色缰绳」这类坐骑细节也逐字承袭到新坐骑身上。<strong>只有 6 个字对应的语义范围被动过，另外那 1 条是主体姿态变更后的必然联动。</strong></p>
+</blockquote>
+<h3>第 2 步 · 修改后的完整 JSON（校验通过）</h3>
+<p>完整 JSON 见 <a href="assets/examples/prompt-modified.json"><code>assets/examples/prompt-modified.json</code></a>，主体块对照如下：</p>
+<pre><code class="language-json">{
+  &quot;风格模式&quot;: &quot;夸张讽刺漫画风格, 粗黑描边, 平涂赛璐璐上色, 三国连环画, 国潮漫画&quot;,   ← 冻结
+  &quot;画面气质&quot;: &quot;滑稽, 狂放, 诙谐, 荒诞, 动感十足&quot;,                                  ← 冻结
+  &quot;场景&quot;: {
+    &quot;环境&quot;: { &quot;地点设定&quot;: &quot;纯白背景，无任何环境元素，角色与坐骑以抠图式独立呈现&quot;, … },  ← 冻结
+    &quot;主体&quot;: {
+      &quot;整体描述&quot;: &quot;三国蜀汉丞相诸葛亮端坐于大象背上的夸张漫画形象，人物与坐骑构成从容威严的组合&quot;,
+      &quot;外形特征&quot;: {
+        &quot;身材&quot;: &quot;身形修长清瘦，肩背挺直，头身比夸张&quot;,
+        &quot;面部&quot;: &quot;清癯长面，三缕长须垂胸，面容沉静含威，唇角带一丝悠然笑意，眉宇间透着运筹帷幄的从容&quot;,
+        &quot;头发&quot;: &quot;头挽高髻，外罩青白两色纶巾，巾角垂落肩侧随风轻扬&quot;,
+        &quot;眼睛&quot;: &quot;细长凤眼，目光沉静悠远，透出洞察世事的睿智&quot;
+      },
+      &quot;表情与动作&quot;: {
+        &quot;情绪&quot;: &quot;从容，悠然，胸有成竹&quot;,
+        &quot;动作&quot;: &quot;正襟端坐于象背鞍座之上，右手轻摇白羽扇举于胸前，左手虚搭于膝，身体微侧稳坐；坐骑大象四足稳稳踏地，长鼻高高卷起上扬，大耳轻轻扇动&quot;
+      },
+      &quot;服装&quot;: {
+        &quot;穿着&quot;: &quot;米白与青蓝配色的鹤氅道袍，外罩八卦纹长褂，腰系玉带，胸前有太极纹样&quot;,
+        &quot;细节&quot;: &quot;衣袍以粗描边加平涂表现，宽大衣袖自然垂坠，衣摆与绶带随风轻扬&quot;
+      },
+      &quot;配饰&quot;: &quot;手中轻摇的白色羽扇一柄，身后插着旗杆与撕裂飘动的红色战旗；坐骑为灰褐色巨型大象，大耳如扇，长鼻上扬卷动，象牙弯曲上翘，象眼圆凸滑稽，四蹄粗壮厚重，绿金配色鞍毯缀流苏，配红色缰绳&quot;
+    },
+    &quot;背景&quot;: { &quot;描述&quot;: &quot;纯白留白背景，无任何场景元素，突出角色与坐骑的完整剪影轮廓&quot;, … }  ← 冻结
+  },
+  &quot;审美控制&quot;: { &quot;呈现意图&quot;: &quot;三国题材夸张漫画插画，连环画与讽刺漫画风格，国潮漫画爆款质感&quot;, … }  ← 冻结
+}
+</code></pre>
+<h3>第 3 步 · 修改稿双模型出图（同一份修改后 JSON）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">GPT-Image（默认路线）</th>
+<th style="text-align: center;">Nano Banana（备选路线）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">纶巾鹤氅、八卦太极袍、白羽扇、端坐巨象、蜀字大旗</td>
+<td style="text-align: center;">纶巾长须、太极纹长褂、白羽扇、端坐巨象、红战旗</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>apiz/gpt-image-2.5-flare</code> ｜ quality=low ｜ 1:1 ｜ 1024×1024 ｜ 3m11s ｜ <strong>10 积分</strong></td>
+<td style="text-align: center;"><code>service-inference/gemini-nano-banana-2.1</code> ｜ 1:1 ｜ 1024×1024 ｜ 8m28s ｜ <strong>19 积分</strong></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash"># 修改稿出图（与示例 1 完全相同的命令，只换了输入文件）
+apiz generate &quot;$(cat prompt-modified.json)&quot; --model apiz/gpt-image-2.5-flare \
+  --aspect-ratio 1:1 --params '{&quot;quality&quot;:&quot;low&quot;}' --wait --json
+
+apiz generate &quot;$(cat prompt-modified.json)&quot; --model service-inference/gemini-nano-banana-2.1 \
+  --aspect-ratio 1:1 --wait --json
+</code></pre>
+<p><strong>结论</strong>：只改了主体字段，两模型都仍然输出<strong>同一套夸张讽刺漫画风</strong>（粗黑描边 + 平涂 + 纯白抠图式背景 + 方形构图），坐骑顺利从驴马换成大象、人物从狂笑武将换成羽扇纶巾的诸葛亮——<strong>「改主体而不动风格」正是路径 B 的价值：系列作品能靠同一份 JSON 骨架不断换角色，画风不漂移。</strong>（GPT-Image 还自发把战旗写上了「蜀」字，属模型的理解加成，非 JSON 指定。）</p>
+<h3>第 4 步 · 补测修复（2026-10-15）：出图必须带回原图作风格参考</h3>
+<blockquote>
+<p><strong>Bug</strong>：上面第 3 步的出图命令<strong>没有把参考图传回去</strong>——分析完就把原图丢了，模型只能靠文字描述猜画风。正确做法：提示词既然源自参考图，出图就必须把原图一并传入。本条已固化为路径 C 的硬性规则。</p>
+</blockquote>
+<p>修复后的完整命令（本地原图先 <code>apiz upload</code> 转 URL，再按模型传参）：</p>
+<pre><code class="language-bash"># 1. 本地原图 → apiz CDN URL
+apiz upload &quot;E:/三国seedance/_3_LLHAN_来自小红书网页版.jpg&quot; --json
+#    → { &quot;public_url&quot;: &quot;https://cdn-hk.51sux.com/storage/cli-uploads/...&quot; }
+
+# 2. GPT-Image 路线：参数名是 reference_image_urls（1-16 张；image_url / image_urls 均报 400）
+apiz generate &quot;$(cat prompt-modified.json)&quot; --model apiz/gpt-image-2.5-flare \
+  --aspect-ratio 1:1 \
+  --params '{&quot;quality&quot;:&quot;low&quot;,&quot;reference_image_urls&quot;:[&quot;&lt;public_url&gt;&quot;]}' --wait --json
+
+# 3. Nano Banana 路线：参数名是 image_urls（传入即进入改图模式）
+apiz generate &quot;$(cat prompt-modified.json)&quot; --model fal-ai/nano-banana-pro \
+  --aspect-ratio 1:1 --params '{&quot;image_urls&quot;:[&quot;&lt;public_url&gt;&quot;]}' --wait --json
+</code></pre>
+<p><strong>同一份 JSON，无参考图 vs 带参考图对比</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">无参考图（第 3 步，有缺陷）</th>
+<th style="text-align: center;">带参考图（修复后）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">靠文字猜画风：羽扇/太极纹/流苏鞍毯等细节易走样</td>
+<td style="text-align: center;">画风与原图高度一致：坐骑继承原图同款<strong>滑稽圆凸眼</strong>、绿金流苏鞍毯、撕裂红战旗、粗描边平涂线条</td>
+</tr>
+</tbody>
+</table>
+<p>实测数据（2026-10-15）：</p>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>模型</th>
+<th>耗时</th>
+<th>消耗</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-Image</td>
+<td><code>apiz/gpt-image-2.5-flare</code> + <code>reference_image_urls</code></td>
+<td>1m42s</td>
+<td>10 积分</td>
+<td>✅ 1024×1024</td>
+</tr>
+<tr>
+<td>Nano Banana 主通道</td>
+<td><code>service-inference/gemini-nano-banana-2.1</code> + <code>image_urls</code></td>
+<td>—</td>
+<td>—</td>
+<td>❌ 上游 502 ×2（Gemini 上游故障，<code>apiz tasks get &lt;task_id&gt;</code> 可查错误）</td>
+</tr>
+<tr>
+<td>Nano Banana 备选</td>
+<td><code>fal-ai/nano-banana-pro</code> + <code>image_urls</code></td>
+<td>3m01s</td>
+<td>60 积分</td>
+<td>✅ 1024×1024</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论</strong>：带参考图后，两模型的画风还原度都显著提升——最直观的证据是大象继承了原图驴马的「圆凸滑稽眼」，这种非文字可精确描述的特征只有看得到原图才能画出来。<strong>分析过的参考图 ≠ 用完即弃，出图时必须传回。</strong></p>
+<hr />
+<h2>使用方式</h2>
+<h3>触发场景</h3>
+<ul>
+<li>「帮我把这个画面写成结构化提示词」→ 路径 A 生成</li>
+<li>「把提示词里的冬天改成夏天」→ 路径 B 最小化修改（未触及字段逐字冻结）</li>
+<li>「参考这张图生成提示词」→ 路径 A + agent 读图分析</li>
+<li>「用这个提示词出图」→ 路径 C apiz-cli 生图</li>
+</ul>
+<h3>核心命令速查</h3>
+<pre><code class="language-bash"># 1. 生成/修改提示词后，校验结构（完整模式）
+python scripts/validate_prompt.py prompt.json
+
+# 2. 部分结构预设（如&quot;仅角色&quot;）用部分模式
+python scripts/validate_prompt.py prompt.json --partial
+
+# 3. 生图（耗时数分钟，长任务建议后台运行）
+apiz generate &quot;$(cat prompt.json)&quot; --model apiz/gpt-image-2.5-flare \
+  --aspect-ratio 3:4 --params '{&quot;quality&quot;:&quot;low&quot;}' --wait --json
+
+# 4. 从返回 JSON 的 result.images[0].url 下载成品
+curl -sL -o out.jpg &quot;&lt;url&gt;&quot;
+</code></pre>
+<h2>目录结构</h2>
+<pre><code>image-prompt-studio/
+├── SKILL.md                          # 主文件：四条路径工作流
+├── README.md                         # 本文件：实测图文示例
+├── scripts/
+│   └── validate_prompt.py            # 结构校验器（完整/部分双模式）
+├── references/
+│   ├── prompt-schema.md              # JSON 字段规范 + 双模型兼容性
+│   ├── system-prompts.md             # 生成/修改系统提示词全文
+│   ├── options-library.md            # 全量下拉词库 + 线稿专用提示词
+│   └── image-generation.md           # apiz-cli 生图操作手册
+└── assets/
+    ├── presets/                      # 9 套预设范例
+    └── examples/                     # 本 README 实测的图文素材
+        ├── 01-reference.jpg          #   参考图（骑驴武将）
+        ├── 02/03-*.jpg               #   示例 1 双模型出图
+        ├── 04/05-*.jpg               #   示例 2 修改稿出图（无参考图，有缺陷的旧版）
+        ├── 06/07-*-with-ref.jpg      #   示例 2 第 4 步带参考图重测（修复后）
+        ├── prompt.json               #   示例 1 生成的提示词
+        └── prompt-modified.json      #   示例 2 最小化修改后的提示词
+</code></pre>
+<h2>来源</h2>
+<p>本项目灵感参考： <code>nano-banana-prompt-studio</code>（PyQt6 桌面端 + Flask Web 端的 Nano Banana Prompt Studio）。生图通道自 2026-10-14 起统一为 apiz-cli（Nano Banana / GPT-Image 双兼容），提示词工程知识（字段规范、生成/修改系统提示词、词库、9 套预设）为本 skill 的核心资产。</p>
+<p>特别感谢 https://linux.do 社区支持</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

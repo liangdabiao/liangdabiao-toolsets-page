@@ -43,6 +43,7 @@
                 <p class="hero-description">
                     基于 Claude Code/Codex/Workbuddy  Deep Research 系统的专业股票投资尽调工具。采用8阶段研究框架和28个并行智能体，支持A股、港股、美股的全面基本面分析。提供多空平衡的投资观点，明确风险提示，基于数据验证的信号灯评级。
                 </p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/claude-code-stock-deep-research-agent/01.png" alt="股票深度研究代理" loading="eager"></div>
                 <div class="hero-stats">
                     <div class="stat-item">
                         <div class="stat-number">8</div>
@@ -496,6 +497,448 @@ claude
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/Claude-Code-Stock-Deep-Research-Agent" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p><strong>Investment Research Edition</strong> - 专业股票投资尽调系统</p>
+<p>⚖️ 免责声明</p>
+<p>本研究报告不构成投资建议或推荐。所有投资存在风险，包括本金损失。</p>
+<p>重要提示:
+  1. 本报告仅供教育和信息用途
+  2. 部分数据需要通过官方渠道验证
+  3. 过往业绩不代表未来表现
+  4. 投资决策前请自行进行尽职调查
+  5. 建议咨询合格的财务顾问</p>
+<hr />
+<p>🎓 研究框架</p>
+<p>本研究基于 Claude Code Deep Research 系统：
+  - 方法论: 8阶段股票投资尽调框架
+  - 智能体: 28个并行研究智能体
+  - 工具: WebSearch、WebFetch、综合分析
+  - 质量: 多空平衡、明确风险、数据验证</p>
+<hr />
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#features">Features</a></li>
+<li><a href="#repo-structure">Repo Structure</a></li>
+<li><a href="#quick-start">Quick Start</a></li>
+<li><a href="#stock-investment-research">Stock Investment Research</a></li>
+<li><a href="#how-it-works">How It Works</a></li>
+<li><a href="#customization">Customization</a></li>
+<li><a href="#credits--acknowledgements">Credits &amp; Acknowledgements</a></li>
+<li><a href="#license">License</a></li>
+</ol>
+<hr />
+<h2>Features</h2>
+<p>This repository contains <strong>two specialized deep research frameworks</strong> for Claude Code:</p>
+<h3>1. 🎯 Stock Investment Research (股票投资尽调系统) ⭐ PRIMARY</h3>
+<p>An <strong>8-phase investment due diligence framework</strong> for analyzing publicly traded companies, inspired by professional investment research methodologies.</p>
+<p><strong>Key Capabilities</strong>:
+- 📊 <strong>Comprehensive Analysis</strong>: Business model, industry dynamics, financial quality, governance, valuation
+- 🤖 <strong>Multi-Agent Research</strong>: ~28 parallel research agents working concurrently
+- 📈 <strong>Investment Style Adaptation</strong>: Value, growth, turnaround, dividend investing
+- 💰 <strong>Valuation Models</strong>: DCF, reverse DCF, relative valuation, scenario analysis
+- 🛡️ <strong>Risk Assessment</strong>: Bear case, black swans, monitoring checklist
+- ✅ <strong>Quality Assurance</strong>: Cross-validation (profit vs. cash flow, company vs. peers)
+- 📝 <strong>Structured Output</strong>: 20-file standardized due diligence report</p>
+<p><strong>Research Coverage</strong>:
+- A-shares (A股) - 中国大陆股市
+- Hong Kong stocks (港股)
+- US stocks (美股)
+- Other global markets</p>
+<p><strong>Output</strong>: Signal rating (🟢🟢🟢 Strong Buy / 🟡🟡🟡 Hold / 🔴🔴 Avoid) based on fundamental analysis</p>
+<h3>2. 📚 General Deep Research (通用深度研究系统)</h3>
+<p>A flexible <strong>7-phase framework</strong> for general research topics (business, technology, academic, etc.).</p>
+<hr />
+<h2>Repo Structure</h2>
+<table>
+<thead>
+<tr>
+<th>File/Folder</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CLAUDE.md</strong></td>
+<td>Master instructions for Claude Code</td>
+</tr>
+<tr>
+<td><strong>.claude/skills/stock-question-refiner/</strong></td>
+<td>Stock research question refinement skill</td>
+</tr>
+<tr>
+<td><strong>.claude/skills/stock-research-executor/</strong></td>
+<td>8-phase investment due diligence executor</td>
+</tr>
+<tr>
+<td><strong>.claude/commands/stock-research.md</strong></td>
+<td>Main stock research command</td>
+</tr>
+<tr>
+<td><strong>.claude/skills/citation-validator/</strong></td>
+<td>Citation verification skill</td>
+</tr>
+<tr>
+<td><strong>.claude/skills/got-controller/</strong></td>
+<td>Graph of Thoughts controller</td>
+</tr>
+<tr>
+<td><strong>.claude/skills/synthesizer/</strong></td>
+<td>Findings synthesis skill</td>
+</tr>
+<tr>
+<td><strong>STOCK_RESEARCH_IMPLEMENTATION_PLAN.md</strong></td>
+<td>Stock research system design document</td>
+</tr>
+<tr>
+<td><strong>CLAUDE2.md</strong></td>
+<td>Graph of Thoughts implementation details</td>
+</tr>
+<tr>
+<td><strong>PROJECT_UNDERSTANDING.md</strong></td>
+<td>Architecture deep dive</td>
+</tr>
+<tr>
+<td><strong>IMPLEMENTATION_GUIDE.md</strong></td>
+<td>User guide</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Quick Start</h2>
+<h3>Stock Research (股票投资尽调)</h3>
+<pre><code class="language-bash"># Start Claude Code
+claude
+
+# Set model (optional, but recommended)
+/model opus
+
+# Execute stock research
+/stock-research [股票代码或公司名称]
+
+# Examples:
+/stock-research 600519              # 贵州茅台 (A-share)
+/stock-research AAPL                # 苹果公司 (US)
+/stock-research 腾讯 00700.HK       # 腾讯控股 (HK)
+</code></pre>
+<p><strong>The system will</strong>:
+1. Ask about your investment style (价值/成长/困境/红利), holding period, risk tolerance
+2. Deploy ~28 parallel research agents across 7 phases
+3. Generate comprehensive due diligence report in <code>RESEARCH/STOCK_[ticker]_[company]/</code></p>
+<p><strong>Time</strong>: 2-4 hours for standard due diligence</p>
+<h3>Output Example</h3>
+<pre><code>RESEARCH/STOCK_600519_Kweichow_Moutai/
+├── 00_Executive_Summary.md        # 🟡🟡🟡 Hold / Fairly Valued
+├── 01_Business_Foundation.md      # Products, revenue, customers
+├── 02_Industry_Analysis.md        # Industry cycle, competition
+├── 03_Business_Breakdown.md       # Profit drivers, economics
+├── 04_Financial_Quality.md        # Cash flow, margins, red flags
+├── 05_Governance_Analysis.md      # Ownership, management
+├── 06_Market_Sentiment.md         # Bull/bear cases
+├── 07_Valuation_Moat.md           # Moat rating, valuation
+├── Financial_Data/                # Metrics, trends, peer comparison
+├── Valuation/                     # DCF, scenarios
+├── Risk_Monitoring/               # Bear case, monitoring checklist
+└── sources/                       # Citations with quality ratings
+</code></pre>
+<hr />
+<h2>Stock Investment Research</h2>
+<h3>8-Phase Due Diligence Process</h3>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Focus</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Business Foundation</strong></td>
+<td>公司事实底座</td>
+<td>Products, revenue mix, customers, value chain, strategy</td>
+</tr>
+<tr>
+<td><strong>2. Industry Analysis</strong></td>
+<td>行业周期分析</td>
+<td>Cycle stage, supply-demand, competition, policy impacts</td>
+</tr>
+<tr>
+<td><strong>3. Business Breakdown</strong></td>
+<td>业务拆解</td>
+<td>Segments, profit engines, pricing power, economics</td>
+</tr>
+<tr>
+<td><strong>4. Financial Quality</strong></td>
+<td>财务质量</td>
+<td>Metrics trends, cash flow vs. earnings, red flags, peers</td>
+</tr>
+<tr>
+<td><strong>5. Governance Analysis</strong></td>
+<td>股权治理</td>
+<td>Ownership, management, capital allocation, ROIC</td>
+</tr>
+<tr>
+<td><strong>6. Market Sentiment</strong></td>
+<td>市场分歧</td>
+<td>Bull case, bear case, key debates, verification nodes</td>
+</tr>
+<tr>
+<td><strong>7. Valuation &amp; Moat</strong></td>
+<td>估值护城河</td>
+<td>Moat rating (0-5), relative/absolute valuation, risks</td>
+</tr>
+<tr>
+<td><strong>8. Final Synthesis</strong></td>
+<td>综合报告</td>
+<td>Signal rating, thesis, monitoring checklist</td>
+</tr>
+</tbody>
+</table>
+<h3>Investment Style Adaptation</h3>
+<p>The system adapts research approach based on investment style:</p>
+<table>
+<thead>
+<tr>
+<th>Style</th>
+<th>Focus</th>
+<th>Valuation Methods</th>
+<th>Key Metrics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Value</strong> (价值投资)</td>
+<td>Intrinsic value, margin of safety</td>
+<td>P/B, EV/EBITDA, DCF (conservative)</td>
+<td>P/B, normalized earnings, FCF yield</td>
+</tr>
+<tr>
+<td><strong>Growth</strong> (成长投资)</td>
+<td>TAM, competitive positioning</td>
+<td>PEG, DCF (aggressive), user models</td>
+<td>Revenue growth, moat, TAM penetration</td>
+</tr>
+<tr>
+<td><strong>Turnaround</strong> (困境反转)</td>
+<td>Liquidity, solvency, catalysts</td>
+<td>Liquidation value, option value</td>
+<td>Debt ratios, cash runway, catalyst timeline</td>
+</tr>
+<tr>
+<td><strong>Dividend</strong> (红利投资)</td>
+<td>Dividend sustainability</td>
+<td>DDM, FCF yield, yield comparison</td>
+<td>Dividend yield, payout ratio, FCF coverage</td>
+</tr>
+</tbody>
+</table>
+<h3>Quality Standards</h3>
+<p><strong>Mandatory Cross-Validation</strong>:
+- ✅ Profit vs. cash flow (OCF/NI ratio analysis)
+- ✅ Company vs. peer comparison (key ratios, margins)
+- ✅ Bear case analysis (3-5 key risks identified)</p>
+<p><strong>Citation Requirements</strong>:
+- Every factual claim must include: Author, Date, Title, URL
+- Source quality rated (A-E scale)
+- A-grade sources: Annual reports, regulatory filings
+- B-grade: Industry reports, analyst research
+- C-grade: News articles, expert commentary</p>
+<p><strong>Signal Rating</strong> (based on fundamentals only):
+- 🟢🟢🟢 <strong>Strong Buy</strong>: Significant margin of safety, strong moat, attractive valuation
+- 🟡🟡🟡 <strong>Hold</strong>: Fairly valued or limited margin of safety
+- 🔴🔴 <strong>Avoid</strong>: Overvalued, deteriorating fundamentals, excessive risks</p>
+<h3>Example Usage</h3>
+<pre><code>User: /stock-research 贵州茅台 600519
+
+Claude: 我可以帮您研究贵州茅台。让我先了解您的投资需求：
+
+       1. 投资风格：价值投资/成长投资/困境反转/红利投资？
+       2. 持有周期：短期(&lt;6月)/中期(6-18月)/长期(1-3年以上)?
+       3. 关注重点：生意质量/财务质量/估值/公司治理 (选2-3个)
+       4. 风险偏好：保守/平衡/激进？
+
+User: 价值投资，长期持有3年以上，关注：生意质量、公司治理、估值，风险保守
+
+Claude: [Generating research plan...]
+       [Deploying 28 parallel research agents...]
+       [Analyzing 5-10 years of financial data...]
+       [Comparing with Wuliangye, Yanghe, Fenjiu...]
+       [Assessing competitive moat...]
+       [DCF valuation with 3 scenarios...]
+       [Identifying bear case risks...]
+
+Output: RESEARCH/STOCK_600519_Kweichow_Moutai/
+
+🟡🟡🟡 Hold / Fairly Valued
+
+Investment Thesis:
+茅台是中国领先的白酒品牌，拥有强大的品牌护城河和定价能力。然而当前估值（P/E 32x）安全边际有限。建议继续持有现有仓位，但新投资应等待10-15%回调至¥1,750-1,850区间。
+
+Key Metrics:
+- Market Cap: ¥2.8T
+- P/E (TTM): 32x (above 5-year average)
+- Gross Margin: 91.2%
+- ROE: 31%
+- Moat Rating: 5/5 (Very Strong)
+
+Top 3 Reasons to Consider:
+1. Unassailable brand moat with 800-year heritage
+2. Exceptional margins (91% gross, 53% net)
+3. Strong cash generation (OCF/NI &gt; 1.0)
+
+Top 3 Reasons to Avoid:
+1. Full valuation (P/E 32x, limited margin of safety)
+2. Regulatory risk (government scrutiny of luxury pricing)
+3. Competitive intensification (Wuliangwa narrowing gap)
+
+Monitoring Checklist:
+✅ Strengthen: Price pulls back 10-15% to ¥1,750-1,850
+❌ Exit: Price drops below ¥1,300 (-35%), net margin &lt; 45%
+
+[Full report: 20 files, 127 sources, 50+ pages]
+</code></pre>
+<hr />
+<h2>How It Works</h2>
+<h3>Stock Research Workflow</h3>
+<pre><code>User: /stock-research [ticker]
+  ↓
+stock-question-refiner skill
+  - Asks: Investment style? Holding period? Focus areas? Risk tolerance?
+  ↓
+Structured Research Prompt (investment parameters, priorities, constraints)
+  ↓
+stock-research-executor skill
+  ├─ Phase 1: Business Foundation (4 parallel agents)
+  ├─ Phase 2: Industry Analysis (4 parallel agents)
+  ├─ Phase 3: Business Breakdown (4 parallel agents)
+  ├─ Phase 4: Financial Quality (4 parallel agents)
+  ├─ Phase 5: Governance Analysis (4 parallel agents)
+  ├─ Phase 6: Market Sentiment (4 parallel agents)
+  └─ Phase 7: Valuation &amp; Moat (4 parallel agents)
+  ↓
+citation-validator skill
+  - Verifies all claims have citations
+  - Rates source quality (A-E)
+  ↓
+Comprehensive Investment Due Diligence Report
+  - Signal rating
+  - 8 phase reports
+  - Financial data tables
+  - Valuation analysis
+  - Risk monitoring checklist
+</code></pre>
+<h3>Key Innovations</h3>
+<ol>
+<li><strong>Investment Style Adaptation</strong>: Research approach tailored to value, growth, turnaround, or dividend investing</li>
+<li><strong>Parallel Multi-Agent Execution</strong>: ~28 agents working concurrently for efficiency</li>
+<li><strong>Mandatory Cross-Validation</strong>: Profit vs. cash flow, company vs. peers, bear case analysis</li>
+<li><strong>Structured Output</strong>: Standardized 20-file report format</li>
+<li><strong>Quality Assurance</strong>: A-E source quality rating, citation verification</li>
+</ol>
+<h3>General Research Workflow (Secondary)</h3>
+<pre><code>[ Question ] → [ stock-question-refiner ]
+      ↓
+[ Structured Prompt ]
+      ↓
+[ research-executor ]
+      ├─ Planning (break into subtopics)
+      ├─ Multi-Agent Research (parallel)
+      ├─ Source Triangulation (A-E rating)
+      └─ Synthesis (combine findings)
+      ↓
+[ Citation Validation ]
+      ↓
+[ Research Report ]
+</code></pre>
+<hr />
+<h2>Customization</h2>
+<h3>Adapting Stock Research Parameters</h3>
+<p>The system automatically adapts based on:</p>
+<ol>
+<li>
+<p><strong>Investment Style</strong>:
+   - Value: Emphasize balance sheet, normalized earnings, margin of safety
+   - Growth: Emphasize TAM, competitive positioning, growth sustainability
+   - Turnaround: Emphasize liquidity, solvency, catalysts
+   - Dividend: Emphasize payout sustainability, FCF generation</p>
+</li>
+<li>
+<p><strong>Holding Period</strong>:
+   - Short-term (&lt;6 months): Focus on near-term catalysts, sentiment
+   - Medium-term (6-18 months): Balanced approach
+   - Long-term (1-3+ years): Emphasize business sustainability, moat, intrinsic value</p>
+</li>
+<li>
+<p><strong>Risk Tolerance</strong>:
+   - Conservative: Add filters (debt limits, minimum profitability)
+   - Balanced: Standard risk checks
+   - Aggressive: Accept higher volatility, focus on upside scenarios</p>
+</li>
+</ol>
+<h3>Customizing Output</h3>
+<p>Adjust research parameters by answering the question-refiner's questions with your specific needs:</p>
+<ul>
+<li>Geographic focus (China, US, global)</li>
+<li>Timeframe (3 years, 5 years, 10 years of data)</li>
+<li>Source preferences (annual reports only, include news, etc.)</li>
+<li>Language (Chinese, English, or bilingual)</li>
+<li>Valuation methods (DCF required? sum-of-parts?)</li>
+</ul>
+<hr />
+<h2>Credits &amp; Acknowledgements</h2>
+<h3>Stock Research Framework</h3>
+<ul>
+<li><strong>8-Phase Methodology</strong>: Based on professional investment due diligence best practices</li>
+<li><strong>Graph of Thoughts Framework</strong>: <a href="https://github.com/spcl/graph-of-thoughts" target="_blank" rel="noopener">SPCL, ETH Zürich</a> (MIT License)</li>
+<li><strong>Quality Standards</strong>: Inspired by institutional investment research processes</li>
+</ul>
+<h3>Core System</h3>
+<ul>
+<li><strong>Research Methodology</strong>: Inspired by OpenAI and Google Gemini deep research playbooks</li>
+<li><strong>Prompt Generation</strong>: Eliminates need for external question-refinement tools</li>
+<li><strong>Claude Code Integration</strong>: Leverages native Skills and Commands capabilities</li>
+</ul>
+<h3>Development</h3>
+<ul>
+<li><strong>Developed by</strong>: Ankit at <a href="https://mybcat.com" target="_blank" rel="noopener">My Business Care Team (MyBCAT)</a></li>
+<li><strong>Stock Research Edition</strong>: December 2025</li>
+<li><strong>License</strong>: MIT License (see LICENSE file)</li>
+</ul>
+<hr />
+<h2>License</h2>
+<p>MIT License. See <code>LICENSE</code> file for full details.</p>
+<hr />
+<h2>Important Disclaimer</h2>
+<p>⚠️ <strong>WARNING / 重要提示</strong>:</p>
+<p><strong>Stock Research System</strong>:
+- This system does <strong>NOT</strong> provide investment advice
+- This system does <strong>NOT</strong> predict stock prices or provide target prices
+- Signal ratings (🟢🟢🟢/🟡🟡🟡/🔴🔴) are based <strong>ONLY on fundamental analysis</strong> (business quality, financial health, valuation, competitive moat)
+- All investments involve risk, including the loss of principal
+- Past performance does not guarantee future results
+- Always conduct your own due diligence and consult with qualified financial advisors before making investment decisions</p>
+<p><strong>股票研究系统</strong>：
+- 本系统<strong>不构成投资建议</strong>
+- 本系统<strong>不预测股价</strong>
+- 信号灯评级仅基于<strong>基本面分析</strong>（业务质量、财务健康、估值、护城河）
+- 所有投资均有风险，包括本金损失
+- 过往表现不代表未来结果
+- 请自行进行尽职调查并在做出投资决策前咨询合格的财务顾问
+- 提示词参考来源：https://mp.weixin.qq.com/s/EFT5S-cCeCnEIDZOD_DYbA</p>
+<hr />
+<h2>Support</h2>
+<p>For detailed documentation:
+- See <code>CLAUDE.md</code> for Claude Code instructions
+- See <code>STOCK_RESEARCH_IMPLEMENTATION_PLAN.md</code> for system design
+- See <code>.claude/skills/*/</code> for skill-specific instructions </p>
+  </div>
+</section>
+
     <footer class="footer">
         <div class="container">
             <div class="footer-content">

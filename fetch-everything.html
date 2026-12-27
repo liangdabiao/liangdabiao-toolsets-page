@@ -250,6 +250,7 @@
         <div class="hero-badge">Claude Code/Codex/Workbuddy  + Agent Skills + Python + Web Scraping</div>
         <h1>🔧 Fetch Everything Skills工具箱</h1>
         <p>一套面向Claude Code/Codex/Workbuddy /openclaw的高质量Skills合集，涵盖网页抓取、文档提取、电商数据处理、云端部署等场景，特别强化了对中文平台的支持。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/fetch-everything/01.jpg" alt="🔧 Fetch Everything Skills工具箱" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">8+</span>
@@ -464,6 +465,346 @@ claude "提取这个PDF文档中的表格数据"</pre>
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/fetch-everything/02.jpg" alt="🔧 Fetch Everything Skills工具箱" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/fetch-everything/03.jpg" alt="🔧 Fetch Everything Skills工具箱" loading="lazy"><figcaption>截图 3</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/fetch-everything/04.jpg" alt="🔧 Fetch Everything Skills工具箱" loading="lazy"><figcaption>截图 4</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/fetch-everything/05.jpg" alt="🔧 Fetch Everything Skills工具箱" loading="lazy"><figcaption>截图 5</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/fetch-everything/06.jpg" alt="🔧 Fetch Everything Skills工具箱" loading="lazy"><figcaption>截图 6</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/fetch-everything/07.jpg" alt="🔧 Fetch Everything Skills工具箱" loading="lazy"><figcaption>截图 7</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/fetch-everything/08.jpg" alt="🔧 Fetch Everything Skills工具箱" loading="lazy"><figcaption>截图 8</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/fetch-everything" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>一套面向 <strong>Claude Code</strong> 的高质量 Skills 合集，涵盖网页抓取、文档提取、电商数据处理、云端部署等场景，特别强化了对中文平台的支持。</p>
+<h2>Skills 一览</h2>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>用途</th>
+<th>免登录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#markdown-proxy">markdown-proxy</a></td>
+<td>URL → Markdown，支持 35+ 登录态平台</td>
+<td>部分</td>
+</tr>
+<tr>
+<td><a href="#mineru-ai">mineru-ai</a></td>
+<td>PDF/图片/网页 → Markdown/HTML/DOCX</td>
+<td>部分</td>
+</tr>
+<tr>
+<td><a href="#web-content-fetcher-main">web-content-fetcher-main</a></td>
+<td>网页正文提取，三级降级策略</td>
+<td>是</td>
+</tr>
+<tr>
+<td><a href="#shopify-product-scraper">shopify-product-scraper</a></td>
+<td>品牌站商品抓取 → Shopify CSV</td>
+<td>是</td>
+</tr>
+<tr>
+<td><a href="#apify-ultimate-scraper">apify-ultimate-scraper</a></td>
+<td>55+ 平台通用 AI 爬虫</td>
+<td>需 Apify 账号</td>
+</tr>
+<tr>
+<td><a href="#apify-actor-development">apify-actor-development</a></td>
+<td>开发/调试/部署 Apify Actor</td>
+<td>需 Apify 账号</td>
+</tr>
+<tr>
+<td><a href="#apify-actorization">apify-actorization</a></td>
+<td>将现有项目转为 Apify Actor</td>
+<td>需 Apify 账号</td>
+</tr>
+<tr>
+<td><a href="#apify-generate-output-schema">apify-generate-output-schema</a></td>
+<td>自动生成 Actor 输出 Schema</td>
+<td>需 Apify 账号</td>
+</tr>
+<tr>
+<td><a href="#skill-creator">skill-creator</a></td>
+<td>创建和更新 Skill 的元指南</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>详细说明</h2>
+<h3>markdown-proxy</h3>
+<p>将任意 URL 转换为干净的 Markdown 文本。核心亮点是能抓取 <strong>需要登录</strong> 的页面。</p>
+<p><strong>支持平台（35+）：</strong>
+- 社交媒体：X/Twitter、微博、知乎、B站、小红书、Facebook、Instagram
+- 即时通讯：微信公众号文章
+- 协作文档：飞书/Lark 文档（通过 API）
+- 其他：YouTube、TikTok、GitHub、Medium 等</p>
+<p><strong>抓取策略（按优先级自动降级）：</strong></p>
+<ol>
+<li><strong>bb-browser site</strong> — 利用真实浏览器登录态，适合登录墙页面</li>
+<li><strong>Playwright MCP</strong> — 微信公众号专用</li>
+<li><strong>飞书 API 脚本</strong> — 飞书/Lark 文档专用</li>
+<li><strong>代理服务级联</strong>：<code>r.jina.ai</code> → Firecrawl → <code>defuddle.md</code> → <code>agent-fetch</code></li>
+</ol>
+<p><strong>安装：</strong></p>
+<pre><code class="language-bash">npm install -g bb-browser
+bb-browser site update   # 下载社区 site 适配器
+</code></pre>
+<p><strong>使用示例：</strong></p>
+<pre><code>抓取 https://mp.weixin.qq.com/s/xxx 的内容
+获取 https://twitter.com/user/status/123 的正文
+</code></pre>
+<hr />
+<h3>mineru-ai</h3>
+<p>基于 <a href="https://mineru.net" target="_blank" rel="noopener">MinerU</a> API 的文档提取工具，支持 PDF、图片、Word、PPT 等格式。</p>
+<p><strong>两种模式：</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>flash-extract</code></th>
+<th><code>extract</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token</td>
+<td>不需要</td>
+<td>需要</td>
+</tr>
+<tr>
+<td>速度</td>
+<td>快</td>
+<td>标准</td>
+</tr>
+<tr>
+<td>表格识别</td>
+<td>不支持</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>公式识别</td>
+<td>不支持</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>OCR</td>
+<td>支持</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>输出格式</td>
+<td>Markdown</td>
+<td>md/html/latex/docx/json</td>
+</tr>
+<tr>
+<td>文件限制</td>
+<td>10MB / 20页</td>
+<td>更高</td>
+</tr>
+<tr>
+<td>批量处理</td>
+<td>不支持</td>
+<td>支持</td>
+</tr>
+</tbody>
+</table>
+<p><strong>安装：</strong></p>
+<pre><code class="language-bash">npm install -g mineru-open-api
+</code></pre>
+<p><strong>使用示例：</strong></p>
+<pre><code>解析 report.pdf
+提取 image.png 的文字内容
+将 presentation.pptx 转为 markdown
+</code></pre>
+<hr />
+<h3>web-content-fetcher-main</h3>
+<p>网页正文内容提取，自动返回干净的 Markdown 格式。</p>
+<p><strong>三级降级策略：</strong></p>
+<ol>
+<li><strong>Jina Reader</strong> — 快速，200次/天免费额度</li>
+<li><strong>Scrapling + html2text</strong> — 无限制，自带反爬绕过</li>
+<li><strong>web_fetch</strong> — 静态页面兜底</li>
+</ol>
+<p><strong>特殊能力：</strong>
+- 能读取微信公众号文章（Jina 无法处理的场景）
+- 保留标题、链接、图片 URL、列表结构
+- 自动识别中文平台并选择最优路径</p>
+<p><strong>使用示例：</strong></p>
+<pre><code>抓取 https://example.com/article 的正文内容
+读取这篇文章：https://mp.weixin.qq.com/s/xxx
+</code></pre>
+<hr />
+<h3>shopify-product-scraper</h3>
+<p>从品牌电商网站抓取商品数据，生成 <strong>Shopify CSV 导入文件</strong>，图片自动上传至远程 CDN。</p>
+<p><strong>工作流程：</strong>
+1. 分析目标站点的商品列表模式
+2. 提取商品信息（名称、价格、描述、规格、图片）
+3. 图片上传至 CDN，生成远程 URL
+4. 输出标准 Shopify CSV</p>
+<p><strong>支持的商品页模式：</strong>
+- <code>data-*</code> 属性模式
+- 语义化卡片模式
+- JSON-LD 结构化数据
+- Next.js <code>__NEXT_DATA__</code></p>
+<p><strong>使用示例：</strong></p>
+<pre><code>抓取 https://www.brand.com/products 的商品数据，生成 Shopify CSV
+</code></pre>
+<hr />
+<h3>apify-ultimate-scraper</h3>
+<p>通用 AI 爬虫，覆盖 <strong>55+ 平台</strong>，基于 Apify Actor 生态。</p>
+<p><strong>支持平台：</strong>
+- <strong>社交媒体</strong>：Instagram（12个Actor）、Facebook（14个）、TikTok（14个）
+- <strong>视频</strong>：YouTube（5个）
+- <strong>搜索</strong>：Google Maps、Google Search、Google Trends
+- <strong>旅游</strong>：Booking.com、TripAdvisor</p>
+<p><strong>输出格式：</strong> 快速回答、CSV、JSON</p>
+<p><strong>适用场景：</strong> 线索获取、品牌监控、竞品分析、影响力调研</p>
+<p><strong>使用示例：</strong></p>
+<pre><code>搜索 Dubai 地区的 CNC 加工企业
+抓取 @username 的 Instagram 帖子
+</code></pre>
+<hr />
+<h3>apify-actor-development</h3>
+<p>开发、调试和部署 <a href="https://apify.com" target="_blank" rel="noopener">Apify Actor</a> — 面向 Web 抓取、自动化和数据处理的无服务器云程序。</p>
+<p><strong>支持语言：</strong> JavaScript / TypeScript / Python</p>
+<p><strong>核心功能：</strong>
+- 完整的 Actor 创建流程
+- 本地测试 (<code>apify run</code>)
+- 安全规范（凭据脱敏、输入校验）
+- Standby 模式支持
+- 日志标准</p>
+<hr />
+<h3>apify-actorization</h3>
+<p>将现有项目转换为 Apify Actor，实现一键上云。</p>
+<p><strong>支持方式：</strong>
+- JavaScript/TypeScript：SDK 包装（Actor.init/exit）
+- Python：async context manager 包装
+- 任意语言：CLI wrapper 模式</p>
+<hr />
+<h3>apify-generate-output-schema</h3>
+<p>通过分析 Actor 源码，自动生成输出 Schema 文件：
+- <code>dataset_schema.json</code>
+- <code>output_schema.json</code>
+- <code>key_value_store_schema.json</code></p>
+<p>包含 7 个阶段：发现 → 分析 → 生成示例 → 创建 Schema → 验证</p>
+<hr />
+<h3>skill-creator</h3>
+<p>创建和更新 Skill 的元指南，提供 Skill 编写的最佳实践、目录结构规范和模板。</p>
+<hr />
+<h2>环境要求</h2>
+<h3>必装工具</h3>
+<pre><code class="language-bash"># Node.js (v18+)
+npm install -g bb-browser          # markdown-proxy 核心
+npm install -g mineru-open-api     # 文档提取
+
+# Apify（可选）
+npm install -g apify-cli
+apify login
+</code></pre>
+<h3>可选配置</h3>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>配置方式</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MinerU Token</td>
+<td><code>mineru-open-api auth</code></td>
+<td>解锁精确提取（表格/公式/批量）</td>
+</tr>
+<tr>
+<td>Firecrawl API Key</td>
+<td><code>.env</code> 文件</td>
+<td>markdown-proxy 代理降级</td>
+</tr>
+<tr>
+<td>飞书 Open API</td>
+<td><code>.env</code> 文件</td>
+<td>飞书文档抓取</td>
+</tr>
+<tr>
+<td>Apify Token</td>
+<td><code>apify login</code></td>
+<td>云端爬虫平台</td>
+</tr>
+</tbody>
+</table>
+<h3>MCP 服务器</h3>
+<p>项目已配置 <code>.mcp.json</code>，启用 bb-browser MCP 集成：</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;bb-browser&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;bb-browser&quot;, &quot;--mcp&quot;]
+    }
+  }
+}
+</code></pre>
+<hr />
+<h2>目录结构</h2>
+<pre><code>.claude/
+├── skills/
+│   ├── apify-actor-development/
+│   │   └── skill.md
+│   ├── apify-actorization/
+│   │   └── skill.md
+│   ├── apify-generate-output-schema/
+│   │   └── skill.md
+│   ├── apify-ultimate-scraper/
+│   │   └── skill.md
+│   ├── markdown-proxy/
+│   │   ├── skill.md
+│   │   ├── README.md
+│   │   └── .env
+│   ├── mineru-ai/
+│   │   └── skill.md
+│   ├── shopify-product-scraper/
+│   │   └── skill.md
+│   ├── skill-creator/
+│   │   └── skill.md
+│   └── web-content-fetcher-main/
+│       └── skill.md
+├── settings.local.json
+└── .env
+output/              # 抓取输出数据
+.mcp.json            # MCP 服务器配置
+</code></pre>
+<hr />
+<h2>快速开始</h2>
+<ol>
+<li><strong>克隆仓库</strong>到本地</li>
+<li>将 <code>.claude/</code> 目录放入你的项目，或确保 Claude Code 能访问到 skills</li>
+<li>根据需要安装对应 CLI 工具</li>
+<li>在 Claude Code 中直接使用自然语言触发 Skill：
+   - "抓取这个 URL 的内容" → <code>markdown-proxy</code> 或 <code>web-content-fetcher-main</code>
+   - "解析这个 PDF" → <code>mineru-ai</code>
+   - "抓取这个网站的商品" → <code>shopify-product-scraper</code>
+   - "搜索 Instagram 上的..." → <code>apify-ultimate-scraper</code></li>
+</ol>
+<hr />
+<h2>License</h2>
+<p>Private — 仅供授权使用。</p>
+  </div>
+</section>
+
     <footer class="footer" id="contact">
         <div class="container">
         <div class="footer-content">

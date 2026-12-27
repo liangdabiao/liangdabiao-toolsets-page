@@ -293,6 +293,7 @@
         <div class="hero-badge">Claude Skills + Sorftime MCP</div>
         <h1>亚马逊选品全维度分析工具</h1>
         <p>基于 Sorftime MCP 服务和 Claude Skills 的亚马逊竞品分析工具集。包含 Listing 全维度穿透分析和全品类选品分析两大核心功能，支持五维评分模型和多站点分析。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/amazon-sorftime-research/01.png" alt="亚马逊选品全维度分析工具" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">2大</span>
@@ -641,6 +642,1062 @@ cd amazon-sorftime-research-MCP-skill</pre>
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/amazon-sorftime-research-MCP-skill" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>基于 Sorftime，Sif，卖家精灵，西柚等MCP 服务和 Agent Skills 的亚马逊分析工具集。</p>
+<p>感谢大家支持项目，其实我开发了100个skill给大家了： https://agents.liangdabiao.com/</p>
+<p>报：本人[求]找工作/合作 - 在空窗期-有缘的朋友欢迎联系 497070928@qq.com</p>
+<p>如果没有key， 也可以试试我这个： https://github.com/liangdabiao/Amazon-Skills-Liang </p>
+<h2>项目简介</h2>
+<p>本项目配置了 Sorftime、Sif、西柚洞察、卖家精灵等跨境电商数据服务的 MCP (Model Context Protocol) 服务器，并开发了十个核心技能：</p>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>分析对象</th>
+<th>命令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>amazon-analyse</code></td>
+<td>单个Listing</td>
+<td><code>/amazon-analyse {ASIN} {SITE}</code></td>
+<td>竞品Listing全维度穿透分析</td>
+</tr>
+<tr>
+<td><code>category-selection</code></td>
+<td>整个品类</td>
+<td><code>/category-select "{品类}" {SITE}</code></td>
+<td>品类自动化选品分析</td>
+</tr>
+<tr>
+<td><code>keyword-research</code></td>
+<td>关键词词库</td>
+<td><code>/keyword-research {ASIN} {SITE}</code></td>
+<td>关键词深度调研与8维智能分类</td>
+</tr>
+<tr>
+<td><code>review-analysis</code></td>
+<td>用户评论</td>
+<td><code>/review-analysis {ASIN} {SITE}</code></td>
+<td>评论深度分析与痛点挖掘</td>
+</tr>
+<tr>
+<td><code>product-research</code></td>
+<td>选品深度调研</td>
+<td><code>/product-research "{产品关键词}" {SITE}</code></td>
+<td>LLM驱动的选品深度调研与决策</td>
+</tr>
+<tr>
+<td><code>sif-amazon-research</code></td>
+<td>综合电商研究</td>
+<td><code>/sif-amazon-research</code></td>
+<td>基于Sif MCP的亚马逊市场验证、竞品分析、流量诊断、关键词策略、广告审查、发布评估与增长优化</td>
+</tr>
+<tr>
+<td><code>xiyou-insight</code></td>
+<td>竞品流量与广告</td>
+<td><code>/xiyou-insight</code></td>
+<td>基于西柚MCP的7大场景分析：广告监控、流量缺口、竞品拆解、新品推广、广告预算、关键词库</td>
+</tr>
+<tr>
+<td><code>sellersprite-amazon-research</code></td>
+<td>全链路数据调研</td>
+<td><code>/product-research</code>, <code>/market-analysis</code>, <code>/competitor-analysis</code>, <code>/keyword-research</code>, <code>/listing-optimizer</code>, <code>/traffic-analysis</code>, <code>/opportunity-finder</code>, <code>/review-insights</code>, <code>/pricing-strategy</code>, <code>/ad-optimizer</code></td>
+<td>基于卖家精灵MCP <strong>v2</strong> 的31个工具完成选品分析、关键词研究、竞品监控、市场分析、定价策略、评论分析、广告优化、流量分析、Listing优化和蓝海机会挖掘（v1 已于 2026-12-08 下线，已全面迁移）</td>
+</tr>
+<tr>
+<td><code>amazon-listing-builder</code></td>
+<td>Listing打造与优化</td>
+<td><code>/listing-builder</code>, <code>/listing-title</code>, <code>/listing-bullets</code>, <code>/listing-aplus</code>, <code>/listing-st</code>, <code>/alexa-qa</code>, <code>/listing-audit</code></td>
+<td>基于Cosmo语义算法+Alexa/Rufus对话式购物趋势的八步工作流，从词库到QA全链路打造爆款Listing</td>
+</tr>
+<tr>
+<td><code>1688-xuanpin-sourcing</code> 🆕</td>
+<td>跨境选品×1688寻源</td>
+<td><code>python SKILLS/skills/1688-xuanpin-sourcing/cli.py &lt;command&gt;</code>（详见其 SKILL.md）</td>
+<td>自研编排技能：卖家精灵 MCP v2 市场调研（词趋势/ASIN池/评论）+ 四维度看词（流量等级/蓝海度/ABA垄断度）+ 本地算账（毛利率/保本ACoS/CPC上限）+ 编排 1688 技能族找货找厂批量询盘 + 图案设计简报。<strong>依赖</strong>：1688-product-find、1688-source-suppliers、1688-sourcing-inquiry 三个兄弟技能（安装说明见其 README）</td>
+</tr>
+</tbody>
+</table>
+<h3>核心功能</h3>
+<h4>Listing级别分析 (amazon-analyse)</h4>
+<ul>
+<li><strong>竞品Listing分析</strong>: 自动获取产品详情、评论、关键词、趋势数据</li>
+<li><strong>关键词分析</strong>: 流量来源、竞品布局、长尾词挖掘</li>
+<li><strong>评论情感分析</strong>: 优势聚类、痛点识别、改进建议</li>
+<li><strong>跨平台分析</strong>: TikTok带货视频、达人分析、1688采购成本</li>
+</ul>
+<h4>品类级别分析 (category-selection)</h4>
+<ul>
+<li><strong>市场大盘分析</strong>: Top100产品数据 + 统计指标</li>
+<li><strong>五维评分模型</strong>: 市场规模、增长潜力、竞争烈度、进入壁垒、利润空间</li>
+<li><strong>可视化报告</strong>: Markdown + Excel + HTML 三种格式</li>
+</ul>
+<h4>关键词深度调研 (keyword-research)</h4>
+<ul>
+<li><strong>海量词库采集</strong>: 通过 Sorftime API 采集 1500+ 关键词</li>
+<li><strong>8维智能分类</strong>: 否定词、品牌词、材质词、场景词、属性词、功能词、核心词、其他</li>
+<li><strong>广告策略指导</strong>: 否定词清单、精准匹配组、场景广告组、广泛匹配组</li>
+<li><strong>多格式输出</strong>: Markdown 报告、CSV 词库、HTML 仪表板</li>
+</ul>
+<h4>评论深度分析 (review-analysis)</h4>
+<ul>
+<li><strong>6维痛点分析</strong>: 电子模块故障、结构/组装问题、设计/功能缺陷、外观/材质问题、描述不符、服务/物流问题</li>
+<li><strong>服务维度细分</strong>: 收到二手/瑕疵品、配件缺失、退换货困难、客服问题、物流问题</li>
+<li><strong>双轨解决方案</strong>: 产品改进建议 + 客服话术/Listing优化</li>
+<li><strong>风险预警</strong>: 二手/瑕疵品阈值警告（&gt;5%危险）、服务问题自动预警</li>
+<li><strong>原始数据保存</strong>: SSE 响应、解析数据、结构化分析 JSON</li>
+</ul>
+<h4>选品深度调研 (product-research)</h4>
+<ul>
+<li><strong>LLM 驱动</strong>: 分析、洞察、决策全部由 LLM 完成</li>
+<li><strong>交互式执行</strong>: 逐步推进，用户可中途干预</li>
+<li><strong>轻量脚本</strong>: 仅用于 API 调用和 Dashboard 渲染</li>
+<li><strong>简化数据</strong>: 不用复杂的 unified payload 结构</li>
+<li><strong>完整流程</strong>: 信息收集 → 数据采集 → 属性标注 → 交叉分析 → 竞品与 VOC → 评估决策 → 报告输出</li>
+<li><strong>多格式输出</strong>: Markdown 完整报告、结构化数据、可视化看板</li>
+</ul>
+<h4>Sif亚马逊研究 (sif-amazon-research)</h4>
+<ul>
+<li><strong>市场机会研究</strong>: 关键词或类目方向分析</li>
+<li><strong>市场验证</strong>: 关键词 + 候选ASIN可行性评估</li>
+<li><strong>竞品分析</strong>: 竞品ASIN增长路径与流量来源</li>
+<li><strong>关键词布局</strong>: 主词、长尾词、词根结构、缺失词分析</li>
+<li><strong>发布评估</strong>: 产品是否值得推广决策</li>
+<li><strong>发布后反馈</strong>: 持续优化或停止建议</li>
+<li><strong>增长优化</strong>: 扩展已验证的流量和关键词</li>
+<li><strong>流量/广告诊断</strong>: 流量或广告表现变化的根因分析</li>
+</ul>
+<p><strong>核心工作流程</strong>:
+1. 定义决策类型：进入/不进入、发布/不发布、扩量/优化/停止、根因诊断
+2. 收集Sif证据：市场需求、竞争格局、流量结构、销售趋势、广告表现
+3. 交叉验证证据，区分已确认发现与假设
+4. 输出商业决策：包含置信度、证据链、风险、缺失数据和后续验证行动</p>
+<h4>西柚洞察分析 (xiyou-insight)</h4>
+<ul>
+<li><strong>实时广告监控</strong>: 小时级排名监控、广告投放效果分析</li>
+<li><strong>流量缺口发现</strong>: 多ASIN对比、高性价比关键词挖掘</li>
+<li><strong>竞品打法拆解</strong>: 关键词布局、流量结构、广告策略分析</li>
+<li><strong>新品推广优化</strong>: 流量阶段判断（稀疏期→震荡期→稳定期）、异动关键词监控</li>
+<li><strong>广告预算透视</strong>: 广告类型分布、核心关键词识别、预算推断</li>
+<li><strong>关键词库搭建</strong>: 反查竞品流量词、以词找词、智能分类</li>
+<li><strong>7大场景工作流</strong>: 每个场景都有完整的MCP工具组合和分析流程</li>
+</ul>
+<p><strong>7大工作场景</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>功能</th>
+<th>参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>广告监控</td>
+<td>小时级排名监控、广告投放效果</td>
+<td><code>--scenario ad_monitoring --asin --site --keyword</code></td>
+</tr>
+<tr>
+<td>流量缺口</td>
+<td>找到竞品有排名但自身没有的关键词</td>
+<td><code>--scenario traffic_gap --own_asin --competitor_asins --site</code></td>
+</tr>
+<tr>
+<td>竞品分析</td>
+<td>精准拆解竞品流量及广告策略</td>
+<td><code>--scenario competitor_analysis --asin --site</code></td>
+</tr>
+<tr>
+<td>新品推广</td>
+<td>分析流量阶段，把握异动关键词</td>
+<td><code>--scenario new_product --asin --site</code></td>
+</tr>
+<tr>
+<td>广告预算</td>
+<td>透视竞品广告策略和预算</td>
+<td><code>--scenario ad_budget --asin --site</code></td>
+</tr>
+<tr>
+<td>关键词库</td>
+<td>高效搭建关键词库</td>
+<td><code>--scenario keyword_database --site --competitor_asins --core_keywords</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>西柚MCP工具集</strong>（17个API）:
+- <strong>ASIN基础</strong>: <code>get_asin_info</code>, <code>get_asin_variations</code>, <code>get_asin_info_trends</code>
+- <strong>ASIN关键词</strong>: <code>get_asin_keywords</code>, <code>get_asin_keywords_monthly</code>, <code>get_asin_keyword_rank_trends</code>, <code>get_asin_keyword_rank_hourly</code>, <code>get_asin_keyword_traffic_trends</code>
+- <strong>ASIN流量</strong>: <code>get_asin_traffic</code>, <code>get_asin_traffic_trends</code>, <code>get_asin_order_trends</code>, <code>get_asin_bsr_trends</code>
+- <strong>ASIN广告</strong>: <code>get_asin_ad_change_trends</code>
+- <strong>关键词分析</strong>: <code>get_keyword_info</code>, <code>get_keyword_aba_trends</code>, <code>get_keyword_asin_analysis</code>, <code>get_keyword_analysis_monthly</code></p>
+<p><strong>报告输出</strong>: <code>xiyou-insight-reports/{场景}_{ASIN}_{站点}_{日期}/</code>
+- <code>report.md</code> - Markdown分析报告
+- <code>data.json</code> - 结构化数据
+- <code>dashboard.html</code> - ECharts可视化看板
+- <code>raw/</code> - 原始MCP响应数据</p>
+<h4>卖家精灵全链路调研 (sellersprite-amazon-research)</h4>
+<ul>
+<li><strong>智能选品助手</strong>: <code>product_research</code> + <code>product_node</code> 完成选品分析</li>
+<li><strong>市场全景分析</strong>: <code>market_research</code> + 12个分布工具集完成市场分析</li>
+<li><strong>竞品深度拆解</strong>: <code>asin_detail</code> + <code>traffic_keyword</code> 完成竞品监控</li>
+<li><strong>关键词选品研究</strong>: <code>keyword_research</code> + <code>keyword_miner</code> 完成关键词研究</li>
+<li><strong>Listing优化诊断</strong>: <code>traffic_listing</code> + <code>keyword_order</code> 完成Listing优化</li>
+<li><strong>流量结构分析</strong>: <code>traffic_source</code> + <code>traffic_keyword_stat</code> 完成流量分析</li>
+<li><strong>蓝海机会挖掘</strong>: <code>aba_research_trend</code> + <code>google_trend</code> 完成机会挖掘</li>
+<li><strong>买家评论洞察</strong>: <code>review</code> + NLP分析完成评论分析</li>
+<li><strong>定价策略分析</strong>: <code>market_price_distribution</code> 完成定价策略</li>
+<li><strong>广告投放优化</strong>: <code>keyword_order</code> + <code>traffic_keyword</code> 完成广告优化</li>
+</ul>
+<p><strong>10大综合分析工作流</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>名称</th>
+<th>核心工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/product-research</code></td>
+<td>智能选品助手</td>
+<td><code>product_research</code> + <code>product_node</code></td>
+</tr>
+<tr>
+<td><code>/market-analysis</code></td>
+<td>市场全景分析</td>
+<td><code>market_research</code> + 分布工具集</td>
+</tr>
+<tr>
+<td><code>/competitor-analysis</code></td>
+<td>竞品深度拆解</td>
+<td><code>asin_detail</code> + <code>traffic_keyword</code></td>
+</tr>
+<tr>
+<td><code>/keyword-research</code></td>
+<td>关键词选品研究</td>
+<td><code>keyword_research</code> + <code>keyword_miner</code></td>
+</tr>
+<tr>
+<td><code>/listing-optimizer</code></td>
+<td>Listing优化诊断</td>
+<td><code>traffic_listing</code> + <code>keyword_order</code></td>
+</tr>
+<tr>
+<td><code>/traffic-analysis</code></td>
+<td>流量结构分析</td>
+<td><code>traffic_source</code> + <code>traffic_keyword_stat</code></td>
+</tr>
+<tr>
+<td><code>/opportunity-finder</code></td>
+<td>蓝海机会挖掘</td>
+<td><code>aba_research_trend</code> + <code>google_trend</code></td>
+</tr>
+<tr>
+<td><code>/review-insights</code></td>
+<td>买家评论洞察</td>
+<td><code>review</code> + NLP分析</td>
+</tr>
+<tr>
+<td><code>/pricing-strategy</code></td>
+<td>定价策略分析</td>
+<td><code>market_price_distribution</code></td>
+</tr>
+<tr>
+<td><code>/ad-optimizer</code></td>
+<td>广告投放优化</td>
+<td><code>keyword_order</code> + <code>traffic_keyword</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>16大战术选品策略</strong>:
+- <strong>新品爆发型</strong>: 新品快速爆发、隐形爆款
+- <strong>关键词趋势型</strong>: ABA高增长趋势词、流量分散关键词、标题密度漏洞
+- <strong>产品缺陷型</strong>: 热销低评分产品、评论语义分析
+- <strong>类目结构型</strong>: 低品牌垄断类目、高新品占比市场、高毛利轻小品
+- <strong>流量防伪型</strong>: 自然流量反查、变体拆解模型
+- <strong>机会捕捉型</strong>: 本土溢价降维、FBM拦截、低质量Listing高销量、高客单长尾、季节前置爆破</p>
+<p><strong>卖家精灵MCP工具集</strong>（43个API）:
+- <strong>产品研究</strong>: <code>product_research</code>, <code>asin_detail</code>, <code>keepa_info</code>, <code>review</code>
+- <strong>市场研究</strong>: <code>market_research</code>, <code>market_brand_concentration</code>, <code>market_price_distribution</code>, <code>product_node</code>
+- <strong>关键词研究</strong>: <code>keyword_research</code>, <code>keyword_miner</code>, <code>keyword_research_trends</code>, <code>aba_research_trend</code>
+- <strong>流量分析</strong>: <code>traffic_keyword</code>, <code>traffic_source</code>, <code>traffic_keyword_stat</code>, <code>traffic_listing</code>
+- <strong>竞品分析</strong>: <code>competitor_lookup</code>
+- <strong>谷歌趋势</strong>: <code>google_trend</code></p>
+<p><strong>报告输出</strong>: <code>{类别名}/</code>
+- <code>market_report.md</code> - Markdown结构化报告
+- <code>market_report.html</code> - HTML可视化报告（自动配套生成）
+- <code>research_data.json</code> - API原始数据</p>
+<h4>跨境选品×1688寻源 (1688-xuanpin-sourcing) 🆕</h4>
+<ul>
+<li><strong>市场调研</strong>: 卖家精灵 MCP v2 查核心词趋势、ASIN 商品池、头部评论（每次输出带计费额度）</li>
+<li><strong>四维度看词</strong>: 流量等级 S/A/B/C/D + 蓝海度 + ABA 前三垄断度 + 相关性素材</li>
+<li><strong>算账</strong>: 售价/采购价/FBA/CPC → 广告前毛利率、保本 ACoS、CPC 上限（先算账再找厂）</li>
+<li><strong>1688 找货找厂</strong>: 编排 1688-product-find（文字搜/图搜）+ 1688-source-suppliers，合并候选工厂表，查不到的信息一律「需询问」不编造</li>
+<li><strong>批量询盘</strong>: 编排 1688-sourcing-inquiry 发询盘（写操作须用户确认），报价回 1688 后台</li>
+<li><strong>图案设计简报</strong>: 提示词骨架 + 出图检查清单（禁IP/平面印刷/拼写核对）</li>
+<li><strong>全链路</strong>: <code>full_pipeline</code> 一键串联以上五步，询盘默认只备好参数，人确认后才发</li>
+<li><strong>铁律</strong>: 不编造数据 / 写操作二次确认 / 下单付钱由人拍板</li>
+</ul>
+<h4>Listing打造与优化 (amazon-listing-builder)</h4>
+<ul>
+<li><strong>核心方法论</strong>: "先分析、再生成、最后校验"的 AI 工程化流程，把 Listing 从"关键词堆砌"升级为"语义覆盖 + 需求证据 + 答案型内容"</li>
+<li><strong>数据来源优先级</strong>: MCP（卖家精灵）&gt; 浏览器，核心数据必须走 MCP</li>
+</ul>
+<p><strong>八步工作流</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>名称</th>
+<th>关键产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>关键词分层词库</td>
+<td>5 层词表（核心/功能/场景/问题/规格）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>用户问题库</td>
+<td>真实买家疑虑清单（来自评论/QA/Reddit/TikTok）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>卖点证据库</td>
+<td>每个卖点对应材料/数据/图片证据</td>
+</tr>
+<tr>
+<td>4</td>
+<td>标题结构设计</td>
+<td>品牌+核心词+差异属性+主场景+规格（3版对比）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>五点描述</td>
+<td>5 点对应 5 个决策环节（核心价值→痛点→场景→规格→信任）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>描述+A+内容</td>
+<td>痛点→场景→方案→细节→对比→注意（7屏模块结构）</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Search Terms</td>
+<td>只放补充索引词，不重复、不堆砌</td>
+</tr>
+<tr>
+<td>8</td>
+<td>QA 设计</td>
+<td>答案型内容，对应自然语言搜索（Alexa/Rufus风格）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>7个子命令</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/listing-builder</code></td>
+<td>完整八步流程，端到端生成全套 Listing</td>
+</tr>
+<tr>
+<td><code>/listing-title</code></td>
+<td>仅生成多版本标题（含优缺点对比）</td>
+</tr>
+<tr>
+<td><code>/listing-bullets</code></td>
+<td>仅生成五点描述（按决策链）</td>
+</tr>
+<tr>
+<td><code>/listing-aplus</code></td>
+<td>仅生成描述 + A+ 模块结构</td>
+</tr>
+<tr>
+<td><code>/listing-st</code></td>
+<td>仅生成 Search Terms（补充索引策略）</td>
+</tr>
+<tr>
+<td><code>/alexa-qa</code></td>
+<td>仅生成对话式 QA（针对 Alexa/Rufus）</td>
+</tr>
+<tr>
+<td><code>/listing-audit</code></td>
+<td>对现有 Listing 做合规 + 语义 + 转化四项校验</td>
+</tr>
+</tbody>
+</table>
+<p><strong>四项校验</strong>:
+- 合规检查（绝对化、医疗、环保、安全等）
+- 关键词覆盖检查
+- 语义覆盖检查（含 Alexa 模拟）
+- 转化逻辑检查</p>
+<p><strong>报告输出</strong>: <code>{产品名}/</code>
+- <code>listing_package.md</code> - 完整 Listing 包（汇总交付）
+- <code>keyword_library.md</code> - 关键词分层词库
+- <code>question_library.md</code> - 用户问题库
+- <code>evidence_library.md</code> - 卖点证据库
+- <code>drafts_comparison.md</code> - 多版本草稿对比
+- <code>audit_report.md</code> - 合规与语义校验报告
+- <code>input_data.json</code> - 原始输入数据
+- <code>listing_package.html</code> - HTML可视化版本（可选）</p>
+<hr />
+<h2>快速开始</h2>
+<h3>环境要求</h3>
+<ul>
+<li>Claude Code CLI</li>
+<li>有效的 Sorftime API Key</li>
+<li>Bash shell 环境</li>
+</ul>
+<h3>获取 API Key</h3>
+<p>访问 <a href="https://sorftime.com/zh-cn/mcp" target="_blank" rel="noopener">Sorftime MCP</a> 获取 API Key，然后更新 <code>.mcp.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;sorftime&quot;: {
+      &quot;type&quot;: &quot;streamableHttp&quot;,
+      &quot;url&quot;: &quot;https://mcp.sorftime.com?key=YOUR_API_KEY&quot;,
+      &quot;name&quot;: &quot;Sorftime MCP&quot;
+    }
+  }
+}
+</code></pre>
+<h3>使用分析技能</h3>
+<h4>1. Listing竞品分析</h4>
+<pre><code class="language-bash"># 分析美国站竞品
+/amazon-analyse B07PWTJ4H1 US
+
+# 分析欧洲站竞品
+/amazon-analyse B08N5WRWNW DE
+</code></pre>
+<p><strong>报告保存</strong>: <code>reports/analysis_{ASIN}_{站点}_{日期}.md</code></p>
+<h4>2. 品类选品分析</h4>
+<pre><code class="language-bash"># 分析美国站沙发品类
+/category-selection &quot;Sofas &amp; Couches&quot; US
+
+# 分析美国站无线耳机品类
+/category-selection &quot;Wireless Earbuds&quot; US
+
+# 指定Top20产品分析
+/category-selection &quot;Kids' Drawing Kits&quot; US --limit 20
+</code></pre>
+<p><strong>报告保存</strong>: <code>category-reports/{品类名称}_{站点}_{日期}/</code>
+- <code>index.html</code> - 报告导航首页
+- <code>dashboard.html</code> - 交互式可视化仪表板
+- <code>report.md</code> - 完整Markdown分析报告
+- <code>category_report_*.xlsx</code> - Excel数据表（含图表）
+- <code>data.json</code> - 原始数据JSON</p>
+<h4>3. 关键词深度调研</h4>
+<pre><code class="language-bash"># 调研产品关键词词库
+/keyword-research B0D9ZTW7PS US
+</code></pre>
+<p><strong>报告保存</strong>: <code>keyword-reports/{ASIN}_{站点}_{日期}/</code>
+- <code>report.md</code> - 完整Markdown分析报告
+- <code>dashboard.html</code> - 交互式可视化仪表板
+- <code>keywords.csv</code> - 完整词库（含分类、搜索量、CPC）
+- <code>negative_words.txt</code> - 否定词清单（直接复制到广告后台）
+- <code>keywords_*.csv</code> - 各分类专用词库文件
+- <code>categorized_summary.json</code> - 分类统计数据</p>
+<p><strong>8维智能分类</strong>:
+| 维度 | 说明 | 应用策略 |
+|------|------|----------|
+| NEGATIVE | 否定/敏感词 | 直接否定 |
+| BRAND | 品牌词 | 竞品打法或否定 |
+| MATERIAL | 材质词 | 精准匹配 |
+| SCENARIO | 场景词 | 按场景拆分广告组 |
+| ATTRIBUTE | 属性修饰词 | 长尾精准匹配 |
+| FUNCTION | 功能词 | 广泛匹配扩流 |
+| CORE | 核心产品词 | 大词投放占领坑位 |
+| OTHER | 其他 | 补充埋词 |</p>
+<h4>4. 评论深度分析</h4>
+<pre><code class="language-bash"># 分析产品评论痛点
+/review-analysis B0DZCBYCNY US
+</code></pre>
+<p><strong>报告保存</strong>: <code>review-analysis-reports/{ASIN}_{站点}_{日期}/</code>
+- <code>report.md</code> - 完整分析报告
+- <code>data/</code> - 原始数据和分析结果
+  - <code>raw_product_sse.txt</code> - 原始产品详情SSE响应
+  - <code>raw_reviews_sse.txt</code> - 原始评论SSE响应
+  - <code>negative_reviews_analysis.json</code> - 差评分析结构化数据</p>
+<h4>5. 选品深度调研</h4>
+<pre><code class="language-bash"># 分析蓝牙音箱选品
+/product-research &quot;bluetooth speaker&quot; US
+
+# 分析笔记本电脑背包选品
+/product-research &quot;laptop backpack&quot; GB
+</code></pre>
+<p><strong>报告保存</strong>: <code>product-research-reports/{关键词}_{站点}_{日期}/</code>
+- <code>report.md</code> - Markdown 完整报告（LLM 直接撰写）
+- <code>data.json</code> - 结构化数据（供 Dashboard 使用）
+- <code>dashboard.html</code> - 可视化看板（脚本渲染）</p>
+<p><strong>6维痛点分析框架</strong>:
+| 维度 | 识别内容 | 严重程度评估 |
+|------|----------|--------------|
+| 电子模块故障 | 电池、充电、连接、功能失效 | 高/中/低 |
+| 结构/组装问题 | 零件破损、密封失效、接口断裂 | 高/中/低 |
+| 设计/功能缺陷 | 软件体验、操作复杂、功能缺失 | 高/中/低 |
+| 外观/材质问题 | 有异味、材质过敏、色差、划痕 | 高/中/低 |
+| 描述不符 | 功能预期偏差、尺寸颜色差异 | 高/中/低 |
+| 服务/物流问题 | 二手/瑕疵品、配件缺失、退换货困难 | 高/中/低 |</p>
+<p><strong>服务风险预警阈值</strong>:
+| 问题类型 | 警告阈值 | 危险阈值 |
+|----------|----------|----------|
+| 收到二手/瑕疵品 | &gt;2% | &gt;5% |
+| 配件缺失 | &gt;1% | &gt;3% |
+| 退换货困难投诉 | &gt;5% | &gt;10% |
+| 客服负面评价 | &gt;3% | &gt;7% |</p>
+<hr />
+<h2>支持的站点</h2>
+<h3>亚马逊 (14个站点)</h3>
+<table>
+<thead>
+<tr>
+<th>站点</th>
+<th>代码</th>
+<th>站点</th>
+<th>代码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>美国</td>
+<td>US</td>
+<td>日本</td>
+<td>JP</td>
+</tr>
+<tr>
+<td>英国</td>
+<td>GB</td>
+<td>西班牙</td>
+<td>ES</td>
+</tr>
+<tr>
+<td>德国</td>
+<td>DE</td>
+<td>意大利</td>
+<td>IT</td>
+</tr>
+<tr>
+<td>法国</td>
+<td>FR</td>
+<td>加拿大</td>
+<td>CA</td>
+</tr>
+<tr>
+<td>印度</td>
+<td>IN</td>
+<td>墨西哥</td>
+<td>MX</td>
+</tr>
+<tr>
+<td>澳大利亚</td>
+<td>AU</td>
+<td>阿联酋</td>
+<td>AE</td>
+</tr>
+<tr>
+<td>巴西</td>
+<td>BR</td>
+<td>沙特</td>
+<td>SA</td>
+</tr>
+</tbody>
+</table>
+<h3>TikTok (6个站点)</h3>
+<p>US, GB, MY, PH, VN, ID</p>
+<h3>1688 供应链</h3>
+<p>中国批发平台采购成本分析</p>
+<hr />
+<h2>Sorftime MCP 接口</h2>
+<h3>亚马逊产品相关</h3>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>product_detail</code></td>
+<td>产品详情</td>
+</tr>
+<tr>
+<td><code>product_trend</code></td>
+<td>销量/价格/排名趋势</td>
+</tr>
+<tr>
+<td><code>product_reviews</code></td>
+<td>用户评论 (最多100条)</td>
+</tr>
+<tr>
+<td><code>product_traffic_terms</code></td>
+<td>流量关键词</td>
+</tr>
+<tr>
+<td><code>competitor_product_keywords</code></td>
+<td>竞品关键词布局</td>
+</tr>
+<tr>
+<td><code>product_search</code></td>
+<td>产品搜索筛选</td>
+</tr>
+</tbody>
+</table>
+<h3>关键词相关</h3>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>keyword_related_words</code></td>
+<td>关键词长尾词扩展</td>
+</tr>
+<tr>
+<td><code>keyword_detail</code></td>
+<td>关键词详情数据</td>
+</tr>
+<tr>
+<td><code>category_keywords</code></td>
+<td>类目核心关键词</td>
+</tr>
+</tbody>
+</table>
+<h3>亚马逊类目相关</h3>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>category_name_search</code></td>
+<td>类目名称搜索获取 nodeId</td>
+</tr>
+<tr>
+<td><code>category_report</code></td>
+<td>类目实时报告 (Top100产品 + 统计)</td>
+</tr>
+<tr>
+<td><code>category_tree</code></td>
+<td>类目树结构</td>
+</tr>
+<tr>
+<td><code>category_trend</code></td>
+<td>类目历史趋势</td>
+</tr>
+<tr>
+<td><code>category_keywords</code></td>
+<td>类目核心关键词</td>
+</tr>
+</tbody>
+</table>
+<h3>TikTok / 1688</h3>
+<ul>
+<li><code>tiktok_product_search</code> - TikTok产品搜索</li>
+<li><code>tiktok_product_videos</code> - 带货视频分析</li>
+<li><code>products_1688</code> - 1688采购成本分析</li>
+</ul>
+<hr />
+<h2>五维评分模型</h2>
+<p>品类选品评分体系（100分制）：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>分值</th>
+<th>评分标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>市场规模</td>
+<td>20分</td>
+<td>基于类目月销额 ($10M+/20分, $5M+/17分, $1M+/14分, $500K+/11分)</td>
+</tr>
+<tr>
+<td>增长潜力</td>
+<td>25分</td>
+<td>基于Amazon自营占比 (越低越好，新品机会)</td>
+</tr>
+<tr>
+<td>竞争烈度</td>
+<td>20分</td>
+<td>基于Top3品牌占比 (&lt;30%/18分, &lt;40%/15分, 其他/11分)</td>
+</tr>
+<tr>
+<td>进入壁垒</td>
+<td>20分</td>
+<td>Amazon压力 + 高评分门槛 (各占10分)</td>
+</tr>
+<tr>
+<td>利润空间</td>
+<td>15分</td>
+<td>基于平均价格 ($100+/15分, $50+/13分, $20+/11分, $10+/8分)</td>
+</tr>
+</tbody>
+</table>
+<h3>综合评级</h3>
+<table>
+<thead>
+<tr>
+<th>总分</th>
+<th>评级</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80-100</td>
+<td>优秀</td>
+<td>强烈推荐进入</td>
+</tr>
+<tr>
+<td>70-79</td>
+<td>良好</td>
+<td>可以考虑进入</td>
+</tr>
+<tr>
+<td>50-69</td>
+<td>一般</td>
+<td>谨慎进入</td>
+</tr>
+<tr>
+<td>0-49</td>
+<td>较差</td>
+<td>不建议进入</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>项目结构</h2>
+<pre><code>amazon-mcp/
+├── .mcp.json                    # MCP 配置文件
+├── .claude/
+│   └── skills/
+│       ├── amazon-analyse/      # 竞品Listing分析技能
+│       │   ├── SKILL.md
+│       │   └── references/
+│       ├── category-selection/  # 品类选品分析技能
+│       │   ├── SKILL.md
+│       │   ├── scripts/         # 数据处理脚本
+│       │   │   ├── data_utils.py
+│       │   │   ├── parse_sorftime_sse.py
+│       │   │   └── generate_reports.py
+│       │   ├── assets/          # 模板文件
+│       │   │   └── dashboard_template.html
+│       │   └── references/
+│       ├── keyword-research/    # 关键词调研分析技能
+│       │   ├── SKILL.md
+│       │   ├── scripts/         # 数据处理脚本
+│       │   │   ├── workflow.py
+│       │   │   └── regenerate_reports.py
+│       │   └── references/
+│       ├── review-analysis/     # 评论深度分析技能
+│       │   ├── SKILL.md
+│       │   └── references/
+│       ├── product-research/    # 选品深度调研技能
+│       │   ├── SKILL.md
+│       │   ├── README.md
+│       │   ├── scripts/         # 数据处理脚本
+│       │   │   ├── api_client.py
+│       │   │   ├── collect_data.py
+│       │   │   ├── render_dashboard.py
+│       │   │   └── run_analysis.py
+│       │   └── references/
+│       ├── sif-amazon-research/ # Sif亚马逊研究技能
+│       │   ├── SKILL.md
+│       │   └── references/
+│       │       ├── field-notes.md
+│       │       ├── research-playbooks.md
+│       │       └── sif-tool-map.md
+│       ├── xiyou-insight/       # 西柚洞察分析技能
+│       │   ├── SKILL.md
+│       │   └── scripts/
+│       │       ├── workflow.py            # 通用工作流引擎
+│       │       ├── scenarios/             # 场景配置
+│       │       │   ├── base.py            # 场景基类
+│       │       │   ├── ad_monitoring.py   # 广告监控
+│       │       │   ├── traffic_gap.py     # 流量缺口
+│       │       │   ├── competitor_analysis.py # 竞品分析
+│       │       │   ├── new_product.py     # 新品推广
+│       │       │   ├── ad_budget.py       # 广告预算
+│       │       │   └── keyword_database.py # 关键词库
+│       │       ├── data_aggregator.py     # 数据聚合器
+│       │       ├── report_generator.py    # 报告生成器
+│       │       └── dashboard_generator.py # Dashboard生成器
+│       ├── sellersprite-amazon-research/  # 卖家精灵全链路调研技能
+│       │   ├── SKILL.md
+│       │   ├── README.md
+│       │   ├── scripts/                   # 数据处理脚本
+│       │   │   ├── competitor_analysis.py
+│       │   │   ├── keyword_research.py
+│       │   │   ├── review_analysis.py
+│       │   │   ├── keyword_deep_analysis.py
+│       │   │   ├── tactical_strategies.py
+│       │   │   ├── mcp_call.py
+│       │   │   └── fix_keyword_report.py
+│       │   ├── comprehensive/             # 综合分析工作流
+│       │   │   ├── product-research.md
+│       │   │   ├── market-analysis.md
+│       │   │   ├── competitor-analysis.md
+│       │   │   ├── keyword-research.md
+│       │   │   ├── listing-optimizer.md
+│       │   │   ├── traffic-analysis.md
+│       │   │   ├── opportunity-finder.md
+│       │   │   ├── review-insights.md
+│       │   │   ├── pricing-strategy.md
+│       │   │   └── ad-optimizer.md
+│       │   ├── tactical/                  # 战术选品策略卡
+│       │   │   ├── new-product-burst.md
+│       │   │   ├── hidden-bestseller.md
+│       │   │   ├── aba-high-growth-trend.md
+│       │   │   ├── low-monopoly-keyword.md
+│       │   │   ├── title-density-gap.md
+│       │   │   ├── hot-low-rating.md
+│       │   │   ├── review-sentiment.md
+│       │   │   ├── low-brand-monopoly.md
+│       │   │   ├── high-new-product-ratio.md
+│       │   │   ├── high-margin-lightweight.md
+│       │   │   ├── natural-traffic-audit.md
+│       │   │   ├── variant-gap-analysis.md
+│       │   │   ├── local-premium-disruption.md
+│       │   │   ├── fbm-intercept.md
+│       │   │   ├── poor-listing-winner.md
+│       │   │   ├── high-ticket-long-tail.md
+│       │   │   └── seasonal-prepositioning.md
+│       │   └── reference/                 # MCP工具参考文档
+│       │       ├── tools_index.md
+│       │       ├── product_research.md
+│       │       ├── market_research.md
+│       │       ├── traffic_keyword.md
+│       │       ├── competitor_lookup.md
+│       │       ├── keyword_miner.md
+│       │       └── asin_detail.md
+│       ├── amazon-listing-builder/        # Listing打造与优化技能
+│       │   ├── skill.md
+│       │   ├── README.md
+│       │   ├── workflow/                  # 八步工作流分册
+│       │   │   ├── step-1-keyword-library.md
+│       │   │   ├── step-2-question-library.md
+│       │   │   ├── step-3-evidence-library.md
+│       │   │   ├── step-4-title-design.md
+│       │   │   ├── step-5-bullet-points.md
+│       │   │   ├── step-6-description-aplus.md
+│       │   │   ├── step-7-search-terms.md
+│       │   │   └── step-8-qa-design.md
+│       │   ├── prompts/                   # AI提示词模板
+│       │   │   ├── master-prompt.md
+│       │   │   ├── layered-keyword-prompt.md
+│       │   │   ├── painpoint-mapping-prompt.md
+│       │   │   ├── multiversion-prompt.md
+│       │   │   ├── compliance-check-prompt.md
+│       │   │   ├── semantic-coverage-prompt.md
+│       │   │   └── data-iteration-prompt.md
+│       │   ├── examples/                  # 真实案例
+│       │   │   ├── uv-outdoor-plants-fullcase.md
+│       │   │   ├── down-pillows-qa-example.md
+│       │   │   └── layered-keyword-template.md
+│       │   └── reference/                 # 背景知识
+│       │       ├── cosmo-alexa-algorithm.md
+│       │       ├── common-mistakes.md
+│       │       ├── sellersprite-mcp-integration.md
+│       │       ├── mcp-mandatory-protocol.md
+│       │       └── output-format-spec.md
+│       └── skill-creator/       # 技能创建工具
+├── reports/                     # Listing分析报告
+│   └── analysis_{ASIN}_{站点}_{日期}.md
+├── category-reports/            # 品类选品报告
+│   └── {品类}_{站点}_{日期}/
+│       ├── index.html           # 导航页
+│       ├── dashboard.html       # 可视化仪表板
+│       ├── report.md            # Markdown报告
+│       ├── category_report_*.xlsx
+│       └── data.json
+├── keyword-reports/             # 关键词调研报告
+│   └── {ASIN}_{站点}_{日期}/
+│       ├── report.md            # Markdown报告
+│       ├── dashboard.html       # 可视化仪表板
+│       ├── keywords.csv         # 完整词库
+│       ├── negative_words.txt   # 否定词清单
+│       └── keywords_*.csv       # 各分类词库
+├── review-analysis-reports/     # 评论分析报告
+│   └── {ASIN}_{站点}_{日期}/
+│       ├── report.md            # Markdown报告
+│       └── data/
+│           ├── raw_product_sse.txt
+│           ├── raw_reviews_sse.txt
+│           └── negative_reviews_analysis.json
+├── product-research-reports/    # 选品深度调研报告
+│   └── {关键词}_{站点}_{日期}/
+│       ├── report.md            # Markdown完整报告
+│       ├── data.json            # 结构化数据
+│       └── dashboard.html       # 可视化看板
+└── README.md
+</code></pre>
+<hr />
+<h2>技能开发</h2>
+<h3>创建新技能</h3>
+<pre><code class="language-bash"># 初始化新技能模板
+.claude/skills/skill-creator/scripts/init_skill.py &lt;skill-name&gt; --path .claude/skills
+
+# 打包技能为 .skill 文件
+.claude/skills/skill-creator/scripts/package_skill.py &lt;skill-folder&gt;
+</code></pre>
+<h3>技能设计原则</h3>
+<ol>
+<li><strong>YAML frontmatter</strong> - 包含完整的 <code>description</code> 说明使用场景</li>
+<li><strong>Progressive disclosure</strong> - SKILL.md 保持精简，细节放入 references/</li>
+<li><strong>Scripts</strong> - 用于需要确定性执行的代码</li>
+<li><strong>References</strong> - 存放 API 文档、指南等参考资料</li>
+<li><strong>Assets</strong> - 输出文件所需的模板、图片等</li>
+</ol>
+<hr />
+<h2>常见问题</h2>
+<h3>Q: ASIN 查询不到产品？</h3>
+<p>A: Sorftime 数据库覆盖有限，先使用 <code>product_detail</code> 验证 ASIN。如果返回"未查询到对应产品"，尝试：
+1. 使用 <code>product_search</code> 搜索相关关键词
+2. 确认是正确的亚马逊站点
+3. 确认 ASIN 格式正确（10位字母数字）</p>
+<h3>Q: 报告中出现乱码？</h3>
+<p>A: Sorftime 返回的中文是 Unicode 转义格式 (<code>\u4ea7\u54c1</code>)，技能会自动解码。如果仍有问题，检查 Python 环境是否支持 UTF-8 编码。</p>
+<h3>Q: Excel 报告无法打开？</h3>
+<p>A: 确保安装了 <code>xlsxwriter</code> 库：<code>pip install xlsxwriter</code></p>
+<hr />
+<h2>更新日志</h2>
+<h3>v3.0 (2026-07-08)</h3>
+<ul>
+<li><strong>新增</strong>: amazon-listing-builder Listing打造与优化技能</li>
+<li><strong>新增</strong>: 基于Cosmo语义算法+Alexa/Rufus对话式购物趋势的八步工作流</li>
+<li><strong>新增</strong>: "先分析、再生成、最后校验"的AI工程化流程，把Listing从关键词堆砌升级为语义覆盖+需求证据+答案型内容</li>
+<li><strong>新增</strong>: 7个子命令：/listing-builder、/listing-title、/listing-bullets、/listing-aplus、/listing-st、/alexa-qa、/listing-audit</li>
+<li><strong>新增</strong>: workflow/ 八步工作流分册（8个）：关键词分层词库、用户问题库、卖点证据库、标题设计、五点描述、描述A+、Search Terms、QA设计</li>
+<li><strong>新增</strong>: prompts/ AI提示词模板（7个）：主提示词、关键词分层、痛点映射、多版本生成、合规检查、语义覆盖、数据迭代</li>
+<li><strong>新增</strong>: examples/ 真实案例（3个）：抗UV户外仿真植物端到端、down filled pillows QA示例、关键词分层模板</li>
+<li><strong>新增</strong>: reference/ 背景知识（5个）：Cosmo/Alexa算法、常见误区、MCP集成、MCP强制协议、输出格式规范</li>
+<li><strong>新增</strong>: 四项校验机制：合规检查、关键词覆盖检查、语义覆盖检查、转化逻辑检查</li>
+</ul>
+<h3>v2.9 (2026-07-07)</h3>
+<ul>
+<li><strong>新增</strong>: sellersprite-amazon-research 卖家精灵全链路调研技能</li>
+<li><strong>新增</strong>: 基于卖家精灵MCP的43个数据工具</li>
+<li><strong>新增</strong>: 10大综合分析工作流：智能选品助手、市场全景分析、竞品深度拆解、关键词选品研究、Listing优化诊断、流量结构分析、蓝海机会挖掘、买家评论洞察、定价策略分析、广告投放优化</li>
+<li><strong>新增</strong>: 16大战术选品策略卡：新品爆发、隐形爆款、ABA高增长趋势词、流量分散关键词、热销低评分、低品牌垄断、高毛利轻小品等</li>
+<li><strong>新增</strong>: comprehensive/ 综合分析工作流文档（10个）</li>
+<li><strong>新增</strong>: tactical/ 战术选品策略文档（16个）</li>
+<li><strong>新增</strong>: reference/ MCP工具参考文档（7个）</li>
+<li><strong>新增</strong>: scripts/ 数据处理脚本（7个）</li>
+<li><strong>新增</strong>: HTML可视化报告自动生成（Markdown报告完成后自动配套生成）</li>
+</ul>
+<h3>v2.8 (2026-07-04)</h3>
+<ul>
+<li><strong>新增</strong>: xiyou-insight 西柚洞察分析技能</li>
+<li><strong>新增</strong>: 基于西柚MCP的7大场景工作流：广告监控、流量缺口、竞品分析、新品推广、广告预算、关键词库</li>
+<li><strong>新增</strong>: 通用工作流引擎架构（workflow.py + scenarios/配置模式）</li>
+<li><strong>新增</strong>: 6个场景配置模块：ad_monitoring、traffic_gap、competitor_analysis、new_product、ad_budget、keyword_database</li>
+<li><strong>新增</strong>: 数据聚合器、报告生成器、Dashboard生成器三个核心工具脚本</li>
+<li><strong>新增</strong>: 支持17个西柚MCP API工具</li>
+<li><strong>新增</strong>: Markdown报告 + ECharts可视化看板输出</li>
+</ul>
+<h3>v2.7 (2026-06-12)</h3>
+<ul>
+<li><strong>新增</strong>: sif-amazon-research Sif亚马逊研究技能</li>
+<li><strong>新增</strong>: 基于Sif MCP的市场验证、竞品分析、流量诊断、关键词策略、广告审查、发布评估与增长优化</li>
+<li><strong>新增</strong>: 完整的研究工作流程：定义决策 → 收集证据 → 交叉验证 → 输出商业决策</li>
+<li><strong>新增</strong>: 结构化输出格式：决策结论、问题层级、证据链、业务影响、优先级行动、缺失数据、7天验证计划</li>
+</ul>
+<h3>v2.6 (2026-03-19)</h3>
+<ul>
+<li><strong>新增</strong>: product-research 选品深度调研技能</li>
+<li><strong>新增</strong>: LLM 驱动的选品深度调研与决策流程</li>
+<li><strong>新增</strong>: 交互式执行模式，用户可中途干预</li>
+<li><strong>新增</strong>: 轻量脚本架构，仅用于 API 调用和 Dashboard 渲染</li>
+<li><strong>新增</strong>: 完整流程：信息收集 → 数据采集 → 属性标注 → 交叉分析 → 竞品与 VOC → 评估决策 → 报告输出</li>
+<li><strong>新增</strong>: 多格式输出：Markdown 完整报告、结构化数据、可视化看板</li>
+</ul>
+<h3>v2.5 (2026-03-15)</h3>
+<ul>
+<li><strong>新增</strong>: review-analysis 评论深度分析技能</li>
+<li><strong>新增</strong>: 6维痛点分析框架（电子模块故障、结构/组装问题、设计/功能缺陷、外观/材质问题、描述不符、服务/物流问题）</li>
+<li><strong>新增</strong>: 服务维度细分分析（收到二手/瑕疵品、配件缺失、退换货困难、客服问题、物流问题）</li>
+<li><strong>新增</strong>: 服务风险预警阈值系统（二手/瑕疵品 &gt;5% 危险）</li>
+<li><strong>新增</strong>: 双轨解决方案（产品改进 + 客服话术/Listing优化）</li>
+<li><strong>新增</strong>: 亚马逊合规差评回复邮件模板库</li>
+</ul>
+<h3>v2.4 (2026-03-14)</h3>
+<ul>
+<li><strong>新增</strong>: keyword-research 关键词调研分析技能</li>
+<li><strong>新增</strong>: 8维智能分类模型（否定词、品牌词、材质词、场景词、属性词、功能词、核心词、其他）</li>
+<li><strong>新增</strong>: LLM 自动分类支持</li>
+<li><strong>新增</strong>: 广告策略指导（否定词清单、精准匹配组、场景广告组、广泛匹配组）</li>
+</ul>
+<h3>v2.3 (2026-03-03)</h3>
+<ul>
+<li><strong>优化</strong>: 统一报告输出格式（Markdown + Excel + HTML Dashboard）</li>
+<li><strong>新增</strong>: index.html 导航页，集成所有报告格式</li>
+<li><strong>新增</strong>: data.json 原始数据导出</li>
+<li><strong>修复</strong>: 类目统计数据解析问题</li>
+<li><strong>修复</strong>: Excel 报告生成兼容性问题</li>
+</ul>
+<h3>v2.2 (2026-03-03)</h3>
+<ul>
+<li><strong>新增</strong>: category-selectionion 品类选品分析技能</li>
+<li><strong>新增</strong>: 五维评分模型</li>
+<li><strong>新增</strong>: Excel + HTML 双报告格式</li>
+</ul>
+<h3>v2.1 (2026-03-02)</h3>
+<ul>
+<li>新增 Sorftime MCP API 完整文档</li>
+<li>优化报告结构</li>
+</ul>
+<h3>v2.0 (2026-03-02)</h3>
+<ul>
+<li>重新设计分析框架</li>
+<li>新增四大维度分析模型</li>
+</ul>
+<h3>v1.0 (初始版本)</h3>
+<ul>
+<li>基础竞品分析功能</li>
+<li>Sorftime MCP 集成</li>
+</ul>
+<hr />
+<h2>许可证</h2>
+<p>MIT License</p>
+<hr />
+<h2>感谢支持</h2>
+<ul>
+<li>Sorftime 官网: https://www.sorftime.com</li>
+<li>sif 官网: https://www.sif.com/</li>
+<li>西柚洞察: https://www.xydc.com</li>
+<li>Claude Code 文档: https://claude.ai/code</li>
+<li>Linux.do佬友支持: https://linux.do/</li>
+</ul>
+<hr />
+<p><em>最后更新: 2026-07-04</em></p>
+  </div>
+</section>
+
     <footer class="footer" id="contact">
         <div class="container">
         <div class="footer-content">

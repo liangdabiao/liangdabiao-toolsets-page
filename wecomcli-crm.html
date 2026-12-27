@@ -290,6 +290,7 @@
         <div class="hero-badge">wecom-cli + Claude Code/Codex/Workbuddy  / OpenClaw Skill</div>
         <h1>企业微信Agent工作台</h1>
         <p>基于wecom-cli搭建的企业微信Agent工作台。通过Claude Code/Codex/Workbuddy /openclaw+Skills实现AI驱动的CRM客户管理、消息处理、会议日程等企业微信操作，10大自动化工作流。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/wecomcli-crm/01.png" alt="企业微信Agent工作台" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">10</span>
@@ -660,6 +661,1140 @@ https://github.com/liangdabiao/tikhub_api_skill</pre>
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/wecomcli_crm" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>基于 <a href="https://github.com/WecomTeam/wecom-cli" target="_blank" rel="noopener">wecom-cli</a> + [Claude Code / OpenClaw Skill] 的企业微信智能工作流系统。</p>
+<p>通过自然语言驱动企业微信智能表格、文档、日程、待办、消息等能力，实现 10 大自动化工作流。</p>
+<blockquote>
+<p>将 Claude Agent/OpenClaw 10 大实战用例完整迁移到企业微信生态，适合 Claude Agent Skill 和 OpenClaw，用企业微信各模块实现所有工作流功能。
+特别感谢linuxdo的佬友支持：https://linux.do/t/topic/1868703</p>
+</blockquote>
+<h2>快速开始</h2>
+<h3>1. 安装依赖</h3>
+<pre><code class="language-bash">npm install -g @wecom/cli
+npx skills add WeComTeam/wecom-cli -y -g
+</code></pre>
+<h3>2. 配置凭证</h3>
+<pre><code class="language-bash">wecom-cli init    # 交互式输入企业微信机器人 Bot ID 和 Secret
+</code></pre>
+<h3>3. 使用 Skill</h3>
+<p>在 Claude Code/ OpenClaw  中用自然语言说即可，AI 会自动识别意图并触发对应 Skill。首次使用时，AI 会自动创建智能表格并保存配置。</p>
+<p>注意： 如果需要抓取社交网络数据，那么我推荐下载如下skills:
+https://github.com/apify/agent-skills</p>
+<p>https://github.com/liangdabiao/tikhub_api_skill</p>
+<hr />
+<h2>10 大工作流总览</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Skill</th>
+<th>核心能力</th>
+<th>子表</th>
+<th>依赖其他 Skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="#1-健康日记-health-diary">健康日记</a></td>
+<td>饮食记录 + 身体状态关联分析</td>
+<td>3</td>
+<td>无</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#2-社交追踪-social-tracker">社交追踪</a></td>
+<td>社交媒体账号管理与数据趋势</td>
+<td>3</td>
+<td>无</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#3-会议待办-meeting-todo">会议待办</a></td>
+<td>从会议提取待办并追踪</td>
+<td>1</td>
+<td>无</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#4-个人crm-personal-crm">个人CRM</a></td>
+<td>联系人管理与关系热度</td>
+<td>2</td>
+<td>无</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#5-知识库-knowledge-base">知识库</a></td>
+<td>链接保存、摘要、搜索</td>
+<td>1</td>
+<td>无</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#6-内容管道-content-pipeline">内容管道</a></td>
+<td>创意评估 → 方案 → 执行</td>
+<td>2</td>
+<td>可选：知识库</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#7-股票研究-stock-analyzer">股票研究</a></td>
+<td>自选股监控 + 深度研究</td>
+<td>4</td>
+<td>无</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="#8-晨间简报-morning-brief">晨间简报</a></td>
+<td>日程 + 待办 + 消息综合简报</td>
+<td>0</td>
+<td>可选：个人CRM、社交追踪、会议待办</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="#9-商业顾问团-business-advisor">商业顾问团</a></td>
+<td>8 位 AI 顾问综合分析</td>
+<td>2</td>
+<td>读取多个 Skill</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="#10-多代理协同-multi-agent-dev">多代理协同</a></td>
+<td>竞赛/分工/流水线编程</td>
+<td>2</td>
+<td>无</td>
+</tr>
+</tbody>
+</table>
+<h3>数据联动关系</h3>
+<pre><code>                        ┌─────────────┐
+                        │  晨间简报    │  读取所有数据生成简报
+                        └──────┬──────┘
+                               │
+┌──────────┐  ┌──────────┐  ┌──┴───┐  ┌──────────┐  ┌──────────┐
+│ 个人CRM  │  │ 社交追踪  │  │知识库│  │ 内容管道  │  │ 股票研究  │
+└────┬─────┘  └────┬─────┘  └──┬───┘  └────┬─────┘  └────┬─────┘
+     │             │           │           │              │
+     └─────────────┴───────────┴───────────┴──────────────┘
+                               │
+                        ┌──────┴──────┐
+                        │  商业顾问团  │  8 位 AI 顾问并行分析
+                        └─────────────┘
+
+独立的：健康日记、会议待办、多代理协同
+</code></pre>
+<hr />
+<h2>通用使用说明</h2>
+<h3>首次使用</h3>
+<p>所有 Skill 在首次触发时会自动完成初始化：</p>
+<ol>
+<li><strong>创建智能表格</strong> — 自动在企业微信文档中创建对应表格</li>
+<li><strong>创建子表和字段</strong> — 按预设 schema 建立数据结构</li>
+<li><strong>保存配置到 memory</strong> — 将 docid、url、sheet_id 等保存到本地，后续无需重复配置</li>
+</ol>
+<h3>数据存储</h3>
+<ul>
+<li>所有数据统一存储在<strong>企业微信智能表格</strong>（doc_type=10）</li>
+<li>分析报告等长文本保存为<strong>企业微信文档</strong>（doc_type=3）</li>
+<li>配置信息持久化到 Claude Code memory，跨会话保留</li>
+</ul>
+<h3>字段类型</h3>
+<table>
+<thead>
+<tr>
+<th>字段类型</th>
+<th>写入格式</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TEXT</td>
+<td><code>[{"type":"text","text":"值"}]</code></td>
+<td>食物列表、日期、备注</td>
+</tr>
+<tr>
+<td>SINGLE_SELECT</td>
+<td><code>[{"text":"选项文本"}]</code></td>
+<td>餐次、状态、严重程度</td>
+</tr>
+<tr>
+<td>PHONE_NUMBER</td>
+<td>直接传字符串 <code>"138xxxx"</code></td>
+<td>手机号</td>
+</tr>
+<tr>
+<td>USER</td>
+<td><code>[{"userid":"用户ID"}]</code></td>
+<td>参与人</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>选项在首次写入记录时自动创建，无需预配置。</p>
+</blockquote>
+<hr />
+<h2>各 Skill 详细使用指南</h2>
+<h3>1. 健康日记 (health-diary)</h3>
+<p><strong>一句话</strong>：记录饮食和身体状态，AI 发现食物与健康的隐藏关联。</p>
+<p><strong>触发说法</strong>：记录饮食、健康日记、吃了什么、身体不舒服、健康追踪、午餐/晚餐吃了</p>
+<h4>模式 1：文字记录饮食</h4>
+<pre><code>你：午餐吃了红烧牛肉面和一杯冰美式
+AI：确认一下：
+    - 餐次：午餐
+    - 食物：红烧牛肉面、冰美式
+    - 份量：一大碗、大杯
+    - 热量估算：约 650 大卡
+    记录吗？
+你：确认
+AI：（自动写入智能表格）
+</code></pre>
+<h4>模式 2：照片识别记录</h4>
+<pre><code>你：（通过企业微信发送食物照片）
+AI：识别到：一碗拉面、一份煎饺、一杯橙汁
+    份量看起来是常规大小，记录吗？
+你：对，拉面是大碗
+AI：（更新份量后写入）
+</code></pre>
+<h4>模式 3：记录身体状态</h4>
+<pre><code>你：下午胃有点不舒服
+AI：（自动查询最近 6 小时饮食记录，检查关联）
+    已记录胃部不适。注意：中午吃的红烧牛肉面
+    与胃部不适的关联强度为&quot;高&quot;（已出现 4 次），
+    建议减少辛辣食物摄入。
+</code></pre>
+<h4>模式 4：关联分析</h4>
+<pre><code>你：分析一下最近的饮食和身体状况
+AI：基于最近 30 天的记录，发现以下关联：
+    1. 冰美式 → 胃部不适（出现 4 次，强度：高，典型延迟 2 小时）
+    2. 辛辣食物 → 消化不良（出现 2 次，强度：中）
+</code></pre>
+<h4>模式 5：生成健康周报</h4>
+<pre><code>你：生成本周健康周报
+AI：（汇总本周数据，生成报告文档）
+    周报已生成，包含：
+    - 饮食概览（记录 6 天，共 18 餐）
+    - 身体状态（2 次不适，主要症状：胃部不适）
+    - 关联发现（3 条新关联）
+    - 改进建议
+</code></pre>
+<h4>数据表结构</h4>
+<table>
+<thead>
+<tr>
+<th>子表</th>
+<th>关键字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>饮食记录</td>
+<td>日期、餐次、食物列表、份量说明、热量估算、备注</td>
+</tr>
+<tr>
+<td>身体状态</td>
+<td>记录时间、状态描述、严重程度、持续时长、备注</td>
+</tr>
+<tr>
+<td>关联分析</td>
+<td>食物、状态、出现次数、典型时间差、关联强度</td>
+</tr>
+</tbody>
+</table>
+<h4>关联强度规则</h4>
+<table>
+<thead>
+<tr>
+<th>出现次数</th>
+<th>关联强度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 次</td>
+<td>低</td>
+</tr>
+<tr>
+<td>2-3 次</td>
+<td>中</td>
+</tr>
+<tr>
+<td>4 次以上</td>
+<td>高</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>2. 社交追踪 (social-tracker)</h3>
+<p><strong>一句话</strong>：管理社交媒体账号，追踪粉丝增长和内容表现。</p>
+<p><strong>触发说法</strong>：社交数据、平台数据、粉丝趋势、内容表现、数据追踪、添加账号</p>
+<h4>模式 1：账号管理</h4>
+<pre><code>你：添加我的 YouTube 账号
+AI：请提供以下信息：
+    - 账号名称或 URL
+    - 初始粉丝数
+    - 目标粉丝数
+你：叫 TechDaily，目前 1000 粉丝，目标 5000
+AI：（添加到社交账号表）
+</code></pre>
+<h4>模式 2：录入每日快照</h4>
+<pre><code>你：今天 YouTube 涨到 1015 了，Instagram 320，TikTok 510
+AI：已记录今日快照：
+    | 平台 | 粉丝 | 日增 |
+    |------|------|------|
+    | YouTube | 1,015 | +15 |
+    | Instagram | 320 | +5 |
+    | TikTok | 510 | +10 |
+</code></pre>
+<h4>模式 3：趋势分析</h4>
+<pre><code>你：分析一下本月 YouTube 的增长趋势
+AI：本月 YouTube 增长分析：
+    - 期初：1,000 → 期末：1,015
+    - 日均增长：0.5 粉丝
+    - 增长最快的一天：4/1（+5）
+    - 增长最慢的一天：3/28（0）
+    - 预计达到 5,000 目标还需约 3980 天（按当前速度）
+    - 建议：当前增速较低，建议提高发布频率
+</code></pre>
+<h4>模式 4：记录内容表现</h4>
+<pre><code>你：记录一下昨天发的那条 YouTube 视频数据
+AI：请提供视频标题和关键数据：
+    - 播放量、点赞、评论、分享
+你：标题是&quot;AI编程工具对比&quot;，播放 1200，点赞 80，评论 15
+AI：（写入内容表现表，互动率：7.9%）
+</code></pre>
+<h4>数据表结构</h4>
+<table>
+<thead>
+<tr>
+<th>子表</th>
+<th>关键字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>社交账号</td>
+<td>平台、账号名称、粉丝数、目标粉丝数、状态</td>
+</tr>
+<tr>
+<td>每日快照</td>
+<td>平台、日期、粉丝数、日增粉丝</td>
+</tr>
+<tr>
+<td>内容表现</td>
+<td>平台、内容标题、发布日期、播放量、点赞、评论、分享、互动率</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>3. 会议待办 (meeting-todo)</h3>
+<p><strong>一句话</strong>：从会议中提取待办事项，通过消息确认后自动创建待办并追踪。</p>
+<p><strong>触发说法</strong>：会议待办、会后的待办、追踪待办、提取会议行动项、会议待办完成了吗</p>
+<h4>模式 1：批量提取</h4>
+<pre><code>你：提取今天所有会议的待办
+AI：（获取今日会议列表）
+    找到 3 场会议，提取到以下待办：
+    1. 【产品评审会】发送 PRD 终版给设计团队（建议截止：明天）
+    2. 【产品评审会】准备下周演示 PPT（建议截止：4/8）
+    3. 【技术方案会】补充接口文档（建议截止：4/5）
+    确认创建这些待办吗？可以修改截止日或删除不需要的。
+你：第 2 条去掉，第 3 条截止日改 4/3
+AI：（创建 2 个待办，发送确认消息）
+</code></pre>
+<h4>模式 2：单会议提取</h4>
+<pre><code>你：提取&quot;Q2预算审批&quot;会议的待办
+AI：从该会议提取到 1 条待办：
+    1. 整理 Q2 预算明细并提交财务审核（建议截止：下周一）
+    创建吗？
+</code></pre>
+<h4>模式 3：完成检查</h4>
+<pre><code>你：会议待办完成情况怎么样了
+AI：会议待办追踪报告：
+    | 待办 | 来源会议 | 状态 | 截止日 |
+    |------|---------|------|--------|
+    | 发送 PRD 终版 | 产品评审 | ✅ 已完成 | — |
+    | 补充接口文档 | 技术方案 | ⚠️ 今天到期 | 4/3 |
+    | 预算明细审核 | 预算审批 | ❌ 已过期 | 3/30 |
+    共 3 项：1 完成，1 即将到期，1 已过期
+</code></pre>
+<h4>模式 4：自动归档</h4>
+<pre><code>你：归档已过期的会议待办
+AI：找到 2 条超过 14 天未完成的待办：
+    1. &quot;整理竞品分析报告&quot;（来自 3/1 会议）
+    2. &quot;回复客户邮件&quot;（来自 3/5 会议）
+    确认归档？归档后不再追踪。
+</code></pre>
+<h4>数据表结构</h4>
+<table>
+<thead>
+<tr>
+<th>子表</th>
+<th>关键字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>会议待办</td>
+<td>会议名称、待办内容、来源会议ID、责任方、截止日、状态</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>4. 个人 CRM (personal-crm)</h3>
+<p><strong>一句话</strong>：管理所有人脉关系，自动计算热度分，提醒你维护重要联系。</p>
+<p><strong>触发说法</strong>：联系人管理、个人CRM、谁联系过我、多久没联系、联系人热度、关系管理</p>
+<h4>模式 1：自动扫描提取</h4>
+<pre><code>你：扫描一下最近一周的联系人
+AI：（从日程和消息中提取联系人）
+    发现 8 位联系人：
+    | 姓名 | 来源 | 互动类型 | 时间 |
+    |------|------|---------|------|
+    | 张三 | 日程 | 会议参会 | 4/2 |
+    | 李四 | 消息 | 聊天 | 4/1 |
+    | 王五 | 日程 | 会议参会 | 3/30 |
+    ...
+    其中 3 位为新联系人，是否添加到 CRM？
+</code></pre>
+<h4>模式 2：自然语言查询</h4>
+<pre><code>你：上个月谁联系过我？
+AI：上月互动记录：
+    - 张三（XX科技）：4 次互动，最近 3/28
+    - 李四：2 次互动，最近 3/25
+    - 王五：1 次互动，3/15
+
+你：华南区有哪些客户？
+你：给我推荐 3 个最近没联系的重要联系人
+你：谁的公司是做 AI 的？
+</code></pre>
+<h4>模式 3：手动添加/更新</h4>
+<pre><code>你：添加联系人：赵六，某某科技 CEO
+AI：已添加。热度分：50（新联系人，基础分）
+</code></pre>
+<h4>模式 4：超期提醒</h4>
+<pre><code>你：哪些重要联系人超过 30 天没联系了？
+AI：以下联系人超过 30 天未互动：
+    | 姓名 | 公司 | 职位 | 最后联系 | 热度分 | 状态 |
+    |------|------|------|---------|--------|------|
+    | 王五 | YY科技 | CTO | 45天前 | 42 ↓ | ⚠️ 下降 |
+    | 赵六 | ZZ公司 | VP | 60天前 | 28 ↓↓ | 🔴 危险 |
+    建议优先联系王五（热度分下降明显）
+</code></pre>
+<h4>热度分算法</h4>
+<p>热度分 = 频率分（40%）+ 近期分（40%）+ 重要度分（20%）</p>
+<ul>
+<li><strong>频率分</strong>：近 90 天互动次数，每次 +10 分，上限 40</li>
+<li><strong>近期分</strong>：最后一次互动距今天数，0天=40，7天=35，30天=25，90天=0</li>
+<li><strong>重要度分</strong>：根据公司规模、职位、互动质量评估，上限 20</li>
+</ul>
+<h4>数据表结构</h4>
+<table>
+<thead>
+<tr>
+<th>子表</th>
+<th>关键字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>联系人</td>
+<td>姓名、公司、职位、电话、邮箱、热度分、最后联系时间、标签</td>
+</tr>
+<tr>
+<td>互动记录</td>
+<td>联系人、互动类型、互动时间、互动内容摘要</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>与 wecomcli-crm 的区别</strong>：个人 CRM 管理所有人脉（同事、合作伙伴、朋友等），wecomcli-crm 专注商业客户管理。</p>
+</blockquote>
+<hr />
+<h3>5. 知识库 (knowledge-base)</h3>
+<p><strong>一句话</strong>：保存网页/文章/视频链接，AI 自动生成摘要和标签，支持搜索和关联发现。</p>
+<p><strong>触发说法</strong>：知识库、保存文章、搜索知识库、之前保存过、知识管理、帮我保存这个链接</p>
+<h4>模式 1：保存链接</h4>
+<pre><code>你：帮我保存这篇文章 https://example.com/ai-tools-2026
+AI：（抓取网页内容，生成摘要）
+    标题：2026 年 AI 编程工具全面评测
+    摘要：本文对比了 12 款主流 AI 编程工具...
+    标签：AI、编程工具、评测
+    已保存到知识库（文档 + 索引）
+</code></pre>
+<h4>模式 2：批量保存</h4>
+<pre><code>你：保存这几个链接：
+    - https://youtube.com/watch?v=xxx
+    - https://twitter.com/xxx/status/xxx
+    - https://blog.example.com/article
+AI：（并行抓取，批量保存）
+    已保存 3 条内容：
+    1. YouTube 视频：Claude 4 发布解析
+    2. Twitter/X：关于 AI Agent 的一次讨论
+    3. 博客文章：微服务架构最佳实践
+</code></pre>
+<h4>模式 3：搜索知识库</h4>
+<pre><code>你：之前保存过关于 RAG 的文章吗？
+AI：找到 2 条相关内容：
+    1. &quot;RAG 架构实战指南&quot;（保存于 3/15）
+       摘要：介绍了 RAG 的完整实现流程...
+    2. &quot;向量数据库选型对比&quot;（保存于 3/10）
+       摘要：对比了 Pinecone、Milvus 等...
+</code></pre>
+<h4>模式 4：关联发现</h4>
+<pre><code>你：（保存一篇新文章后）
+AI：关联发现：你之前保存过 2 篇相关内容：
+    1. &quot;AI Agent 框架对比&quot; — 相似标签：AI、Agent
+    2. &quot;LangChain 实战&quot; — 相似主题：AI 框架
+</code></pre>
+<h4>支持的内容格式</h4>
+<table>
+<thead>
+<tr>
+<th>格式</th>
+<th>示例</th>
+<th>抓取方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网页文章</td>
+<td>blog.example.com/article</td>
+<td>WebFetch</td>
+</tr>
+<tr>
+<td>YouTube 视频</td>
+<td>youtube.com/watch?v=xxx</td>
+<td>WebFetch + 标题摘要</td>
+</tr>
+<tr>
+<td>Twitter/X</td>
+<td>twitter.com/xxx/status/xxx</td>
+<td>WebFetch</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>example.com/file.pdf</td>
+<td>WebFetch</td>
+</tr>
+<tr>
+<td>播客</td>
+<td>podcast link</td>
+<td>WebFetch + 标题摘要</td>
+</tr>
+</tbody>
+</table>
+<h4>数据表结构</h4>
+<table>
+<thead>
+<tr>
+<th>子表</th>
+<th>关键字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>知识索引</td>
+<td>标题、标签、摘要、来源 URL、内容类型、保存日期、文档链接</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>6. 内容管道 (content-pipeline)</h3>
+<p><strong>一句话</strong>：从创意到发布的全流程管理，AI 自动研究、评估、生成方案。</p>
+<p><strong>触发说法</strong>：内容创意、灵感记录、选题评估、内容方案、创意管道、我想写一篇关于</p>
+<h4>模式 1：创意评估（完整管道）</h4>
+<pre><code>你：我想写一篇关于&quot;企业微信自动化&quot;的文章
+AI：（自动执行完整评估流程）
+    1. 搜索话题热度...（WebSearch）
+    2. 检查是否与已有选题重复...
+    3. 5 维度评估：
+       | 维度 | 评分 | 说明 |
+       |------|------|------|
+       | 时效性 | 8/10 | 企业微信近期更新 API |
+       | 差异化 | 7/10 | 市场上实操教程较少 |
+       | 受众价值 | 8/10 | 目标用户痛点明确 |
+       | 可执行性 | 9/10 | 可提供完整代码示例 |
+       | 延展性 | 7/10 | 可扩展为系列文章 |
+       | **总分** | **7.8/10** | **推荐执行** |
+    是否保存到创意库？
+</code></pre>
+<h4>模式 2：保存创意</h4>
+<pre><code>你：保存这个创意，状态设为&quot;灵感&quot;
+AI：已保存到创意库，ID: #023
+</code></pre>
+<h4>模式 3：生成方案文档</h4>
+<pre><code>你：给创意 #023 生成方案文档
+AI：（生成详细方案并创建企业微信文档）
+    方案已生成，包含：
+    - 目标读者画像
+    - 文章大纲（5 个章节）
+    - 关键代码示例
+    - 发布渠道建议
+    - 预计阅读时间
+</code></pre>
+<h4>模式 4：创建跟踪待办</h4>
+<pre><code>你：为创意 #023 创建执行待办
+AI：已创建 3 个待办：
+    1. 完成资料整理（截止：明天）
+    2. 完成初稿（截止：4/5）
+    3. 审核发布（截止：4/8）
+</code></pre>
+<h4>模式 5：查看创意库</h4>
+<pre><code>你：看看创意库还有哪些选题
+AI：创意库状态概览：
+    | 选题 | 评分 | 状态 | 创建日期 |
+    |------|------|------|---------|
+    | 企业微信自动化 | 7.8 | 方案已完成 | 4/2 |
+    | AI 编程工具对比 | 8.2 | 执行中 | 3/28 |
+    | React 19 新特性 | 6.5 | 灵感 | 3/25 |
+    | 微服务最佳实践 | 7.0 | 已放弃 | 3/15 |
+</code></pre>
+<h4>评估维度</h4>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>权重</th>
+<th>评估标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时效性</td>
+<td>25%</td>
+<td>话题是否紧跟热点</td>
+</tr>
+<tr>
+<td>差异化</td>
+<td>25%</td>
+<td>市场上同类内容的稀缺程度</td>
+</tr>
+<tr>
+<td>受众价值</td>
+<td>20%</td>
+<td>目标用户的痛点和需求匹配度</td>
+</tr>
+<tr>
+<td>可执行性</td>
+<td>15%</td>
+<td>是否能提供实操指导和具体方案</td>
+</tr>
+<tr>
+<td>延展性</td>
+<td>15%</td>
+<td>是否能扩展为系列或衍生内容</td>
+</tr>
+</tbody>
+</table>
+<h4>数据表结构</h4>
+<table>
+<thead>
+<tr>
+<th>子表</th>
+<th>关键字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>创意库</td>
+<td>选题标题、评分、状态、创建日期、标签、截止日</td>
+</tr>
+<tr>
+<td>创意研究</td>
+<td>关联创意ID、搜索关键词、研究发现、参考资料链接</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>7. 股票研究 (stock-analyzer)</h3>
+<p><strong>一句话</strong>：自选股监控 + 持仓盈亏 + 深度研究（4 位 AI 分析师并行）+ 自动选股。</p>
+<p><strong>触发说法</strong>：股票分析、自选股、研究XX股票、持仓快照、财报分析、选股、添加自选</p>
+<h4>第一层：自选股监控</h4>
+<pre><code>你：添加自选股 NVDA，目标价 150
+AI：已添加 NVDA（NVIDIA），当前价 $130，目标 $150，方向：看涨
+
+你：更新一下自选股价格
+AI：（WebSearch 获取最新价）
+    | 股票 | 现价 | 目标价 | 方向 | 状态 |
+    |------|------|--------|------|------|
+    | NVDA | $142 | $150 | 看涨 | 接近 95% |
+    | AAPL | $185 | $200 | 看涨 | 接近 93% |
+    ⚠️ AAPL 已接近目标价 $200
+</code></pre>
+<h4>第二层：持仓快照</h4>
+<pre><code>你：生成持仓快照
+AI：
+    ## 持仓快照（2026-04-02）
+    | 股票 | 买入价 | 现价 | 持仓量 | 市值 | 盈亏 |
+    |------|--------|------|--------|------|------|
+    | AAPL | $170 | $185 | 10 | $1,850 | +$150 (+8.8%) |
+    | GOOGL | $140 | $145 | 5 | $725 | +$25 (+3.6%) |
+    | **合计** | | | | **$2,575** | **+$175 (+7.3%)** |
+</code></pre>
+<h4>第三层：深度研究</h4>
+<pre><code>你：深度分析一下 NVDA
+AI：（启动 4 个 AI 分析师并行研究）
+    ## NVIDIA (NVDA) 深度研究
+
+    | 维度 | 评分(1-10) | 核心观点 |
+    |------|-----------|---------|
+    | 基本面 | 9 | 数据中心收入持续爆发 |
+    | 护城河 | 9 | CUDA 生态壁垒极高 |
+    | 估值 | 6 | P/E 65x 高于历史均值 |
+    | 风险 | 5 | 依赖 AI 投资周期 |
+
+    看多理由：1. 数据中心收入增长 2. CUDA 生态 3. Blackwell 量产
+    看空理由：1. 估值充分 2. 大客户自研芯片 3. 出口管制
+    信心评分：7.5/10
+    建议：继续持有，不宜追高，等待回调
+
+    详细报告已保存为文档 →
+</code></pre>
+<h4>第四层：自动选股</h4>
+<pre><code>你：帮我找 ROE 大于 15%、PE 小于 20 的公司
+AI：（WebSearch 搜索筛选条件）
+    | 排名 | 股票 | PE | ROE | 行业 |
+    |------|------|-----|-----|------|
+    | 1 | A 公司 | 15.2 | 22% | 金融 |
+    | 2 | B 公司 | 18.5 | 18% | 制造 |
+</code></pre>
+<h4>财报提醒</h4>
+<pre><code>你：添加财报提醒 AAPL 4/25
+AI：已添加 AAPL 财报日程：2026-04-25，待发布
+
+（到期时自动通知）
+AI：财报提醒：AAPL 将于明天（4/25）发布财报
+</code></pre>
+<h4>4 位分析师</h4>
+<table>
+<thead>
+<tr>
+<th>分析师</th>
+<th>关注点</th>
+<th>分析内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基本面分析师</td>
+<td>收入、利润、增长</td>
+<td>营收增速、利润率、自由现金流</td>
+</tr>
+<tr>
+<td>护城河分析师</td>
+<td>竞争优势</td>
+<td>技术壁垒、品牌、网络效应</td>
+</tr>
+<tr>
+<td>估值分析师</td>
+<td>估值合理性</td>
+<td>P/E、P/B、DCF、同业对比</td>
+</tr>
+<tr>
+<td>风险分析师</td>
+<td>潜在风险</td>
+<td>行业、政策、客户集中度</td>
+</tr>
+</tbody>
+</table>
+<h4>数据表结构</h4>
+<table>
+<thead>
+<tr>
+<th>子表</th>
+<th>关键字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自选股</td>
+<td>股票代码、名称、市场、目标价、方向、当前价</td>
+</tr>
+<tr>
+<td>持仓</td>
+<td>股票代码、名称、买入价、持仓量、买入日期</td>
+</tr>
+<tr>
+<td>分析记录</td>
+<td>股票代码、日期、类型、结论摘要、看多/看空理由、信心评分、报告链接</td>
+</tr>
+<tr>
+<td>财报日程</td>
+<td>股票代码、名称、财报日期、状态</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>8. 晨间简报 (morning-brief)</h3>
+<p><strong>一句话</strong>：整合日程、待办、消息生成每日综合简报，工作日开始就掌握全局。</p>
+<p><strong>触发说法</strong>：晨间简报、今日安排、今天做什么、早报、今日概览、今天有什么会议</p>
+<h4>模式 1：生成今日简报</h4>
+<pre><code>你：今天的简报
+AI：
+    ## 2026年4月2日晨间简报（星期四）
+
+    ### 日程安排（共 3 场）
+    | 时间 | 事件 | 组织者 | 备注 |
+    |------|------|--------|------|
+    | 09:00-10:00 | Q2预算审批 | 张三 | 上次交流：3/25讨论了预算方案 |
+    | 14:00-15:00 | 技术方案讨论 | 李四 | — |
+    | 16:00-17:00 | 1:1 with 王五 | 王五 | ⚠️ 45天未联系 |
+
+    ### 待办事项（共 4 项）
+    - [ ] 发送产品路线图给张三（截止：今天）⚠️ 即将到期
+    - [ ] 调研竞品定价策略（截止：周四）
+    - [x] ~~更新周报~~（已完成）
+
+    ### 最近消息（2 条未读会话）
+    | 联系人 | 最新消息 | 紧急度 |
+    |--------|---------|--------|
+    | 张三 | Q2预算终版确认 | 🔴 高 |
+    | HR | 年度体检通知 | 低 |
+
+    ### 小结
+    - 共 3 场会议，4 项待办（1 项即将到期）
+    - 张三的预算消息需要今天回复
+    - 空闲时段：10:00-14:00、15:00-16:00
+</code></pre>
+<h4>模式 2：发送简报</h4>
+<pre><code>你：把简报发给我
+AI：（发送到企业微信个人消息）
+
+你：发到工作群
+AI：（发送到指定群聊）
+</code></pre>
+<h4>模式 3：简问快答</h4>
+<pre><code>你：今天几场会？       → 3 场
+你：今天有急事吗？     → 1 项待办即将到期，1 条紧急消息
+你：下午有空吗？       → 14:00-15:00 有会议，空闲时段 15:00-16:00
+</code></pre>
+<h4>智能增强</h4>
+<ul>
+<li><strong>参会人背景</strong>：如果个人 CRM 已初始化，自动显示参会人的公司、职位、最后联系时间</li>
+<li><strong>消息紧急度</strong>：AI 自动判断消息的紧急程度（高/中/低）</li>
+<li><strong>空闲时段</strong>：自动计算日程之间的空闲间隔</li>
+</ul>
+<hr />
+<h3>9. 商业顾问团 (business-advisor)</h3>
+<p><strong>一句话</strong>：8 位 AI 顾问每晚分析你的业务数据，生成编号建议清单，回复编号展开详情。</p>
+<p><strong>触发说法</strong>：商业分析、业务报告、顾问分析、夜间分析、业务建议、帮我分析一下业务</p>
+<h4>模式 1：运行完整分析</h4>
+<pre><code>你：运行商业顾问团分析
+AI：（8 位顾问并行分析所有可用数据）
+
+    ## 今日商业顾问团报告（4/2）
+
+    ### 总览
+    今日共 6 条建议，来自 5 位顾问。
+    数据来源：CRM(有)、社交追踪(有)、创意库(有)、投资(无)
+
+    ### 建议清单
+    1. 【关系】张三（XX科技）已 45 天未联系，建议主动跟进
+    2. 【财务】投资组合本周下跌 5%，建议检查持仓比例
+    3. 【内容】本周发布频率下降 40%，建议安排时间完成选题
+    4. 【运营】7 个任务已过期未完成
+    5. 【风险】竞品 YY 本周发布新功能
+    6. 【增长】Instagram 增长势头良好，建议加大投入
+
+    回复编号展开详细分析
+</code></pre>
+<h4>模式 2：展开详细分析</h4>
+<pre><code>你：第 3 条详细说说
+AI：
+    ## 第 3 条展开分析
+    ### 原始建议
+    本周内容发布频率下降 40%，建议安排时间完成待执行选题。
+
+    ### 来源顾问：内容策略顾问
+    ### 详细分析
+    - 上周发布 5 条内容，本周仅 3 条
+    - 创意库中有 4 个&quot;方案已完成&quot;状态但未执行
+    - YouTube 表现最好的内容类型是教程类（互动率 4.2%）
+
+    ### 建议行动步骤
+    1. 优先执行创意库中评分最高的&quot;AI编程工具对比&quot;选题
+    2. 本周至少发布 2 条教程类内容
+    3. 安排 30 分钟完成&quot;企业微信自动化&quot;选题的资料整理
+</code></pre>
+<h4>模式 3：归档报告</h4>
+<pre><code>你：保存今天的分析报告
+AI：已创建文档&quot;商业顾问团报告 2026-04-02&quot;并归档
+</code></pre>
+<h4>8 位顾问角色</h4>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>关注领域</th>
+<th>数据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>财务顾问</td>
+<td>收入趋势、投资表现</td>
+<td>股票研究</td>
+</tr>
+<tr>
+<td>营销顾问</td>
+<td>内容表现、互动率</td>
+<td>社交追踪 + 内容管道</td>
+</tr>
+<tr>
+<td>增长顾问</td>
+<td>粉丝增长、渠道效率</td>
+<td>社交追踪</td>
+</tr>
+<tr>
+<td>运营顾问</td>
+<td>任务完成率、日程密度</td>
+<td>待办 + 日程</td>
+</tr>
+<tr>
+<td>内容策略顾问</td>
+<td>选题质量、发布节奏</td>
+<td>内容管道 + 社交追踪</td>
+</tr>
+<tr>
+<td>关系/BD 顾问</td>
+<td>人脉动态、合作机会</td>
+<td>个人 CRM</td>
+</tr>
+<tr>
+<td>竞争/行业顾问</td>
+<td>行业趋势、竞品动态</td>
+<td>知识库 + WebSearch</td>
+</tr>
+<tr>
+<td>综合风险顾问</td>
+<td>潜在风险、薄弱环节</td>
+<td>全部数据</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>未初始化的数据源会自动跳过，不会报错。</p>
+</blockquote>
+<h4>数据表结构</h4>
+<table>
+<thead>
+<tr>
+<th>子表</th>
+<th>关键字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分析记录</td>
+<td>分析日期、顾问角色、分析摘要、优先级、状态</td>
+</tr>
+<tr>
+<td>用户反馈</td>
+<td>分析ID、用户选择、展开详情、处理时间</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>10. 多代理协同 (multi-agent-dev)</h3>
+<p><strong>一句话</strong>：启动多个 AI 代理并行编程，支持竞赛对比、分工并行、流水线协作。</p>
+<p><strong>触发说法</strong>：并行开发、多代理、竞赛模式、分工模式、流水线协作、代码对比</p>
+<h4>模式 1：竞赛模式</h4>
+<pre><code>你：用竞赛模式实现一个用户登录模块
+AI：（启动 2 个隔离代理，各自独立实现）
+
+    ## 竞赛结果
+
+    | 维度 | 代理1（JWT方案） | 代理2（Session方案） |
+    |------|-----------------|-------------------|
+    | 认证方式 | JWT + Refresh Token | Session-based |
+    | 代码质量 | 8.5 | 7.0 |
+    | 完整性 | 含密码强度校验 | 缺少密码强度校验 |
+    | 安全性 | 9.0 | 7.5 |
+
+    推荐：代理1（JWT方案）
+    原因：更符合现代最佳实践，功能更完整
+
+    是否采用代理1的方案？
+</code></pre>
+<h4>模式 2：分工模式</h4>
+<pre><code>你：并行做 3 个任务：修 bug #123、写登录页面、优化 SQL 查询
+AI：（启动 3 个代理并行执行）
+
+    ## 分工任务完成
+    | 任务 | 代理 | 状态 | 耗时 |
+    |------|------|------|------|
+    | 修 bug #123 | Agent1 | 完成 | 45s |
+    | 写登录页面 | Agent2 | 完成 | 120s |
+    | 优化 SQL 查询 | Agent3 | 完成 | 60s |
+
+    总耗时 120s（串行需 225s，加速 1.9x）
+</code></pre>
+<h4>模式 3：流水线模式</h4>
+<pre><code>你：用流水线模式重构用户模块
+AI：（按顺序执行：实现 → 审查 → 测试）
+
+    阶段1：代理1 完成代码重构
+    阶段2：代理2 审查发现 3 个问题：
+      1. 错误处理不够全面
+      2. 缺少输入校验
+      3. 命名不一致
+    阶段3：代理3 补充了 12 个单元测试，覆盖率 92%
+
+    最终结果已合并，报告已保存
+</code></pre>
+<h4>三种模式对比</h4>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>适用场景</th>
+<th>执行方式</th>
+<th>优势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>竞赛</td>
+<td>需要最优方案、架构选择</td>
+<td>同一任务，各自完成，AI对比</td>
+<td>获得最佳方案</td>
+</tr>
+<tr>
+<td>分工</td>
+<td>多个独立任务、批量开发</td>
+<td>不同任务，并行完成</td>
+<td>时间加速 Nx</td>
+</tr>
+<tr>
+<td>流水线</td>
+<td>复杂功能、质量保障</td>
+<td>代码→审查→测试，顺序协作</td>
+<td>质量有保障</td>
+</tr>
+</tbody>
+</table>
+<h4>数据表结构</h4>
+<table>
+<thead>
+<tr>
+<th>子表</th>
+<th>关键字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开发任务</td>
+<td>任务描述、工作模式、分配代理、状态、结果摘要、耗时</td>
+</tr>
+<tr>
+<td>竞赛记录</td>
+<td>任务描述、代理1/2方案、评分、推荐方案、对比分析</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>项目结构</h2>
+<pre><code>D:\qyweixin\
+├── .claude/
+│   └── skills/
+│       ├── wecomcli-crm/                          # CRM 客户管理（基础 Skill）
+│       │   ├── SKILL.md
+│       │   └── references/crm-schema.md
+│       ├── wecomcli-workflow-health-diary/        # 健康日记
+│       │   └── SKILL.md
+│       ├── wecomcli-workflow-social-tracker/      # 社交追踪
+│       │   └── SKILL.md
+│       ├── wecomcli-workflow-meeting-todo/        # 会议待办
+│       │   └── SKILL.md
+│       ├── wecomcli-workflow-personal-crm/        # 个人 CRM
+│       │   └── SKILL.md
+│       ├── wecomcli-workflow-knowledge-base/      # 知识库
+│       │   └── SKILL.md
+│       ├── wecomcli-workflow-content-pipeline/    # 内容管道
+│       │   └── SKILL.md
+│       ├── wecomcli-workflow-stock-analyzer/      # 股票研究
+│       │   └── SKILL.md
+│       ├── wecomcli-workflow-morning-brief/       # 晨间简报
+│       │   └── SKILL.md
+│       ├── wecomcli-workflow-business-advisor/    # 商业顾问团
+│       │   ├── SKILL.md
+│       │   └── references/prompt-templates.md     # 8 位顾问 prompt
+│       └── wecomcli-workflow-multi-agent-dev/     # 多代理协同
+│           └── SKILL.md
+├── README.md                                       # 本文件
+├── README-crm.md                                   # CRM 详细文档
+└── wecom-cli.md                                    # wecom-cli 命令参考
+</code></pre>
+<hr />
+<h2>常见问题</h2>
+<h3>Q：首次使用需要做什么？</h3>
+<p>A：不需要手动配置。在 Claude Code 中用自然语言描述你的需求，AI 会自动识别对应的 Skill，首次使用时自动创建智能表格并保存配置。</p>
+<h3>Q：数据存在哪里？</h3>
+<p>A：所有数据存储在企业微信智能表格中，分析报告等长文本保存为企业微信文档。配置信息存储在本地 Claude Code memory 中。</p>
+<h3>Q：多个 Skill 之间怎么联动？</h3>
+<p>A：Skill 之间通过读取彼此的智能表格数据实现联动。例如商业顾问团会读取个人 CRM、社交追踪、内容管道、股票研究等 Skill 的数据。只有已初始化的 Skill 会被读取，未初始化的自动跳过。</p>
+<h3>Q：Skill 可以定时自动运行吗？</h3>
+<p>A：可以。通过 Claude Code 的 Cron 功能设置定时任务，建议的自动化计划：</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>建议时间</th>
+<th>Cron</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>晨间简报</td>
+<td>工作日 8:00</td>
+<td><code>0 8 * * 1-5</code></td>
+</tr>
+<tr>
+<td>持仓快照</td>
+<td>工作日 18:00</td>
+<td><code>0 18 * * 1-5</code></td>
+</tr>
+<tr>
+<td>关联分析更新</td>
+<td>每日 22:00</td>
+<td><code>0 22 * * *</code></td>
+</tr>
+<tr>
+<td>健康周报</td>
+<td>每周日 20:00</td>
+<td><code>0 20 * * 0</code></td>
+</tr>
+<tr>
+<td>商业顾问团分析</td>
+<td>工作日 22:00</td>
+<td><code>0 22 * * 1-5</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Q：企业微信没有邮件/知识库功能怎么办？</h3>
+<p>A：系统已做适配：
+- 邮件 → 用消息记录替代
+- 知识库 → 智能表格做索引 + 文档做内容存储
+- 飞书多维表 → 企业微信智能表格
+- 飞书文档 → 企业微信文档</p>
+<h3>Q：API 调用报错怎么办？</h3>
+<p>A：常见错误码：
+- <strong>301085</strong> — docid 无效，改用 url 参数
+- <strong>2022004</strong> — 字段未找到，先执行 <code>smartsheet_add_fields</code>
+- <strong>2022003</strong> — 记录不存在，先执行 <code>smartsheet_add_records</code></p>
+<hr />
+<h2>更多文档</h2>
+<ul>
+<li><a href="wecom-cli.md">wecom-cli 命令参考</a> — 全部 CLI 命令和参数说明</li>
+<li><a href="README-crm.md">CRM 详细文档</a> — CRM Skill 的详细使用说明</li>
+</ul>
+  </div>
+</section>
+
     <footer class="footer" id="contact">
         <div class="container">
         <div class="footer-content">

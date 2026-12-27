@@ -316,7 +316,7 @@
 
     <!-- Hero Section -->
     <section class="hero">
-        <div style="font-size: 4em; margin-bottom: 20px;">🔍</div>
+        <img class="pfix-cover" src="assets/readme/claude-code-deep-research/01.jpg" alt="Claude Code Deep Research" loading="eager">
         <h1>Claude Code/Codex/Workbuddy  Deep Research</h1>
         <p>基于 Claude Code/Codex/Workbuddy  的深度研究 Agent 系统，实现类似 OpenAI 和 Google 的 Deep Research 功能，通过 Graph of Thoughts 框架和多智能体协作完成专业研究</p>
         <div class="hero-stats">
@@ -705,6 +705,316 @@
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/claude-code-deep-research/02.jpg" alt="Claude Code/Codex/Workbuddy Deep Research" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claude-code-deep-research/03.png" alt="Claude Code/Codex/Workbuddy Deep Research" loading="lazy"><figcaption>截图 3</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claude-code-deep-research/04.png" alt="Claude Code/Codex/Workbuddy Deep Research" loading="lazy"><figcaption>截图 4</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claude-code-deep-research/05.png" alt="Claude Code/Codex/Workbuddy Deep Research" loading="lazy"><figcaption>截图 5</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claude-code-deep-research/06.png" alt="Claude Code/Codex/Workbuddy Deep Research" loading="lazy"><figcaption>截图 6</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claude-code-deep-research/07.png" alt="Claude Code/Codex/Workbuddy Deep Research" loading="lazy"><figcaption>截图 7</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claude-code-deep-research/08.png" alt="Claude Code/Codex/Workbuddy Deep Research" loading="lazy"><figcaption>截图 8</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/Claude-Code-Deep-Research-main" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>A sophisticated multi-agent research framework that implements OpenAI's Deep Research and Google Gemini's Deep Research capabilities using Claude Code's native features.</p>
+<h2>Overview</h2>
+<p>This project leverages Claude Code's Skills and Commands system to conduct comprehensive, citation-backed research through:</p>
+<ul>
+<li><strong>Graph of Thoughts (GoT) Framework</strong> - Intelligent research path management with graph-based reasoning</li>
+<li><strong>7-Phase Deep Research Process</strong> - Structured methodology for quality research</li>
+<li><strong>Multi-Agent Architecture</strong> - Parallel research agents with specialized roles</li>
+<li><strong>Citation Validation System</strong> - A-E source quality ratings with chain-of-verification</li>
+</ul>
+<h2>Quick Start</h2>
+<h3>Prerequisites</h3>
+<ul>
+<li>Claude Code CLI installed</li>
+<li>Active Claude Code account with API access</li>
+</ul>
+<h3>Installation</h3>
+<ol>
+<li>Clone this repository:</li>
+</ol>
+<pre><code class="language-bash">git clone &lt;repository-url&gt;
+cd Claude-Code-Deep-Research-main
+</code></pre>
+<ol start="2">
+<li>The Skills and Commands are already configured in <code>.claude/</code> directory</li>
+</ol>
+<h3>Basic Usage</h3>
+<p>The simplest way to conduct deep research:</p>
+<pre><code class="language-bash">/deep-research [your research topic]
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code class="language-bash">/deep-research AI applications in clinical diagnosis
+</code></pre>
+<p>This single command will:
+1. Ask clarifying questions to refine your research needs
+2. Create a structured research plan
+3. Deploy multiple parallel research agents
+4. Synthesize findings into a comprehensive report
+5. Validate all citations
+6. Output results to <code>RESEARCH/[topic]/</code> directory</p>
+<h2>Advanced Usage</h2>
+<h3>Step-by-Step Research Workflow</h3>
+<p>For more control over the research process:</p>
+<h4>1. Refine Your Question</h4>
+<pre><code class="language-bash">/refine-question Should I use WebAssembly for my project?
+</code></pre>
+<p>The Question Refiner will ask 5-6 clarifying questions about:
+- Specific focus areas
+- Output format requirements
+- Geographic and time scope
+- Target audience
+- Special requirements</p>
+<h4>2. Plan Research (Optional)</h4>
+<pre><code class="language-bash">/plan-research [structured prompt from step 1]
+</code></pre>
+<p>Creates a detailed execution plan showing:
+- How the topic breaks into subtopics
+- Which agents will be deployed
+- Expected timeline</p>
+<h4>3. Execute Research</h4>
+<pre><code class="language-bash">/deep-research [your topic]
+</code></pre>
+<h4>4. Synthesize Findings (If needed)</h4>
+<pre><code class="language-bash">/synthesize-findings RESEARCH/[topic]/research_notes/
+</code></pre>
+<h4>5. Validate Citations</h4>
+<pre><code class="language-bash">/validate-citations RESEARCH/[topic]/full_report.md
+</code></pre>
+<h2>Project Structure</h2>
+<pre><code>claude-code-deep-research/
+├── .claude/
+│   ├── skills/                    # Research skills
+│   │   ├── question-refiner/      # Question refinement
+│   │   ├── research-executor/     # Main research execution
+│   │   ├── got-controller/        # Graph of Thoughts controller
+│   │   ├── citation-validator/    # Citation validation
+│   │   └── synthesizer/           # Research synthesis
+│   ├── commands/                  # User commands
+│   │   ├── deep-research.md       # Main research command
+│   │   ├── refine-question.md     # Question refinement
+│   │   ├── plan-research.md       # Research planning
+│   │   ├── synthesize-findings.md # Findings synthesis
+│   │   └── validate-citations.md  # Citation validation
+│   └── settings.local.json        # Tool permissions
+├── RESEARCH/                      # Research outputs
+│   └── [topic_name]/
+│       ├── README.md
+│       ├── executive_summary.md
+│       ├── full_report.md
+│       ├── data/
+│       ├── visuals/
+│       ├── sources/
+│       ├── research_notes/
+│       └── appendices/
+├── CLAUDE.md                      # Quick reference for Claude Code
+├── CLAUDE2.md                     # Graph of Thoughts guide
+├── PROJECT_UNDERSTANDING.md       # Architecture documentation
+├── IMPLEMENTATION_GUIDE.md        # User guide with examples
+└── README.md                      # This file
+</code></pre>
+<h2>Research Output Structure</h2>
+<p>Each research project creates a structured output:</p>
+<pre><code>RESEARCH/[topic_name]/
+├── README.md                    # Overview and navigation
+├── executive_summary.md         # 1-2 page key findings
+├── full_report.md               # Complete analysis (20-50 pages)
+├── data/
+│   └── statistics.md            # Key numbers and facts
+├── visuals/
+│   └── descriptions.md          # Chart/graph descriptions
+├── sources/
+│   ├── bibliography.md          # Complete citations
+│   └── source_quality_table.md  # A-E quality ratings
+├── research_notes/
+│   └── agent_findings_summary.md # Raw agent outputs
+└── appendices/
+    ├── methodology.md           # Research methods
+    └── limitations.md           # Unknowns and gaps
+</code></pre>
+<h2>Citation Requirements</h2>
+<p>Every factual claim includes:
+1. Author/Organization name
+2. Publication date
+3. Source title
+4. Direct URL/DOI
+5. Page numbers (if applicable)</p>
+<p><strong>Source Quality Ratings:</strong>
+- <strong>A</strong>: Peer-reviewed RCTs, systematic reviews, meta-analyses
+- <strong>B</strong>: Cohort studies, clinical guidelines, reputable analysts
+- <strong>C</strong>: Expert opinion, case reports, mechanistic studies
+- <strong>D</strong>: Preprints, preliminary research, blogs
+- <strong>E</strong>: Anecdotal, theoretical, speculative</p>
+<h2>Graph of Thoughts Framework</h2>
+<p>The GoT framework manages research as a graph with these operations:</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Generate(k)</strong></td>
+<td>Spawn k parallel research paths</td>
+<td>Generate(4) from root → 4 research paths</td>
+</tr>
+<tr>
+<td><strong>Aggregate(k)</strong></td>
+<td>Merge k findings into synthesis</td>
+<td>Aggregate(3) → 1 comprehensive report</td>
+</tr>
+<tr>
+<td><strong>Refine(1)</strong></td>
+<td>Improve existing finding</td>
+<td>Refine(node_5) → Enhanced quality</td>
+</tr>
+<tr>
+<td><strong>Score</strong></td>
+<td>Rate quality (0-10)</td>
+<td>Score based on citations, accuracy</td>
+</tr>
+<tr>
+<td><strong>KeepBestN(n)</strong></td>
+<td>Prune to top n nodes</td>
+<td>KeepBestN(3) → Retain best 3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Research Patterns:</strong>
+- <strong>Balanced</strong>: Generate(4-5) → Score best → Deepen top → Aggregate
+- <strong>Depth-first</strong>: Generate(3) → Take best → Generate(3) from it
+- <strong>Breadth-first</strong>: Generate(8) → KeepBestN(5) → Generate(2) each</p>
+<h2>Documentation</h2>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CLAUDE.md</code></td>
+<td>Quick reference for Claude Code instances</td>
+</tr>
+<tr>
+<td><code>CLAUDE2.md</code></td>
+<td>Complete Graph of Thoughts implementation</td>
+</tr>
+<tr>
+<td><code>PROJECT_UNDERSTANDING.md</code></td>
+<td>Detailed architecture and design</td>
+</tr>
+<tr>
+<td><code>IMPLEMENTATION_GUIDE.md</code></td>
+<td>User guide with examples and workflows</td>
+</tr>
+</tbody>
+</table>
+<h2>Commands Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Usage</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/deep-research</code></td>
+<td><code>/deep-research [topic]</code></td>
+<td>Execute complete research workflow</td>
+</tr>
+<tr>
+<td><code>/refine-question</code></td>
+<td><code>/refine-question [question]</code></td>
+<td>Refine into structured prompt</td>
+</tr>
+<tr>
+<td><code>/plan-research</code></td>
+<td><code>/plan-research [prompt]</code></td>
+<td>Create execution plan</td>
+</tr>
+<tr>
+<td><code>/synthesize-findings</code></td>
+<td><code>/synthesize-findings [dir]</code></td>
+<td>Combine research outputs</td>
+</tr>
+<tr>
+<td><code>/validate-citations</code></td>
+<td><code>/validate-citations [file]</code></td>
+<td>Verify citation quality</td>
+</tr>
+</tbody>
+</table>
+<h2>Examples</h2>
+<h3>Market Research</h3>
+<pre><code class="language-bash">/deep-research AI in healthcare market, focus on clinical diagnosis,
+             comprehensive report, global scope, 2022-2024 data,
+             audience is healthcare executives
+</code></pre>
+<h3>Technical Assessment</h3>
+<pre><code class="language-bash">/deep-research WebAssembly vs JavaScript performance benchmarks
+</code></pre>
+<h3>Academic Literature Review</h3>
+<pre><code class="language-bash">/deep-research Transformer architectures in AI,
+             peer-reviewed sources only, 2017-present,
+             comprehensive literature review
+</code></pre>
+<h2>Features</h2>
+<ul>
+<li>Multi-agent parallel research (3-8 agents simultaneously)</li>
+<li>Graph of Thoughts optimization for quality</li>
+<li>Automatic citation validation</li>
+<li>Source quality ratings (A-E scale)</li>
+<li>Chain-of-verification to prevent hallucinations</li>
+<li>Structured output with executive summaries</li>
+<li>Cross-source triangulation</li>
+</ul>
+<h2>Performance</h2>
+<ul>
+<li><strong>Quick research</strong> (narrow topic): 10-15 minutes</li>
+<li><strong>Standard research</strong> (moderate scope): 20-30 minutes</li>
+<li><strong>Comprehensive research</strong> (broad scope): 30-60 minutes</li>
+<li><strong>Academic literature review</strong>: 45-90 minutes</li>
+</ul>
+<h2>Contributing</h2>
+<p>Contributions are welcome! To add new skills or improvements:</p>
+<ol>
+<li>Follow the skill structure in <code>.claude/skills/</code></li>
+<li>Include <code>SKILL.md</code>, <code>instructions.md</code>, <code>examples.md</code></li>
+<li>Test with diverse research topics</li>
+<li>Update documentation</li>
+</ol>
+<h2>License</h2>
+<p>This project is provided as-is for educational and research purposes.</p>
+<h2>Acknowledgments</h2>
+<ul>
+<li>Graph of Thoughts framework inspired by <a href="https://github.com/spcl/graph-of-thoughts" target="_blank" rel="noopener">SPCL, ETH Zürich</a></li>
+<li>Built with <a href="https://claude.ai/code" target="_blank" rel="noopener">Claude Code</a></li>
+<li>7-Phase Research Process based on deep research best practices</li>
+</ul>
+<hr />
+<p><strong>For detailed usage instructions, see <a href="IMPLEMENTATION_GUIDE.md">IMPLEMENTATION_GUIDE.md</a></strong></p>
+<p><strong>For architecture details, see <a href="PROJECT_UNDERSTANDING.md">PROJECT_UNDERSTANDING.md</a></strong></p>
+  </div>
+</section>
+
     <footer style="background: #1e293b; color: white; padding: 60px 20px; text-align: center;">
         <div style="max-width: 1200px; margin: 0 auto;">
             <h3 style="margin-bottom: 20px;">AI工具集合</h3>

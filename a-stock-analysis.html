@@ -356,7 +356,6 @@
             <div class="product-hero">
                 <div class="product-hero-content">
                     <div>
-                        <div class="product-hero-icon">📈</div>
                         <h1>A股智能分析系统</h1>
                         <p class="subtitle">
                             基于AKShare和CrewAI的专业A股投资分析平台，通过多Agent协作提供智能化的投资决策支持。
@@ -395,12 +394,7 @@
                             <a href="/" class="btn btn-secondary">返回首页</a>
                         </div>
                     </div>
-                    <div class="product-hero-visual">
-                        <div style="text-align: center;">
-                            <div style="font-size: 8rem; margin-bottom: 1rem;">📈</div>
-                            <div style="font-size: 1.25rem; color: var(--text-secondary);">专业驱动的投资分析工具</div>
-                        </div>
-                    </div>
+                    <div class="product-hero-visual"><img class="pfix-hero-shot" src="assets/a-stock-analysis/01.png" alt="A股智能分析系统" loading="eager"></div>
                 </div>
             </div>
 
@@ -710,6 +704,142 @@ llm = ChatOpenAI(model='gpt-4')
             </div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/easy_investment_Agent_crewai" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>基于AKShare和CrewAI的A股智能分析平台，通过多Agent协作提供专业的A股投资分析。</p>
+<h2>🚀 项目特色</h2>
+<ul>
+<li><strong>📊 全面的A股数据分析</strong>：实时行情、财务数据、资金流向、市场情绪</li>
+<li><strong>🤖 多Agent协作</strong>：4个专业化AI角色协同工作</li>
+<li><strong>🇨🇳 A股市场特色</strong>：针对中国股市特点优化分析</li>
+<li><strong>📈 专业分析工具</strong>：基于AKShare的专业数据源</li>
+<li><strong>🎯 智能投资建议</strong>：综合分析提供投资决策参考</li>
+</ul>
+<h2>🏗️ 系统架构</h2>
+<h3>四大专业Agent</h3>
+<ol>
+<li><strong>📈 A股市场分析师</strong>：技术面、政策面、资金面分析</li>
+<li><strong>💰 财务报表专家</strong>：财务比率、趋势分析、同业对比</li>
+<li><strong>😊 市场情绪研究员</strong>：资金流向、市场情绪、政策影响</li>
+<li><strong>💼 A股投资顾问</strong>：综合分析、投资策略、风险控制</li>
+</ol>
+<h3>专业工具集</h3>
+<ul>
+<li><strong>📊 A股数据工具</strong>：实时行情、历史数据、财务指标</li>
+<li><strong>🧮 财务分析工具</strong>：深度财务分析、同业对比</li>
+<li><strong>😐 市场情绪工具</strong>：资金流向、新闻情绪、技术情绪</li>
+<li><strong>🔢 计算器工具</strong>：安全数学计算</li>
+</ul>
+<h2>📦 安装和使用</h2>
+<h3>环境要求</h3>
+<ul>
+<li>Python 3.12+</li>
+<li>推荐使用Poetry管理依赖</li>
+</ul>
+<h3>安装步骤</h3>
+<ol>
+<li><strong>克隆项目</strong></li>
+</ol>
+<pre><code class="language-bash">git clone &lt;repository-url&gt;
+cd stock_analysis_a_stock
+</code></pre>
+<ol start="2">
+<li><strong>安装依赖</strong></li>
+</ol>
+<pre><code class="language-bash">poetry install --no-root
+</code></pre>
+<p>或者： Install dependencies with UV 
+   <code>bash
+   uv sync  # Installs all dependencies and creates virtual environment</code></p>
+<ol start="3">
+<li><strong>配置环境</strong></li>
+</ol>
+<pre><code class="language-bash">cp .env.example .env
+# 编辑.env文件配置必要参数
+</code></pre>
+<ol start="4">
+<li><strong>运行分析</strong></li>
+</ol>
+<pre><code class="language-bash"># 默认分析腾讯控股
+poetry run python src/a_stock_analysis/main.py
+
+# 或使用安装的脚本
+poetry run a_stock_analysis
+</code></pre>
+<h3>分析示例</h3>
+<p>系统默认分析腾讯控股（00700.HK），您可以修改 <code>main.py</code> 中的参数来分析其他股票：</p>
+<pre><code class="language-python">inputs = {
+    'company_name': '贵州茅台',
+    'stock_code': '600519.SH',  # A股股票代码
+    'market': 'SH'               # SH=上交所, SZ=深交所, HK=港股
+}
+</code></pre>
+<h3>支持的股票代码格式</h3>
+<ul>
+<li><strong>上交所A股</strong>：<code>600519.SH</code></li>
+<li><strong>深交所A股</strong>：<code>000001.SZ</code></li>
+<li><strong>港股</strong>：<code>00700.HK</code></li>
+</ul>
+<h2>🔧 自定义配置</h2>
+<h3>切换AI模型</h3>
+<p>在 <code>src/a_stock_analysis/crew.py</code> 中，您可以：</p>
+<pre><code class="language-python"># 使用Ollama本地模型（默认）
+from langchain.llms import Ollama
+llm = Ollama(model=&quot;llama3.1&quot;)
+
+# 或使用OpenAI GPT模型
+from langchain.chat_models import ChatOpenAI
+llm = ChatOpenAI(model='gpt-4')
+</code></pre>
+<h3>修改Agent配置</h3>
+<p>编辑 <code>config/agents.yaml</code> 来调整各Agent的角色、目标和背景故事。</p>
+<h3>自定义分析任务</h3>
+<p>编辑 <code>config/tasks.yaml</code> 来修改分析任务的具体要求和输出格式。</p>
+<h2>📋 功能特性</h2>
+<h3>数据获取能力</h3>
+<ul>
+<li>✅ 实时行情数据</li>
+<li>✅ 历史K线数据</li>
+<li>✅ 财务报表数据</li>
+<li>✅ 资金流向数据</li>
+<li>✅ 行业板块数据</li>
+<li>✅ 市场情绪指标</li>
+</ul>
+<h3>分析维度</h3>
+<ul>
+<li>🔍 <strong>技术分析</strong>：K线形态、均线系统、技术指标</li>
+<li>📊 <strong>财务分析</strong>：财务比率、趋势分析、同业对比</li>
+<li>💧 <strong>资金分析</strong>：主力资金、北向资金、散户资金</li>
+<li>😊 <strong>情绪分析</strong>：市场情绪、政策影响、热点追踪</li>
+<li>🎯 <strong>投资建议</strong>：评级目标、策略建议、风险控制</li>
+</ul>
+<h3>A股特色功能</h3>
+<ul>
+<li>🏢 <strong>政策影响分析</strong>：关注中国政策对股市的影响</li>
+<li>📉 <strong>涨跌停分析</strong>：考虑A股涨跌停限制的影响</li>
+<li>🇨🇳 <strong>散户情绪</strong>：分析A股散户投资者的心理特征</li>
+<li>💰 <strong>资金轮动</strong>：追踪中国特色的资金流向规律</li>
+</ul>
+<h2>⚠️ 风险提示</h2>
+<ul>
+<li>本系统仅供学习研究使用，不构成投资建议</li>
+<li>A股市场风险较高，投资需谨慎</li>
+<li>建议结合多种分析方法做出投资决策</li>
+<li>过往业绩不代表未来表现</li>
+</ul>
+<h2>🤝 贡献指南</h2>
+<p>欢迎提交Issue和Pull Request来改进这个项目！</p>
+<h2>📄 许可证</h2>
+<p>本项目采用MIT许可证。</p>
+<hr />
+<p><strong>免责声明</strong>：本系统提供的信息和分析仅供参考，不构成投资建议。投资有风险，入市需谨慎。</p>
+  </div>
+</section>
 
     <footer class="footer">
         <div class="container">

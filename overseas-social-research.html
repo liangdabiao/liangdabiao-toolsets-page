@@ -75,6 +75,7 @@
         <div class="hero-badge">市场与选题调研类 · 23 star</div>
         <h1>想验证一个出海想法？它扫完五平台再给 0-100 分 —— overseas-social-research 介绍</h1>
         <p>海外社媒调研 / 出海市场验证器：基于 Monid 数据接口，一次采集 TikTok、Instagram、YouTube、Reddit、X 的公开帖子与评论，提炼需求、痛点、竞品方案与情绪，给出 0-100 综合评分并生成自包含 HTML 调研报告。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/overseas-social-research/01.png" alt="想验证一个出海想法？它扫完五平台再给 0-100 分 —— overseas-social-research 介绍" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">23</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🔍</span><span class="stat-label">市场与选题调研类</span></div>
@@ -204,6 +205,372 @@
             <div class="category-content">A: 需要 Monid CLI 与 MONID_API_KEY，数据按次扣费。（GitHub 当前 23 star，最近推送 2026-12-23。）</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/overseas-social-research-skill" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>把一个想法、品类或关键词丢进海外社媒，看看当地用户在聊什么、抱怨什么、竞品是谁、有没有人愿意付费，最后产出一份可交付的 HTML 调研报告。</p>
+<p>基于 <a href="https://monid.ai" target="_blank" rel="noopener">Monid</a> 数据接口，一次覆盖 <strong>TikTok / Instagram / YouTube / Reddit / X</strong> 五个平台，并可选 <strong>Facebook</strong>（付费端点）；脚本负责采集与归一化，AI 负责分析、评分与写作。</p>
+<hr />
+<h2>真实案例：DeepSeek 海外社媒讨论与评价（2026-12）</h2>
+<p>一次 <code>full</code> 模式实测，产物全部在 <a href="examples/deepseek-2026-12/"><code>examples/deepseek-2026-12/</code></a>：</p>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th style="text-align: right;">相关帖</th>
+<th style="text-align: right;">抓取评论</th>
+<th style="text-align: right;">总播放</th>
+<th style="text-align: right;">总点赞</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TikTok</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">5.77M</td>
+<td style="text-align: right;">1.08M</td>
+</tr>
+<tr>
+<td>Instagram</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">2.3K</td>
+</tr>
+<tr>
+<td>YouTube</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">1.85M</td>
+<td style="text-align: right;">25.1K</td>
+</tr>
+<tr>
+<td>Reddit</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">4.1K</td>
+</tr>
+<tr>
+<td>X (Twitter)</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">25.22M</td>
+<td style="text-align: right;">157.1K</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>评分：<strong>84/100 🟢</strong>（声量强劲，口碑以「开源 + 性价比」为主线，平台分化明显）</li>
+<li>关键发现：</li>
+<li>X 上官方账号主导，V4.1-Flash-1214 单帖 6.45M 播放、50.4K 赞；高赞回复集中在开源叙事（<code>OpenAI… ended up staying closed</code> 3,993 赞）</li>
+<li>YouTube 是最有信息量的平台：12/15–12/18 四条测评合计 1.56M 播放，既肯定性价比（<code>Deepseek is the reason we have cheap Luna and Haiku models</code> 236 赞），也热议「无审查」与华为昇腾</li>
+<li>TikTok 声量最高但娱乐化：点赞 Top 5 全为俄语梗图，最高一条 1.03M 播放、287.6K 赞</li>
+<li>Reddit 技术圈最挑剔：r/LocalLLaMA 质疑「12/16GB 显存本地跑」的夸大宣传（1.9K 赞），另有《Claude $20 is better than DeepSeek api》等争议帖</li>
+<li>产物：<a href="https://liangdabiao.github.io/overseas-social-research-skill/" target="_blank" rel="noopener">HTML 报告（在线查看）</a> · <a href="examples/deepseek-2026-12/deepseek_overseas_20261223.html">仓库内报告文件</a> · <a href="examples/deepseek-2026-12/analysis.json">analysis.json</a> · <a href="examples/deepseek-2026-12/digest.md">digest.md</a> · <a href="examples/deepseek-2026-12/data.json">原始数据</a></li>
+</ul>
+<blockquote>
+<p>报告为单文件 HTML，离线可直接打开。该案例也说明本 Skill 不只做「选品验证」，同样适合品牌/话题/竞品调研（见下文「自定义报告标题」）。</p>
+</blockquote>
+<p><strong>Facebook 专题（2026-12）</strong>：用 <code>--platforms facebook --mode full</code> 另跑一轮，38 条相关帖、10.5K 反应、1,002 评论、1,284 分享，评分 <strong>78/100 🟡</strong>（新闻页 + 多语种开发者号主导；显存门槛、跑分独立性与安全/监管是主要质疑）。报告见 <a href="examples/deepseek-facebook-2026-12/"><code>examples/deepseek-facebook-2026-12/</code></a>。</p>
+<hr />
+<h2>能做什么</h2>
+<ul>
+<li>一次检索 5 个平台（可加 Facebook）的公开帖子，按相关性 + 互动量排序，并去重</li>
+<li>自动抓取重点帖子的评论（各平台免费额度耗尽时自动切付费兜底）</li>
+<li>生成紧凑 <code>digest.md</code> 供 AI 阅读，输出结构化 <code>analysis.json</code></li>
+<li>按 5 个维度给出 0–100 综合评分与判断，提炼痛点、争议、竞品、信号、画像与分平台情绪</li>
+<li>渲染自包含 HTML 报告（内联 CSS，离线可读，带证据引用与数据口径说明）</li>
+</ul>
+<hr />
+<h2>安装</h2>
+<h3>1. 前置条件</h3>
+<ul>
+<li><strong>Node.js ≥ 18</strong></li>
+<li><strong>Monid CLI</strong>（数据来源，按次计费，注册后送起始额度）：</li>
+</ul>
+<pre><code class="language-bash">npm install -g @monid-ai/cli@latest
+monid whoami    # 未登录会提示没有 active key
+</code></pre>
+<ul>
+<li><strong>Monid API Key</strong>：在 <a href="https://monid.ai" target="_blank" rel="noopener">monid.ai</a> 控制台获取，写入工作目录 <code>.env</code>：</li>
+</ul>
+<pre><code>MONID_API_KEY=monid_live_xxxxxxxx
+</code></pre>
+<p>并激活一次（写入本机凭据库）：</p>
+<pre><code class="language-bash">printf '%s' &quot;$MONID_API_KEY&quot; | monid keys add -l default
+monid balance   # 查看余额
+</code></pre>
+<h3>2. 安装 Skill 到你的 Agent</h3>
+<p>本 Skill 是纯 Markdown + Node 脚本，不绑定特定 Agent。把仓库放进你的 Agent 的 skills 目录即可（Codex、Claude Code、WorkBuddy、Cursor 或 <code>.agent/skills/</code> 通用约定都行），也可以直接对 Agent 说：</p>
+<blockquote>
+<p>安装这个 skill：https://github.com/liangdabiao/overseas-social-research-skill</p>
+</blockquote>
+<p>安装后新开对话，说「帮我调研 XX 在海外有没有市场」即可触发。</p>
+<hr />
+<h2>使用</h2>
+<h3>对话触发</h3>
+<pre><code>帮我看看便携榨汁杯在欧美有没有市场
+/overseas-social-research 调研 deepseek 近三个月在海外社媒的讨论和评价
+</code></pre>
+<p>AI 会按 4 步执行：明确关键词 → 运行采集脚本 → 读 digest 写 <code>analysis.json</code> → 渲染 HTML 并汇报一句话结论。</p>
+<h3>手动运行</h3>
+<p>脚本也可以直接跑（<code>SKILL_DIR</code> 换成你的 skill 目录）：</p>
+<pre><code class="language-bash">node &quot;$SKILL_DIR/scripts/collect.mjs&quot; --query &quot;portable blender&quot; --mode fast --time last-3-months
+# 读 data/overseas_portable_blender_&lt;ts&gt;.digest.md，写同名 .analysis.json（schema 见 SKILL.md）
+node &quot;$SKILL_DIR/scripts/render.mjs&quot; --data data/xxx.json --analysis data/xxx.analysis.json --out reports/xxx.html
+</code></pre>
+<h3>collect.mjs 参数</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+<th>默认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--query</code></td>
+<td>必填，搜索词（英文效果最好）</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>--keywords</code></td>
+<td>同义词/相关词，逗号分隔，提高召回</td>
+<td>空</td>
+</tr>
+<tr>
+<td><code>--platforms</code></td>
+<td><code>tiktok,instagram,youtube,reddit,x</code>，可加 <code>facebook</code>（付费，需显式指定）</td>
+<td>前五个</td>
+</tr>
+<tr>
+<td><code>--mode</code></td>
+<td><code>fast</code>（每平台 Top 2 帖评论）或 <code>full</code>（Top 4）</td>
+<td><code>fast</code></td>
+</tr>
+<tr>
+<td><code>--time</code></td>
+<td><code>this-week</code> / <code>this-month</code> / <code>last-3-months</code> / <code>last-6-months</code> / <code>all-time</code></td>
+<td><code>last-3-months</code></td>
+</tr>
+<tr>
+<td><code>--max-posts</code></td>
+<td>覆盖每平台抓评论的帖数</td>
+<td>2 / 4</td>
+</tr>
+<tr>
+<td><code>--concurrency</code></td>
+<td>Monid 并发数</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>--out</code></td>
+<td>输出 JSON 路径</td>
+<td><code>data/overseas_&lt;slug&gt;_&lt;ts&gt;.json</code></td>
+</tr>
+</tbody>
+</table>
+<h3>模式选择</h3>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>耗时</th>
+<th>数据量</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚡ fast（默认）</td>
+<td>2–3 分钟</td>
+<td>每平台 Top 2 帖评论，Reddit 25 条</td>
+<td>快速判断值不值得做</td>
+</tr>
+<tr>
+<td>🐢 full</td>
+<td>4–6 分钟</td>
+<td>每平台 Top 4 帖评论，TikTok 合并 most-liked，Reddit 50 条</td>
+<td>正式报告 / 决策</td>
+</tr>
+</tbody>
+</table>
+<h3>输出</h3>
+<ul>
+<li><code>reports/{关键词}_{时间戳}.html</code> — 调研报告（单文件，离线可看）</li>
+<li><code>data/overseas_{关键词}_{时间戳}.json</code> — 全量结构化数据（<code>meta</code> / <code>summary</code> / <code>posts</code> / <code>comments</code>）</li>
+<li><code>data/overseas_{关键词}_{时间戳}.digest.md</code> — 供 AI 分析的紧凑摘要</li>
+<li><code>data/overseas_{关键词}_{时间戳}.analysis.json</code> — AI 分析结果（评分、结论、证据）</li>
+</ul>
+<hr />
+<h2>评分模型</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align: right;">权重</th>
+<th>看什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>讨论热度与需求信号</td>
+<td style="text-align: right;">25</td>
+<td>相关帖数量、播放/点赞/评论量级、评论里是否有人主动求链接/求推荐</td>
+</tr>
+<tr>
+<td>痛点强度与普遍性</td>
+<td style="text-align: right;">25</td>
+<td>痛点是否高频、具体、跨平台重复出现</td>
+</tr>
+<tr>
+<td>竞争缺口 / 现有方案不满足度</td>
+<td style="text-align: right;">20</td>
+<td>现有品牌是否被吐槽、是否集中少数大牌、是否有未满足细分</td>
+</tr>
+<tr>
+<td>商业可行性与付费路径</td>
+<td style="text-align: right;">15</td>
+<td>价格讨论、购买渠道、冲动消费属性</td>
+</tr>
+<tr>
+<td>传播 / 趋势动能</td>
+<td style="text-align: right;">15</td>
+<td>近期发帖密度、UGC 模仿、分享/收藏比、达人参与度</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>分数</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80–100</td>
+<td>🟢 市场机会很大 / 声量口碑强劲</td>
+</tr>
+<tr>
+<td>60–79</td>
+<td>🟡 有一定市场潜力</td>
+</tr>
+<tr>
+<td>40–59</td>
+<td>🟠 需要进一步验证</td>
+</tr>
+<tr>
+<td>0–39</td>
+<td>🔴 市场风险较高</td>
+</tr>
+</tbody>
+</table>
+<p>硬性要求：每个维度至少对应 1 条 digest 证据；缺失平台不能当强证据；样本小要在结论里写「置信度有限」。</p>
+<h3>自定义报告标题（话题 / 品牌调研）</h3>
+<p><code>analysis.json</code> 可加 <code>labels</code> 覆盖报告小节标题，例如把「关键痛点 / 市场机会」换成「主要批评与争议 / 机会与启示」，参考 <a href="examples/deepseek-2026-12/analysis.json"><code>examples/deepseek-2026-12/analysis.json</code></a>：</p>
+<pre><code class="language-json">&quot;labels&quot;: {
+  &quot;pain_points&quot;: &quot;主要批评与争议&quot;,
+  &quot;existing_solutions&quot;: &quot;竞争格局与替代方案&quot;,
+  &quot;market_signals&quot;: &quot;关键信号与证据&quot;,
+  &quot;opportunities&quot;: &quot;机会与启示&quot;,
+  &quot;recommendations&quot;: &quot;对品牌 / 观察者的建议&quot;,
+  &quot;comment_tags&quot;: &quot;讨论维度拆解&quot;,
+  &quot;personas&quot;: &quot;核心讨论人群&quot;
+}
+</code></pre>
+<hr />
+<h2>数据源与成本</h2>
+<p>数据来自 <strong>Monid</strong>（<a href="https://monid.ai" target="_blank" rel="noopener">monid.ai</a>）统一接口，按次计费：</p>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>搜索（主 → 回退）</th>
+<th>评论（免费 → 付费兜底）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TikTok</td>
+<td><code>unlimitedscrapers /tiktok/search-keyword</code>（$0.00027，full 模式另拉 most-liked）</td>
+<td><code>sft /free/tiktok/comments</code> → <code>unlimitedscrapers /tiktok/comments</code>（$0.0004）</td>
+</tr>
+<tr>
+<td>Instagram</td>
+<td><code>litescrape /instagram/search-popular</code>（$0.00015）→ 404/空结果回退 <code>scrapecreators /instagram/search-hashtag</code>（$0.0019）</td>
+<td><code>sft /free/instagram/comments</code> → <code>scrapecreators /instagram/post-comments</code>（$0.0019）</td>
+</tr>
+<tr>
+<td>YouTube</td>
+<td><code>sft /free/youtube/search</code> → <code>crawl4ai /youtube/search</code>（$0.00027）</td>
+<td><code>sft /free/youtube/comments</code> → <code>dataforseo /serp/youtube-comments</code>（$0.002）</td>
+</tr>
+<tr>
+<td>Reddit</td>
+<td><code>litescrape /reddit/search</code>（$0.00015）</td>
+<td><code>sft /free/reddit/comments</code> → <code>anyapi /reddit.post_comments</code>（$0.0005）</td>
+</tr>
+<tr>
+<td>X (Twitter)</td>
+<td><code>sft /free/x/search</code> → <code>scrapecreators /twitter/search-posts</code>（$0.0019，无日期过滤）</td>
+<td><code>sft /free/x/replies</code> → <code>anyapi /twitter.replies</code>（$0.0002）</td>
+</tr>
+<tr>
+<td>Facebook（可选）</td>
+<td><code>anyapi /facebook.search_posts</code> route=socialcrawl（$0.00102/条，每次最多 20 条 ≈ $0.0204；full 模式用 <code>--keywords</code> 第 1 个词再搜一轮）</td>
+<td><code>anyapi /facebook.post_comments</code>（$0.0012/首屏，约 8–10 条）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>sft /free/*</code> 共用免费额度：<strong>50 次/小时、200 次/天（按 workspace）</strong>。脚本检测到限流后自动切付费兜底，无需手动处理。</li>
+<li>单次运行成本：免费额度可用时约 <strong>$0.001</strong>；全靠付费兜底时 fast 约 <strong>$0.005–0.012</strong>、full 最坏约 <strong>$0.02</strong>。</li>
+<li>Facebook 单独计费：搜索每次约 <strong>$0.0204</strong>（20 条，无免费额度），评论每帖约 <strong>$0.0012</strong>；跑一轮 Facebook 专题约 <strong>$0.08</strong>（2 次搜索 + 4 帖评论）。</li>
+<li>运行前可用 <code>monid balance</code> 查看余额；余额为 0 时先充值。</li>
+</ul>
+<hr />
+<h2>口径与限制</h2>
+<ul>
+<li><strong>互动口径各平台不同</strong>，只在平台内比较：TikTok = 赞 + 藏×2 + 转×3 + 评×3；YouTube = 赞 + 评×3；Reddit = upvotes + 评×2；X = 赞 + 回复×3 + 转发×3；Facebook = 反应 + 评×3 + 转×3，无播放量。Instagram 主端点只返回播放量（互动按播放量计），hashtag 回退端点返回真实点赞与评论（赞 + 评×3），以各帖 <code>engagementBasis</code> 为准，二者不可混比。</li>
+<li><strong>相关性过滤</strong>：默认要求命中搜索词全部词元的 60%（单词搜索为 1 个），<code>RELEVANT</code> 之外标 <code>NOT VERIFIED</code>，分析时不采信。</li>
+<li><strong>样本偏差</strong>：关键词搜索结果 + 评论样本，不等于市场规模；结论统一写成「样本显示…」。</li>
+<li><strong>已知盲区</strong>：</li>
+<li>X 免费搜索走 Google 索引，结果常以官方/大号为主，独立讨论会被低估；需结合 Reddit/YouTube 判断真实口碑。</li>
+<li>Reddit 关键词搜索返回少且杂，相关帖可能只有个位数，样本不足时要在报告中如实写明。</li>
+<li>Instagram 话题页不存在时主端点 404，回退 hashtag 搜索后数据量仍可能偏小。</li>
+<li>Facebook 每次搜索最多返回 20 条、无排序参数；评论只抓首屏（约 8–10 条），评论占全部评论的比例很低，需在报告中标注。</li>
+<li><strong>不编造数据</strong>：报告里的每个数字都来自 <code>data/*.json</code>；没有就写「无数据 / 样本不足」。</li>
+<li><strong>语言</strong>：内容可能是英语、俄语、西语等，结论可用中文，引用证据保留原文关键词。</li>
+</ul>
+<hr />
+<h2>目录结构</h2>
+<pre><code>overseas-social-research-skill/
+├── SKILL.md                     # 给 AI 的工作流、评分规则、analysis schema、排障
+├── README.md                    # 本文件
+├── scripts/
+│   ├── collect.mjs              # 搜索 + 排序 + 抓评论 + 归一化 + 生成 digest
+│   └── render.mjs               # data + analysis → 单文件 HTML 报告
+└── examples/
+    └── deepseek-2026-12/        # 实测案例：DeepSeek 海外社媒调研
+        ├── deepseek_overseas_20261223.html
+        ├── analysis.json
+        ├── digest.md
+        └── data.json
+</code></pre>
+<hr />
+<h2>License</h2>
+<p>MIT</p>
+<p>感谢 https://linux.do 社区支持</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

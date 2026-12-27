@@ -260,6 +260,7 @@
         <div class="hero-badge">Claude Code/Codex/Workbuddy  Agent Skills</div>
         <h1>社媒调研智能体</h1>
         <p>基于 Claude Code/Codex/Workbuddy  Skills 的社媒舆情深度调研系统，将社媒分析和深度研究两个技能合二为一</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/social-research-agent/01.png" alt="社媒调研智能体" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">12+</span>
@@ -471,6 +472,194 @@ git clone https://github.com/liangdabiao/tikhub_api_skill.git
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/social_research_agent" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>一个使用 Claude Code 和 TikHub API 进行深度网络研究和社交媒体数据收集的综合研究工具包。该工具包通过并行多智能体研究方法，能够对社交媒体影响者、趋势和跨文化影响进行全面分析。</p>
+<h2>概述</h2>
+<p>该仓库包含一个复杂的社交媒体研究系统，将 Claude Code 的智能体技能与用于深度研究和社交媒体数据收集的专用工具相结合。该工具包已被用于生成关于李子柒和姚明等知名人士的详细研究报告，展示了其进行全面社交媒体分析的能力。</p>
+<h2>功能特性</h2>
+<ul>
+<li><strong>并行研究智能体</strong>: 同时部署多个子智能体以实现更快、更全面的研究</li>
+<li><strong>多平台社交媒体 API 访问</strong>: 集成 TikHub API 以访问 TikTok、抖音、小红书、Instagram、YouTube、Twitter、Reddit、Bilibili、微博和知乎</li>
+<li><strong>自适应工具选择</strong>: 为不同类型的内容自动选择最佳工具（网络搜索、内容提取、JavaScript 渲染）</li>
+<li><strong>结构化研究报告</strong>: 生成包含定量数据和定性分析的全面、有引用的研究报告</li>
+<li><strong>跨文化分析</strong>: 专门用于分析不同文化背景下的社交媒体影响</li>
+</ul>
+<h2>架构</h2>
+<p>该工具包由四个主要技能组成：</p>
+<h3>1. 深度研究主智能体 (<code>deep-research</code>)</h3>
+<ul>
+<li>协调综合研究流程</li>
+<li>分类查询并确定最佳研究策略</li>
+<li>部署并行子智能体以提高效率</li>
+<li>将发现整合到最终报告中</li>
+</ul>
+<h3>2. 研究子智能体 (<code>research-subagent</code>)</h3>
+<ul>
+<li>执行主智能体委托的集中研究任务</li>
+<li>高效使用工具，最多 20 次工具调用</li>
+<li>采用 OODA（观察、定位、决策、行动）方法论</li>
+</ul>
+<h3>3. TikHub API 助手 (<code>tikhub-api-helper</code>)</h3>
+<ul>
+<li>搜索和查询 TikHub API 以获取社交媒体数据</li>
+<li>支持 14+ 个社交媒体平台，数千个 API 端点</li>
+<li>包含 API 发现和客户端请求工具</li>
+</ul>
+<h3>4. 引用智能体 (<code>citations</code>)</h3>
+<ul>
+<li>为研究报告添加适当的引用</li>
+<li>使用脚注或内联引用格式</li>
+<li>维护来源完整性和可信度</li>
+</ul>
+<h2>支持的平台</h2>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>API 数量</th>
+<th>使用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TikTok 网页版</td>
+<td>58 个端点</td>
+<td>用户资料、视频详情、评论、搜索</td>
+</tr>
+<tr>
+<td>TikTok 应用版</td>
+<td>76 个端点</td>
+<td>完整应用功能访问</td>
+</tr>
+<tr>
+<td>抖音网页版</td>
+<td>76 个端点</td>
+<td>中国国内平台数据</td>
+</tr>
+<tr>
+<td>抖音应用版</td>
+<td>45 个端点</td>
+<td>移动应用数据</td>
+</tr>
+<tr>
+<td>小红书</td>
+<td>26 个端点</td>
+<td>中国生活方式分享平台</td>
+</tr>
+<tr>
+<td>Instagram</td>
+<td>26 个端点</td>
+<td>用户资料、帖子、互动</td>
+</tr>
+<tr>
+<td>YouTube</td>
+<td>16 个端点</td>
+<td>视频内容和互动</td>
+</tr>
+<tr>
+<td>Twitter/X</td>
+<td>13 个端点</td>
+<td>推文数据和用户活动</td>
+</tr>
+<tr>
+<td>Reddit</td>
+<td>23 个端点</td>
+<td>社区讨论</td>
+</tr>
+<tr>
+<td>Bilibili</td>
+<td>24 个端点</td>
+<td>中国视频平台</td>
+</tr>
+<tr>
+<td>微博</td>
+<td>33 个端点</td>
+<td>中国微博客</td>
+</tr>
+<tr>
+<td>知乎</td>
+<td>32 个端点</td>
+<td>中国问答平台</td>
+</tr>
+</tbody>
+</table>
+<h2>使用方法</h2>
+<h3>启动研究任务</h3>
+<p>要启动主题研究：</p>
+<pre><code>/deep-research [您的研究主题]
+</code></pre>
+<h3>使用 TikHub API</h3>
+<p>搜索相关 API：</p>
+<pre><code class="language-bash"># 按关键词搜索
+python .claude/skills/tikhub-api-helper/api_searcher.py &quot;用户资料&quot;
+
+# 按类别列出 API
+python .claude/skills/tikhub-api-helper/api_searcher.py tag:TikTok-Web-API
+
+# 获取详细的 API 信息
+python .claude/skills/tikhub-api-helper/api_searcher.py detail:OPERATION_ID
+
+# 发起 API 请求
+python .claude/skills/tikhub-api-helper/api_client.py GET /api/v1/tiktok/web/fetch_user_profile &quot;sec_user_id=USER_ID&quot;
+</code></pre>
+<h3>研究流程</h3>
+<ol>
+<li><strong>查询分类</strong>: 系统确定研究是否需要深度优先、广度优先或直接的方法</li>
+<li><strong>并行执行</strong>: 多个子智能体同时研究不同方面</li>
+<li><strong>工具选择</strong>: 根据内容类型选择适当的工具</li>
+<li><strong>数据收集</strong>: 从多个来源收集信息</li>
+<li><strong>综合</strong>: 将发现整合到综合报告中</li>
+<li><strong>引用</strong>: 添加适当的引用以增强信任</li>
+</ol>
+<h2>示例研究报告</h2>
+<p>该工具包已生成详细报告，包括：</p>
+<ul>
+<li><strong>李子柒在外媒的影响力</strong>: 分析她的全球影响、文化意义和不同文化中的媒体接受度</li>
+<li><strong>姚明的国际影响力</strong>: 对他作为中美文化桥梁角色、职业生涯影响和持续影响力的综合研究</li>
+</ul>
+<p>这些报告展示了工具包的能力：
+- 分析跨文化的接受度和影响
+- 收集定量指标和定性评估
+- 从多个来源综合信息
+- 提供细微的文化背景</p>
+<h2>配置</h2>
+<p>该工具包使用 Claude Code 的权限系统，配置在 <code>.claude/settings.local.json</code> 中。确保为以下功能授予适当权限：
+- 网络搜索和内容提取
+- Bash 命令执行以使用 API 工具
+- Playwright 浏览器自动化
+- 技能执行</p>
+<h2>研究方法论</h2>
+<p>该工具包采用系统性的研究方法：</p>
+<ol>
+<li><strong>评估</strong>: 分析查询并识别关键概念和所需数据点</li>
+<li><strong>规划</strong>: 确定最佳研究策略和子智能体部署</li>
+<li><strong>执行</strong>: 使用适当工具和方法进行并行研究</li>
+<li><strong>验证</strong>: 在多个来源之间交叉验证信息</li>
+<li><strong>综合</strong>: 将发现整合到综合、结构化的报告中</li>
+<li><strong>引用</strong>: 添加适当的归属和来源验证</li>
+</ol>
+<h2>最佳实践</h2>
+<ul>
+<li>使用具体、明确定义的研究查询以获得最佳结果</li>
+<li>允许足够的时间让并行智能体完成综合研究</li>
+<li>在多个来源之间验证关键信息</li>
+<li>分析社交媒体影响时考虑文化背景</li>
+<li>使用 TikHub API 获取结构化社交媒体数据，而不是网络抓取</li>
+</ul>
+<h2>贡献</h2>
+<p>欢迎为改进研究方法、添加新的 API 集成或增强报告质量做出贡献。请遵循现有的技能架构并保持并行研究方法。</p>
+<h2>许可证</h2>
+<p>该研究工具包按原样提供，仅供教育和研究目的。</p>
+<h2>致谢</h2>
+<p>该工具包利用了 Claude Code 的智能体技能功能，并与 TikHub API 服务集成，以实现全面的社交媒体研究能力。</p>
+  </div>
+</section>
+
     <footer class="footer" id="contact">
         <div class="container">
         <div class="footer-content">

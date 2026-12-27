@@ -31,7 +31,7 @@
             console.log('选择的文件:', file.name, file.type);
             uploadedImage = await fileToBase64(file);
             console.log('图片已转换为Base64，长度:', uploadedImage.length);
-            document.getElementById('output').innerHTML = `<p>图片已加载: ${file.name}</p><img src="${uploadedImage}" style="max-width:300px;">`;
+            document.getElementById('output').innerHTML = `<p>图片已加载: ${file.name}</p>`;
         }
 
         async function testWithoutImage() {

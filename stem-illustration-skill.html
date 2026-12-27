@@ -62,6 +62,7 @@
         <div class="hero-badge">24场景模板 + 6学科 + 4风格变体 + 学术守卫</div>
         <h1>STEM插图生成Skill</h1>
         <p>面向STEM领域的AI图像生成Skill，制作科研示意图、教学插图、技术图表，覆盖6个学科24个场景模板，4种风格变体，内置学术诚信守卫与10条STEM提示铁律。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/stem-illustration-skill/01.jpg" alt="STEM插图生成Skill" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">24</span><span class="stat-label">场景模板</span></div>
             <div class="stat-item"><span class="stat-number">6</span><span class="stat-label">学科覆盖</span></div>
@@ -188,6 +189,440 @@ echo "绘制大肠杆菌乳糖操纵子信号通路，学术风格" > ./prompt.t
             <div class="category-content">A: 涵盖十六进制颜色规范、字体选择、术语准确性、比例尺、坐标系、标注规范等10条专业制图规则。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/stem-illustration-skill/02.jpg" alt="STEM插图生成Skill" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/stem-illustration-skill/03.jpg" alt="STEM插图生成Skill" loading="lazy"><figcaption>截图 3</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/stem-illustration-skill/04.jpg" alt="STEM插图生成Skill" loading="lazy"><figcaption>截图 4</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/stem-illustration-skill/05.jpg" alt="STEM插图生成Skill" loading="lazy"><figcaption>截图 5</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/stem-illustration-skill/06.jpg" alt="STEM插图生成Skill" loading="lazy"><figcaption>截图 6</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/stem-illustration-skill/07.jpg" alt="STEM插图生成Skill" loading="lazy"><figcaption>截图 7</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/stem-illustration-skill/08.jpg" alt="STEM插图生成Skill" loading="lazy"><figcaption>截图 8</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/stem-illustration-skill" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>面向 STEM（科学、技术、工程、数学）领域的 AI 图像生成 Skill。</p>
+<p>生成科研示意图、教学插图、技术架构图等概念性图像，覆盖生物医学、化学、物理、工程、数学 6 大学科。</p>
+<p>视频版：https://github.com/liangdabiao/stem-explainer-video </p>
+<h2>功能特性</h2>
+<ul>
+<li><strong>24 个场景模板</strong>：信号通路、实验流程、细胞结构、概念信息图、学术海报、机制图、质粒图、机器学习架构等</li>
+<li><strong>6 大学科适配</strong>：生命科学/医学/化学/物理/工程/数学</li>
+<li><strong>4 种风格变体</strong>：academic / textbook / infographic / 3d-render</li>
+<li><strong>统一生图脚本</strong>：自动兼容 OpenAI 同步 API 和 apimart.ai 异步 API</li>
+<li><strong>学术诚信保护</strong>：禁止用 AI 生成真实实验数据图</li>
+</ul>
+<h2>实际应用场景</h2>
+<p>下面展示 13 张实际生成的样例（按学科分组），覆盖 24 个场景模板中的 9 个。</p>
+<h3>数学（严格证明）</h3>
+<table>
+<thead>
+<tr>
+<th>图</th>
+<th>模板</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>math-concept（<strong>代码生成</strong>）</td>
+<td><strong>加菲尔德 1876 勾股定理证明</strong>（matplotlib 严格版，数学验证 diff=0）。AI 生图无法保证几何严格性，本图用 <a href="scripts/generate_geometry.py">scripts/generate_geometry.py</a> 生成</td>
+</tr>
+</tbody>
+</table>
+<h3>生命科学</h3>
+<table>
+<thead>
+<tr>
+<th>图</th>
+<th>模板</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>signaling-pathway</td>
+<td>MAPK-ERK 信号通路（生物化学），3:4 垂直</td>
+</tr>
+<tr>
+<td></td>
+<td>experimental-workflow</td>
+<td>有丝分裂 6 阶段（Nature 期刊风），16:9</td>
+</tr>
+<tr>
+<td></td>
+<td>experimental-workflow</td>
+<td>Mitosis（M 期）— 详细英文版，含 Cytokinesis 和 6 阶段要点</td>
+</tr>
+</tbody>
+</table>
+<h3>化学</h3>
+<table>
+<thead>
+<tr>
+<th>图</th>
+<th>模板</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>chemistry-structure</td>
+<td>阿司匹林合成。⚠️ <strong>反应路径有化学错误</strong>（苯酚→苯酚钠→阿司匹林不是真实反应），仅作"AI 生图可能渲染错误反应路径"的反面教材</td>
+</tr>
+</tbody>
+</table>
+<h3>工程</h3>
+<table>
+<thead>
+<tr>
+<th>图</th>
+<th>模板</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>machine-mechanism</td>
+<td>直列 3 缸发动机剖视图。3 活塞 120° 相位差 + 配气机构 + 油底壳</td>
+</tr>
+</tbody>
+</table>
+<h3>物理（浮力 4 主题）</h3>
+<table>
+<thead>
+<tr>
+<th>图</th>
+<th>模板</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>physics-schematic</td>
+<td>阿基米德原理：F_浮 = G_排 = ρ_液·g·V_排，公式精准</td>
+</tr>
+<tr>
+<td></td>
+<td>physics-schematic</td>
+<td>浮沉条件：FLOATING / SUSPENDED / SINKING 3 状态对比</td>
+</tr>
+<tr>
+<td></td>
+<td>physics-schematic</td>
+<td>轮船为什么能浮：实心铁块 vs 空心铁船，平均密度对比</td>
+</tr>
+<tr>
+<td></td>
+<td>physics-schematic</td>
+<td>煮饺子时饺子先沉后浮 4 阶段：20°C→60°C→80°C→100°C，ρ 从 1.20→1.07→1.00→0.86 g/cm³</td>
+</tr>
+</tbody>
+</table>
+<h2>目录结构</h2>
+<pre><code>stem-illustration/
+├── SKILL.md                         # Skill 核心规则
+├── README.md                        # 本文件
+├── .env.example                     # 环境变量模板
+├── .gitignore
+├── scripts/
+│   └── generate_image.py            # 复用自 ecom-details-image
+└── references/
+    └── templates/                   # 24 个场景模板
+        ├── 01-signaling-pathway.json
+        ├── 02-experimental-workflow.json
+        ├── 03-cell-structure.json
+        ├── 04-data-infographic.json
+        ├── 05-academic-poster.json
+        ├── 06-concept-infographic.json
+        ├── 07-timeline.json
+        ├── 08-comparison-matrix.json
+        ├── 09-cross-section.json
+        ├── 10-hub-spoke.json
+        ├── 11-hierarchical-tree.json
+        ├── 12-cyclic-flow.json
+        ├── 13-multi-panel-figure.json
+        ├── 14-plasmid-map.json
+        ├── 15-machine-mechanism.json
+        ├── 16-physics-schematic.json
+        ├── 17-chemistry-structure.json
+        ├── 18-math-concept.json
+        ├── 19-graphical-abstract.json
+        ├── 20-lab-safety.json
+        ├── 21-educational-poster.json
+        ├── 22-step-by-step.json
+        ├── 23-architecture-diagram.json
+        └── 24-bilingual-diagram.json
+</code></pre>
+<h2>快速开始</h2>
+<h3>1. 配置环境变量</h3>
+<pre><code class="language-bash">cp .env.example .env
+# 编辑 .env，填入 IMG_BASE_URL / IMG_MODEL / IMG_API_KEY
+</code></pre>
+<h3>2. 直接生图</h3>
+<pre><code class="language-bash"># 异步模式（apimart.ai 推荐）
+python scripts/generate_image.py --prompt-file ./prompt.txt --size 3:4 --resolution 2k
+
+# 同步模式（OpenAI 兼容）
+python scripts/generate_image.py --prompt &quot;...&quot; --size 1024x1536 --quality high
+</code></pre>
+<h3>3. 作为 Skill 加载</h3>
+<p>将本目录放到 LLM Agent 的 skills 目录下，Agent 会自动按 SKILL.md 规则工作：</p>
+<ul>
+<li>收集最小输入（学科/图表类型/受众/术语/尺寸/语言）</li>
+<li>匹配场景模板</li>
+<li>输出视觉简报（含可执行 Prompt）</li>
+<li>用户确认后调用 <code>generate_image.py</code></li>
+</ul>
+<h2>24 个模板速查</h2>
+<table>
+<thead>
+<tr>
+<th>触发词</th>
+<th>模板</th>
+<th>场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>信号通路, pathway, 机制图</td>
+<td><a href="references/templates/01-signaling-pathway.json">01</a></td>
+<td>信号通路/分子机制图</td>
+</tr>
+<tr>
+<td>实验流程, workflow, 技术路线</td>
+<td><a href="references/templates/02-experimental-workflow.json">02</a></td>
+<td>实验流程/技术路线图</td>
+</tr>
+<tr>
+<td>细胞结构, 解剖图, organelle</td>
+<td><a href="references/templates/03-cell-structure.json">03</a></td>
+<td>细胞/解剖结构图</td>
+</tr>
+<tr>
+<td>数据信息图, data infographic</td>
+<td><a href="references/templates/04-data-infographic.json">04</a></td>
+<td>数据可视化信息图</td>
+</tr>
+<tr>
+<td>学术海报, conference poster</td>
+<td><a href="references/templates/05-academic-poster.json">05</a></td>
+<td>双语学术海报</td>
+</tr>
+<tr>
+<td>概念图, concept infographic</td>
+<td><a href="references/templates/06-concept-infographic.json">06</a></td>
+<td>概念教育信息图</td>
+</tr>
+<tr>
+<td>时间线, timeline, 科学史</td>
+<td><a href="references/templates/07-timeline.json">07</a></td>
+<td>科学史时间线</td>
+</tr>
+<tr>
+<td>对比, 比较, comparison</td>
+<td><a href="references/templates/08-comparison-matrix.json">08</a></td>
+<td>对比矩阵</td>
+</tr>
+<tr>
+<td>截面, 剖视, cross-section</td>
+<td><a href="references/templates/09-cross-section.json">09</a></td>
+<td>截面/剖视图</td>
+</tr>
+<tr>
+<td>中心辐射, hub spoke, 思维导图</td>
+<td><a href="references/templates/10-hub-spoke.json">10</a></td>
+<td>中心辐射图</td>
+</tr>
+<tr>
+<td>层级树, 分类树, taxonomy</td>
+<td><a href="references/templates/11-hierarchical-tree.json">11</a></td>
+<td>层级树/分类树</td>
+</tr>
+<tr>
+<td>循环, cycle, 水循环</td>
+<td><a href="references/templates/12-cyclic-flow.json">12</a></td>
+<td>循环流程图</td>
+</tr>
+<tr>
+<td>多子图, multi-panel, figure 1</td>
+<td><a href="references/templates/13-multi-panel-figure.json">13</a></td>
+<td>多子图组合</td>
+</tr>
+<tr>
+<td>质粒, plasmid, 载体</td>
+<td><a href="references/templates/14-plasmid-map.json">14</a></td>
+<td>质粒图/分子结构图</td>
+</tr>
+<tr>
+<td>机械, 装置, 爆炸图</td>
+<td><a href="references/templates/15-machine-mechanism.json">15</a></td>
+<td>机械/工程示意图</td>
+</tr>
+<tr>
+<td>物理, 力学, 电路, schematic</td>
+<td><a href="references/templates/16-physics-schematic.json">16</a></td>
+<td>物理原理示意图</td>
+</tr>
+<tr>
+<td>化学, 反应, 分子, synthesis</td>
+<td><a href="references/templates/17-chemistry-structure.json">17</a></td>
+<td>化学结构/反应机理</td>
+</tr>
+<tr>
+<td>数学, 几何, 函数, math</td>
+<td><a href="references/templates/18-math-concept.json">18</a></td>
+<td>数学概念可视化</td>
+</tr>
+<tr>
+<td>图文摘要, graphical abstract</td>
+<td><a href="references/templates/19-graphical-abstract.json">19</a></td>
+<td>论文图文摘要</td>
+</tr>
+<tr>
+<td>实验室安全, lab safety</td>
+<td><a href="references/templates/20-lab-safety.json">20</a></td>
+<td>实验室安全/操作规范</td>
+</tr>
+<tr>
+<td>教学海报, classroom poster</td>
+<td><a href="references/templates/21-educational-poster.json">21</a></td>
+<td>教学海报</td>
+</tr>
+<tr>
+<td>步骤, step by step, protocol</td>
+<td><a href="references/templates/22-step-by-step.json">22</a></td>
+<td>步骤说明图</td>
+</tr>
+<tr>
+<td>架构图, 神经网络, architecture</td>
+<td><a href="references/templates/23-architecture-diagram.json">23</a></td>
+<td>系统/算法架构图</td>
+</tr>
+<tr>
+<td>双语, 中英对照, bilingual</td>
+<td><a href="references/templates/24-bilingual-diagram.json">24</a></td>
+<td>中英双语通用图</td>
+</tr>
+</tbody>
+</table>
+<h2>推荐尺寸</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>比例</th>
+<th>分辨率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>期刊单栏图</td>
+<td>4:3</td>
+<td>2K</td>
+</tr>
+<tr>
+<td>期刊双栏图</td>
+<td>16:9</td>
+<td>2K</td>
+</tr>
+<tr>
+<td>垂直机制图（信号通路/树）</td>
+<td>3:4</td>
+<td>2K</td>
+</tr>
+<tr>
+<td>学术海报（A0/A1）</td>
+<td>2:3</td>
+<td>2K</td>
+</tr>
+<tr>
+<td>PPT/幻灯片插图</td>
+<td>16:9</td>
+<td>2K</td>
+</tr>
+<tr>
+<td>正方形示意图</td>
+<td>1:1</td>
+<td>2K</td>
+</tr>
+<tr>
+<td>长流程横幅</td>
+<td>21:9</td>
+<td>2K</td>
+</tr>
+</tbody>
+</table>
+<h2>STEM Prompt 铁律（10 条）</h2>
+<ol>
+<li><strong>颜色用 hex 码</strong>（<code>#10b981</code>、<code>#ef4444</code>、<code>#3b82f6</code>）</li>
+<li><strong>方向显式声明</strong>（<code>top-to-bottom</code>、<code>left-to-right</code>、<code>clockwise</code>）</li>
+<li><strong>字体明确指定</strong>（中文 SimHei/Microsoft YaHei；英文 Arial/Helvetica）</li>
+<li><strong>术语标准化</strong>（用 MAPK/ERK，不用"细胞信号"）</li>
+<li><strong>分辨率和比例</strong>（期刊图 4K，PPT 2K）</li>
+<li><strong>否定清单</strong>（禁止虚构数据/认证/相互作用）</li>
+<li><strong>标注规范</strong>（激活实线、抑制虚线 T 型、磷酸化红圈 P）</li>
+<li><strong>中英混排</strong>（<code>线粒体 (Mitochondria)</code>）</li>
+<li><strong>多子图编号</strong>（A/B/C/D 加粗左上角）</li>
+<li><strong>期刊合规</strong>（禁止 AI 生成真实实验数据图）</li>
+</ol>
+<p>详见 <a href="SKILL.md">SKILL.md</a>。</p>
+<h2>使用示例</h2>
+<h3>示例 1：生成一张 MAPK 信号通路图</h3>
+<p><strong>用户输入</strong>：</p>
+<blockquote>
+<p>帮我做一张 MAPK-ERK 信号通路图，期刊风格，垂直方向。</p>
+</blockquote>
+<p><strong>Agent 响应</strong>：
+1. 匹配模板 <code>01-signaling-pathway.json</code>，变体 <code>academic</code>
+2. 套用学科提示（生命科学）
+3. 应用铁律 + 9 段 Prompt 结构
+4. 输出视觉简报 + 完整 Prompt
+5. 用户确认后调用：
+   <code>bash
+   python scripts/generate_image.py --prompt-file ./prompt.txt --size 3:4 --resolution 2k</code></p>
+<h3>示例 2：生成整套论文 Figure</h3>
+<p><strong>用户输入</strong>：</p>
+<blockquote>
+<p>论文有 6 个子图（Figure 1A-F），需要做一套风格统一的期刊图。</p>
+</blockquote>
+<p><strong>Agent 响应</strong>：
+1. 匹配 <code>13-multi-panel-figure.json</code> 或分别匹配各子图模板
+2. <strong>强制应用 Campaign Style Lock</strong>（统一色板、字体、线宽、标注框）
+3. 为每个子图分配不同角度/景别避免重复
+4. 批量生图，确保风格一致</p>
+<h2>学术诚信</h2>
+<p>✅ <strong>允许</strong>：概念示意图、机制图、流程图、架构图、教学插图、海报</p>
+<p>❌ <strong>禁止</strong>（AI 不能做的事）：
+- 生成真实实验数据的统计图（散点/柱状/线图）→ 用 GraphPad/Origin/Python matplotlib
+- 虚构 Western blot 条带、PCR 凝胶图、显微镜图像
+- 虚构蛋白质相互作用、通路分支
+- 虚构化学反应机理、电子转移方向</p>
+<h2>与 ecom-details-image 的关系</h2>
+<ul>
+<li><strong>复用</strong>：<code>scripts/generate_image.py</code>（统一 OpenAI/apimart 接口）</li>
+<li><strong>扩展</strong>：24 个 STEM 场景模板、6 学科适配、学术诚信规则、Campaign Style Lock</li>
+<li><strong>差异</strong>：比电商图更严格（术语准确、方向正确、期刊合规、不可虚构）</li>
+</ul>
+<h2>License</h2>
+<p>参考父项目。</p>
+<p>感谢佬友 ： https://linux.do</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

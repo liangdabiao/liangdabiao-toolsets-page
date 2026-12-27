@@ -248,6 +248,7 @@
         <div class="hero-badge">Sif MCP + Node.js + Web UI</div>
         <h1>Sif Amazon Research Platform</h1>
         <p>基于 Sif MCP 的 Amazon 卖家智能调研平台，提供流量分析、关键词反查、竞品研究、广告分析和 AI 智能诊断等能力，支持 Web UI 可视化仪表盘和 RESTful API 两种使用方式。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/sif-amazon-research/01.png" alt="Sif Amazon Research Platform" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">7+</span>
@@ -511,6 +512,1285 @@ node examples/demo.js all     # 运行所有示例</pre>
             <span style="background: #eef2ff; padding: 12px 24px; border-radius: 25px; color: #4338ca;">🇸🇦 SA</span>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/sif-amazon-research/02.jpg" alt="Sif Amazon Research Platform" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/sif-amazon-research/03.jpg" alt="Sif Amazon Research Platform" loading="lazy"><figcaption>截图 3</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/sif-amazon-research" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<blockquote>
+<p>基于 Sif MCP (Model Context Protocol) 的 Amazon 卖家智能调研平台，提供流量分析、关键词反查、竞品研究、广告分析和 AI 智能诊断等能力，支持 <strong>Web UI 可视化仪表盘</strong> 和 <strong>RESTful API</strong> 两种使用方式。</p>
+</blockquote>
+<hr />
+<h2>✨ 功能总览</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>核心能力</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📈 <strong>运营分析</strong></td>
+<td>流量趋势、销量分析、渠道构成、变体分布</td>
+<td>了解 ASIN 的运营表现与健康度</td>
+</tr>
+<tr>
+<td>🔍 <strong>关键词研究</strong></td>
+<td>反查关键词、需求分析、竞争评估、机会挖掘</td>
+<td>发现流量来源和市场机会词</td>
+</tr>
+<tr>
+<td>📣 <strong>广告分析</strong></td>
+<td>广告结构、活动分析、关键词表现、CPC 评估</td>
+<td>优化广告投放策略和预算分配</td>
+</tr>
+<tr>
+<td>🎯 <strong>竞品分析</strong></td>
+<td>多维度竞品强度评估、攻击点识别、弱点分析</td>
+<td>制定竞争策略和差异化方向</td>
+</tr>
+<tr>
+<td>⚕️ <strong>智能诊断</strong></td>
+<td>AI 驱动的根因分析、异常检测、改进建议</td>
+<td>流量下跌时自动定位问题根源</td>
+</tr>
+<tr>
+<td>💡 <strong>机会挖掘</strong></td>
+<td>批量关键词评估、市场验证、价格带分析</td>
+<td>上新前评估市场机会和风险</td>
+</tr>
+<tr>
+<td>📊 <strong>综合调研</strong></td>
+<td>全维度整合分析、一站式决策报告</td>
+<td>完整的产品/市场调研解决方案</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🚀 快速开始</h2>
+<h3>前置条件</h3>
+<ul>
+<li><strong>Node.js</strong> &gt;= 16.0.0</li>
+<li><strong>有效的 Sif MCP secret-key</strong>（已内置在 <code>config.json</code> 中，如需更换请修改配置）</li>
+<li>现代浏览器（Chrome / Edge / Firefox / Safari）</li>
+</ul>
+<h3>方式一：一键启动（推荐 Windows 用户）</h3>
+<pre><code class="language-bash"># 双击运行或在命令行执行
+start.bat
+</code></pre>
+<p>启动后自动在浏览器访问：<strong>http://localhost:3000</strong></p>
+<h3>方式二：命令行启动</h3>
+<pre><code class="language-bash"># 进入项目目录
+cd sif-amazon-research
+
+# 安装依赖（首次运行）
+npm install
+
+# 启动 Web 服务
+npm start
+# 或
+node server/index.js
+</code></pre>
+<p>启动成功后将看到：</p>
+<pre><code>╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║     🚀 Sif Amazon Research Platform v2.0.0                  ║
+║                                                              ║
+╠══════════════════════════════════════════════════════════════╣
+║                                                              ║
+║     🌐 Web UI:    http://localhost:3000                     ║
+║     🔌 API Base:  http://localhost:3000/api                 ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+</code></pre>
+<h3>图示示例</h3>
+<h3>方式三：命令行示例脚本</h3>
+<pre><code class="language-bash"># 查看可用示例
+node examples/demo.js help
+
+# 运行 MCP 连接测试
+node examples/test-mcp.js
+
+# 运行单个示例
+node examples/demo.js 1     # 流量报告
+node examples/demo.js 2     # 关键词审计
+node examples/demo.js 3     # 广告报告
+node examples/demo.js 4     # 流量诊断
+node examples/demo.js 5     # 竞品分析
+node examples/demo.js 6     # 关键词机会
+node examples/demo.js 7     # 市场验证
+node examples/demo.js 8     # 综合调研
+
+# 运行所有示例
+node examples/demo.js all
+</code></pre>
+<hr />
+<h2>🌐 Web UI 使用指南</h2>
+<h3>仪表盘首页</h3>
+<p>打开 <strong>http://localhost:3000</strong> 后，左侧导航栏包含以下功能模块：</p>
+<table>
+<thead>
+<tr>
+<th>导航项</th>
+<th>功能说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📊 仪表盘</td>
+<td>统计概览 + 快速分析入口 + 使用指南</td>
+</tr>
+<tr>
+<td>📈 流量分析</td>
+<td>ASIN 流量趋势、渠道构成、变体分布、销量分析</td>
+</tr>
+<tr>
+<td>🔍 关键词研究</td>
+<td>关键词反查、健康度、排名变化、机会词识别</td>
+</tr>
+<tr>
+<td>🎯 竞品分析</td>
+<td>竞品强度评分、攻击点识别、行动建议</td>
+</tr>
+<tr>
+<td>📣 广告分析</td>
+<td>广告活动结构、关键词表现、优化建议</td>
+</tr>
+<tr>
+<td>⚕️ 流量诊断</td>
+<td>AI 智能诊断，多维度根因分析</td>
+</tr>
+<tr>
+<td>💡 关键词机会</td>
+<td>批量关键词机会评估，市场机会排序</td>
+</tr>
+<tr>
+<td>🌐 市场验证</td>
+<td>价格带分析、竞争集中度、进入门槛评估</td>
+</tr>
+<tr>
+<td>📋 报告中心</td>
+<td>查看、导出所有历史分析报告</td>
+</tr>
+</tbody>
+</table>
+<h3>使用流程</h3>
+<ol>
+<li><strong>选择分析类型</strong>：从左侧导航或仪表盘快速入口选择需要的分析功能</li>
+<li><strong>输入参数</strong>：填写 ASIN（如 <code>B0CLPGQWNB</code>）、选择站点国家（默认 US）</li>
+<li><strong>点击分析</strong>：等待系统调用 Sif MCP 获取数据并生成可视化报告</li>
+<li><strong>查看结果</strong>：浏览图表、数据表格和 AI 生成的洞察建议</li>
+<li><strong>保存报告</strong>：报告自动保存在 <code>reports/</code> 目录，可在「报告中心」查看和导出</li>
+</ol>
+<hr />
+<h2>🔧 配置说明</h2>
+<h3>config.json 完整配置</h3>
+<pre><code class="language-json">{
+  &quot;mcp&quot;: {
+    &quot;url&quot;: &quot;https://mcp.sif.com/mcp&quot;,          // MCP 服务器地址
+    &quot;secretKey&quot;: &quot;your-secret-key&quot;,             // 访问密钥（请妥善保管）
+    &quot;protocolVersion&quot;: &quot;2024-11-05&quot;,            // MCP 协议版本
+    &quot;timeout&quot;: 30000                            // 请求超时（毫秒）
+  },
+  &quot;defaults&quot;: {
+    &quot;country&quot;: &quot;US&quot;,                            // 默认站点
+    &quot;timePieceType&quot;: &quot;latelyDay&quot;,               // 时间窗口类型
+    &quot;timePieceValue&quot;: &quot;7&quot;,                      // 时间窗口值（7天）
+    &quot;topN&quot;: 50,                                 // 默认返回关键词数量
+    &quot;pageSize&quot;: 20,                             // 分页大小
+    &quot;granularity&quot;: &quot;week&quot;,                      // 趋势粒度
+    &quot;lastMonths&quot;: 3                             // 追溯月数
+  },
+  &quot;supportedCountries&quot;: [
+    &quot;US&quot;, &quot;UK&quot;, &quot;DE&quot;, &quot;CA&quot;, &quot;JP&quot;,
+    &quot;FR&quot;, &quot;ES&quot;, &quot;IT&quot;, &quot;MX&quot;, &quot;AU&quot;,
+    &quot;AE&quot;, &quot;BR&quot;, &quot;SA&quot;
+  ],
+  &quot;research&quot;: {
+    &quot;opportunity&quot;: {
+      &quot;minSearchVolume&quot;: 1000,                  // 机会词最小搜索量
+      &quot;maxConcentration&quot;: 0.6,                  // 最高可接受集中度
+      &quot;priceRange&quot;: [15, 100]                   // 关注价格带（USD）
+    },
+    &quot;validation&quot;: {
+      &quot;minReviews&quot;: 100,                        // 验证产品最低评论数
+      &quot;maxTop3Share&quot;: 0.5,                      // Top3 最高市场份额
+      &quot;stableMonths&quot;: 6                         // 趋势稳定月数
+    }
+  }
+}
+</code></pre>
+<h3>支持的 Amazon 站点</h3>
+<table>
+<thead>
+<tr>
+<th>代码</th>
+<th>国家/地区</th>
+<th>代码</th>
+<th>国家/地区</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🇺🇸 US</td>
+<td>美国</td>
+<td>🇬🇧 UK</td>
+<td>英国</td>
+</tr>
+<tr>
+<td>🇩🇪 DE</td>
+<td>德国</td>
+<td>🇨🇦 CA</td>
+<td>加拿大</td>
+</tr>
+<tr>
+<td>🇯🇵 JP</td>
+<td>日本</td>
+<td>🇫🇷 FR</td>
+<td>法国</td>
+</tr>
+<tr>
+<td>🇪🇸 ES</td>
+<td>西班牙</td>
+<td>🇮🇹 IT</td>
+<td>意大利</td>
+</tr>
+<tr>
+<td>🇲🇽 MX</td>
+<td>墨西哥</td>
+<td>🇦🇺 AU</td>
+<td>澳大利亚</td>
+</tr>
+<tr>
+<td>🇦🇪 AE</td>
+<td>阿联酋</td>
+<td>🇧🇷 BR</td>
+<td>巴西</td>
+</tr>
+<tr>
+<td>🇸🇦 SA</td>
+<td>沙特</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>📡 RESTful API 文档</h2>
+<p>API 基础路径：<code>http://localhost:3000/api</code></p>
+<p>所有 API 响应格式统一为：</p>
+<pre><code class="language-json">{
+  &quot;success&quot;: true,
+  &quot;data&quot;: { ... },
+  &quot;meta&quot;: {
+    &quot;timestamp&quot;: &quot;2025-06-12T08:00:00.000Z&quot;
+  }
+}
+</code></pre>
+<h3>1. 健康检查</h3>
+<pre><code class="language-bash">GET /api/health
+GET /api/dashboard/summary
+</code></pre>
+<p><strong>响应示例</strong>：</p>
+<pre><code class="language-json">{
+  &quot;success&quot;: true,
+  &quot;data&quot;: {
+    &quot;totalAnalyses&quot;: 42,
+    &quot;uniqueAsins&quot;: 8,
+    &quot;analysisTypes&quot;: {
+      &quot;traffic&quot;: 12,
+      &quot;keywords&quot;: 10,
+      &quot;ads&quot;: 8,
+      &quot;diagnose&quot;: 5,
+      &quot;competitor&quot;: 7
+    },
+    &quot;recentReports&quot;: [
+      { &quot;file&quot;: &quot;B0CLPGQWNB-traffic-178123456.json&quot;, &quot;time&quot;: &quot;...&quot; }
+    ]
+  }
+}
+</code></pre>
+<h3>2. 流量分析</h3>
+<pre><code class="language-bash">POST /api/research/traffic
+Content-Type: application/json
+
+{
+  &quot;asin&quot;: &quot;B0CLPGQWNB&quot;,
+  &quot;country&quot;: &quot;US&quot;
+}
+</code></pre>
+<h3>3. 关键词分析</h3>
+<pre><code class="language-bash">POST /api/research/keywords
+Content-Type: application/json
+
+{
+  &quot;asin&quot;: &quot;B0CLPGQWNB&quot;,
+  &quot;country&quot;: &quot;US&quot;,
+  &quot;topN&quot;: 50
+}
+</code></pre>
+<h3>4. 广告分析</h3>
+<pre><code class="language-bash">POST /api/research/ads
+Content-Type: application/json
+
+{
+  &quot;asin&quot;: &quot;B0CLPGQWNB&quot;,
+  &quot;country&quot;: &quot;US&quot;
+}
+</code></pre>
+<h3>5. 流量诊断（AI 智能）</h3>
+<pre><code class="language-bash">POST /api/research/diagnose
+Content-Type: application/json
+
+{
+  &quot;asin&quot;: &quot;B0CLPGQWNB&quot;,
+  &quot;country&quot;: &quot;US&quot;,
+  &quot;time_type&quot;: &quot;week&quot;,        // 可选: week / month，留空自动检测
+  &quot;time_value&quot;: &quot;2025-03-29&quot;  // 可选: 手动指定时间窗口
+}
+</code></pre>
+<h3>6. 竞品分析</h3>
+<pre><code class="language-bash">POST /api/research/competitor
+Content-Type: application/json
+
+{
+  &quot;asin&quot;: &quot;B01NBNDC1T&quot;,
+  &quot;country&quot;: &quot;US&quot;,
+  &quot;depth&quot;: &quot;standard&quot;         // standard / deep
+}
+</code></pre>
+<h3>7. 关键词机会评估</h3>
+<pre><code class="language-bash">POST /api/research/keyword-opportunity
+Content-Type: application/json
+
+{
+  &quot;keywords&quot;: [&quot;portable blender&quot;, &quot;mini blender&quot;, &quot;travel blender&quot;],
+  &quot;country&quot;: &quot;US&quot;
+}
+</code></pre>
+<h3>8. 市场可行性验证</h3>
+<pre><code class="language-bash">POST /api/research/market-validation
+Content-Type: application/json
+
+{
+  &quot;keywords&quot;: [&quot;portable blender&quot;, &quot;mini blender&quot;],
+  &quot;asins&quot;: [&quot;B0CLPGQWNB&quot;, &quot;B01NBNDC1T&quot;],
+  &quot;country&quot;: &quot;US&quot;
+}
+</code></pre>
+<h3>9. 全维度综合调研</h3>
+<pre><code class="language-bash">POST /api/research/full
+Content-Type: application/json
+
+{
+  &quot;asin&quot;: &quot;B0CLPGQWNB&quot;,
+  &quot;keywords&quot;: [&quot;portable blender&quot;, &quot;mini blender&quot;],
+  &quot;country&quot;: &quot;US&quot;,
+  &quot;includeAds&quot;: true
+}
+</code></pre>
+<h3>10. 报告管理</h3>
+<pre><code class="language-bash"># 获取报告列表
+GET /api/reports
+
+# 查看单个报告详情
+GET /api/reports/{reportId}
+
+# 删除报告
+DELETE /api/reports/{reportId}
+</code></pre>
+<h3>使用 curl 测试 API</h3>
+<pre><code class="language-bash"># 流量分析
+curl -X POST http://localhost:3000/api/research/traffic \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;asin&quot;:&quot;B0CLPGQWNB&quot;,&quot;country&quot;:&quot;US&quot;}'
+
+# 关键词分析
+curl -X POST http://localhost:3000/api/research/keywords \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;asin&quot;:&quot;B0CLPGQWNB&quot;,&quot;country&quot;:&quot;US&quot;,&quot;topN&quot;:30}'
+</code></pre>
+<hr />
+<h2>💻 JavaScript SDK 开发指南</h2>
+<h3>快速查询 API</h3>
+<pre><code class="language-javascript">import SifAmazonResearch from './src/index.js';
+
+// 方式一：快速流量报告
+const trafficReport = await SifAmazonResearch.quickTrafficReport({
+  asin: 'B0CLPGQWNB',
+  country: 'US'
+});
+
+// 方式二：关键词审计
+const keywordAudit = await SifAmazonResearch.quickKeywordAudit({
+  asin: 'B0CLPGQWNB',
+  country: 'US',
+  topN: 50
+});
+
+// 方式三：广告报告
+const adReport = await SifAmazonResearch.quickAdReport({
+  asin: 'B0CLPGQWNB',
+  country: 'US'
+});
+
+// 方式四：AI 流量诊断
+const diagnosis = await SifAmazonResearch.diagnoseTraffic({
+  asin: 'B0CLPGQWNB',
+  country: 'US'
+});
+
+// 方式五：竞品深度分析
+const competitor = await SifAmazonResearch.analyzeCompetitor({
+  asin: 'B01NBNDC1T',
+  country: 'US',
+  depth: 'standard'
+});
+
+// 方式六：关键词机会评估
+const opportunities = await SifAmazonResearch.keywordOpportunity({
+  keywords: ['portable blender', 'mini blender', 'travel blender'],
+  country: 'US'
+});
+
+// 方式七：市场可行性验证
+const validation = await SifAmazonResearch.marketValidation({
+  keywords: ['portable blender', 'mini blender'],
+  asins: ['B0CLPGQWNB', 'B01NBNDC1T'],
+  country: 'US'
+});
+
+// 方式八：全维度综合调研
+const fullReport = await SifAmazonResearch.fullAnalysis({
+  asin: 'B0CLPGQWNB',
+  keywords: ['portable blender', 'mini blender'],
+  country: 'US',
+  includeAds: true
+});
+</code></pre>
+<h3>子模块直接调用</h3>
+<pre><code class="language-javascript">import { Operations, Keywords, Ads, Scenarios, SifTools, initialize } from './src/index.js';
+
+// 初始化 MCP 连接（SDK 会自动调用，手动调用可确保连接就绪）
+await initialize();
+
+// ---------- Operations 模块 ----------
+const trafficOverview = await Operations.getTrafficOverview({
+  asin: 'B0CLPGQWNB', country: 'US'
+});
+const salesTrend = await Operations.getSalesTrend({
+  asin: 'B0CLPGQWNB', country: 'US'
+});
+const trafficKeywords = await Operations.getTrafficKeywords({
+  asin: 'B0CLPGQWNB', country: 'US', topN: 20
+});
+const fullOpsReport = await Operations.getFullOperationsReport({
+  asin: 'B0CLPGQWNB', country: 'US'
+});
+
+// ---------- Keywords 模块 ----------
+const keywordSignals = await Keywords.getReverseLookup({
+  asin: 'B0CLPGQWNB', country: 'US', topN: 50
+});
+const keywordDemand = await Keywords.getKeywordDemand({
+  keyword: 'portable blender', country: 'US'
+});
+const keywordCompetition = await Keywords.getKeywordCompetition({
+  keyword: 'portable blender', country: 'US', asin: 'B0CLPGQWNB'
+});
+const batchResult = await Keywords.batchKeywordResearch({
+  keywords: ['portable blender', 'mini blender'],
+  country: 'US'
+});
+
+// ---------- Ads 模块 ----------
+const adStructure = await Ads.getAdStructure({
+  asin: 'B0CLPGQWNB', country: 'US'
+});
+const adTrafficTrend = await Ads.getAdTrafficTrend({
+  asin: 'B0CLPGQWNB', country: 'US'
+});
+const campaignContribution = await Ads.getCampaignContribution({
+  asin: 'B0CLPGQWNB', country: 'US'
+});
+const fullAdReport = await Ads.getFullAdReport({
+  asin: 'B0CLPGQWNB', country: 'US'
+});
+
+// ---------- Scenarios 模块 ----------
+const trafficDiagnosis = await Scenarios.diagnoseTrafficAnomaly({
+  asin: 'B0CLPGQWNB', country: 'US'
+});
+const competitorAnalysis = await Scenarios.analyzeCompetitor({
+  asin: 'B01NBNDC1T', country: 'US'
+});
+const marketValidation = await Scenarios.marketValidation({
+  keywords: ['portable blender'],
+  asins: ['B0CLPGQWNB'],
+  country: 'US'
+});
+const fullResearch = await Scenarios.fullResearch({
+  asin: 'B0CLPGQWNB',
+  keywords: ['portable blender'],
+  country: 'US',
+  includeAds: true
+});
+
+// ---------- 直接调用底层 MCP 工具 ----------
+const rawResult = await SifTools.ops_get_asin_traffic_trend({
+  asin: 'B0CLPGQWNB',
+  country: 'US',
+  granularity: 'week',
+  lastMonths: 3
+});
+</code></pre>
+<h3>错误处理</h3>
+<pre><code class="language-javascript">import SifAmazonResearch, { SifTools } from './src/index.js';
+
+try {
+  const result = await SifAmazonResearch.quickTrafficReport({
+    asin: 'INVALID_ASIN',
+    country: 'US'
+  });
+
+  // 检查业务层错误
+  if (result.error) {
+    console.error('业务错误:', result.message);
+    console.error('详细信息:', result.details);
+  } else {
+    console.log('分析成功:', result);
+  }
+} catch (err) {
+  // 网络或系统层错误
+  console.error('请求失败:', err.message);
+}
+</code></pre>
+<hr />
+<h2>📊 数据字典</h2>
+<h3>常用参数说明</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>类型</th>
+<th>说明</th>
+<th>有效值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>asin</code></td>
+<td>string</td>
+<td>Amazon 标准识别码</td>
+<td>如 <code>B0CLPGQWNB</code>（10位字母数字）</td>
+</tr>
+<tr>
+<td><code>country</code></td>
+<td>string</td>
+<td>市场国家代码</td>
+<td>US, UK, DE, CA, JP, FR, ES, IT, MX, AU, AE, BR, SA</td>
+</tr>
+<tr>
+<td><code>granularity</code></td>
+<td>string</td>
+<td>时间粒度</td>
+<td><code>day</code> / <code>week</code> / <code>month</code></td>
+</tr>
+<tr>
+<td><code>timePieceType</code></td>
+<td>string</td>
+<td>时间窗口类型</td>
+<td><code>latelyDay</code> / <code>week</code> / <code>month</code></td>
+</tr>
+<tr>
+<td><code>timePieceValue</code></td>
+<td>string</td>
+<td>时间窗口值</td>
+<td>latelyDay: 天数如 <code>"7"</code>; week: 周日日期如 <code>"2025-03-29"</code>; month: 月份首日</td>
+</tr>
+<tr>
+<td><code>lastMonths</code></td>
+<td>number</td>
+<td>追溯月数</td>
+<td>1 / 2 / 3 / 6 / 12 / 24</td>
+</tr>
+<tr>
+<td><code>topN</code></td>
+<td>number</td>
+<td>返回数量</td>
+<td>默认 50，最大 300</td>
+</tr>
+<tr>
+<td><code>keywords</code></td>
+<td>string[]</td>
+<td>关键词列表</td>
+<td>任意英文搜索词数组</td>
+</tr>
+<tr>
+<td><code>asins</code></td>
+<td>string[]</td>
+<td>ASIN 列表</td>
+<td>ASIN 编码数组</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>string</td>
+<td>分析深度</td>
+<td><code>standard</code>（标准）/ <code>deep</code>（深度）</td>
+</tr>
+<tr>
+<td><code>includeAds</code></td>
+<td>boolean</td>
+<td>是否包含广告分析</td>
+<td><code>true</code> / <code>false</code></td>
+</tr>
+</tbody>
+</table>
+<h3>关键词健康度等级 (keyword_health)</h3>
+<table>
+<thead>
+<tr>
+<th>等级</th>
+<th>说明</th>
+<th>建议行动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>core</strong></td>
+<td>核心稳定词</td>
+<td>主力流量来源，排名稳定 → 保持维护</td>
+</tr>
+<tr>
+<td><strong>at_risk</strong></td>
+<td>风险词</td>
+<td>流量下降或排名波动大 → 需要紧急关注</td>
+</tr>
+<tr>
+<td><strong>volatile</strong></td>
+<td>不稳定词</td>
+<td>排名波动 → 持续监控，必要时加强投放</td>
+</tr>
+<tr>
+<td><strong>paid_dependent</strong></td>
+<td>付费依赖词</td>
+<td>自然占比低于 30% → 优化 Listing 提升自然排名</td>
+</tr>
+<tr>
+<td><strong>standard</strong></td>
+<td>标准词</td>
+<td>普通流量贡献 → 常规维护</td>
+</tr>
+</tbody>
+</table>
+<h3>排名演化状态 (rank_evolution)</h3>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stable</code></td>
+<td>稳定 - 排名变化小，位置可靠</td>
+</tr>
+<tr>
+<td><code>improving</code></td>
+<td>上升 - 排名持续提升</td>
+</tr>
+<tr>
+<td><code>declining</code></td>
+<td>下降 - 排名持续下滑</td>
+</tr>
+<tr>
+<td><code>volatile</code></td>
+<td>波动 - 排名不稳定</td>
+</tr>
+<tr>
+<td><code>gap_detected</code></td>
+<td>断档 - 排名出现明显断层</td>
+</tr>
+<tr>
+<td><code>no_organic</code></td>
+<td>无自然排名 - 仅靠广告曝光</td>
+</tr>
+</tbody>
+</table>
+<h3>竞争位置分类 (competition_position)</h3>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>说明</th>
+<th>策略建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dominant</code></td>
+<td>主导</td>
+<td>Top3 且自然流量强 → 防御策略，巩固优势</td>
+</tr>
+<tr>
+<td><code>defending</code></td>
+<td>防守</td>
+<td>Top3 但依赖广告 → 降低广告依赖，提升自然</td>
+</tr>
+<tr>
+<td><code>advancing</code></td>
+<td>上升</td>
+<td>4-10 名且集中度低 → 持续投入，抢占高位</td>
+</tr>
+<tr>
+<td><code>stalled</code></td>
+<td>停滞</td>
+<td>4-10 名但集中度高 → 寻找差异化突破口</td>
+</tr>
+<tr>
+<td><code>opportunity</code></td>
+<td>机会</td>
+<td>未出现且集中度低 → 快速进入，建立位置</td>
+</tr>
+<tr>
+<td><code>challenging</code></td>
+<td>挑战</td>
+<td>未出现但中等集中度 → 有策略地投入竞争</td>
+</tr>
+<tr>
+<td><code>blocked</code></td>
+<td>受阻</td>
+<td>未出现且高集中度 → 考虑其他关键词或产品</td>
+</tr>
+<tr>
+<td><code>displaced</code></td>
+<td>被取代</td>
+<td>曾有排名现已消失 → 分析原因，制定恢复策略</td>
+</tr>
+</tbody>
+</table>
+<h3>分析报告字段解读</h3>
+<h4>流量报告 (quickTrafficReport)</h4>
+<pre><code class="language-javascript">{
+  summary: {
+    trafficStatus: &quot;healthy&quot;,      // healthy / warning / declining
+    salesStatus: &quot;stable&quot;,         // stable / growing / declining
+    keyFindings: [ &quot;...&quot;, ... ],   // 3-5 条关键发现
+    overallScore: 85               // 综合健康度评分 (0-100)
+  },
+  trafficOverview: { /* 渠道构成 */ },
+  trafficTrend: { /* 时间序列趋势 */ },
+  salesTrend: { /* 销量趋势 */ },
+  variants: { /* 变体流量分布 */ },
+  insights: [ /* AI 洞察与建议 */ ]
+}
+</code></pre>
+<h4>关键词审计 (quickKeywordAudit)</h4>
+<pre><code class="language-javascript">{
+  summary: {
+    totalKeywords: 50,
+    healthyCount: 28,
+    atRiskCount: 8,
+    decliningCount: 5,
+    topKeywords: [ /* Top 10 核心词 */ ]
+  },
+  keywords: [
+    {
+      keyword: &quot;portable blender&quot;,
+      health: &quot;core&quot;,
+      rank_evolution: &quot;stable&quot;,
+      competition_position: &quot;dominant&quot;,
+      organic_rank: 3,
+      sp_rank: 1,
+      sb_rank: null,
+      contribution_change: &quot;+12%&quot;,
+      top3_concentration: 0.45,
+      opportunity_score: 85
+    }
+    // ... 更多关键词
+  ],
+  insights: [ /* 智能洞察 */ ]
+}
+</code></pre>
+<hr />
+<h2>🏗️ 项目结构</h2>
+<pre><code>sif-amazon-research/
+├── 📁 src/                          # 核心源代码
+│   ├── 📄 index.js                  # SDK 主入口，导出 SifAmazonResearch
+│   ├── 📁 core/
+│   │   ├── 📄 mcp-client.js         # MCP 协议连接管理
+│   │   └── 📄 tools.js              # 底层 MCP 工具封装（30+ 工具）
+│   └── 📁 modules/
+│       ├── 📄 operations.js         # 运营数据分析模块
+│       ├── 📄 keywords.js           # 关键词研究模块
+│       ├── 📄 ads.js                # 广告分析模块
+│       └── 📄 scenarios.js          # 高级场景模块（AI 诊断等）
+├── 📁 server/
+│   └── 📄 index.js                  # Express Web 服务器 + RESTful API
+├── 📁 ui/                           # Web 前端文件
+│   ├── 📄 index.html                # 单页应用 HTML
+│   ├── 📄 app.js                    # 前端逻辑（Chart.js 图表 + 交互）
+│   └── 📄 styles.css                # 样式文件
+├── 📁 examples/
+│   ├── 📄 demo.js                   # 8 个命令行示例脚本
+│   ├── 📄 test-mcp.js               # MCP 连接测试
+│   └── 📁 output/                   # 示例输出目录
+├── 📁 reports/                      # Web UI 报告存储目录（运行后生成）
+├── 📁 output/                       # 脚本输出目录（运行后生成）
+├── 📄 config.json                   # MCP 配置文件
+├── 📄 package.json                  # NPM 依赖定义
+├── 📄 start.bat                     # Windows 一键启动脚本
+└── 📄 README.md                     # 本文档
+</code></pre>
+<h3>依赖说明</h3>
+<pre><code class="language-json">{
+  &quot;dependencies&quot;: {
+    &quot;express&quot;: &quot;^4.22.2&quot;,    // Web 框架（REST API + 静态文件服务）
+    &quot;cors&quot;: &quot;^2.8.6&quot;         // 跨域资源共享（支持前端 API 调用）
+  }
+}
+</code></pre>
+<blockquote>
+<p><strong>零重型依赖设计</strong>：本项目仅使用 Node.js 内置模块 + Express/Cors，无需数据库、无需构建工具，开箱即用。</p>
+</blockquote>
+<hr />
+<h2>🔄 典型工作流</h2>
+<h3>工作流 1：新产品机会发现</h3>
+<pre><code>1. 确定类目/词根
+   ↓
+2. 调用 SifAmazonResearch.keywordOpportunity()
+   ↓ 批量评估 5-20 个关键词
+3. 选出高机会词（评分 &gt;= 70）
+   ↓
+4. 调用 SifAmazonResearch.marketValidation()
+   ↓ 验证市场价格带和集中度
+5. 针对 Top 3 竞品调用 analyzeCompetitor()
+   ↓ 分析竞品共性和差异点
+6. 生成产品策略报告（调整卖点、价格、形态）
+</code></pre>
+<h3>工作流 2：现有 Listing 优化</h3>
+<pre><code>1. 运营自查 → Operations.getFullOperationsReport()
+   ↓ 识别流量/销量问题
+2. 关键词审计 → Keywords.getReverseLookup()
+   ↓ 发现风险词和机会词
+3. 广告分析 → Ads.getFullAdReport()
+   ↓ 优化广告预算和关键词
+4. 综合决策 → Scenarios.fullResearch()
+   ↓ 生成行动计划
+5. 执行优化，2-3 周后复查并循环
+</code></pre>
+<h3>工作流 3：竞品监控与攻防</h3>
+<pre><code>1. 维护竞品 ASIN 列表（建议 3-5 个核心竞品）
+   ↓
+2. 每周定时调用 Scenarios.analyzeCompetitor()
+   ↓
+3. 监控变化：
+   - 关键词排名变化
+   - 流量来源结构变化
+   - 销量趋势对比
+   - 广告活动策略
+   ↓
+4. 发现攻击点 / 防御漏洞，制定应对策略
+</code></pre>
+<h3>工作流 4：流量异常应急处理</h3>
+<pre><code>1. 发现流量下跌警报（运营自查或第三方工具）
+   ↓
+2. 立即调用 Scenarios.diagnoseTrafficAnomaly()
+   ↓ 自动执行完整分析链（流量+关键词+广告+排名）
+3. 查看诊断报告：
+   - 根因识别（广告侧 / 自然侧 / 复合型）
+   - 受影响关键词列表
+   - 具体行动建议（分优先级）
+   ↓
+4. 执行建议，2-3 周后复查效果
+</code></pre>
+<hr />
+<h2>💡 最佳实践</h2>
+<h3>1. 批量查询优化</h3>
+<ul>
+<li>使用 <code>Keywords.batchKeywordResearch()</code> 而非循环调用单关键词工具</li>
+<li>单次批量建议 <strong>5-10 个关键词</strong>，避免超时和限流</li>
+<li>对大批量关键词（&gt;20）建议分批处理，每批间隔 3-5 秒</li>
+</ul>
+<h3>2. 时间窗口选择策略</h3>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>推荐配置</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日常监控</td>
+<td><code>latelyDay + 7</code></td>
+<td>最近 7 天数据，快速反映变化</td>
+</tr>
+<tr>
+<td>趋势分析</td>
+<td><code>week + lastMonths: 3</code></td>
+<td>3 个月周度趋势，识别季节性</td>
+</tr>
+<tr>
+<td>深度调研</td>
+<td><code>week + lastMonths: 6</code></td>
+<td>6 个月数据，全面评估</td>
+</tr>
+<tr>
+<td>季节性分析</td>
+<td><code>month + lastMonths: 12</code></td>
+<td>年度对比，识别长期趋势</td>
+</tr>
+</tbody>
+</table>
+<h3>3. 数据解读原则</h3>
+<ul>
+<li><strong>三维判断</strong>：始终结合 <code>需求 + 竞争 + 销量</code> 三个维度综合判断</li>
+<li><strong>不唯指标论</strong>：单一指标（如 ACOS、CPC）不能作为决策唯一依据</li>
+<li><strong>警惕高集中度</strong>：Top 3 集中度 &gt; 60% 的市场需谨慎，寻找细分切入点</li>
+<li><strong>关注趋势而非快照</strong>：流量变化趋势比单点数据更重要</li>
+<li><strong>交叉验证</strong>：多个工具/模块的结果相互印证，避免误判</li>
+</ul>
+<h3>4. 性能建议</h3>
+<ul>
+<li>单个 ASIN 完整分析约需 <strong>10-30 秒</strong>（含多次 MCP 调用）</li>
+<li>综合调研（fullAnalysis）建议异步执行或设置较长超时</li>
+<li>高频监控场景使用 <code>quick*</code> 系列 API，降低 MCP 调用次数</li>
+<li>生产环境建议：</li>
+<li>设置合理的 <strong>请求队列</strong> 和 <strong>并发限制</strong></li>
+<li>对热点 ASIN / 关键词结果 <strong>缓存 24 小时</strong></li>
+<li>高峰期（通常为工作日）错峰执行大规模分析</li>
+</ul>
+<h3>5. Web UI 使用技巧</h3>
+<ul>
+<li><strong>报告中心</strong>：自动保存所有分析结果，随时回溯对比</li>
+<li><strong>数据导出</strong>：右键页面图表可另存为图片，原始 JSON 可在报告中心下载</li>
+<li><strong>多标签对比</strong>：可同时打开多个分析页面，对比不同 ASIN 结果</li>
+<li><strong>浏览器书签</strong>：将常用分析页加入书签，快速访问</li>
+</ul>
+<hr />
+<h2>❓ 故障排查</h2>
+<h3>问题 1：MCP 连接失败 / 请求超时</h3>
+<p><strong>症状</strong>：Web UI 长时间加载后报错，或 API 返回 <code>500 Internal Server Error</code></p>
+<p><strong>排查步骤</strong>：</p>
+<pre><code class="language-bash"># 1. 检查网络连通性
+ping mcp.sif.com
+
+# 2. 运行 MCP 连接测试
+node examples/test-mcp.js
+
+# 3. 验证 config.json 中的 secretKey 是否有效
+# 4. 检查防火墙 / 代理是否阻止 443 端口出站
+# 5. 查看服务器日志：server-error.log
+</code></pre>
+<p><strong>可能原因与解决</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>原因</th>
+<th>解决方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>secretKey 无效或过期</td>
+<td>联系 Sif 客服更新密钥，修改 config.json</td>
+</tr>
+<tr>
+<td>网络受限</td>
+<td>配置 HTTPS 代理，或使用允许出站的网络</td>
+</tr>
+<tr>
+<td>MCP 服务临时不可用</td>
+<td>等待 5-10 分钟后重试，或联系技术支持</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>问题 2：工具返回空数据 / 字段缺失</h3>
+<p><strong>症状</strong>：返回结果中部分字段为 <code>null</code> 或 <code>[]</code>，报告内容不完整</p>
+<p><strong>可能原因</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>原因</th>
+<th>概率</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ASIN 在指定站点无数据</td>
+<td>高</td>
+<td>切换到 US 站点测试（数据最完整），或确认 ASIN 正确性</td>
+</tr>
+<tr>
+<td>时间窗口选择不合理</td>
+<td>中</td>
+<td>调整 timePieceValue（例如从 7 天改为 14 天）</td>
+</tr>
+<tr>
+<td>数据尚未更新</td>
+<td>中</td>
+<td>等待 1-2 天，MCP 数据通常每 24-48 小时刷新</td>
+</tr>
+<tr>
+<td>该 ASIN 为新品</td>
+<td>中</td>
+<td>新品数据积累不足，改用成熟 ASIN 测试</td>
+</tr>
+<tr>
+<td>权限不足</td>
+<td>低</td>
+<td>确认 secretKey 对应的账户权限级别</td>
+</tr>
+</tbody>
+</table>
+<p><strong>代码层安全访问建议</strong>：</p>
+<pre><code class="language-javascript">// 使用可选链操作符安全访问字段
+const trafficScore = result?.trafficOverview?.trafficScore ?? 'N/A';
+const keywords = result?.keywords || [];
+
+// 检查 rawData 字段获取原始响应
+console.log('原始响应:', JSON.stringify(result.rawData, null, 2));
+</code></pre>
+<hr />
+<h3>问题 3：Web UI 无法访问 / 端口占用</h3>
+<p><strong>症状</strong>：浏览器访问 http://localhost:3000 报错 "无法访问此网站"</p>
+<p><strong>排查</strong>：</p>
+<pre><code class="language-bash"># 检查端口占用
+netstat -ano | findstr :3000     # Windows
+lsof -i :3000                     # macOS / Linux
+
+# 修改端口号启动
+set PORT=8080 &amp;&amp; node server/index.js   # Windows (cmd)
+$env:PORT=8080; node server/index.js    # Windows (PowerShell)
+PORT=8080 node server/index.js           # macOS / Linux
+</code></pre>
+<hr />
+<h3>问题 4：跨域 (CORS) 错误</h3>
+<p><strong>症状</strong>：从其他域名前端调用本项目 API 时报 CORS 错误</p>
+<p><strong>解决</strong>：本项目已通过 <code>cors</code> 中间件开启全量跨域支持，如仍遇到问题：</p>
+<ol>
+<li>确认 API 请求地址为 <code>http://localhost:3000/api/...</code></li>
+<li>检查请求头是否包含 <code>Content-Type: application/json</code></li>
+<li>如生产环境部署，建议在 <code>server/index.js</code> 中配置具体允许的域名：</li>
+</ol>
+<pre><code class="language-javascript">// 替换默认的 cors() 为域名白名单
+app.use(cors({
+  origin: ['https://your-domain.com', 'http://localhost:8080']
+}));
+</code></pre>
+<hr />
+<h3>问题 5：图表不显示 / 页面样式异常</h3>
+<p><strong>症状</strong>：Web UI 打开但图表空白，或页面布局混乱</p>
+<p><strong>排查</strong>：</p>
+<ol>
+<li><strong>打开浏览器开发者工具</strong>（F12）查看 Console 面板错误</li>
+<li>确认 <code>chart.js</code> CDN 是否可访问（依赖 <code>cdn.jsdelivr.net</code>）</li>
+<li>检查网络是否可访问：<code>https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js</code></li>
+<li>如 CDN 不可用，可在 <code>ui/index.html</code> 中替换为本地 Chart.js 文件</li>
+</ol>
+<hr />
+<h2>📜 日志与监控</h2>
+<h3>服务器日志</h3>
+<p>项目运行时自动生成以下日志文件：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>server.log</code></td>
+<td>标准输出日志</td>
+<td>服务器启动、API 调用等常规信息</td>
+</tr>
+<tr>
+<td><code>server-error.log</code></td>
+<td>错误日志</td>
+<td>API 错误、MCP 调用异常等</td>
+</tr>
+<tr>
+<td><code>reports/*.json</code></td>
+<td>分析报告</td>
+<td>每次 Web UI 分析自动保存的完整结果</td>
+</tr>
+</tbody>
+</table>
+<h3>查看实时日志</h3>
+<pre><code class="language-bash"># Windows PowerShell
+Get-Content server.log -Tail 50 -Wait
+
+# macOS / Linux
+tail -f server.log
+</code></pre>
+<hr />
+<h2>🔒 安全注意事项</h2>
+<ol>
+<li>
+<p><strong>保护 secretKey</strong>：
+   - <code>config.json</code> 中的 <code>secretKey</code> 是访问 Sif MCP 的凭证，<strong>请勿提交到公开仓库</strong>
+   - 生产环境建议使用环境变量注入：<code>MCP_SECRET_KEY=your-key node server/index.js</code>
+   - 修改 <code>server/index.js</code> 读取 <code>process.env.MCP_SECRET_KEY</code></p>
+</li>
+<li>
+<p><strong>生产部署建议</strong>：
+   - 使用 HTTPS（Nginx 反向代理 + Let's Encrypt 证书）
+   - 配置 IP 白名单或 API Key 鉴权（在 <code>server/index.js</code> 中添加中间件）
+   - 启用请求速率限制，防止滥用
+   - 将 <code>reports/</code> 目录移动到安全路径或使用对象存储</p>
+</li>
+<li>
+<p><strong>本地开发</strong>：
+   - 默认仅监听 <code>localhost</code>，不会暴露到公网
+   - 如需局域网访问：修改 <code>server/index.js</code> 中的 <code>app.listen(PORT, '0.0.0.0')</code></p>
+</li>
+</ol>
+<hr />
+<h2>📘 相关文档</h2>
+<table>
+<thead>
+<tr>
+<th>文档</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/sif-mcp-tool-list.md</code></td>
+<td>完整 MCP 工具列表和参数说明（30+ 工具）</td>
+</tr>
+<tr>
+<td><code>docs/Sif MCP &amp; 应用场景 使用手册.md</code></td>
+<td>Sif 官方使用手册</td>
+</tr>
+<tr>
+<td><code>docs/sif-api功能.md</code></td>
+<td>API 功能总览</td>
+</tr>
+<tr>
+<td><code>src/core/tools.js</code></td>
+<td>底层 MCP 工具封装源码</td>
+</tr>
+<tr>
+<td><code>examples/demo.js</code></td>
+<td>8 个完整使用示例</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🤝 开发与扩展</h2>
+<h3>添加自定义分析模块</h3>
+<pre><code class="language-javascript">// src/modules/custom.js
+import { callTool } from '../core/mcp-client.js';
+
+export const Custom = {
+  async myCustomAnalysis({ asin, country }) {
+    // 调用底层 MCP 工具
+    const traffic = await callTool('ops_get_asin_traffic_trend', {
+      asin, country, granularity: 'week', lastMonths: 3
+    });
+
+    // 自定义业务逻辑
+    const result = {
+      source: 'custom-module',
+      timestamp: new Date().toISOString(),
+      // ... 你的分析逻辑
+    };
+
+    return result;
+  }
+};
+
+// 在 src/index.js 中导出
+export { Custom } from './modules/custom.js';
+</code></pre>
+<h3>添加新的 API 端点</h3>
+<p>在 <code>server/index.js</code> 中添加路由：</p>
+<pre><code class="language-javascript">app.post('/api/research/custom', async (req, res) =&gt; {
+  try {
+    const { asin, country } = req.body;
+    const result = await Custom.myCustomAnalysis({ asin, country });
+    sendSuccess(res, result);
+  } catch (err) {
+    sendError(res, 500, '自定义分析失败', err.message);
+  }
+});
+</code></pre>
+<h3>添加新的 Web UI 页面</h3>
+<ol>
+<li>在 <code>ui/index.html</code> 中添加新的 <code>&lt;section class="view hidden" id="view-custom"&gt;...&lt;/section&gt;</code></li>
+<li>在侧边栏导航添加对应菜单项</li>
+<li>在 <code>ui/app.js</code> 中添加对应的数据加载和渲染逻辑</li>
+</ol>
+<hr />
+<h2>📝 更新日志</h2>
+<h3>v2.0.0 (当前版本)</h3>
+<ul>
+<li>✨ 新增 <strong>Web UI 可视化仪表盘</strong>（Chart.js 图表 + 响应式设计）</li>
+<li>✨ 新增 <strong>RESTful API</strong>（10+ 端点，支持程序化调用）</li>
+<li>✨ 新增 <strong>流量诊断</strong>（AI 驱动的多维度根因分析）</li>
+<li>✨ 新增 <strong>市场验证</strong>（价格带分析、竞争集中度评估）</li>
+<li>✨ 新增 <strong>报告中心</strong>（自动保存、回溯、导出分析结果）</li>
+<li>🔧 优化 MCP 连接管理和错误处理</li>
+<li>🔧 新增 Windows 一键启动脚本 <code>start.bat</code></li>
+</ul>
+<h3>v1.x 版本</h3>
+<ul>
+<li>基础 MCP 工具封装（30+ 工具）</li>
+<li>Operations / Keywords / Ads / Scenarios 四大模块</li>
+<li>命令行示例脚本</li>
+</ul>
+<hr />
+<h2>📄 License</h2>
+<p>MIT License</p>
+<p>© 2025 Sif Research Team</p>
+<hr />
+<h2>📞 技术支持</h2>
+<p>如遇到问题或有建议：</p>
+<ol>
+<li>先阅读本文档的「故障排查」章节</li>
+<li>运行 <code>examples/test-mcp.js</code> 确认基础连接正常</li>
+<li>检查 <code>server-error.log</code> 中的详细错误信息</li>
+<li>联系 Sif MCP 技术支持团队</li>
+</ol>
+<hr />
+<blockquote>
+<p><strong>开始你的 Amazon 智能调研之旅 🚀</strong></p>
+<p>首次使用建议按以下顺序体验：
+1. 运行 <code>start.bat</code> 启动服务
+2. 访问 http://localhost:3000 打开 Web UI
+3. 在「流量分析」中输入 ASIN <code>B0CLPGQWNB</code> 体验完整流程
+4. 尝试「流量诊断」体验 AI 智能分析
+5. 在「报告中心」查看历史分析结果</p>
+</blockquote>
+<h2>感谢支持</h2>
+<ul>
+<li>sif 官网: https://www.sif.com/</li>
+<li>Claude Code 文档: https://claude.ai/code</li>
+<li>Linux.do佬友支持: https://linux.do/</li>
+</ul>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

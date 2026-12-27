@@ -274,6 +274,7 @@
         <div class="hero-badge">DeepSeek Vision + ffmpeg + 两级采样 Video RAG</div>
         <h1>DeepSeek 视频视觉问答 RAG</h1>
         <p>让 AI 真正"看懂"一段视频，然后你对它提问：它告诉你答案、答案发生在第几分几秒，并切出那一段的可播放片段和关键帧给你核对。基于 deepseek-v4-flash-vision-exp 的视频理解与问答 Agent Skill。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/deepseek-v4-flash-vision-video-rag/01.png" alt="DeepSeek 视频视觉问答 RAG" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">[MM:SS]</span>
@@ -525,6 +526,274 @@ python scripts/show.py "比赛录像.mp4" --micro 01:25       # 12fps 中心放�
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/deepseek-v4-flash-vision-video-rag" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<blockquote>
+<p>让 AI <strong>真正"看懂"</strong> 一段视频，然后你对它提问：它告诉你答案、答案发生在
+<strong>第几分几秒</strong>，并切出那一段的<strong>可播放片段</strong>和关键帧给你核对。</p>
+</blockquote>
+<p>基于 DeepSeek 视觉大模型 <code>deepseek-flash</code>（DeepSeek-V4.1-Flash）的视频理解与问答
+（video RAG）agent skill。先按时间轴抽帧阅读、建立索引（一次性），再对问题做
+本地粗筛 → 视觉精排 → 深读回答；回答带 <code>[MM:SS]</code> 时间戳引用，自动生成
+<strong>自包含 HTML 预览页</strong>（内嵌可播放片段 + 关键帧 + 答案），双击浏览器即看。</p>
+<blockquote>
+<p>模型没有音频模态：一切理解基于画面，音轨会被忽略。</p>
+<p>使用方法简单： 直接在 codex/workbuddy等下载，然后发送视频给 skill技能，命令完成理解视频 和回答各种问题则可以！</p>
+</blockquote>
+<hr />
+<h2>一、它能做什么</h2>
+<table>
+<thead>
+<tr>
+<th>你说</th>
+<th>它做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"帮我看看这段录像"</td>
+<td>抽帧阅读全片，建立时间轴索引（一次性，30 秒视频约 30 秒）</td>
+</tr>
+<tr>
+<td>"这段视频讲了什么？"</td>
+<td>按时间顺序总结剧情/事件</td>
+</tr>
+<tr>
+<td>"爆炸是几点几分发生的？"（00:15）</td>
+<td>定位事件时刻 + 切出该时刻前后 5 秒可播放片段</td>
+</tr>
+<tr>
+<td>"玩家瞄准有什么问题？"</td>
+<td>深读 + <strong>自动升级微观层</strong>（12fps 中心放大）逐帧分析动作</td>
+</tr>
+<tr>
+<td>"画面里出现过哪些文字？"</td>
+<td>帧级 OCR 汇总（招牌/字幕/HUD）</td>
+</tr>
+<tr>
+<td>"给我看 00:07 那一帧"</td>
+<td>高清渲染该时刻帧图</td>
+</tr>
+</tbody>
+</table>
+<h2>二、实测效果（两个自带 ground truth 的视频）</h2>
+<table>
+<thead>
+<tr>
+<th>测试</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>猫和老鼠 31.5s：<strong>"猫为什么被炸？"</strong></td>
+<td>完整还原因果链：老鼠从 GLUE 罐刮胶水涂在炸药上→放到猫身边→猫点燃→爆炸。与人工确认的剧情一致</td>
+</tr>
+<tr>
+<td>猫和老鼠：<strong>"最后一幕猫什么状态？"</strong></td>
+<td>"被'种'在花盆里、头埋土中、顶着花、房子墙根草地上"——与 ground truth 吻合</td>
+</tr>
+<tr>
+<td>CS2 27s：<strong>"有几次击杀？"</strong></td>
+<td><strong>3 次</strong>，与该仓库 coach_report.md 的人工结论一致；时刻 [00:03][00:13]（1fps 估计 ±2s）</td>
+</tr>
+<tr>
+<td>CS2：<strong>"瞄准细节有什么问题？"</strong></td>
+<td>微观层自动触发，输出逐帧动作链：敌人 1.67s 露头→2.50s 开火→2.58s 击杀，并给出预瞄偏移、无目标扫射、移动开枪、弹匣管理 4 项问题</td>
+</tr>
+<tr>
+<td>索引速度</td>
+<td>32 帧/26 秒、27 帧/30 秒（含上传与 2 次批量分析）</td>
+</tr>
+<tr>
+<td>提问成本</td>
+<td>常规 2 次调用；动作类问题 3 次（+微观）</td>
+</tr>
+</tbody>
+</table>
+<h2>三、工作原理（通俗版）</h2>
+<p>和 PDF 版同一个思想：<strong>先读一遍做笔记，之后按笔记翻书</strong>——只是"页"变成了
+"时间段"，"页码"变成了"时间戳"。</p>
+<h3>第一阶段：看一遍视频，做卡片（ingest，一次性）</h3>
+<pre><code>视频 ──ffmpeg 抽帧──&gt; 按时间顺序的 JPEG 序列 ──上传──&gt; DeepSeek 文件服务器
+                                │
+                                ↓
+              视觉模型逐帧&quot;观看&quot;（25 帧/批，prompt 声明采样率与时间轴）
+                                ↓
+              index.json：每帧一张卡片 + 段卡片 + 场景切换时间点
+</code></pre>
+<p>第 2 秒的真实卡片：</p>
+<pre><code class="language-json">{&quot;t&quot;: 2.0, &quot;scene&quot;: &quot;室内鼠洞&quot;,
+ &quot;summary&quot;: &quot;老鼠正伸手去够一个绿色胶水罐，罐子上写着GLUE，旁边有一根红色蜡烛。&quot;,
+ &quot;keywords&quot;: [&quot;老鼠&quot;, &quot;胶水&quot;, &quot;GLUE&quot;], &quot;ocr&quot;: &quot;GLUE&quot;,
+ &quot;event&quot;: &quot;老鼠开始触碰胶水罐&quot;, &quot;motion&quot;: &quot;中&quot;}
+</code></pre>
+<p>每帧 6 个字段：场景、画面摘要、关键词、可见文字（OCR）、相对前帧的事件、
+<strong>运动强度</strong>。卡片按 30 秒一段聚合成"段卡片"，加上本地 ffmpeg 场景切换检测，
+构成整个索引。<strong>从此这段视频就被"看过了"，不用再看第二遍全片。</strong></p>
+<h3>第二阶段：按卡片定位，回答问题（ask，每次 2~3 次调用）</h3>
+<pre><code>你的问题
+   ↓ ① 查卡片    本地 TF-IDF 筛出最可能的段（毫秒级、零费用）
+   ↓ ② 看图确认  模型看候选段代表帧，选出真正相关的段（1 次调用，关推理）
+   ↓ ③ 深读作答  选中段的全部帧按时间轴摊开，开推理观看，论点标 [MM:SS]（1 次调用）
+   ↓ ④ 微观放大  （仅动作类问题）对运动最强的引用时刻抽 12fps 中心放大逐帧分析
+   ↓
+答案（带 [MM:SS] 引用）+ 该时刻关键帧 + ±5s 可播放片段 + HTML 预览
+</code></pre>
+<p><strong>为什么微观层是视频特有的关键</strong>：一次甩枪只有 150–250 毫秒，1fps 的宏观帧
+必然漏掉。所以平时省着看（1fps），遇到"瞄准/动作/瞬间"类问题，自动对该时刻
+用 12fps + 中心放大重抽一遍——这是参考项目用真实 API 探针验证出的两级采样策略。</p>
+<h2>四、与 PDF 版（deepseek-v4-flash-vision-rag）的同构与差异</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>PDF 版</th>
+<th>视频版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>检索单元</td>
+<td>物理页</td>
+<td>时间段（30s/段）</td>
+</tr>
+<tr>
+<td>引用格式</td>
+<td><code>[第N页]</code></td>
+<td><code>[MM:SS]</code>（1fps 估计，±2s）</td>
+</tr>
+<tr>
+<td>免费文本层</td>
+<td>PyMuPDF 抽取</td>
+<td>帧卡片 OCR 汇总</td>
+</tr>
+<tr>
+<td>输入单元</td>
+<td>每页一张渲染图</td>
+<td>按时间轴抽帧（密度自适应）</td>
+</tr>
+<tr>
+<td>特有机制</td>
+<td>—</td>
+<td><strong>两级采样 + 微观层自动升级</strong></td>
+</tr>
+<tr>
+<td>回显</td>
+<td>页图</td>
+<td>关键帧 + <strong>可播放片段</strong> + HTML 内嵌 <code>&lt;video&gt;</code></td>
+</tr>
+<tr>
+<td>深读预算</td>
+<td>max_tokens 16384</td>
+<td><strong>32768</strong>（开思考时 reasoning 更贪吃，给足更稳）</td>
+</tr>
+</tbody>
+</table>
+<h2>五、快速上手</h2>
+<p>依赖：<code>openai</code> + <strong>ffmpeg/ffprobe 在 PATH</strong>。模型固定用 <code>deepseek-flash</code>（可用
+<code>DEEPSEEK_MODEL</code> 覆盖）。API key 不内置在代码里（skill 可公开分发）：
+设置环境变量 <code>DEEPSEEK_API_KEY</code>，或把 key 写入 <code>~/.deepseek_api_key</code> 文件首行（仅本机）。</p>
+<h3>1. 建索引（每份视频一次）</h3>
+<pre><code class="language-bash">python scripts/ingest.py &quot;比赛录像.mp4&quot;
+</code></pre>
+<p>采样密度自动适配：≤1 分钟→1fps；≤10 分钟→0.5fps；≤30 分钟→0.25fps；更长→0.1fps。
+<code>--fps 2</code> 手动指定；<code>--limit-frames 30</code> 先试水；<code>--force</code> 重建；<code>--clean</code> 清缓存。</p>
+<h3>2. 提问</h3>
+<pre><code class="language-bash">python scripts/ask.py &quot;比赛录像.mp4&quot; &quot;第二次团战是怎么输的？&quot;
+</code></pre>
+<p>输出：<code>=== 答案 ===</code>（带 [MM:SS]）、<code>=== 引用时刻 ===</code>、<code>=== 关键帧 ===</code>、
+<code>=== 可播放片段 ===</code>、<code>=== 预览 ===</code>（HTML 路径）。
+参数：<code>--top 3</code> 深读段数｜<code>--micro 00:04-00:07</code> 强制微观窗口｜<code>--no-micro</code> 禁用。</p>
+<h3>3. 直接看某时刻</h3>
+<pre><code class="language-bash">python scripts/show.py &quot;比赛录像.mp4&quot; --at 01:23          # 该时刻帧
+python scripts/show.py &quot;比赛录像.mp4&quot; --clip 01:20-01:30  # 可播放片段
+python scripts/show.py &quot;比赛录像.mp4&quot; --micro 01:25       # 12fps 中心放大序列
+</code></pre>
+<h2>六、目录结构</h2>
+<pre><code>deepseek-v4-flash-vision-video-rag/
+├── SKILL.md                      # skill 入口：触发条件 + agent 工作流
+├── README.md                     # 本文件
+├── scripts/
+│   ├── ds_client.py              # API 客户端（推理开关/重试/JSON修复/上传）
+│   ├── ingest.py                 # 阶段一：抽帧→上传→帧卡片→段聚合→缓存
+│   ├── ask.py                    # 阶段二：粗筛→精排→深读→微观→HTML预览
+│   └── show.py                   # 时刻帧/片段/微观序列导出
+├── references/
+│   ├── video-sampling.md         # 两级采样与 API 踩坑（改代码前必读）
+│   └── index-schema.md           # 索引结构、提示词、实现约定
+└── .cache/&lt;sha&gt;/                 # 索引缓存（可随时删）
+    ├── index.json  files.json  frames/  micro/
+</code></pre>
+<p>产出文件在运行目录 <code>video-vision-out/</code>：<code>&lt;名&gt;_t0007.jpg</code>（关键帧）、
+<code>&lt;名&gt;_clip0007.mp4</code>（片段）、<code>&lt;名&gt;_&lt;问题&gt;.html</code>（自包含预览）。</p>
+<h2>七、成本账</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>API 调用</th>
+<th>图片 token</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>索引 30s@1fps</td>
+<td>2 批次 + 32 上传</td>
+<td>≈0.6 万（640×360）~1.9 万（720p）</td>
+<td>按帧分辨率</td>
+</tr>
+<tr>
+<td>常规提问</td>
+<td>2 次</td>
+<td>≈2~5 万</td>
+<td>精排 3 帧 + 深读最多 3 段×30 帧（720p≈580/帧）</td>
+</tr>
+<tr>
+<td>动作类提问（+微观）</td>
+<td>3 次</td>
+<td>≈2~6.5 万</td>
+<td>另加 3s×12fps 中心放大帧≈0.4~1.3 万</td>
+</tr>
+</tbody>
+</table>
+<p>长片线性外推：10 分钟@0.5fps = 300 帧 ≈17 万 token（720p）~29 万（1080p），
+一次索引、永久复用（10 分钟@720p 约 0.34 元，按高峰输入价 2 元/M）。
+同批帧二次发送可命中 prompt 缓存（缓存命中的输入价极低），迭代调优很便宜。</p>
+<h2>八、常见问题</h2>
+<p><strong>Q：为什么不直接把视频文件传给模型？</strong>
+视觉模型没有"视频模态"。实测 GIF 只解码首帧（黑帧探针证实）；唯一正确方式是
+按时间顺序的 JPEG 帧序列 + prompt 声明时间轴。这就是本 skill 存在的意义。</p>
+<p><strong>Q：能分析声音吗？</strong>
+不能。模型只看画面。音轨可用于本地定位（如枪声能量峰值），但"听到了什么"
+回答不了——我们会如实说明而不是编造。</p>
+<p><strong>Q：事件时刻精确吗？</strong>
+宏观 1fps 的时间戳误差 ±2s；追问快速动作会自动升级 12fps 微观层（~0.08s 粒度）；
+要绝对精确请直接播放切出的片段核对。</p>
+<p><strong>Q：监控录像几小时怎么办？</strong>
+自动降到 0.1fps（10s/帧）建宏观索引，事件级问题仍可定位到分钟；
+关键时段用 <code>--micro</code> 或 <code>show.py --clip</code> 精查。超长视频建议分段 ingest。</p>
+<p><strong>Q：和 PDF 版 skill 什么关系？</strong>
+同构的姊妹项目（同一模型、同一"卡片索引"思想、同一套 API 封装），一个面向
+文档页，一个面向视频时间轴。可以共存，触发词不同。</p>
+<h2>九、已知局限</h2>
+<ul>
+<li>无音频理解；OCR 对 &lt;20px 的小字（如 killfeed 图标文字）不可靠，只作事件线索</li>
+<li>1fps 采样漏 150ms 级瞬时事件（微观层可补救但需触发）</li>
+<li>HTML 预览内嵌片段上限 3 段（控制体积，单文件通常 5~15MB）</li>
+<li>极长视频（&gt;30min）宏观索引会明显变粗，建议分段处理</li>
+</ul>
+<h2>特别感谢</h2>
+<p>https://github.com/karminski/deepseek-v4-flash-vision-exp-video-input-best-practice  参考学习</p>
+<p>https://linux.do 社区支持</p>
+  </div>
+</section>
+
     <footer class="footer" id="contact">
         <div class="container">
         <div class="footer-content">

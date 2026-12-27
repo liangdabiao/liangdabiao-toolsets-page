@@ -330,7 +330,6 @@
             <div class="product-hero">
                 <div class="product-hero-content">
                     <div>
-                        <div class="product-hero-icon">📦</div>
                         <h1>Amazon商品评论分析系统</h1>
                         <p class="subtitle">
                             AI驱动的客户之声分析工具，针对Amazon商品评论进行多维度智能分析。
@@ -369,12 +368,7 @@
                             <a href="/" class="btn btn-secondary">返回首页</a>
                         </div>
                     </div>
-                    <div class="product-hero-visual">
-                        <div style="text-align: center;">
-                            <div style="font-size: 8rem; margin-bottom: 1rem;">📦</div>
-                            <div style="font-size: 1.25rem; color: var(--text-secondary);">智能驱动的VOC分析工具</div>
-                        </div>
-                    </div>
+                    <div class="product-hero-visual"><img class="pfix-hero-shot" src="assets/readme/easy-amazon-voc/01.jpg" alt="Amazon商品评论分析系统" loading="eager"></div>
                 </div>
             </div>
 
@@ -669,6 +663,405 @@ python app.py
             </div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/easy-amazon-voc" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p><a href="./README.EN.md">English</a> | 中文</p>
+<p>一个基于AI的评论分析平台，帮助企业和产品团队从用户评论中深度挖掘痛点和需求，生成多维度标签分析和用户画像。分为typescript版本和python版本。 </p>
+<h2>试试做一个 shulex VOC（客户之声）:</h2>
+<p>针对amazon商品评论进行AI大模型分析的项目。利用AI对评论进行多维度的数据分析。操作流程为：用户利用easy scraper浏览器插件爬取amazon商品评论，然后直接上传csv文件到系统，系统进行评论分析，然后提供下载链接，下载更新的带有评论分析的csv文件。</p>
+<p>还有skill版本： https://github.com/liangdabiao/simple-review-analyzer</p>
+<h2>功能特性</h2>
+<h3>🎯 核心功能</h3>
+<h4>智能评论分析</h4>
+<ul>
+<li><strong>CSV文件上传</strong>：支持上传包含用户评论的CSV文件</li>
+<li><strong>AI两步分析</strong>：
+  1. <strong>标签体系生成</strong>：基于四维价值模型自动构建标签体系
+  2. <strong>逐条评论打标</strong>：为每条评论匹配标签并判断情感倾向</li>
+<li><strong>多维度分析</strong>：基于四维价值模型进行全面分析</li>
+<li><strong>中英双语支持</strong>：支持中文和英文评论分析</li>
+</ul>
+<h4>四维价值模型</h4>
+<pre><code>人群与场景
+├── 使用场景 - 用户在什么情况下使用产品
+├── 购买动机 - 为什么购买这个产品
+├── 未被满足的需求 - 还有什么需求没有被满足
+└── 痛点问题 - 用户遇到的问题和困扰
+
+功能价值
+├── 产品优点 - 用户认可的优点
+├── 产品缺点 - 用户抱怨的缺点
+├── 期望建议 - 用户希望改进的地方
+└── 设计与外观 - 对产品外观的评价
+
+保障价值
+├── 物流配送 - 配送速度、包装等
+├── 售后服务 - 维修、退换货等
+└── 售前服务 - 咨询、介绍等
+
+体验价值
+├── 推荐意愿原因分析 - 为什么愿意/不愿意推荐
+├── 是否愿意推荐给他人 - 推荐意愿
+├── 品牌印象 - 对品牌的认知
+├── 感官感受 - 外观、触感、声音等
+└── 价格感知 - 对价格的评价
+</code></pre>
+<h4>高级分析功能</h4>
+<ul>
+<li><strong>词频统计</strong>：自动统计各标签的出现频率</li>
+<li><strong>情感分析</strong>：自动识别正面/负面评价</li>
+<li><strong>用户画像生成</strong>：基于评论生成3-5个典型用户画像</li>
+<li><strong>数据可视化</strong>：图表展示词频统计结果</li>
+</ul>
+<h4>导出功能</h4>
+<ul>
+<li><strong>分析结果导出</strong>：下载带标签的CSV文件</li>
+<li><strong>用户画像导出</strong>：导出Markdown格式的用户画像</li>
+</ul>
+<h2>技术栈</h2>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>技术</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前端框架</td>
+<td>Next.js 15 + React 19</td>
+</tr>
+<tr>
+<td>样式</td>
+<td>Tailwind CSS 4</td>
+</tr>
+<tr>
+<td>国际化</td>
+<td>next-intl</td>
+</tr>
+<tr>
+<td>数据请求</td>
+<td>SWR (轮询任务状态)</td>
+</tr>
+<tr>
+<td>后端</td>
+<td>Next.js API Routes</td>
+</tr>
+<tr>
+<td>AI分析</td>
+<td>OpenAI兼容API (支持GPT-4o、GLM-4.6等)</td>
+</tr>
+<tr>
+<td>数据处理</td>
+<td>TypeScript + Node.js</td>
+</tr>
+<tr>
+<td>可视化</td>
+<td>Recharts</td>
+</tr>
+</tbody>
+</table>
+<h2>快速开始</h2>
+<h3>环境要求</h3>
+<ul>
+<li>Node.js &gt;= 18</li>
+<li>npm 或 pnpm</li>
+</ul>
+<h3>1. 安装依赖</h3>
+<pre><code class="language-bash"># 克隆项目
+git clone https://github.com/liangdabiao/easy-amazon-voc-ai.git
+cd easy-amazon-voc-ai
+
+# 安装依赖
+npm install
+</code></pre>
+<h3>2. 配置环境变量</h3>
+<pre><code class="language-bash">cp .env.example .env
+</code></pre>
+<p>编辑 <code>.env</code> 文件：</p>
+<pre><code class="language-env"># OpenAI兼容API配置 (必需)
+OPENAI_API_KEY=your_api_key_here
+OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_MODEL=gpt-4o
+</code></pre>
+<p>支持的API提供商：
+- <strong>OpenAI</strong>：直接使用OpenAI API
+- <strong>kimi、智谱AI</strong>：设置 <code>OPENAI_BASE_URL=https://open.bigmodel.cn/api/paas/v4</code>，<code>OPENAI_MODEL=glm-4.6</code>
+- <strong>其他兼容接口</strong>：根据服务商提供配置</p>
+<h3>3. 运行项目</h3>
+<pre><code class="language-bash"># 开发模式
+npm run dev
+
+# 生产构建
+npm run build
+npm run start
+</code></pre>
+<p>访问 http://localhost:3000 ，</p>
+<p>根目录demo-data.csv 可以作为测试上传数据</p>
+<h2>使用指南</h2>
+<h3>1. 准备CSV文件</h3>
+<p>准备包含用户评论的CSV文件（根目录demo-data.csv 可以作为测试上传数据），系统支持多种列名：</p>
+<p><strong>中文列名</strong>：
+- 评论内容
+- 评论
+- 内容
+- review_content
+- review
+- comment
+- content
+- body
+- text</p>
+<p><strong>英文列名</strong>：
+- review_content
+- review
+- comment
+- content
+- body
+- text
+- message</p>
+<h3>2. 上传和分析</h3>
+<ol>
+<li>点击上传区域选择CSV文件，或拖拽文件到上传区</li>
+<li>选择分析语言（中文/英文）</li>
+<li>点击"开始分析"按钮</li>
+<li>等待分析完成（可能需要几分钟）</li>
+</ol>
+<h3>3. 查看结果</h3>
+<p>分析完成后，您可以查看：
+- <strong>统计信息</strong>：总评论数、处理数、跳过数
+- <strong>词频统计</strong>：按四维价值模型展示的词频图表
+- <strong>用户画像</strong>：3-5个典型用户画像
+- <strong>下载结果</strong>：点击下载按钮获取带标签的CSV文件</p>
+<h3>4. 数据导出</h3>
+<h4>分析结果CSV</h4>
+<p>包含原始数据，并新增以下列：
+- 用户需求与痛点-使用场景
+- 用户需求与痛点-购买动机
+- 用户需求与痛点-未被满足的需求
+- 用户需求与痛点-痛点问题
+- 产品反馈-产品优点
+- 产品反馈-产品缺点
+- 产品反馈-用户期望建议
+- 产品反馈-设计与外观
+- 服务评价-物流配送
+- 服务评价-售后服务
+- 服务评价-售前服务
+- 品牌形象与口碑-推荐意愿原因分析
+- 品牌形象与口碑-是否愿意推荐给他人
+- 品牌形象与口碑-品牌印象
+- 感官感受
+- 价格感知</p>
+<h2>项目结构</h2>
+<pre><code>easy-amazon-voc-ai/
+├── src/
+│   ├── app/                     # Next.js App Router
+│   │   ├── [locale]/           # 国际化动态路由
+│   │   │   └── page.tsx        # 主页 - 评论分析
+│   │   ├── layout.tsx          # 根布局
+│   │   └── api/                # API路由
+│   │       ├── comment-analysis/  # 评论分析API
+│   │       ├── jobs/[jobId]/     # 任务状态查询
+│   │       └── health/           # 健康检查
+│   ├── components/             # React组件
+│   │   ├── CommentAnalysisForm.tsx    # 分析表单
+│   │   ├── FileUploadZone.tsx         # 文件上传
+│   │   ├── WordFrequencyChart.tsx      # 词频图表
+│   │   ├── PersonaDisplay.tsx          # 用户画像
+│   │   ├── CommentResultsTable.tsx     # 结果表格
+│   │   └── ...
+│   ├── messages/               # 国际化翻译
+│   │   ├── zh.json               # 中文翻译
+│   │   └── en.json               # 英文翻译
+│   ├── middleware.ts           # 国际化中间件
+│   └── lib/
+│       └── design-tokens.ts     # 设计系统标记
+├── lib/                       # 后端服务和工具
+│   ├── services/              # 核心业务逻辑
+│   │   ├── comment-analysis-service.ts  # AI分析服务
+│   │   ├── comment-job-manager.ts       # 任务管理
+│   │   └── word-frequency-service.ts    # 词频统计
+│   ├── utils/                 # 工具函数
+│   │   ├── csv-parser.ts      # CSV解析
+│   │   └── csv-generator.ts   # CSV生成
+│   └── prompts/               # AI提示词
+│       └── analysis-prompts.ts # 提示词模板
+├── test-data/                # 测试数据
+│   ├── sample-reviews.csv    # 示例评论文件
+│   └── api-test.ts           # API测试脚本
+├── .env.example              # 环境变量模板
+├── package.json
+└── tsconfig.json
+</code></pre>
+<h2>API配置</h2>
+<h3>OpenAI兼容API（必需）</h3>
+<p>本项目支持任何OpenAI兼容的API接口：</p>
+<h4>OpenAI</h4>
+<ol>
+<li>注册账号：https://platform.openai.com/</li>
+<li>创建API Key</li>
+<li>配置：</li>
+</ol>
+<pre><code class="language-env">OPENAI_API_KEY=sk-xxx
+OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_MODEL=gpt-4o
+</code></pre>
+<h4>智谱AI (GLM)</h4>
+<ol>
+<li>注册账号：https://open.bigmodel.cn/</li>
+<li>创建API Key</li>
+<li>配置：</li>
+</ol>
+<pre><code class="language-env">OPENAI_API_KEY=your_glm_api_key
+OPENAI_BASE_URL=https://open.bigmodel.cn/api/paas/v4
+OPENAI_MODEL=glm-4.6
+</code></pre>
+<h4>其他兼容接口</h4>
+<p>根据您使用的服务商配置相应的<code>OPENAI_BASE_URL</code>和<code>OPENAI_MODEL</code>。</p>
+<h2>使用限制</h2>
+<table>
+<thead>
+<tr>
+<th>限制项</th>
+<th>数值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单文件最大大小</td>
+<td>16MB</td>
+<td>避免上传过大文件</td>
+</tr>
+<tr>
+<td>单次最大评论数</td>
+<td>300条</td>
+<td>确保处理性能</td>
+</tr>
+<tr>
+<td>支持的文件格式</td>
+<td>CSV</td>
+<td>仅支持UTF-8或GBK编码</td>
+</tr>
+</tbody>
+</table>
+<h2>常见问题</h2>
+<h3>Q: 分析速度慢怎么办？</h3>
+<p>A: 分析速度取决于AI API的响应速度。每条评论需要一次AI调用，请耐心等待。建议减少评论数量或使用更快的API模型。</p>
+<h3>Q: 支持哪些语言的评论？</h3>
+<p>A: 目前支持中文和英文评论分析，系统会自动检测语言。</p>
+<h3>Q: 标签体系可以自定义吗？</h3>
+<p>A: 目前标签体系由AI自动生成，基于四维价值模型。未来版本可能支持自定义标签体系。</p>
+<h3>Q: 分析结果准确吗？</h3>
+<p>A: 分析结果基于AI模型的理解能力，准确率通常较高。建议结合人工判断进行最终决策。</p>
+<h3>Q: 数据隐私如何保障？</h3>
+<p>A:
+- 评论数据仅用于AI分析，不会存储
+- 处理后的文件会定期清理
+- API调用遵循服务商的隐私政策</p>
+<h2>示例图</h2>
+<h3>运行 ,处理中：</h3>
+<p>每一个review 标签分析得到的json： </p>
+<pre><code class="language-json">{
+    &quot;人群场景&quot;: {
+        &quot;用户需求与痛点-使用场景&quot;: [
+            &quot;汽车爱好者&quot;,
+            &quot;儿童玩乐&quot;,
+            &quot;成人收藏&quot;,
+            &quot;节日礼物&quot;
+        ],
+        &quot;用户需求与痛点-购买动机&quot;: [
+            &quot;价格优势&quot;,
+            &quot;设计喜欢&quot;,
+            &quot;替代乐高&quot;
+        ]
+    },
+    &quot;功能价值&quot;: {
+        &quot;产品反馈-产品优点&quot;: [
+            &quot;零件齐全&quot;,
+            &quot;组装容易&quot;,
+            &quot;设计精美&quot;,
+            &quot;功能多样&quot;,
+            &quot;细节丰富&quot;
+        ],
+        &quot;产品反馈-产品缺点&quot;: [
+            &quot;零件缺失&quot;,
+            &quot;零件松动&quot;,
+            &quot;组装困难&quot;,
+            &quot;指示不明&quot;,
+            &quot;零件变形&quot;,
+            &quot;零件质量差&quot;
+        ],
+        &quot;产品反馈-用户期望建议&quot;: [
+            &quot;优化指示&quot;,
+            &quot;提升质量&quot;,
+            &quot;改进包装&quot;
+        ],
+        &quot;产品反馈-设计与外观&quot;: [
+            &quot;整体造型&quot;,
+            &quot;内部细节&quot;,
+            &quot;颜色搭配&quot;
+        ]
+    },
+    &quot;保障价值&quot;: {
+        &quot;服务评价-物流配送&quot;: [
+            &quot;配送速度&quot;
+        ],
+        &quot;服务评价-售后服务&quot;: [
+            &quot;补发零件&quot;,
+            &quot;退款处理&quot;
+        ],
+        &quot;服务评价-售前服务&quot;: [
+            &quot;信息咨询&quot;
+        ]
+    },
+    &quot;体验价值&quot;: {
+        &quot;品牌形象与口碑-推荐意愿原因分析&quot;: [
+            &quot;性价比高&quot;,
+            &quot;组装乐趣&quot;
+        ],
+        &quot;品牌形象与口碑-是否愿意推荐给他人&quot;: [
+            &quot;是&quot;,
+            &quot;否&quot;
+        ],
+        &quot;品牌形象与口碑-品牌印象&quot;: [
+            &quot;质量一般&quot;,
+            &quot;价格实惠&quot;
+        ],
+        &quot;感官感受&quot;: [
+            &quot;外观美感&quot;,
+            &quot;零件质感&quot;
+        ],
+        &quot;价格感知&quot;: [
+            &quot;价格合理&quot;,
+            &quot;价格昂贵&quot;
+        ]
+    }
+}
+</code></pre>
+<h3>easy scraper 插件爬取amazon商品评论：</h3>
+<p>插件地址： https://chromewebstore.google.com/detail/cljbfnedccphacfneigoegkiieckjndh
+进入amazon商品评论页面，点击插件图标，选择爬取评论，然后选择爬取的评论数量，点击开始爬取，然后点击导出，选择csv格式，导出评论。https://www.amazon.com/-/zh/product-reviews/B0014C0LUC/ref=cm_cr_dp_d_show_all_btm?ie=UTF8&amp;reviewerType=all_reviews</p>
+<p>直接下载所有评论，直接系统上传，什么都不用做，得到评论多维度分析结果。</p>
+<h3>实现原理</h3>
+<ol>
+<li>数据爬取：使用easy scraper浏览器插件爬取amazon商品评论。</li>
+<li>数据处理：使用python进行评论分析，分析得到多维度标签。首先对全部评论内容进行一次汇总性的标签体系建设，得到标签完整体系，然后对每个评论内容进行标签分析，得到每个评论内容的具体标签。最后，因为得到的数据结构已经可以进行其他方面的自定义数据分析，可以利用powerBi等工具轻易进行评论分析。</li>
+<li>数据展示：使用flask框架+echart进行数据展示， TODO</li>
+</ol>
+<h3>特别感谢</h3>
+<p>https://linux.do 社区支持</p>
+<h2>官方支持</h2>
+<p>如果您在使用过程中遇到任何问题，请随时联系我们的官方支持团队。您可以通过以下方式联系我们：
+如果您在使用过程中遇到任何问题，请随时联系我们的官方支持团队。您可以通过以下方式联系我们：
+- 邮箱EMAIL- 邮箱：497070928@qq.com
+- 官网- liangdabiao.com</p>
+  </div>
+</section>
 
     <footer class="footer">
         <div class="container">

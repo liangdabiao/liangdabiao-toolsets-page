@@ -219,6 +219,7 @@
         <div class="hero-badge">Browser-RPA · sorftime.com · 14站点支持</div>
         <h1>sorftime-rpa-skills</h1>
         <p>基于浏览器RPA + 数据分析的Amazon选品工具集，覆盖sorftime.com全部11个核心模块。通过Kimi WebBridge驱动用户已登录的浏览器，自动抓取数据并生成分析报告。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/sorftime-rpa-skills/01.png" alt="sorftime-rpa-skills" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">6</span>
@@ -349,6 +350,215 @@ python .claude/skills/sorftime-market/scripts/fetch_all14.py \
             <div class="tech-item">Markdown报告</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/sorftime-rpa-skills" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>把原来 11 个分散的 sorftime 技能合并成了 <strong>1 个</strong>。一条命令抓数据，一条命令出报告。</p>
+<p>Browser-RPA + 数据分析项目，针对 <strong>sorftime.com</strong> (亚马逊卖家分析 SPA)。覆盖 6 个「选品」模块和 5 个「查」模块，<strong>统一为一个 skill <code>sorftime-rpa</code></strong>（单入口 CLI；旧的 11 个分模块 skill 保留为备份）。</p>
+<h2>你需要准备什么</h2>
+<ol>
+<li>Chrome/Edge 装好 <strong>BrowserSkill 扩展</strong>并点连接（变绿）。</li>
+<li>浏览器里<strong>已登录 sorftime.com</strong>。</li>
+<li>终端确认：<code>bsk status</code> 显示 <code>browsers connected: 1</code>（或更多）。</li>
+</ol>
+<blockquote>
+<p>为什么这么麻烦？sorftime 的接口全程加密，只能驱动你自己的浏览器去"看"页面解密后的数据。
+好处是不用配任何 cookie/key，登录态直接复用。</p>
+</blockquote>
+<h2>模块覆盖</h2>
+<h3>选品模块</h3>
+<table>
+<thead>
+<tr>
+<th>section</th>
+<th>sorftime 路径</th>
+<th>模式</th>
+<th>数据可用性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>bestseller</strong></td>
+<td><code>/home/bestseller</code></td>
+<td>DOM-driven, 每类目触发</td>
+<td>✅ 完整 TOP100</td>
+</tr>
+<tr>
+<td><strong>product</strong></td>
+<td><code>/home/chooseproduct</code></td>
+<td>DOM-driven, 自动加载</td>
+<td>⚠️ 每站 ~20 个未遮罩 ASIN（免费层）</td>
+</tr>
+<tr>
+<td><strong>market</strong></td>
+<td><code>/home/choosemarketblock</code></td>
+<td>DOM-driven, <code>marketBoard.items</code> 自动加载</td>
+<td>✅ 9/14 站（20 类目 × 251 字段；IN/CA/MX/AU/SA 0 数据）</td>
+</tr>
+<tr>
+<td><strong>keyword</strong></td>
+<td><code>/home/choosekeyword</code></td>
+<td>DOM-driven, <code>keywordData.listData</code></td>
+<td>✅ 12/14 站（IN/AE 无数据）</td>
+</tr>
+<tr>
+<td><strong>brand</strong></td>
+<td><code>/home/choosebrand</code></td>
+<td>DOM-driven, <code>board.items</code> 默认加载</td>
+<td>✅ 14/14 站</td>
+</tr>
+<tr>
+<td><strong>seller</strong></td>
+<td><code>/home/chooseseller</code></td>
+<td>DOM-driven, <code>sellerBoard.items</code> 默认加载</td>
+<td>✅ 9/14 站（IN/AE/AU/BR/SA 无数据）</td>
+</tr>
+</tbody>
+</table>
+<h3>查模块（新品）</h3>
+<table>
+<thead>
+<tr>
+<th>section</th>
+<th>sorftime 路径</th>
+<th>输入</th>
+<th>输出维度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>checkproduct</strong></td>
+<td><code>/home/checkproduct</code></td>
+<td>ASIN（批量，最多 ~100）</td>
+<td>产品详情：价格/销量/评价/BSR/品牌/卖家</td>
+</tr>
+<tr>
+<td><strong>checkbrand</strong></td>
+<td><code>/home/checkbrand</code></td>
+<td>品牌名 / ASIN / 卖家名 / 卖家公司 / 热搜词</td>
+<td>品牌矩阵：产品数/卖家数/Top100/销量/均价</td>
+</tr>
+<tr>
+<td><strong>checkseller</strong></td>
+<td><code>/home/checkseller</code></td>
+<td>卖家名 / ASIN / 品牌名 / 热搜词</td>
+<td>卖家店铺：产品数/Top400/月销量/均价</td>
+</tr>
+<tr>
+<td><strong>checkmarket</strong></td>
+<td><code>/home/checkmarket</code></td>
+<td>类目名 / ASIN / 关键词</td>
+<td>市场概况：月销量/均价/新品占比/星级/周期</td>
+</tr>
+<tr>
+<td><strong>checkkeyword</strong></td>
+<td><code>/home/checkkeyword</code></td>
+<td>ASIN / 关键词（实验性）</td>
+<td>多表结构：流量来源/ABA关键词/热搜趋势</td>
+</tr>
+</tbody>
+</table>
+<p><strong>14 站点全支持</strong>：US/GB/DE/FR/IN/CA/JP/ES/IT/MX/AE/AU/BR/SA</p>
+<h2>架构</h2>
+<ul>
+<li><strong>BrowserSkill (bsk) 驱动</strong>：通过 <code>bsk</code> 控制用户真实已登录的浏览器（复用登录态，无需常驻 daemon / 端口权限）</li>
+<li><strong>DOM-driven 抓取</strong>：sorftime 的 API 用 AES 加密请求/响应（<code>{v:3, k, d}</code> 格式），直接调用不可能。统一 skill 驱动 Vue VM 自带的方法（<code>treeItemClick</code>, <code>onBrandSearch</code>, <code>onPageSizeChange</code> 等）触发加密 POST，然后从 Vue reactive state / <code>.el-table</code> DOM 读取解密后的数据</li>
+<li><strong>三层抽象</strong>：传输层（<code>bridge_browserskill.py</code>）+ 引擎层（<code>core_domain</code> / <code>core_check</code> / 例外模块）+ 配置层（<code>sections.py</code> 注册表，11 个板块的全部 URL/JS/解析函数）</li>
+<li><strong>Python stdlib only</strong>：无第三方依赖</li>
+<li><strong>CSV + Markdown 报告</strong>：单入口 <code>sorftime_rpa.py scrape / analyze / sections</code></li>
+</ul>
+<h2>常用操作（在项目根 D:/sorftime-rpa 下）</h2>
+<pre><code class="language-bash">CLI=&quot;python .claude/skills/sorftime-rpa/scripts/sorftime_rpa.py&quot;
+
+# 看看有哪些板块
+$CLI sections
+
+# 抓品牌榜（美国+日本）
+$CLI scrape --section brand --station US,JP --out data/brands.csv
+
+# 查一个品牌在各站的情况
+$CLI scrape --section checkbrand --station US --mode brand --queries Anker --out data/anker.csv
+
+# 查几个 ASIN
+$CLI scrape --section checkproduct --station US --queries B0CHX1W1XY,B0BDHZ8Q63 --out data/asins.csv
+
+# 畅销榜（类目遍历，较慢）
+$CLI scrape --section bestseller --station US --out data/best.csv
+
+# 选市场（4 个子模式都抓）
+$CLI scrape --section market --station US --sub-modes multi,buyer,new,lowprice --out data/markets.csv
+
+# 把抓到的 CSV 变成 Markdown 报告
+$CLI analyze --section brand --input data/brands.csv --out-md reports/brand.md
+</code></pre>
+<h2>板块一览</h2>
+<table>
+<thead>
+<tr>
+<th>板块</th>
+<th>是什么</th>
+<th>抓什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bestseller</td>
+<td>畅销榜</td>
+<td>每类目 TOP100 商品</td>
+</tr>
+<tr>
+<td>product</td>
+<td>产品选品</td>
+<td>每站 ~20 个未遮罩 ASIN（免费版限制）</td>
+</tr>
+<tr>
+<td>keyword</td>
+<td>关键词趋势</td>
+<td>每站 20 个热门关键词</td>
+</tr>
+<tr>
+<td>brand / seller</td>
+<td>选品牌 / 选卖家</td>
+<td>每站 20 行榜单</td>
+</tr>
+<tr>
+<td>market</td>
+<td>选市场</td>
+<td>每站 20 类目 × 246 字段，4 个子模式</td>
+</tr>
+<tr>
+<td>checkproduct</td>
+<td>查 ASIN</td>
+<td>批量 ASIN 跨站详情</td>
+</tr>
+<tr>
+<td>checkbrand / checkseller / checkmarket</td>
+<td>查品牌/卖家/市场</td>
+<td>按关键词跨站查询</td>
+</tr>
+<tr>
+<td>checkkeyword</td>
+<td>查关键词</td>
+<td>🔬 实验性（页面 6+ 张表）</td>
+</tr>
+</tbody>
+</table>
+<h2>常见问题</h2>
+<ul>
+<li><strong>抓到 0 行？</strong> 页面加载慢（7~8 秒起步）。先用 <code>--sleep</code> 调大（域板块）；检查是否登录过期。</li>
+<li><strong>CSV 打开乱码？</strong> 用 Excel 直接开（带 BOM）；代码读要 <code>encoding='utf-8-sig'</code>。</li>
+<li><strong>想跑回归测试？</strong> <code>python .claude/skills/sorftime-rpa/scripts/test_offline.py</code>（不需要浏览器）。</li>
+<li><strong>想看原理/踩坑？</strong> 读同目录 <code>references/dom_notes.md</code> 和 <code>references/environment.md</code>。</li>
+</ul>
+<h2>和旧技能的关系</h2>
+<p>原来 11 个 <code>sorftime-*</code> 技能目录<strong>原样保留</strong>当备份（它们的传输层也已切到 bsk）。
+新技能稳定后想清理就删掉旧目录。技术细节见 <code>SKILL.md</code>。</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

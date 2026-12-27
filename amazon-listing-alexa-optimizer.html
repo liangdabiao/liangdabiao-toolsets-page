@@ -64,6 +64,7 @@
         <div class="hero-badge">Claude Code/Codex/Workbuddy  Skill + 纯方法论 + Alexa for Shopping</div>
         <h1>Amazon Listing Alexa 优化检查器</h1>
         <p>面向AI购物时代的Amazon Listing诊断与优化Skill，从关键词堆砌升级为AI可理解的产品信号。输出8维评分、P0/P1/P2问题清单、改写前后对比和7天行动计划。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/amazon-listing-alexa-optimizer/01.png" alt="Amazon Listing Alexa 优化检查器" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">8</span><span class="stat-label">评分维度</span></div>
             <div class="stat-item"><span class="stat-number">4</span><span class="stat-label">AI关键问题</span></div>
@@ -191,6 +192,190 @@ cd amazon-listing-alexa-optimizer</pre>
             <div class="category-content">A: 行动计划按优先级排列（P0立即执行/P1三天内/P2一周内），可直接作为Listing改写的执行清单。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/amazon-listing-alexa-optimizer" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<blockquote>
+<p>适配 Alexa for Shopping / AI 购物时代的亚马逊 Listing 检查与优化 Skill</p>
+</blockquote>
+<h2>这是什么</h2>
+<p>一个用于在 <strong>Alexa for Shopping / AI 购物时代</strong>下，对亚马逊 Listing 做全面检查与优化的 Skill。核心目标：</p>
+<blockquote>
+<p>让 Listing 从"关键词堆砌"升级为"可理解的商品信号"，使 AI 导购能<strong>理解、引用、比较并推荐</strong>该产品。</p>
+</blockquote>
+<h2>为什么需要</h2>
+<p>亚马逊购物入口正在变化：</p>
+<ul>
+<li><strong>2026 年</strong> Amazon 正式推出 <strong>Alexa for Shopping</strong>，整合原 Rufus 产品知识 + Alexa+ 个性化上下文</li>
+<li><strong>2026/3/25</strong> Sponsored Products/Bands <strong>AI Prompts</strong> 在美国站正式可用</li>
+<li><strong>2026/7/27</strong> 美国站大多数非媒体类目<strong>标题收紧到 ≤ 75 字符</strong>，新增 <strong>Item Highlights（≤ 125 字符，可搜索）</strong></li>
+</ul>
+<p>传统"堆关键词"写法已不适用。AI 导购推荐的不是关键词最多的产品，而是：<strong>它能理解、能解释、能比较、能让用户放心下单的产品</strong>。</p>
+<h2>何时触发</h2>
+<p>当用户出现以下意图时自动触发：</p>
+<ul>
+<li>提供 Listing 内容（标题/五点/Item Highlights/A+/后台属性等）请求"检查""优化""诊断""评分""改写"</li>
+<li>询问标题 75 字符新规、Item Highlights、Alexa for Shopping 相关 Listing 调整</li>
+<li>提供竞品 Listing 请求对比分析</li>
+<li>询问 Listing 是否"被 Alexa 推荐""适合 AI 购物"</li>
+</ul>
+<h2>文件结构</h2>
+<pre><code>amazon-listing-alexa-optimizer/
+├── SKILL.md                          主文件：工作流 + 8 维度框架 + 输出模板
+└── references/
+    ├── background.md                 Alexa for Shopping 机制与 2026 新规
+    ├── check-rubric.md               8 维度详细评分标准（0-10 分细则）
+    ├── examples.md                   充电器/插头/水杯/露营灯/护肤品好坏案例
+    └── self-check-plan.md            7 天自查表 + 五大误区详解
+</code></pre>
+<h2>核心检查框架：8 大维度</h2>
+<p>每维度 0-10 分，换算 100 分制。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>维度</th>
+<th>关键检查点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>买家问题清单</td>
+<td>Listing 能否回答买家真实会问的 10-20 个问题（含边界问题）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>标题</td>
+<td>≤75 字符；公式：品牌+核心产品词+关键属性+核心场景；前 50 字符说清产品</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Item Highlights</td>
+<td>≤125 字符；覆盖材料/用途/场景/兼容/差异点/人群尺寸</td>
+</tr>
+<tr>
+<td>4</td>
+<td>五点描述</td>
+<td>问题回答结构（用途/场景/功能/材质安全/边界）；边界信息必填</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A+ 页面</td>
+<td>场景证明（谁用/在哪用/为什么/怎么用/区别）；结构化信息</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Q&amp;A 与评论</td>
+<td>高频正面词强化、负面词处理、训练信号</td>
+</tr>
+<tr>
+<td>7</td>
+<td>后台属性</td>
+<td>结构化字段完整性（材质/尺寸/容量/兼容/功率/电压/防水等）</td>
+</tr>
+<tr>
+<td>8</td>
+<td>关键词与 Prompts</td>
+<td>分层组织（核心→标题/场景→Highlights/痛点→五点/长尾→A+后台）；Prompts 复盘</td>
+</tr>
+</tbody>
+</table>
+<h2>AI 四问（检查基准）</h2>
+<p>AI 看完 Listing 后必须能回答：</p>
+<ol>
+<li>你到底是什么产品？</li>
+<li>你适合什么人、什么场景？</li>
+<li>你解决了什么具体问题？</li>
+<li>你和同类产品相比，凭什么值得推荐？</li>
+</ol>
+<p>四个问题回答不清楚，Alexa 很难把该产品放进推荐。</p>
+<h2>输出报告格式</h2>
+<p>执行检查后输出结构化报告：</p>
+<ol>
+<li><strong>执行摘要</strong> —— 综合得分、等级、核心结论、AI 四问覆盖度</li>
+<li><strong>各维度评分表</strong> —— 8 维度得分与状态（✅/⚠️/❌）</li>
+<li><strong>详细问题清单</strong> —— 按 P0/P1/P2 优先级排序，含位置/现状/问题/影响/建议</li>
+<li><strong>改写示例</strong> —— 标题/Item Highlights/五点的新旧对照（含字符数与理由）</li>
+<li><strong>买家问题清单</strong> —— 10-20 个问题逐条标注是否能回答</li>
+<li><strong>7 天行动清单</strong> —— 结合实际问题定制的落地计划</li>
+<li><strong>误区排查</strong> —— 五大常见误区逐条核对</li>
+<li><strong>参考资源</strong> —— 指向各 reference 文件</li>
+</ol>
+<h2>关键硬性规则</h2>
+<table>
+<thead>
+<tr>
+<th>规则</th>
+<th>参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标题字符数</td>
+<td>≤ 75 字符（美国站非媒体类目，2026/7/27 起）</td>
+</tr>
+<tr>
+<td>标题前缀</td>
+<td>前 50 字符说清产品</td>
+</tr>
+<tr>
+<td>Item Highlights</td>
+<td>≤ 125 字符，可搜索、可展示</td>
+</tr>
+<tr>
+<td>标题公式</td>
+<td>品牌名 + 核心产品词 + 关键属性 + 核心场景</td>
+</tr>
+<tr>
+<td>五点结构</td>
+<td>1.核心用途 2.适用场景 3.关键功能 4.材质安全 5.注意事项与边界</td>
+</tr>
+<tr>
+<td>关键词分层</td>
+<td>核心词→标题 / 场景词→Item Highlights / 痛点词→五点 / 长尾词→A+Q&amp;A后台 / 属性词→后台字段</td>
+</tr>
+</tbody>
+</table>
+<h2>五大常见误区（检查时必排查）</h2>
+<ol>
+<li>❌ 拿到 Amazon's Choice 就一定被 Alexa 推荐</li>
+<li>❌ AI 购物来了关键词就不重要了</li>
+<li>❌ Listing 写得越像聊天越好</li>
+<li>❌ 标题变短流量一定会掉</li>
+<li>❌ Prompts 是广告团队的事 Listing 不用管</li>
+</ol>
+<h2>如何使用</h2>
+<p>直接向 AI 提供 Listing 内容即可，例如：</p>
+<pre><code>帮我检查这个 Listing：
+标题：[你的标题]
+五点：
+1. ...
+2. ...
+品牌：[品牌名]
+类目：[产品类目]
+目标市场：美国站
+后台属性：[已填字段]
+</code></pre>
+<p>Skill 会自动触发并输出完整诊断报告与改写建议。</p>
+<h2>重要约束</h2>
+<ul>
+<li>不给出"这样写一定被 Alexa 推荐"的绝对承诺。亚马逊未公开"Alexa 优先推荐算法公式"</li>
+<li>所有建议基于已确认的变化：标题 75 字符新规、Item Highlights 字段、AI Prompts、Alexa for Shopping 能力整合</li>
+<li>改写示例具体到字符数和措辞，不只说"建议优化标题"</li>
+<li>报告必须包含买家问题清单（维度 1），这是整个检查的基础</li>
+<li>边界信息（兼容性/限制/注意事项）缺失要重点提示——AI 推荐最怕信息不清</li>
+</ul>
+<h2>参考资料</h2>
+<p>原始方法论来源： （Regan跨境：Alexa for Shopping 解读与 Listing 优化指南）
+https://mp.weixin.qq.com/s/f6Bk9xkbvm_yRlgTxDbv2w</p>
+<p>https://linux.do 感谢社区支持</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

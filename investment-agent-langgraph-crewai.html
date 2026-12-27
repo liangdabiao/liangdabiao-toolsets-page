@@ -75,6 +75,7 @@
         <div class="hero-badge">CrewAI · A 股智能投研</div>
         <h1>CrewAI 多智能体 A 股投研系统</h1>
         <p>基于 CrewAI 框架的 A 股智能投资分析系统：多个智能体分工协作完成投资决策分析，角色分明、流程清晰。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/investment-agent-langgraph-crewai/01.png" alt="CrewAI 多智能体 A 股投研系统" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">59</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">📊</span><span class="stat-label">金融科技</span></div>
@@ -210,6 +211,655 @@
             <div class="category-content">A: 不可以。系统仅供教育研究，不构成投资建议，决策请自行判断。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/investment_Agent_langgraph_crewai" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>基于CrewAI框架的A股智能投资分析系统，使用多智能体协作进行投资决策。</p>
+<h2>🌟 系统概述</h2>
+<p>本系统是一个先进的AI驱动的投资分析平台，通过12个专业智能体的协作，为A股投资提供全方位的分析支持。系统结合了最新的LLM技术、多智能体协作机制和深度学习算法，为投资者提供专业、客观、及时的投资建议。</p>
+<p>介绍参考文章： https://linux.do/t/topic/978220
+本项目的langgraph部分 fork来自：https://github.com/24mlight/A_Share_investment_Agent</p>
+<h3>🎯 核心特性</h3>
+<ul>
+<li><strong>🤖 多智能体协作</strong>: 12个专业AI智能体协同工作，各司其职</li>
+<li><strong>📊 多维分析</strong>: 覆盖技术分析、基本面分析、情绪分析、估值分析等多个维度</li>
+<li><strong>🧠 LLM增强</strong>: 集成先进的语言模型，提供智能辩论和推理能力</li>
+<li><strong>🔒 风险管理</strong>: 全流程风险控制和投资组合管理</li>
+<li><strong>⚡ 高效执行</strong>: 优化的CrewAI框架，支持并行处理和智能调度</li>
+<li><strong>📈 实时数据</strong>: 接入真实的A股市场数据，包括股价、财务、新闻等</li>
+<li><strong>🛡️ 安全可靠</strong>: 完善的错误处理、日志记录和监控机制</li>
+</ul>
+<h2>🏗️ 系统架构</h2>
+<h3>智能体工作流程</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                        CrewAI Investment System                           │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  📥 Entry Point                                                          │
+│  ┌─────────────┐                                                          │
+│  │  Main App   │                                                          │
+│  │  (run.py)   │                                                          │
+│  └─────────────┘                                                          │
+│           │                                                                 │
+│           ▼                                                                 │
+│  ┌─────────────────────────┐                                            │
+│  │   CrewAI System        │                                            │
+│  │   (Orchestrator)       │                                            │
+│  └─────────────────────────┘                                            │
+│           │                                                                 │
+│    ┌──────┴───────┐                                                        │
+│    │              │                                                        │
+│    ▼              ▼                                                        │
+│ ┌─────────┐   ┌─────────────┐                                              │
+│ │Data     │   │Task         │                                              │
+│ │Manager  │   │Manager      │                                              │
+│ └─────────┘   └─────────────┘                                              │
+│    │              │                                                        │
+│    ▼              ▼                                                        │
+│ ┌─────────────────────────────────────────────────────────┐              │
+│ │                 AGENTS LAYER                           │              │
+│ │                                                         │              │
+│ │ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐         │              │
+│ │ │Market Data │ │Technical    │ │Fundamentals │         │              │
+│ │ │Agent       │ │Analyst      │ │Analyst      │         │              │
+│ │ │(数据收集)   │ │(技术分析)    │ │(基本面分析)   │         │              │
+│ │ └─────────────┘ └─────────────┘ └─────────────┘         │              │
+│ │                                                         │              │
+│ │ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐         │              │
+│ │ │Sentiment   │ │Valuation    │ │Macro        │         │              │
+│ │ │Analyst     │ │Analyst      │ │Analyst      │         │              │
+│ │ │(情绪分析)   │ │(估值分析)    │ │(宏观分析)    │         │              │
+│ │ └─────────────┘ └─────────────┘ └─────────────┘         │              │
+│ │                                                         │              │
+│ │ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐         │              │
+│ │ │Bull        │ │Bear         │ │Debate       │         │              │
+│ │ │Researcher   │ │Researcher   │ │Room         │         │              │
+│ │ │(看多研究)   │ │(看空研究)   │ │(辩论室)      │         │              │
+│ │ └─────────────┘ └─────────────┘ └─────────────┘         │              │
+│ │                                                         │              │
+│ │ ┌─────────────┐ ┌─────────────┐                         │              │
+│ │ │Risk        │ │Portfolio    │                         │              │
+│ │ │Manager     │ │Manager      │                         │              │
+│ │ │(风险管理)   │ │(投资组合)    │                         │              │
+│ │ └─────────────┘ └─────────────┘                         │              │
+│ └─────────────────────────────────────────────────────────┘              │
+│           │                                                                 │
+│           ▼                                                                 │
+│  ┌─────────────────────────┐                                            │
+│  │   Results &amp; Reports    │                                            │
+│  │   (结果输出与报告)       │                                            │
+│  └─────────────────────────┘                                            │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3>智能体详细介绍</h3>
+<h4>1. 市场数据智能体 (Market Data Agent)</h4>
+<ul>
+<li><strong>职责</strong>: 收集和处理股价历史、财务指标、市场新闻等数据</li>
+<li><strong>数据源</strong>: akshare、东方财富、财经新闻API</li>
+<li><strong>输出</strong>: 标准化的市场数据包</li>
+</ul>
+<h4>2. 技术分析师 (Technical Analyst)</h4>
+<ul>
+<li><strong>职责</strong>: 分析价格趋势、技术指标、图表形态</li>
+<li><strong>分析方法</strong>: 移动平均线、RSI、MACD、布林带等技术指标</li>
+<li><strong>输出</strong>: 技术面分析报告和交易信号</li>
+</ul>
+<h4>3. 基本面分析师 (Fundamentals Analyst)</h4>
+<ul>
+<li><strong>职责</strong>: 评估公司财务健康状况和经营业绩</li>
+<li><strong>分析指标</strong>: ROE、净利润率、营收增长、负债率等</li>
+<li><strong>输出</strong>: 基本面评级和财务分析报告</li>
+</ul>
+<h4>4. 情绪分析师 (Sentiment Analyst)</h4>
+<ul>
+<li><strong>职责</strong>: 分析市场情绪、新闻情感、投资者情绪</li>
+<li><strong>技术</strong>: 使用LLM进行深度文本情感分析</li>
+<li><strong>输出</strong>: 市场情绪评分和情感趋势分析</li>
+</ul>
+<h4>5. 估值分析师 (Valuation Analyst)</h4>
+<ul>
+<li><strong>职责</strong>: 进行公司估值和内在价值分析</li>
+<li><strong>方法</strong>: DCF、可比公司分析、多重估值法</li>
+<li><strong>输出</strong>: 估值结果和投资建议</li>
+</ul>
+<h2>🚀 快速开始</h2>
+<h3>运行方法：</h3>
+<p>langgraph版本：
+ poetry run python src/main.py --ticker 301155 --show-reasoning</p>
+<p>langgraph版本是基于： https://github.com/24mlight/A_Share_investment_Agent ， 进行少量改造，这里只是作为对比参考，主要是crewAI版本</p>
+<p>crewAI版本：
+E:\investment_Agent_langgraph_crewai-main&gt;  python -m crewai_system.src.main --ticker 002594  --show-reasoning</p>
+<h3>1. 环境要求</h3>
+<ul>
+<li>Python 3.9+</li>
+<li>Poetry 或 pip</li>
+<li>充足的内存 (建议8GB+)</li>
+<li>稳定的网络连接 (访问A股数据API)</li>
+</ul>
+<h3>2. 安装步骤</h3>
+<h4>使用Poetry (推荐)</h4>
+<pre><code class="language-bash"># 克隆项目
+git clone &lt;repository-url&gt;
+cd crewai_system
+
+# 安装依赖
+poetry install
+
+# 激活虚拟环境
+poetry shell
+
+# 配置环境变量
+cp .env.example .env
+# 编辑 .env 文件，填入你的API密钥
+</code></pre>
+<h4>使用pip</h4>
+<pre><code class="language-bash"># 克隆项目
+git clone &lt;repository-url&gt;
+cd crewai_system
+
+# 安装依赖
+pip install -r requirements.txt
+
+# 配置环境变量
+cp .env.example .env
+# 编辑 .env 文件，填入你的API密钥
+</code></pre>
+<h3>3. 环境配置</h3>
+<p>编辑 <code>.env</code> 文件：</p>
+<pre><code class="language-env"># ==================== LLM配置 ====================
+
+# OpenAI兼容API配置 
+OPENAI_COMPATIBLE_API_KEY=your_openai_api_key_here
+OPENAI_COMPATIBLE_BASE_URL=https://api.openai.com/v1
+OPENAI_COMPATIBLE_MODEL=gpt-4o
+
+# ==================== 系统配置 ====================
+LOG_LEVEL=INFO
+MAX_WORKERS=4
+CACHE_ENABLED=true
+CACHE_TTL=3600
+
+# ==================== 数据源配置 ====================
+AKSHARE_TIMEOUT=30
+AKSHARE_RETRY_COUNT=3
+
+# ==================== API服务配置 ====================
+API_HOST=0.0.0.0
+API_PORT=8001
+API_RELOAD=true
+
+# ==================== 安全配置 ====================
+SECRET_KEY=your-secret-key-change-in-production
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+</code></pre>
+<h3>4. 基本使用</h3>
+<h4>命令行分析模式</h4>
+<pre><code class="language-bash"># 基础分析
+python -m crewai_system.src.main --ticker 000002
+
+# 显示详细推理过程
+python -m crewai_system.src.main --ticker 000002 --show-reasoning
+
+# 自定义分析参数
+python -m crewai_system.src.main --ticker 000002 \
+  --start-date 2024-01-01 \
+  --end-date 2024-12-31 \
+  --num-of-news 20
+
+# 自定义投资组合
+python -m crewai_system.src.main --ticker 000002 \
+  --initial-capital 1000000 \
+  --initial-position 1000
+</code></pre>
+<h2>🛠️ 开发指南</h2>
+<h3>项目结构</h3>
+<pre><code>crewai_system/
+├── src/
+│   ├── agents/                    # 智能体定义
+│   │   ├── __init__.py
+│   │   ├── base_agent.py          # 基础智能体类
+│   │   ├── market_data_agent.py   # 市场数据智能体
+│   │   ├── technical_analyst.py   # 技术分析师
+│   │   ├── fundamentals_analyst.py # 基本面分析师
+│   │   ├── sentiment_analyst.py   # 情绪分析师
+│   │   ├── valuation_analyst.py    # 估值分析师
+│   │   ├── researcher_bull.py     # 看多研究员
+│   │   ├── researcher_bear.py     # 看空研究员
+│   │   ├── debate_room.py         # 辩论室
+│   │   ├── risk_manager.py        # 风险管理师
+│   │   ├── macro_analyst.py       # 宏观分析师
+│   │   └── portfolio_manager.py   # 投资组合经理
+│   │
+│   ├── tools/                     # 工具和接口
+│   │   ├── __init__.py
+│   │   ├── data_sources.py        # 数据源接口
+│   │   ├── market_data_tools.py   # 市场数据工具
+│   │   ├── financial_tools.py     # 财务分析工具
+│   │   └── news_tools.py          # 新闻分析工具
+│   │
+│   ├── utils/                     # 工具类
+│   │   ├── __init__.py
+│   │   ├── logging_config.py      # 日志配置
+│   │   ├── shared_context.py      # 共享上下文
+│   │   ├── data_processing.py     # 数据处理
+│   │   ├── llm_clients.py         # LLM客户端
+│   │   ├── llm_config.py          # LLM配置
+│   │   └── api_utils.py           # API工具
+│   │
+│   ├── backend/                   # 后端API服务
+│   │   ├── __init__.py
+│   │   ├── main.py                # FastAPI主程序
+│   │   ├── routers/               # API路由
+│   │   ├── schemas/               # 数据模型
+│   │   └── storage/               # 数据存储
+│   │
+│   └── logs/                      # 日志文件
+│
+├── config.py                      # 系统配置
+├── requirements.txt               # 依赖列表
+├── pyproject.toml                 # Poetry配置
+├── .env.example                   # 环境变量模板
+├── run.py                         # 启动脚本
+└── README.md                      # 项目文档
+</code></pre>
+<h3>添加新智能体</h3>
+<h4>1. 创建智能体类</h4>
+<pre><code class="language-python"># src/agents/custom_agent.py
+from typing import Any, Dict, List
+from .base_agent import BaseAgent
+from crewai import Tool
+
+class CustomAgent(BaseAgent):
+    &quot;&quot;&quot;自定义智能体示例&quot;&quot;&quot;
+
+    def __init__(self):
+        super().__init__(
+            role=&quot;自定义分析师&quot;,
+            goal=&quot;执行特定的分析任务&quot;,
+            backstory=&quot;&quot;&quot;你是一位专业的分析师，专注于特定领域的分析。
+            你具有深厚的专业知识和丰富的实战经验。&quot;&quot;&quot;,
+            agent_name=&quot;CustomAnalyst&quot;
+        )
+
+        # 添加工具
+        self.tools = [
+            Tool(
+                name=&quot;custom_analysis_tool&quot;,
+                func=self.custom_analysis,
+                description=&quot;执行自定义分析任务&quot;
+            )
+        ]
+
+    def process_task(self, task_context: Dict[str, Any]) -&gt; Dict[str, Any]:
+        &quot;&quot;&quot;处理任务&quot;&quot;&quot;
+        self.log_execution_start(&quot;执行自定义分析&quot;)
+
+        try:
+            # 验证输入
+            required_fields = [&quot;ticker&quot;, &quot;data&quot;]
+            if not self.validate_input(task_context, required_fields):
+                raise ValueError(f&quot;缺少必需字段: {required_fields}&quot;)
+
+            # 执行分析
+            result = self.custom_analysis(task_context)
+
+            # 格式化输出
+            return self.format_agent_output(
+                content=result,
+                signal=result.get(&quot;signal&quot;, &quot;neutral&quot;),
+                confidence=result.get(&quot;confidence&quot;, 50),
+                reasoning=result.get(&quot;reasoning&quot;, &quot;&quot;),
+                metadata={
+                    &quot;ticker&quot;: task_context[&quot;ticker&quot;],
+                    &quot;analysis_type&quot;: &quot;custom&quot;,
+                    &quot;timestamp&quot;: datetime.now().isoformat()
+                }
+            )
+
+        except Exception as e:
+            self.log_execution_error(e, &quot;自定义分析失败&quot;)
+            raise
+
+    def custom_analysis(self, data: Dict[str, Any]) -&gt; Dict[str, Any]:
+        &quot;&quot;&quot;自定义分析逻辑&quot;&quot;&quot;
+        # 实现具体的分析逻辑
+        return {
+            &quot;signal&quot;: &quot;bullish&quot;,
+            &quot;confidence&quot;: 75,
+            &quot;reasoning&quot;: &quot;基于自定义分析得出的投资建议&quot;,
+            &quot;details&quot;: {}
+        }
+</code></pre>
+<h4>2. 注册智能体到系统</h4>
+<pre><code class="language-python"># 在系统初始化代码中
+from src.agents.custom_agent import CustomAgent
+
+# 创建智能体实例
+custom_agent = CustomAgent()
+
+# 添加到智能体列表
+agents = [
+    market_data_agent,
+    technical_analyst,
+    fundamentals_analyst,
+    # ... 其他智能体
+    custom_agent,  # 添加自定义智能体
+]
+</code></pre>
+<h3>添加新工具</h3>
+<pre><code class="language-python"># src/tools/custom_tools.py
+from crewai import Tool
+from typing import Any, Dict
+
+def custom_analysis_function(data: Dict[str, Any]) -&gt; Dict[str, Any]:
+    &quot;&quot;&quot;自定义分析工具函数&quot;&quot;&quot;
+    # 实现工具逻辑
+    return {
+        &quot;result&quot;: &quot;分析结果&quot;,
+        &quot;confidence&quot;: 0.85
+    }
+
+# 创建工具
+custom_tool = Tool(
+    name=&quot;custom_analysis&quot;,
+    func=custom_analysis_function,
+    description=&quot;执行自定义分析任务&quot;
+)
+</code></pre>
+<h3>共享上下文使用</h3>
+<pre><code class="language-python">from src.utils.shared_context import get_global_context, ContextManager
+
+# 获取全局上下文
+context = get_global_context()
+
+# 设置数据
+context.set(&quot;market_data&quot;, data, source_agent=&quot;market_data_agent&quot;)
+
+# 获取数据
+market_data = context.get(&quot;market_data&quot;)
+
+# 使用上下文管理器
+with ContextManager(context, &quot;sentiment_analyst&quot;) as ctx:
+    # 设置分析结果
+    ctx.set(&quot;sentiment_score&quot;, 0.75)
+
+    # 获取其他智能体的数据
+    market_data = ctx.get(&quot;market_data&quot;)
+
+    # 执行分析
+    result = analyze_sentiment(market_data)
+
+    # 设置最终结果
+    ctx.set(&quot;sentiment_result&quot;, result)
+</code></pre>
+<h2>🔧 配置详解</h2>
+<h3>LLM配置</h3>
+<p>系统支持多种LLM提供商：</p>
+<h4>1. Google Gemini (推荐)</h4>
+<pre><code class="language-env">GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-1.5-flash  # 或 gemini-1.5-pro
+</code></pre>
+<h4>2. OpenAI兼容API</h4>
+<pre><code class="language-env">OPENAI_COMPATIBLE_API_KEY=your_api_key
+OPENAI_COMPATIBLE_BASE_URL=https://api.openai.com/v1
+OPENAI_COMPATIBLE_MODEL=gpt-4-turbo-preview
+</code></pre>
+<h4>3. 本地模型</h4>
+<pre><code class="language-env">OPENAI_COMPATIBLE_BASE_URL=http://localhost:8000/v1
+OPENAI_COMPATIBLE_MODEL=llama2-7b-chat
+</code></pre>
+<h3>数据源配置</h3>
+<h4>akshare配置</h4>
+<pre><code class="language-env">AKSHARE_TIMEOUT=30          # 超时时间(秒)
+AKSHARE_RETRY_COUNT=3       # 重试次数
+</code></pre>
+<h4>缓存配置</h4>
+<pre><code class="language-env">CACHE_ENABLED=true         # 启用缓存
+CACHE_TTL=3600            # 缓存有效期(秒)
+</code></pre>
+<h3>系统性能配置</h3>
+<pre><code class="language-env">MAX_WORKERS=4              # 最大工作线程数
+LOG_LEVEL=INFO            # 日志级别
+API_PORT=8001             # API服务端口
+</code></pre>
+<h2>📈 性能优化</h2>
+<h3>缓存策略</h3>
+<p>系统采用多级缓存机制：</p>
+<pre><code class="language-python"># 查看缓存统计
+from src.tools.data_sources import get_data_adapter
+adapter = get_data_adapter()
+stats = adapter.get_cache_stats()
+print(f&quot;缓存命中率: {stats['hit_rate']:.2%}&quot;)
+print(f&quot;缓存大小: {stats['cache_size']}&quot;)
+</code></pre>
+<h3>并发处理</h3>
+<pre><code class="language-python"># 配置并发处理
+import asyncio
+from concurrent.futures import ThreadPoolExecutor
+
+# 创建线程池
+executor = ThreadPoolExecutor(max_workers=4)
+
+# 并发执行多个任务
+async def concurrent_analysis(tickers):
+    tasks = [analyze_ticker(ticker) for ticker in tickers]
+    return await asyncio.gather(*tasks)
+</code></pre>
+<h3>内存管理</h3>
+<pre><code class="language-python"># 清理内存
+import gc
+gc.collect()
+
+# 清理缓存
+adapter.clear_cache()
+</code></pre>
+<h2>🚨 监控和日志</h2>
+<h3>日志配置</h3>
+<p>系统提供详细的日志记录：</p>
+<pre><code class="language-python">import logging
+from src.utils.logging_config import get_logger
+
+# 获取日志器
+logger = get_logger('sentiment_analyst')
+
+# 记录日志
+logger.info(&quot;开始情绪分析&quot;)
+logger.debug(f&quot;分析参数: {params}&quot;)
+logger.error(&quot;分析失败&quot;, exc_info=True)
+</code></pre>
+<h3>日志文件结构</h3>
+<pre><code>logs/
+├── investment_system.log     # 主系统日志
+├── debug.log                  # 调试日志
+├── data.log                   # 数据访问日志
+└── api.log                    # API调用日志
+</code></pre>
+<h3>性能监控</h3>
+<pre><code class="language-python"># 查看系统性能
+from src.utils.shared_context import get_global_context
+context = get_global_context()
+
+# 获取执行统计
+execution_stats = context.get_execution_stats()
+print(f&quot;总执行时间: {execution_stats['total_time']:.2f}秒&quot;)
+print(f&quot;智能体执行时间: {execution_stats['agent_times']}&quot;)
+</code></pre>
+<h2>🐛 故障排除</h2>
+<h3>常见问题</h3>
+<h4>1. API密钥错误</h4>
+<pre><code>错误: 未找到 GEMINI_API_KEY 环境变量
+解决: 检查 .env 文件中的 API 密钥配置
+</code></pre>
+<h4>2. 数据源连接失败</h4>
+<pre><code>错误: akshare连接超时
+解决:
+1. 检查网络连接
+2. 增加AKSHARE_TIMEOUT值
+3. 使用VPN访问
+</code></pre>
+<h4>3. 内存不足</h4>
+<pre><code>错误: MemoryError
+解决:
+1. 减少MAX_WORKERS数量
+2. 清理缓存: python run.py --cleanup
+3. 增加系统内存
+</code></pre>
+<h4>4. LLM调用失败</h4>
+<pre><code>错误: Gemini API调用失败
+解决:
+1. 检查API密钥是否有效
+2. 确认网络连接正常
+3. 检查API配额是否用完
+</code></pre>
+<h3>调试模式</h3>
+<pre><code class="language-bash"># 启用详细日志
+LOG_LEVEL=DEBUG python -m crewai_system.src.main --ticker 000002
+
+# 显示推理过程
+python -m crewai_system.src.main --ticker 000002 --show-reasoning
+
+# 测试单个智能体
+python -c &quot;
+from src.agents.sentiment_analyst import SentimentAnalyst
+agent = SentimentAnalyst()
+result = agent.process_task({'ticker': '000002', 'news_data': []})
+print(result)
+&quot;
+</code></pre>
+<h3>性能诊断</h3>
+<pre><code class="language-bash"># 查看系统资源使用
+python -c &quot;
+import psutil
+print(f'CPU使用率: {psutil.cpu_percent()}%')
+print(f'内存使用: {psutil.virtual_memory().percent}%')
+print(f'磁盘使用: {psutil.disk_usage('/').percent}%')
+&quot;
+
+# 查看网络连接
+python -c &quot;
+import socket
+socket.gethostbyname('api.akshare.xyz')
+&quot;
+</code></pre>
+<h2>📚 API参考</h2>
+<h3>核心类</h3>
+<h4>CrewAIInvestmentSystem</h4>
+<p>主系统类，负责协调所有智能体的执行。</p>
+<pre><code class="language-python">from src.main import CrewAIInvestmentSystem
+
+system = CrewAIInvestmentSystem()
+result = system.analyze_ticker(&quot;000002&quot;)
+</code></pre>
+<h4>BaseAgent</h4>
+<p>所有智能体的基类。</p>
+<pre><code class="language-python">from src.agents.base_agent import BaseAgent
+
+class MyAgent(BaseAgent):
+    def process_task(self, task_context):
+        # 实现逻辑
+        return result
+</code></pre>
+<h4>DataSourceAdapter</h4>
+<p>数据源适配器，提供统一的数据访问接口。</p>
+<pre><code class="language-python">from src.tools.data_sources import get_data_adapter
+
+adapter = get_data_adapter()
+market_data = adapter.get_price_history(&quot;000002&quot;)
+financial_data = adapter.get_financial_metrics(&quot;000002&quot;)
+</code></pre>
+<h3>工具函数</h3>
+<pre><code class="language-python"># 获取全局上下文
+from src.utils.shared_context import get_global_context
+context = get_global_context()
+
+# 获取数据处理器
+from src.utils.data_processing import get_data_processor
+processor = get_data_processor()
+
+# 获取LLM客户端
+from src.utils.llm_clients import LLMClientFactory
+client = LLMClientFactory.create_client()
+</code></pre>
+<h2>🔄 版本历史</h2>
+<h3>v0.2.0 (当前版本)</h3>
+<ul>
+<li>✨ 重构情绪分析师，使用LLM进行情绪分析</li>
+<li>🗑️ 移除所有模拟数据，仅使用真实数据</li>
+<li>🚀 优化LLM客户端，支持多种模型提供商</li>
+<li>🐛 修复新闻数据获取bug</li>
+<li>📝 完善文档和错误处理</li>
+</ul>
+<h3>v0.1.0</h3>
+<ul>
+<li>🎉 初始版本发布</li>
+<li>🤖 实现基础多智能体架构</li>
+<li>📊 集成akshare数据源</li>
+<li>🧠 添加LLM支持</li>
+<li>📈 实现基础分析功能</li>
+</ul>
+<h2>🤝 贡献指南</h2>
+<p>我们欢迎社区贡献！请遵循以下步骤：</p>
+<ol>
+<li><strong>Fork项目</strong> - 从主仓库创建分支</li>
+<li><strong>创建功能分支</strong> - <code>git checkout -b feature/amazing-feature</code></li>
+<li><strong>提交更改</strong> - <code>git commit -m 'Add amazing feature'</code></li>
+<li><strong>推送分支</strong> - <code>git push origin feature/amazing-feature</code></li>
+<li><strong>创建Pull Request</strong> - 详细描述你的更改</li>
+</ol>
+<h3>开发规范</h3>
+<ul>
+<li>遵循PEP 8代码风格</li>
+<li>添加适当的注释和文档字符串</li>
+<li>编写单元测试</li>
+<li>确保所有测试通过</li>
+<li>更新相关文档</li>
+</ul>
+<h3>测试</h3>
+<pre><code class="language-bash"># 运行所有测试
+poetry run pytest
+
+# 运行特定测试
+poetry run pytest tests/test_agents.py
+
+# 代码覆盖率
+poetry run pytest --cov=src
+</code></pre>
+<h2>📄 许可证</h2>
+<p>本项目采用 MIT 许可证 - 详见 <a href="LICENSE">LICENSE</a> 文件。</p>
+<h2>⚠️ 免责声明</h2>
+<p><strong>重要提示</strong>: 本系统仅供教育和研究目的，不构成实际投资建议。</p>
+<ul>
+<li>投资有风险，决策需谨慎</li>
+<li>过往表现不代表未来收益</li>
+<li>系统分析结果仅供参考</li>
+<li>用户应自行承担投资风险</li>
+<li>建议结合专业投资顾问意见</li>
+</ul>
+<h2>📞 联系我们</h2>
+<ul>
+<li>📧 Email: <a href="mailto:your-email@example.com">your-email@example.com</a></li>
+<li>🐛 Issues: <a href="https://github.com/your-repo/issues" target="_blank" rel="noopener">GitHub Issues</a></li>
+<li>📖 文档: <a href="https://your-docs-url.com" target="_blank" rel="noopener">完整文档</a></li>
+<li>💬 讨论: <a href="https://github.com/your-repo/discussions" target="_blank" rel="noopener">GitHub Discussions</a></li>
+</ul>
+<hr />
+<div align="center">
+
+**CrewAI A-Share Investment Analysis System**
+
+*让AI为您的投资决策提供智能支持*
+
+[⭐ Star](https://github.com/your-repo) | [🐛 报告问题](https://github.com/your-repo/issues) | [💡 功能建议](https://github.com/your-repo/discussions)
+
+</div>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

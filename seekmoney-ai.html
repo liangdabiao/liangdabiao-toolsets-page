@@ -267,6 +267,7 @@
         <div class="hero-badge">AI驱动的商机发现系统</div>
         <h1>SeekMoney AI - 全网找商机</h1>
         <p>帮助创业者从社交媒体找商机的智能系统，基于AI语义聚类和GLM-4.7思考模型深度分析用户痛点，自动发现商业机会</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/seekmoney-ai/01.png" alt="SeekMoney AI - 全网找商机" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">6</span>
@@ -583,6 +584,424 @@ npm run start
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/seekmoney-ai/02.jpg" alt="SeekMoney AI - 全网找商机" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/seekmoney-ai/03.jpg" alt="SeekMoney AI - 全网找商机" loading="lazy"><figcaption>截图 3</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/seekmoney-ai/04.jpg" alt="SeekMoney AI - 全网找商机" loading="lazy"><figcaption>截图 4</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/seekmoney-ai/05.jpg" alt="SeekMoney AI - 全网找商机" loading="lazy"><figcaption>截图 5</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/seekmoney-ai/06.png" alt="SeekMoney AI - 全网找商机" loading="lazy"><figcaption>截图 6</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/seekmoney-ai/07.png" alt="SeekMoney AI - 全网找商机" loading="lazy"><figcaption>截图 7</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/SeekMoney-ai" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p><a href="./README.EN.md">English</a> | 中文</p>
+<p>一个帮助创业者从社交媒体找商机，自动发现用户核心痛点的 Web 应用，支持智能聚类分析和产品方案生成。</p>
+<p><strong>核心功能：</strong>
+- 多平台数据采集（抖音、小红书、TikTok、Bilibili、微信视频号、YouTube、X (Twitter)、Reddit）
+- 基于 openai兼容/GLM + embedding + DBSCAN 的语义聚类算法
+- 调用  openai兼容/GLM-4.7 思考模型深度分析用户痛点
+- 智能优先级评分系统（需求强度 + 市场规模 + 竞争度）
+- 完整的中文简体/繁体/英文三语支持</p>
+<h2>功能特性</h2>
+<h3>痛点分析模块</h3>
+<ul>
+<li><strong>多平台数据采集</strong></li>
+<li>抖音</li>
+<li>TikTok（国际版）</li>
+<li>Bilibili（B站）</li>
+<li>微信视频号</li>
+<li>YouTube（V3 API）</li>
+<li>小红书</li>
+<li>X (Twitter)</li>
+<li>Reddit</li>
+<li><strong>智能语义聚类</strong></li>
+<li>视频/评论分别聚类，避免语义层次混淆</li>
+<li>基于  openai兼容/GLM embedding  的向量表示</li>
+<li>DBSCAN 密度聚类算法，自动发现主题</li>
+<li>支持多种 embedding 提供商（GLM、OpenAI）</li>
+<li><strong>深度 AI 分析</strong>（ openai兼容/GLM-4.7 思考模型）</li>
+<li>痛点深度：表面痛点 → 根本原因 → 用户场景 → 情感强度</li>
+<li>市场格局：现有方案 → 未满足需求 → 机会分析</li>
+<li>MVP 计划：核心功能 → 验证假设 → 首批用户 → 成本估算</li>
+<li>市场规模评分（0-5 分）</li>
+<li><strong>优先级评分系统</strong></li>
+<li>需求强度：基于聚类规模和讨论热度</li>
+<li>市场规模：AI 评估的市场潜力</li>
+<li>竞争度：现有解决方案分析</li>
+<li>综合得分自动排序</li>
+<li><strong>数据质量分级</strong></li>
+<li>exploratory（&lt;50 条）：探索性，建议进一步验证</li>
+<li>preliminary（50-200 条）：初步结论，适合初期研究</li>
+<li>reliable（≥200 条）：高置信度，统计显著</li>
+<li><strong>结果展示与导出</strong></li>
+<li>可视化表格展示，支持排序和筛选</li>
+<li>点击查看详细原文和代表性内容</li>
+<li>一键导出 CSV 格式报告</li>
+<li>原始数据导出（含聚类分组）</li>
+</ul>
+<h3>AI 产品建议模块</h3>
+<ul>
+<li>AI 产品经理角色自动生成产品方案</li>
+<li>包含核心功能、技术栈、开发路线图</li>
+<li>评估实现难度和市场潜力</li>
+</ul>
+<h3>多语言支持</h3>
+<ul>
+<li>支持简体中文/繁體中文/英文界面切换</li>
+<li>AI 分析结果根据当前语言自动输出对应语言</li>
+<li>URL 路由国际化（<code>/zh/</code>、<code>/zh-TW/</code>、<code>/en/</code>）</li>
+<li>自动检测浏览器语言偏好</li>
+</ul>
+<h2>数据源说明</h2>
+<p>所有数据源均基于 TikHub API，提供统一、稳定的数据采集服务。</p>
+<table>
+<thead>
+<tr>
+<th>数据源</th>
+<th>平台</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抖音</td>
+<td>Douyin</td>
+<td>中国版抖音，最大的短视频平台</td>
+</tr>
+<tr>
+<td>TikTok</td>
+<td>TikTok</td>
+<td>国际版抖音，全球用户</td>
+</tr>
+<tr>
+<td>Bilibili</td>
+<td>Bilibili</td>
+<td>中国领先的视频分享平台</td>
+</tr>
+<tr>
+<td>微信视频号</td>
+<td>WeChat</td>
+<td>微信内置短视频功能</td>
+</tr>
+<tr>
+<td>YouTube</td>
+<td>YouTube</td>
+<td>全球最大视频平台（V3 API，支持 Shorts 搜索）</td>
+</tr>
+<tr>
+<td>小红书</td>
+<td>Xiaohongshu</td>
+<td>生活方式分享社区</td>
+</tr>
+<tr>
+<td>X (Twitter)</td>
+<td>Twitter</td>
+<td>全球主流社交媒体平台</td>
+</tr>
+<tr>
+<td>Reddit</td>
+<td>Reddit</td>
+<td>全球最大论坛社区平台</td>
+</tr>
+</tbody>
+</table>
+<h3>TikHub API 优势</h3>
+<ul>
+<li><strong>多平台统一</strong>：一个 API 接入 8 个主流平台</li>
+<li><strong>稳定可靠</strong>：无需维护爬虫，避免反爬限制</li>
+<li><strong>按需付费</strong>：约 $0.01/次请求，24 小时缓存降低成本</li>
+<li><strong>开发友好</strong>：RESTful API，完善的文档和 SDK</li>
+<li><strong>合规安全</strong>：官方 API 接口，避免法律风险</li>
+</ul>
+<h2>运行预览</h2>
+<blockquote>
+<p>更多界面截图与资源文件，请浏览 <a href="./assets/"> assets 文件夹</a>。</p>
+</blockquote>
+<h2>快速开始</h2>
+<h3>环境要求</h3>
+<ul>
+<li>Node.js &gt;= 18 </li>
+<li>npm 或 pnpm</li>
+</ul>
+<h3>1. 安装依赖</h3>
+<pre><code class="language-bash"># 克隆项目
+git clone https://github.com/liangdabiao/SeekMoney-ai.git
+cd SeekMoney-ai
+
+# 安装 Node.js 依赖
+npm install
+
+</code></pre>
+<h3>2. 配置环境变量</h3>
+<pre><code class="language-bash">cp .env.example .env.local
+</code></pre>
+<p>编辑 <code>.env.local</code> 文件：</p>
+<pre><code class="language-env"># TikHub API 配置 (必需 - 数据采集)
+# 注册地址: https://api.tikhub.io/
+TIKHUB_API_TOKEN=your_tikhub_api_token_here
+TIKHUB_USE_CHINA_DOMAIN=true
+TIKHUB_ENABLE_CACHE=true
+
+# LLM API 配置 (必需 - AI 分析)
+# 当前支持:  openai兼容/智谱 GLM (用于痛点深度分析)
+# 注册地址: https://open.bigmodel.cn/
+GLM_API_KEY=your_glm_api_key_here
+GLM_MODEL_NAME=glm-4.7
+GLM_EMBEDDING_MODEL=embedding-3
+
+
+# 如果选择使用 OpenAI Embedding，需要配置: 
+# GLM_EMBEDDING_MODEL=text-embedding-3-small
+</code></pre>
+<h4>配置说明</h4>
+<p><strong>必需配置：</strong>
+1. <strong>TIKHUB_API_TOKEN</strong>：数据采集 API，支持 8 个平台
+2. <strong>GLM_API_KEY</strong>：智谱 AI API，用于痛点深度分析</p>
+<h3>3. 运行项目</h3>
+<pre><code class="language-bash"># 开发模式
+npm run dev
+
+# 生产构建
+npm run build
+npm run start
+</code></pre>
+<p>访问 http://localhost:3000</p>
+<h2>使用指南</h2>
+<h3>痛点分析（主页）</h3>
+<ol>
+<li>选择数据源（抖音、TikTok、Bilibili、微信视频号、YouTube、小红书、X (Twitter)、Reddit）</li>
+<li>输入关键词，多个用逗号分隔，如：<code>露营, 新手, 装备</code></li>
+<li>可选开启获取视频评论（更耗时但数据更丰富）</li>
+<li>点击开始分析，等待结果</li>
+<li>点击任意行查看详细原文，或导出 CSV</li>
+</ol>
+<blockquote>
+<p><strong>TikHub API 说明</strong>：基于 TikHub API 的数据获取服务，无需登录，按需付费。每次分析约 $0.01-0.5，具体取决于数据量。</p>
+</blockquote>
+<h3>语言切换</h3>
+<ul>
+<li>页面右上角点击语言切换器可切换简体中文/繁體中文/英文</li>
+<li>首次访问会自动检测浏览器语言偏好</li>
+<li>AI 分析结果会根据当前语言自动输出对应语言</li>
+<li>也可通过 URL 直接访问：<code>/zh/</code>、<code>/zh-TW/</code> 或 <code>/en/</code></li>
+</ul>
+<h2>项目结构</h2>
+<pre><code>SeekMoney-ai/
+├── src/
+│   ├── app/
+│   │   ├── [locale]/             # 国际化动态路由
+│   │   │   ├── page.tsx          # 主页 - 痛点分析
+│   │   │   ├── ai-product/page.tsx # AI产品建议页
+│   │   │   └── layout.tsx        # 国际化布局（NextIntlClientProvider）
+│   │   ├── layout.tsx            # 根布局
+│   │   └── api/
+│   │       ├── analyze/          # 创建分析任务
+│   │       ├── jobs/[jobId]/     # 查询任务状态
+│   │       ├── analyze-ai-product/
+│   │       ├── ai-product-jobs/[jobId]/
+│   │       └── health/           # 健康检查
+│   ├── components/
+│   │   ├── AnalysisForm.tsx      # 分析表单
+│   │   ├── JobStatus.tsx         # 任务状态显示
+│   │   ├── ResultsTable.tsx      # 结果表格
+│   │   ├── DetailModal.tsx       # 痛点详情弹窗
+│   │   ├── LoadingAnimation.tsx  # 加载动画
+│   │   ├── DataQualityBanner.tsx # 数据质量提示
+│   │   ├── AIProductCard.tsx     # AI产品卡片
+│   │   ├── AIProductDetailModal.tsx
+│   │   ├── ExportButton.tsx      # CSV导出
+│   │   ├── RawDataExportButton.tsx # 原始数据导出
+│   │   └── LanguageSwitcher.tsx  # 语言切换器
+│   ├── i18n/                     # 国际化配置
+│   │   ├── config.ts             # 语言配置（支持的语言列表）
+│   │   ├── navigation.ts         # 国际化导航工具
+│   │   └── request.ts            # 翻译消息加载
+│   ├── messages/                 # 翻译文件
+│   │   ├── zh.json               # 简体中文翻译
+│   │   ├── zh-TW.json            # 繁體中文翻译
+│   │   └── en.json               # 英文翻译
+│   ├── middleware.ts             # 国际化路由中间件
+│   └── lib/
+│       └── design-tokens.ts      # 设计系统标记
+├── lib/
+│   ├── services/
+│   │   ├── job-manager.ts        # 任务管理核心
+│   │   ├── tikhub-client.ts      # TikHub API 客户端
+│   │   ├── tikhub-service.ts     # 抖音数据源服务
+│   │   ├── tiktok-service.ts     # TikTok 数据源服务
+│   │   ├── bilibili-service.ts   # Bilibili 数据源服务
+│   │   ├── wechat-service.ts     # 微信数据源服务
+│   │   ├── youtube-service.ts    # YouTube 数据源服务 (V3 API)
+│   │   ├── xhs-service.ts        # 小红书数据源服务
+│   │   ├── twitter-service.ts    # X (Twitter) 数据源服务
+│   │   ├── reddit-service.ts     # Reddit 数据源服务
+│   │   ├── glm-service.ts        # GLM 大模型服务
+│   │   ├── clustering-service.ts # 聚类服务(Python集成)
+│   │   ├── priority-scoring.ts   # 优先级评分系统
+│   │   ├── ai-product-service.ts # AI产品分析
+│   │   ├── ai-product-job-manager.ts
+│   │   ├── data-source-factory.ts
+│   │   └── data-source-interface.ts
+│   ├── services/clustering/      # TypeScript 聚类服务
+│   │   ├── EmbeddingProvider.ts  # Embedding 提供商(支持 OpenAI/GLM)
+│   │   └── ...
+│   ├── semantic_clustering.py    # Python 语义聚类
+│   └── utils/
+│       └── python-detector.ts    # Python 命令检测
+├── .env.example                  # 环境变量模板
+├── package.json
+├── requirements.txt              # Python 依赖
+└── tsconfig.json
+</code></pre>
+<h2>技术栈</h2>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>技术</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前端框架</td>
+<td>Next.js 15 + React 19</td>
+</tr>
+<tr>
+<td>样式</td>
+<td>Tailwind CSS 4</td>
+</tr>
+<tr>
+<td>国际化</td>
+<td>next-intl</td>
+</tr>
+<tr>
+<td>数据请求</td>
+<td>SWR (任务状态轮询)</td>
+</tr>
+<tr>
+<td>后端</td>
+<td>Next.js API Routes</td>
+</tr>
+<tr>
+<td>数据采集</td>
+<td>TikHub API</td>
+</tr>
+<tr>
+<td>AI 分析</td>
+<td>智谱 GLM-4.7（思考模型）+ embedding-3</td>
+</tr>
+<tr>
+<td>聚类算法</td>
+<td>GLM embedding-3 + DBSCAN / TypeScript 原生聚类</td>
+</tr>
+<tr>
+<td>任务队列</td>
+<td>内存任务管理（支持异步处理）</td>
+</tr>
+</tbody>
+</table>
+<h2>核心架构</h2>
+<h3>任务处理流程</h3>
+<pre><code>用户输入（关键词 + 数据源）
+    ↓
+DataSourceFactory → 爬虫服务
+    ↓
+原始视频数据 + 评论数据
+    ↓
+分别聚类（视频 vs 评论，避免语义混淆）
+    ↓
+Python/TS 聚类服务
+  - 数据清洗：噪音过滤、质量评分
+  - 向量化：GLM embedding-3
+  - 聚类：DBSCAN + 余弦距离
+    ↓
+聚类结果（含代表性文本）
+    ↓
+GLM-4.7 深度分析（每类）
+  - 痛点深度（表面 → 根因 → 场景）
+  - 市场格局（现有方案 → 未满足需求）
+  - MVP 计划（功能 → 验证 → 时间线）
+  - 市场规模评分（0-5）
+    ↓
+优先级评分（需求 + 市场 + 竞争）
+    ↓
+排序结果 → 前端展示
+</code></pre>
+<h3>设计模式</h3>
+<ul>
+<li><strong>工厂模式</strong>：<code>DataSourceFactory</code> 抽象数据源，支持动态切换</li>
+<li><strong>服务层模式</strong>：清晰的业务逻辑分层</li>
+<li><strong>任务队列</strong>：异步处理，支持状态轮询</li>
+<li><strong>适配器模式</strong>：统一不同平台 API 的接口</li>
+</ul>
+<h2>API 配置</h2>
+<h3>TikHub API（必需 - 数据采集）</h3>
+<p><strong>注册地址</strong>：https://api.tikhub.io/</p>
+<p><strong>特点</strong>：
+- 支持多平台：抖音、小红书、TikTok、Bilibili、微信视频号、YouTube、X (Twitter)、Reddit
+- 稳定可靠：API 接口，无反爬风险
+- 按需付费：约 $0.01/次请求
+- 24 小时缓存：重复请求免费
+- 用量监控：支持 <code>getUsageStats()</code> 方法查询</p>
+<p><strong>配置示例</strong>：</p>
+<pre><code class="language-env">TIKHUB_API_TOKEN=your_tikhub_api_token_here
+TIKHUB_USE_CHINA_DOMAIN=false  # 是否使用中国域名
+TIKHUB_ENABLE_CACHE=true       # 启用 24 小时缓存
+</code></pre>
+<h2>常见问题</h2>
+<h3>Q: TikHub API 如何收费？</h3>
+<p>A: TikHub API 按请求计费，约 $0.01/次。一次典型分析（3 个关键词，20 个视频，每个视频 30 条评论）大约花费 $0.5。支持 24 小时缓存，重复访问不收费。</p>
+<h3>Q: 为什么推荐使用 TikHub API？</h3>
+<p>A:
+- <strong>稳定性</strong>：API 接口，无反爬风险
+- <strong>多平台</strong>：一个 API 支持 8 个主流平台
+- <strong>速度</strong>：快速响应，无需等待页面加载
+- <strong>成本</strong>：按需付费，约 $0.01/次请求
+- <strong>合规</strong>：官方 API 接口，避免法律风险
+- <strong>缓存</strong>：24 小时缓存，重复请求免费</p>
+<h3>Q: 如何在服务器部署？</h3>
+<p>A:
+1. 确保已配置 TikHub API Token 和 GLM API Key
+2. 确保 Node.js 和 Python 环境已安装
+3. 运行 <code>npm run build &amp;&amp; npm start</code></p>
+<h3>Q: 聚类结果太少或太多？</h3>
+<p>A:
+- <strong>结果太少</strong>：尝试更多关键词，或降低 <code>minClusterSize</code> 参数
+- <strong>结果太多</strong>：增加关键词精确度，或提高 <code>eps</code> 参数（聚类距离阈值）</p>
+<h3>Q: 支持哪些平台？</h3>
+<p>A: 目前支持 8 个平台：抖音、TikTok、Bilibili、微信视频号、YouTube、小红书、X (Twitter)、Reddit。所有数据源均基于 TikHub API。</p>
+<h3>Q: 可以使用 OpenAI 替代智谱 GLM 吗？</h3>
+<p>A: 部分可以。当前版本：
+- <strong>LLM 分析（痛点深度分析）</strong>：仅支持智谱 GLM，暂不支持替代
+- <strong>Embedding（语义聚类）</strong>：可选择使用 OpenAI，通过设置 <code>EMBEDDING_PROVIDER=openai</code> 并配置 <code>OPENAI_API_KEY</code> 即可</p>
+<p>完整 OpenAI LLM 支持正在开发中。</p>
+<h3>Q: 如何使用 OpenAI Embedding？</h3>
+<p>A: 在 <code>.env.local</code> 中配置：</p>
+<pre><code class="language-env"> EMBEDDING_MODEL选择 text-embedding-3-small  # 或 text-embedding-3-large
+</code></pre>
+<h3>Q: 数据质量分级是什么意思？</h3>
+<p>A:
+- <strong>exploratory（&lt;50）</strong>：样本量小，建议进一步验证
+- <strong>preliminary（50-200）</strong>：中等置信度，适合初期研究
+- <strong>reliable（≥200）</strong>：高置信度，统计显著</p>
+<h2>许可证</h2>
+<p>本项目采用 MIT License。</p>
+<h2>特别感谢</h2>
+<p>https://linux.do 
+社区 佬友支持！</p>
+<p>项目前端和思路参考和fork了： https://github.com/weiyf2/deeppoint-ai ，感谢作者开源。</p>
+  </div>
+</section>
+
     <footer class="footer" id="contact">
         <div class="container">
         <div class="footer-content">

@@ -75,6 +75,7 @@
         <div class="hero-badge">研究与智能体框架类 · 10 star</div>
         <h1>给个网址就知道怎么改才容易被 AI 推荐？它做成对话工具了</h1>
         <p>基于 Claude Agent SDK 的 GEO（生成式引擎优化）内容优化 Web 应用。输入 URL，系统自动调用 geo-content-optimizer 技能，跑 6 阶段分析流水线，生成中文内容优化建议报告。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/claudesdk-geo-chat/01.png" alt="给个网址就知道怎么改才容易被 AI 推荐？它做成对话工具了" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">10</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🤖</span><span class="stat-label">研究与智能体框架类</span></div>
@@ -204,6 +205,137 @@
             <div class="category-content">A: 这是完整 Web 应用仓库，不只是 Skill 文档；需要运行服务。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/claudesdk-geo-chat" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>基于 <strong>Claude Agent SDK</strong> 的 GEO（Generative Engine Optimization）内容优化分析平台。用户输入 URL，系统自动调用 <code>geo-content-optimizer</code> 技能，执行 6 阶段分析流水线，最终生成中文内容优化建议报告。</p>
+<h2>架构</h2>
+<pre><code>用户浏览器 ←WebSocket→ Express Server ←→ Claude Agent SDK ←→ geo-content-optimizer
+                          ↓                              ↓
+                    geo_reports/               WebSearch + Playwright MCP
+                    (分析报告)                  + web_reader MCP
+</code></pre>
+<h2>核心技能：geo-content-optimizer</h2>
+<h3>6 阶段分析流水线</h3>
+<pre><code>URL → 抓取标题 → 查询扩展研究 → 提取主查询
+                                    ↓
+              优化报告 ← 对比分析 ← 获取 AI 概览 + 搜索摘要
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>说明</th>
+<th>使用工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 0</td>
+<td>输出目录初始化</td>
+<td>Bash</td>
+</tr>
+<tr>
+<td>Phase 1</td>
+<td>抓取页面标题（H1/title）</td>
+<td>web_reader / Playwright 回退</td>
+</tr>
+<tr>
+<td>Phase 2</td>
+<td>查询扩展研究（多角度搜索）</td>
+<td>WebSearch</td>
+</tr>
+<tr>
+<td>Phase 3</td>
+<td>提取主 Google 查询词</td>
+<td>Claude 推理</td>
+</tr>
+<tr>
+<td>Phase 4</td>
+<td>获取 Google AI Overview</td>
+<td>WebSearch + Playwright 回退</td>
+</tr>
+<tr>
+<td>Phase 5</td>
+<td>搜索结果结构化摘要</td>
+<td>Claude 推理</td>
+</tr>
+<tr>
+<td>Phase 6</td>
+<td>对比分析 + 优化建议报告</td>
+<td>Claude 推理</td>
+</tr>
+</tbody>
+</table>
+<h2>产出物结构</h2>
+<pre><code>geo_reports/&lt;domain-slug&gt;/
+├── report.md              # 最终优化报告（对比表 + 行动建议）
+├── query_fanout.md         # 多角度搜索原始结果
+├── ai_overview.md          # Google AI 概览内容
+└── query_fanout_summary.md # 搜索结果结构化摘要
+</code></pre>
+<h2>快速开始</h2>
+<h3>1. 环境要求</h3>
+<ul>
+<li>Node.js &gt;= 18</li>
+</ul>
+<h3>2. 配置环境变量</h3>
+<pre><code class="language-env">ANTHROPIC_API_KEY=your-key
+ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+MODEL=deepseek-v4-flash
+PORT=3013
+</code></pre>
+<h3>3. 安装依赖</h3>
+<pre><code class="language-bash">npm install
+</code></pre>
+<h3>4. 启动开发模式</h3>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<p>访问 <code>http://localhost:5173</code>。</p>
+<h3>5. 生产构建</h3>
+<pre><code class="language-bash">npm run build
+npm start
+</code></pre>
+<p>访问 <code>http://localhost:3013</code>。</p>
+<h2>使用方式</h2>
+<ol>
+<li><strong>GEO 分析</strong> — 输入 URL，"帮我分析这个页面的 GEO 优化"</li>
+<li><strong>内容优化</strong> — "帮我优化这个页面的 AI 搜索表现"</li>
+<li><strong>竞品对比</strong> — "帮我对比分析这些竞品页面"</li>
+<li><strong>SEO 洞察</strong> — "帮我分析这个页面的搜索引擎优化"</li>
+<li><strong>查看报告</strong> — 左侧「GEO 分析报告」面板实时展示</li>
+</ol>
+<h2>MCP 配置</h2>
+<p>Playwright MCP 用于动态网页渲染和 Google AI Overview 抓取（<code>.claude/settings.json</code>）：</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;playwright&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;@anthropic-ai/mcp-playwright&quot;]
+    }
+  }
+}
+</code></pre>
+<h2>技术栈</h2>
+<ul>
+<li><strong>Claude Agent SDK</strong> — AI Agent 调度、技能系统</li>
+<li><strong>Playwright MCP</strong> — 动态网页渲染 + Google AI Overview 抓取</li>
+<li><strong>WebSearch</strong> — Google 查询扩展</li>
+<li><strong>Express</strong> — HTTP + WebSocket 服务器</li>
+<li><strong>React 18</strong> — 前端 UI（三栏绿色主题）</li>
+<li><strong>Tailwind CSS 4</strong> — 样式</li>
+<li><strong>Vite 6</strong> — 构建工具</li>
+<li><strong>TypeScript</strong> — 类型安全</li>
+</ul>
+<h2>感谢和参考</h2>
+<p>https://linux.do/  感谢佬友，</p>
+<p>https://github.com/liangdabiao/claudesdk-skill  AI生成claude-agent-sdk 项目</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

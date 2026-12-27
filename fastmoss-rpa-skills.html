@@ -220,6 +220,7 @@
         <div class="hero-badge">Browser-RPA · fastmoss.com · TikTok Shop</div>
         <h1>fastmoss-rpa-skills</h1>
         <p>基于浏览器RPA + 数据分析的TikTok Shop分析工具集，覆盖fastmoss.com全部7个核心模块。通过Kimi WebBridge驱动用户已登录的浏览器，自动抓取数据并生成分析报告。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/fastmoss-rpa-skills/01.png" alt="fastmoss-rpa-skills" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">7</span>
@@ -352,6 +353,196 @@ python .claude/skills/fastmoss-products/scripts/analyze.py \
             <div class="tech-item">Markdown报告</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/fastmoss-rpa-skills" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<blockquote>
+<p><strong>一个命令，搞定 7 大榜单的 TikTok 小店数据抓取、筛选、分析与品类大盘。</strong></p>
+</blockquote>
+<hr />
+<h2>这是什么？</h2>
+<p><a href="https://www.fastmoss.com" target="_blank" rel="noopener">FastMoss</a> 是一个看 <strong>TikTok 电商（TikTok Shop）</strong> 数据的网站。
+这个技能让你用一行命令，把网站上 7 大榜单的数据<strong>自动抓下来存成表格（CSV）</strong>，还能顺便<strong>生成一份带洞察的分析报告（Markdown）</strong>。</p>
+<p>以前这是 7 个分开的技能，现在合并成 <strong>1 个</strong>，命令统一、好记、好维护。</p>
+<blockquote>
+<p>Browser-RPA + 数据分析工具集，覆盖 <a href="https://www.fastmoss.com" target="_blank" rel="noopener">fastmoss.com</a> (TikTok Shop 数据分析平台) 全部 7 个核心模块。基于 <a href="https://github.com/Tencent/BrowserSkill" target="_blank" rel="noopener">BrowserSkill</a> 驱动用户真实浏览器（复用登录态），把 FastMoss 的榜单/趋势/市场数据落成 CSV，并自动生成 Markdown 分析报告。</p>
+</blockquote>
+<hr />
+<h2>项目特点</h2>
+<ul>
+<li><strong>真实浏览器复用登录态</strong> — 通过 BrowserSkill 驱动用户已经登录的 Chrome/Edge，无需扫码、无需 token、无需 captcha 破解。</li>
+<li><strong>7 个 FastMoss 模块全覆盖</strong> — 商品/达人/店铺/直播/视频&amp;素材/广告引擎/品类大盘，每个模块独立 skill，互不干扰。</li>
+<li><strong>CSV + Markdown 双输出</strong> — 原始数据进 <code>data/</code>，聚合报告生成到 <code>analysis.md</code> 或自定义路径，Excel 友好（UTF-8 BOM）。</li>
+<li><strong>Schema 自动适配</strong> — 6 个 DOM-scraping skill 动态读取 <code>&lt;thead&gt;</code>，无论 FastMoss 改字段都不需要改代码。</li>
+<li><strong>API-first 优先</strong> — <code>fastmoss-market</code> 是 API skill，直接调用 FastMoss JSON 接口（通过页面上下文 <code>fetch()</code>），无分页、无 SPA 等待、无 selector 维护。</li>
+<li><strong>多市场对比内置</strong> — 所有 ranking skill 都支持 <code>--country 美国,印度尼西亚,泰国,马来西亚</code> 一键多市场抓取并自动切分。</li>
+</ul>
+<h2>它能抓什么？（7 大榜单）</h2>
+<table>
+<thead>
+<tr>
+<th>榜单 (<code>--section</code>)</th>
+<th>能看什么（子榜单）</th>
+<th>举个栗子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>products</code> 商品榜</td>
+<td>新品 / 销量 / 热推商品</td>
+<td>美国最近上新的爆品</td>
+</tr>
+<tr>
+<td><code>creators</code> 达人榜</td>
+<td>涨粉 / 带货 / 蓝V / 热门 / 黑马</td>
+<td>印尼涨粉最快的带货号</td>
+</tr>
+<tr>
+<td><code>shops</code> 店铺榜</td>
+<td>销量 / 热推店铺</td>
+<td>泰国销量 Top 店铺</td>
+</tr>
+<tr>
+<td><code>ads</code> 广告趋势</td>
+<td>标签 / 关键词 / 品类</td>
+<td>某品类正在投的广告关键词</td>
+</tr>
+<tr>
+<td><code>creatives</code> 素材榜</td>
+<td>视频 / 音乐 / 标签</td>
+<td>近期跑量的视频素材</td>
+</tr>
+<tr>
+<td><code>livestreams</code> 直播榜</td>
+<td>TT 直播 / 直播爆品 / 直播带货达人</td>
+<td>直播带货 Top 达人</td>
+</tr>
+<tr>
+<td><code>market</code> 品类大盘</td>
+<td>行业格局 / 市场总览 / 日销趋势</td>
+<td>美妆行业各国分布</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>开始之前（只需做一次）</h2>
+<ol>
+<li>安装好 <strong>BrowserSkill（<code>bsk</code>）</strong> 并装好浏览器插件。</li>
+<li>用 Chrome / Edge <strong>登录 fastmoss.com</strong>（数据是靠你自己的登录态抓的，所以必须登录）。</li>
+<li>命令行执行 <code>bsk status</code>，看到下面这行、且数字 ≥ 1 就 OK：
+   <code>browsers connected: 1</code></li>
+</ol>
+<blockquote>
+<p>如果看不到 <code>browsers connected</code>，先打开浏览器、确认已登录 fastmoss.com，再试一次。</p>
+</blockquote>
+<hr />
+<h2>怎么用？四条命令</h2>
+<p>所有命令都在技能的 <code>scripts/</code> 目录里运行（下文用 <code>python</code> 指代运行环境）。
+把 <code>&lt;out&gt;</code> 换成你想存文件的路径即可，父文件夹会自动创建。</p>
+<h3>① 抓取 <code>scrape</code> —— 把榜单数据存成 CSV</h3>
+<pre><code class="language-bash"># 抓商品榜（前 5 页），商品榜不需要写 --ranking
+python fastmoss_rpa.py scrape --section products --pages 5 --out out/products.csv
+
+# 抓达人「涨粉」榜
+python fastmoss_rpa.py scrape --section creators --ranking fans --pages 5 --out out/fans.csv
+
+# 其余榜单都要带 --ranking（取值见上表&quot;能看什么&quot;那一列）
+python fastmoss_rpa.py scrape --section shops       --ranking sales     --pages 5 --out out/sales.csv
+python fastmoss_rpa.py scrape --section ads         --ranking keyword   --pages 5 --out out/keywords.csv
+python fastmoss_rpa.py scrape --section creatives   --ranking video     --pages 5 --out out/videos.csv
+python fastmoss_rpa.py scrape --section livestreams --ranking tiktok    --pages 5 --out out/tiktok.csv
+</code></pre>
+<h3>② 筛选 <code>filter</code> —— 按国家 / 品类 / 时间抓</h3>
+<ul>
+<li><strong>商品榜</strong>可以按 <strong>国家 / 品类 / 店铺类型</strong> 筛（每次选一种）。</li>
+<li><strong>达人 / 店铺等</strong>可以按 <strong>国家</strong> 筛；达人还能按 <strong>时间</strong>（如 <code>周榜</code> / <code>月榜</code>）。</li>
+</ul>
+<pre><code class="language-bash"># 商品榜：只要「美妆个护」和「女装与女士内衣」两个品类
+python fastmoss_rpa.py filter --section products --category &quot;美妆个护,女装与女士内衣&quot; --pages 3 --out out/by_category.csv
+
+# 商品榜：按国家筛（美国 + 印度尼西亚）
+python fastmoss_rpa.py filter --section products --country 美国,印度尼西亚 --pages 3 --out out/by_country.csv
+
+# 达人榜：同时看美国、印尼、泰国、马来西亚
+python fastmoss_rpa.py filter --section creators --ranking fans --country 美国,印度尼西亚,泰国,马来西亚 --pages 3 --out out/fans_by_country.csv
+
+# 达人榜：美国近一周带货榜
+python fastmoss_rpa.py filter --section creators --ranking commerceTop --country 美国 --time 周榜 --pages 3 --out out/commerce_us_weekly.csv
+</code></pre>
+<h3>③ 分析 <code>analyze</code> —— 生成洞察报告（Markdown）</h3>
+<p>把抓到的 CSV 喂进去，自动产出一份「人话版」分析报告。</p>
+<pre><code class="language-bash"># 商品榜报告（可同时喂入：总榜 + 分国家 + 分品类 + 单店数据）
+python fastmoss_rpa.py analyze products \
+    --top50 out/top50.csv --by-country out/by_country.csv \
+    --by-category out/by_category.csv --shop out/shop_X.csv \
+    --out-md report/products_report.md
+
+# 达人榜报告（把各个子榜一起喂进去）
+python fastmoss_rpa.py analyze creators --fans out/fans.csv --commerce out/commerce.csv \
+    --blue-v out/blue-v.csv --popular out/popular.csv --horse out/horse.csv \
+    --out-md report/creators_report.md
+</code></pre>
+<blockquote>
+<p>小技巧：如果你是用 ② 的「多国家筛选」抓的数据，直接 <code>--filtered out/fans_by_country.csv</code> 就能出一份按国家拆开的分析。</p>
+</blockquote>
+<h3>④ 品类大盘 <code>market</code> —— 行业级数据（走接口，不走翻页）</h3>
+<pre><code class="language-bash"># 看多个国家的品类分布（行业格局对比）
+python fastmoss_rpa.py market distribution --region US,ID,TH,MY --time month --out out/categories_by_region.csv
+
+# 某个国家的市场总览 + Top 商品
+python fastmoss_rpa.py market base --region US --out out/us_market_base.json --top-products-csv out/us_top_products.csv
+
+# 日销趋势（时间序列）
+python fastmoss_rpa.py market sales-chart --region US --out out/us_sales_chart.csv
+
+# 然后出一份大盘报告
+python fastmoss_rpa.py analyze market --distribution out/categories_by_region.csv --out-md report/market_report.md
+</code></pre>
+<hr />
+<h2>国家怎么填？</h2>
+<ul>
+<li><strong>表格榜单</strong>（products / creators / shops / ads / creatives / livestreams）用 <strong>中文标签</strong>：
+  <code>美国 印度尼西亚 英国 越南 泰国 马来西亚 菲律宾 西班牙
+  墨西哥 德国 法国 意大利 巴西 日本 新加坡 沙特</code></li>
+<li><strong>品类大盘</strong>（market）用 <strong>英文代码</strong>：
+  <code>US ID GB VN TH MY PH ES MX DE FR IT BR JP SG SA</code></li>
+</ul>
+<p>多个值用英文逗号 <code>,</code> 隔开，例如 <code>美国,印度尼西亚,泰国</code>。</p>
+<hr />
+<h2>抓出来的文件长啥样？</h2>
+<ul>
+<li>每个榜单生成一个 <code>.csv</code> 表格，第一行是表头（列名）。</li>
+<li>分析报告是 <code>.md</code>（Markdown），可用 Typora / VS Code / 记事本打开，也能直接粘进文档。</li>
+<li>CSV 为 UTF-8 编码（带 BOM），<strong>Excel 直接打开中文不乱码</strong>。</li>
+</ul>
+<p>商品榜常见列含义（节选）：
+<code>排名 / 商品名 / 价格 / 上架时间 / 国家 / 店铺 / 品类 / 佣金 / 周期销量 / 周期GMV / 总销量 / 总GMV</code></p>
+<hr />
+<h2>小贴士 &amp; 排错</h2>
+<ul>
+<li><strong>抓到 0 行？</strong> 多半是翻页太快。加上 <code>--nav-sleep 6 --page-sleep 4</code> 让脚本多等几秒（空页会自动重试 2 次）。</li>
+<li><strong>提示浏览器没连上？</strong> 先 <code>bsk status</code> 确认 <code>browsers connected ≥ 1</code>，并确保已登录 fastmoss.com。</li>
+<li><strong>提示 user has control？</strong> bsk 0.5 把"你正在点浏览器"视为你持有标签页控制权 —— 抓取期间尽量别动浏览器；弹出 bsk 借用确认气泡时点一下允许即可，脚本会自动重试。</li>
+<li><strong>守护进程起不来？</strong> 在独立终端跑一次 <code>bsk daemon start --foreground</code>。</li>
+<li><strong>⚠️ filter 筛选要求有效会员</strong>：FastMoss 对「普通版/已到期」账号会静默忽略筛选（点击生效但数据不变，并弹升级弹窗）。脚本会自动关弹窗、验证筛选是否生效，检测到"筛选未作用于数据"时会拒绝保存错误标签的数据并报 <code>NO ROWS SCRAPED</code>。不带筛选的 <code>scrape</code> 与 <code>market</code> 不受影响。</li>
+<li><strong>想多抓几页？</strong> 把 <code>--pages</code> 调大（每页约 10~20 条）。</li>
+<li><strong>Windows 运行环境</strong>：用 Python 3.12+ 运行，一般直接 <code>python fastmoss_rpa.py ...</code> 即可。</li>
+</ul>
+<hr />
+<h2>和以前 7 个技能的关系</h2>
+<p>之前是 7 个分开的技能（<code>fastmoss-products</code>、<code>fastmoss-creators</code> ……）。
+现在它们合并进了这 <strong>1 个</strong>。旧的 <code>.claude/skills/fastmoss-*</code> 文件夹<strong>暂时保留当备份、没有删除</strong>；
+等你用顺手了，随时可以手动删掉旧的。</p>
+<hr />
+<p><em>本技能由 BrowserSkill（<code>bsk</code>）驱动你的真实已登录浏览器，复用登录态完成抓取与接口调用。</em></p>
+<h2>特别感谢：</h2>
+<p>https://linux.do 社区佬友 </p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

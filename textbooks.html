@@ -56,6 +56,7 @@
         <div class="hero-badge">Mathigon Fork + 一行命令生成STEM课程</div>
         <h1>Mathigon 互动教科书</h1>
         <p>屡获殊荣的Mathigon互动数学教育平台fork，面向12-18岁学生，搭配自研"mathigon textbooks skill"实现一行命令生成STEM课程，让数学不再枯燥。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/textbooks/01.png" alt="Mathigon 互动教科书" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">12-18</span><span class="stat-label">岁学生</span></div>
             <div class="stat-item"><span class="stat-number">∞</span><span class="stat-label">互动内容</span></div>
@@ -167,6 +168,79 @@ cd textbooks</pre>
             <div class="category-content">A: 通过GitLocalize翻译工作流支持多语言，包含中文。TTS音频可通过Google Cloud TTS生成。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/textbooks/02.jpg" alt="Mathigon 互动教科书" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/textbooks/03.jpg" alt="Mathigon 互动教科书" loading="lazy"><figcaption>截图 3</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/textbooks/04.jpg" alt="Mathigon 互动教科书" loading="lazy"><figcaption>截图 4</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/textbooks/05.png" alt="Mathigon 互动教科书" loading="lazy"><figcaption>截图 5</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/textbooks/06.jpg" alt="Mathigon 互动教科书" loading="lazy"><figcaption>截图 6</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/textbooks/07.png" alt="Mathigon 互动教科书" loading="lazy"><figcaption>截图 7</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/textbooks" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>欢迎来到 <a href="https://mathigon.org" target="_blank" rel="noopener">Mathigon</a>——一个屡获殊荣、面向 12 至 18 岁学生的数学教育平台。它既是教科书，又像一位虚拟私人导师，运用尖端技术与创新课程体系，让数学学习比以往任何时候都更有趣、更具互动性和参与感。<a href="https://www.youtube.com/watch?v=vwyIZsi0b98" target="_blank" rel="noopener">了解更多…</a></p>
+<p>本仓库包含我们所有课程的源代码与资源文件。同时增加了：liangdabiao我制作了 mathigon textbooks skill, 一句话开发高质量stem课程，牛得很！</p>
+<p>实际演示效果：</p>
+<p>我制作的 mathigon textbooks skill：</p>
+<h2>环境搭建</h2>
+<p>如果你想对本内容进行修改或补充，可以运行一个本地 Node.js 服务器进行开发。首先，请确保电脑上已安装 NPM 与 Node.js（14 及以上版本），或从<a href="https://nodejs.org" target="_blank" rel="noopener">官网</a>下载安装。</p>
+<p>接下来，克隆本仓库、安装全部依赖，然后使用以下命令启动本地服务器：</p>
+<pre><code class="language-bash">git clone https://github.com/mathigon/textbooks
+cd textbooks
+npm install
+npm start
+</code></pre>
+<p>首次运行 <code>npm start</code> 可能需要几分钟，因为它会编译所有已有的课程。之后，只要条件允许就会使用缓存版本。最后，你可以访问
+<a href="http://localhost:5000" target="_blank" rel="noopener">localhost:5000</a> 并选择任意章节。</p>
+<p>服务器会监视所有文件的改动，并在必要时自动重新编译（少数例外，如共享文件或 YAML 文件）。</p>
+<h3>贡献指南</h3>
+<p>我们欢迎任何对 Mathigon 的贡献——无论是修复 bug、纠正错别字，还是创建全新的课程。如果你发现任何 bug 或错误，请<a href="https://github.com/mathigon/textbooks/issues" target="_blank" rel="noopener">提交 issue</a>。</p>
+<p>撰写新内容时，请务必遵循我们的<a href="https://www.notion.so/718073cf25bf468b9d717735884803da" target="_blank" rel="noopener">内容开发指南</a>，其中包含教学原则、风格建议以及互动元素的说明。</p>
+<p>如果你想帮助我们把 Mathigon 翻译成更多语言，请查阅我们的<a href="docs/translations.md">本地化文档</a>。</p>
+<p>在提交 pull request 之前，你需要签署我们的<a href="https://gist.github.com/plegner/5ad5b7be2948a4ad073c50b15ac01d39" target="_blank" rel="noopener">个人贡献者许可协议</a>。</p>
+<p>如果你想加入 Mathigon 工作，请访问我们的<a href="https://mathigon.org/careers" target="_blank" rel="noopener">招聘页面</a>，如有任何疑问可<a href="mailto:dev@mathigon.org">联系我们</a>。</p>
+<h2>文档</h2>
+<h3>课程结构</h3>
+<p>每门课程都是 <a href="content">content</a> 目录下的一个子文件夹，包含以下组成部分：</p>
+<ul>
+<li><code>content.md</code> 包含课程的源代码与元数据。它采用自定义的 Markdown 扩展语法编写。<a href="docs/markdown.md">更多文档…</a></li>
+<li><code>functions.ts</code> 包含本课程中所有互动元素的 TypeScript 代码。<a href="docs/interactives.md">更多文档…</a></li>
+<li><code>styles.scss</code> 包含全部课程专属样式，采用 <a href="https://sass-lang.com/" target="_blank" rel="noopener">SCSS</a> 编写。</li>
+<li><code>hints.yaml</code>（可选）包含虚拟导师可能发送的所有提示信息。</li>
+</ul>
+<p><a href="content/shared">content/shared</a> 目录包含多个课程共用的传记、术语表、Web 组件与资源文件。</p>
+<h3>依赖库</h3>
+<p>本仓库包含我们互动课程的全部代码与内容。其依赖项包括若干已发布在 NPM 上的独立库。大多数情况下你无需直接修改这些库，但查阅它们的文档或许会有所帮助：</p>
+<ul>
+<li><a href="https://github.com/mathigon/core.js" target="_blank" rel="noopener">@mathigon/core</a>：提供 JavaScript 工具函数，如数组与字符串操作、Promise、函数缓存和事件处理等。</li>
+<li><a href="https://github.com/mathigon/fermat.js" target="_blank" rel="noopener">@mathigon/fermat</a>：功能强大的 TypeScript 数学库，涵盖从数论、随机数到线性代数类的各类内容。</li>
+<li><a href="https://github.com/mathigon/hilbert.js" target="_blank" rel="noopener">@mathigon/hilbert</a>：负责表达式解析、化简与 MathML 渲染。</li>
+<li><a href="https://github.com/mathigon/euclid.js" target="_blank" rel="noopener">@mathigon/euclid</a>：包含几何类，以及 SVG 和 Canvas 绘图工具。</li>
+<li><a href="https://github.com/mathigon/boost.js" target="_blank" rel="noopener">@mathigon/boost</a>：提供浏览器工具函数，如 DOM 选择器、Web 组件、手势识别器、动画、路由、多线程与 AJAX 请求等。</li>
+<li><a href="https://github.com/mathigon/studio" target="_blank" rel="noopener">@mathigon/studio</a>：包含互动课程所用的基础 NodeJS 服务器、TypeScript 组件与 Markdown 解析器。</li>
+</ul>
+<h3>测试与代码检查</h3>
+<p>在提交 pull request 之前，请务必运行 <code>npm run lint-fix</code>，以确保所有文件采用一致的编码风格。</p>
+<p>待办：<em>单元测试与截图对比测试</em></p>
+<h2>翻译与本地化</h2>
+<p>翻译工作由 <a href="https://gitlocalize.com/repo/5711" target="_blank" rel="noopener">GitLocalize</a> 提供支持。如果你想协助我们翻译内容，需要先创建一个 GitHub 账号，然后<a href="mailto:contact@mathigon.org">联系我们</a>以便被加入编辑者名单。<a href="https://blog.gitlocalize.com/posts/introducing-gitlocalize.html" target="_blank" rel="noopener">这篇博客文章</a>介绍了如何使用 GitLocalize 平台来新增语言、翻译新课程，或修正已有翻译中的错误。</p>
+<h2>音频旁白</h2>
+<p>要使用 Google Cloud TTS API 为所有课程的文本生成音频旁白文件，首先需安装 <a href="https://ffmpeg.org" target="_blank" rel="noopener">FFmpeg</a>，例如通过 <code>brew install ffmpeg</code>。随后直接运行 <code>node utilities/audio.js</code> 即可。</p>
+<hr />
+<p>© Mathigon 2016–2022，版权所有</p>
+<p>感谢 https://linux.do 社区佬友</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

@@ -75,6 +75,7 @@
         <div class="hero-badge">Claude Agent SDK · 财经图表</div>
         <h1>A 股财经图表对话助手</h1>
         <p>说句话就能查 A 股数据画图表：自然语言输入公司名或需求，自动查询上市公司财务数据，生成 6 种专业图表。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/claudesdk-financial-chart-chat/01.png" alt="A 股财经图表对话助手" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">16</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">📈</span><span class="stat-label">AI对话</span></div>
@@ -210,6 +211,180 @@
             <div class="category-content">A: 当前面向 A 股上市公司数据，其他市场需自行扩展数据源。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/claudesdk-financial-chart-chat/02.png" alt="A 股财经图表对话助手" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claudesdk-financial-chart-chat/03.png" alt="A 股财经图表对话助手" loading="lazy"><figcaption>截图 3</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claudesdk-financial-chart-chat/04.png" alt="A 股财经图表对话助手" loading="lazy"><figcaption>截图 4</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claudesdk-financial-chart-chat/05.png" alt="A 股财经图表对话助手" loading="lazy"><figcaption>截图 5</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claudesdk-financial-chart-chat/06.png" alt="A 股财经图表对话助手" loading="lazy"><figcaption>截图 6</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claudesdk-financial-chart-chat/07.png" alt="A 股财经图表对话助手" loading="lazy"><figcaption>截图 7</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claudesdk-financial-chart-chat/08.png" alt="A 股财经图表对话助手" loading="lazy"><figcaption>截图 8</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/claudesdk-financial-chart-chat" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>基于 Claude Agent SDK 的 AI 财经图表对话助手。用户通过自然语言对话，自动查询 A 股上市公司财务数据并生成专业分析图表。</p>
+<h2>功能特性</h2>
+<ul>
+<li><strong>自然语言交互</strong> — 输入公司名或分析需求，AI 自动解析意图并执行</li>
+<li><strong>6 种专业图表</strong> — 营收净利润、毛利率、季度趋势、同行对比、饼图对比、多线趋势</li>
+<li><strong>实时数据获取</strong> — Baostock 主方案（自有服务器稳定）+ akshare 自动降级</li>
+<li><strong>图表库管理</strong> — 侧边栏实时展示已生成的图表，支持预览与下载</li>
+<li><strong>执行日志</strong> — 右侧面板实时显示 AI 工具调用过程</li>
+<li><strong>文件上传</strong> — 支持上传 CSV/Excel 等数据文件进行自定义图表生成</li>
+</ul>
+<h2>技术架构</h2>
+<pre><code>┌──────────────┐     WebSocket      ┌──────────────┐
+│   React UI   │ ◄──────────────► │   Express     │
+│   (Vite)     │                   │   Server      │
+└──────────────┘                   └──────┬───────┘
+                                          │
+                                   Claude Agent SDK
+                                          │
+                                   ┌──────┴───────┐
+                                   │  Skills 层    │
+                                   │  SKILL.md     │
+                                   │  Python 脚本  │
+                                   └──────────────┘
+</code></pre>
+<ul>
+<li><strong>前端</strong>: React 18 + Tailwind CSS 4 + Vite 6</li>
+<li><strong>后端</strong>: Express + WebSocket (ws)</li>
+<li><strong>AI 引擎</strong>: Claude Agent SDK（<code>@anthropic-ai/claude-agent-sdk</code>）</li>
+<li><strong>图表引擎</strong>: Python matplotlib + numpy</li>
+<li><strong>数据源</strong>: Baostock（主） + akshare（降级）</li>
+</ul>
+<h2>快速开始</h2>
+<h3>环境要求</h3>
+<ul>
+<li>Node.js &gt;= 18</li>
+<li>Python &gt;= 3.8</li>
+<li>npm 或 yarn</li>
+</ul>
+<h3>安装依赖</h3>
+<pre><code class="language-bash"># Node.js 依赖
+npm install
+
+# Python 依赖
+pip install matplotlib numpy baostock pandas akshare
+</code></pre>
+<h3>配置环境变量</h3>
+<p>创建 <code>.env</code> 文件：</p>
+<pre><code class="language-env">ANTHROPIC_API_KEY=your-api-key
+ANTHROPIC_AUTH_TOKEN=your-api-key
+ANTHROPIC_BASE_URL=https://api.anthropic.com
+MODEL=claude-sonnet-4-20250514
+PORT=3015
+CLAUDE_CONFIG_DIR=.claude
+</code></pre>
+<blockquote>
+<p>如果使用 DeepSeek 等兼容接口，将 <code>ANTHROPIC_BASE_URL</code> 替换为对应的 Anthropic 兼容地址。</p>
+</blockquote>
+<h3>启动开发服务</h3>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<p>启动后访问 http://localhost:5173</p>
+<ul>
+<li>前端开发服务：<code>http://localhost:5173</code>（Vite，自动代理到后端）</li>
+<li>后端 API 服务：<code>http://localhost:3015</code></li>
+</ul>
+<h3>生产构建</h3>
+<pre><code class="language-bash">npm run build
+npm start
+</code></pre>
+<p>构建后通过 <code>http://localhost:3015</code> 直接访问。</p>
+<h2>使用示例</h2>
+<p>在聊天框中输入自然语言指令：</p>
+<table>
+<thead>
+<tr>
+<th>输入示例</th>
+<th>生成内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>查询贵州茅台2024年年报</code></td>
+<td>营收+净利润双柱状图、毛利率图</td>
+</tr>
+<tr>
+<td><code>对比比亚迪和蔚来近3年财务数据</code></td>
+<td>同行对比 2×2 子图</td>
+</tr>
+<tr>
+<td><code>分析宁德时代季度趋势</code></td>
+<td>季度营收与毛利率双 Y 轴图</td>
+</tr>
+<tr>
+<td><code>画一个饼图对比三家锂电企业营收结构</code></td>
+<td>双饼图结构对比</td>
+</tr>
+</tbody>
+</table>
+<p>生成的图表会自动出现在左侧「图表库」面板中，点击可预览和下载。</p>
+<h2>项目结构</h2>
+<pre><code>financial-chart-chat/
+├── .claude/
+│   ├── settings.json              # MCP 配置
+│   └── skills/
+│       └── financial-charts/
+│           ├── SKILL.md           # Skill 定义（AI 自动读取）
+│           ├── financial_charts.py # 图表生成模块（6 种图表）
+│           ├── data_fetcher.py    # A 股数据获取模块
+│           └── requirements.txt   # Python 依赖
+├── server/
+│   ├── index.ts                   # Express + WebSocket 服务
+│   ├── agent-client.ts            # Claude Agent SDK 集成
+│   ├── message-queue.ts           # 异步消息队列
+│   └── logger.ts                  # 文件日志
+├── src/
+│   ├── App.tsx                    # 主界面（三栏布局）
+│   ├── types.ts                   # TypeScript 类型定义
+│   ├── index.tsx                  # 入口
+│   ├── index.css                  # Tailwind CSS
+│   └── hooks/
+│       ├── useWebSocket.ts        # WebSocket 连接管理
+│       └── useFileUpload.ts       # 文件上传
+├── charts/                        # 生成的图表（PNG）
+├── package.json
+├── vite.config.ts
+├── tsconfig.json
+└── tsconfig.server.json
+</code></pre>
+<h2>Skill 系统</h2>
+<p>项目核心基于 Claude Agent SDK 的 Skill 机制。<code>.claude/skills/financial-charts/SKILL.md</code> 定义了 AI 助手的财经图表能力，SDK 通过 <code>settingSources: ["project"]</code> 自动加载项目级 Skill。</p>
+<p>工作流程：</p>
+<ol>
+<li>用户发送消息 → WebSocket 转发到后端</li>
+<li>SDK 接收消息，AI 解析意图并选择合适的工具</li>
+<li>AI 调用 Bash 执行 Python 脚本获取数据/生成图表</li>
+<li>图表保存到 <code>charts/</code> 目录，前端自动刷新侧边栏</li>
+<li>AI 返回分析结果，包含图表路径（前端自动渲染图片）</li>
+</ol>
+<h2>常见问题</h2>
+<p><strong>Q: 数据获取失败怎么办？</strong></p>
+<p>系统使用 Baostock（主）→ akshare（次）双引擎自动降级。如果主方案不可用会自动切换，不影响使用。</p>
+<p><strong>Q: 图表中文显示乱码？</strong></p>
+<p>图表模块已内置 Windows 中文字体支持（微软雅黑/黑体/宋体）。如仍有问题，请确保系统中安装了中文字体。</p>
+<p><strong>Q: 如何更换 AI 模型？</strong></p>
+<p>修改 <code>.env</code> 中的 <code>MODEL</code> 字段。支持所有 Anthropic API 兼容的模型。</p>
+<h2>感谢和参考</h2>
+<p>https://linux.do/  感谢佬友，</p>
+<p>https://github.com/liangdabiao/claudesdk-skill  AI生成claude-agent-sdk 项目，</p>
+<p>https://pan.quark.cn/s/3f91c08aafca#/list/share  akshare skill参考</p>
+<h2>License</h2>
+<p>MIT</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

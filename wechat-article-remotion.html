@@ -62,6 +62,7 @@
         <div class="hero-badge">Remotion 4.0 + 1080×1920 + 原图完整保留</div>
         <h1>公众号文章视频生成器</h1>
         <p>Agent Skill将任意微信公众号文章（mp.weixin.qq.com/s/...）转换为演播厅风格Remotion竖屏视频，暖白画布、镜像透视网格背景、顶部章节进度条，完整保留原图不被裁剪。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/wechat-article-remotion/01.gif" alt="公众号文章视频生成器" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">7</span><span class="stat-label">场景类型</span></div>
             <div class="stat-item"><span class="stat-number">2</span><span class="stat-label">TTS引擎</span></div>
@@ -190,6 +191,705 @@ npm run render
             <div class="category-content">A: PIP（画中画）会缩小原文图片，影响阅读。本Skill让原文图片完整占据画面，最大化信息呈现。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/wechat-article-remotion" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<blockquote>
+<p>把任意一篇微信公众号文章（<code>https://mp.weixin.qq.com/s/...</code>）转成 Studio 风格的 Remotion 视频 —— 暖白画布 + 上下镜像透视格子 + 顶部章节进度 + 公众号原文图完整保留（<code>object-fit: contain</code> 永不裁切）。</p>
+</blockquote>
+<p>这是一个 Agent Skill， 被 Claude Code / Trae IDE / Codex / workbuddy 等支持 Skill 的工具加载并执行端到端 pipeline。</p>
+<hr />
+<h2>怎样配置使用</h2>
+<p>在 codex,claude code, workbuddy 等 Agent 命令AI：</p>
+<p>❯ 安装skill: https://github.com/liangdabiao/wechat-article-remotion
+ ，然后需要安装好 remotion。</p>
+<p>配置好，就可以开始使用了。</p>
+<p>在codex,claude code, workbuddy:</p>
+<p>❯ wechat-article-remotion skill 制作视频： https://mp.weixin.qq.com/s/oWPVUyjW7TtHauynuTjYjw</p>
+<p>demo例子：
+https://www.bilibili.com/video/BV1LMKJ6cEwb/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<h2>目录</h2>
+<ul>
+<li><a href="#项目状态">项目状态</a></li>
+<li><a href="#核心能力">核心能力</a></li>
+<li><a href="#项目结构">项目结构</a></li>
+<li><a href="#依赖清单">依赖清单</a></li>
+<li><a href="#环境要求">环境要求</a></li>
+<li><a href="#快速开始">快速开始</a></li>
+<li><a href="#端到端-pipeline">端到端 Pipeline</a></li>
+<li><a href="#6-个场景类型">6 个场景类型</a></li>
+<li><a href="#硬规则不可妥协">硬规则（不可妥协）</a></li>
+<li><a href="#与-talking-head-remotion-的关系">与 talking-head-remotion 的关系</a></li>
+<li><a href="#渲染命令参考">渲染命令参考</a></li>
+<li><a href="#已知问题与改进方向">已知问题与改进方向</a></li>
+<li><a href="#贡献指南">贡献指南</a></li>
+</ul>
+<hr />
+<h2>项目状态</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skill 入口</td>
+<td>✅ 完整</td>
+<td><code>SKILL.md</code> 含 description、视觉规范、pipeline、硬规则</td>
+</tr>
+<tr>
+<td>规范文档</td>
+<td>✅ 3 份</td>
+<td><code>references/</code> 下 <code>visual-guide.md</code> / <code>scene-types.md</code> / <code>beat-checklist.md</code></td>
+</tr>
+<tr>
+<td>脚手架脚本</td>
+<td>✅ 2 份</td>
+<td><code>scripts/scaffold_wechat_article_project.py</code> / <code>scripts/fetch_article.py</code></td>
+</tr>
+<tr>
+<td>Remotion 模板</td>
+<td>✅ 8 源文件</td>
+<td><code>templates/remotion-project/src/{index,Root,ArticleVideo,background,sceneTypes,demoData,shared,theme}.{ts,tsx}</code></td>
+</tr>
+<tr>
+<td>公共素材库</td>
+<td>✅ 跨 skill 共享</td>
+<td>从 <code>talking-head-remotion/assets/library/</code> 播种（9 字体 + 7 SFX）</td>
+</tr>
+<tr>
+<td>端到端验证</td>
+<td>✅ 2 个 demo</td>
+<td><code>demo-wx-article</code>（4 张图，88s 视频）、<code>demo-wx-llm</code>（27 张图，12 scene）</td>
+</tr>
+<tr>
+<td>TTS 工具脚本</td>
+<td>✅ 完整（2026-08-03 抽离）</td>
+<td><code>scripts/generate_tts.py</code>（统一入口）/ <code>generate_tts_minimax.py</code>（MiniMax 实现）/ <code>generate_tts_edge_tts.py</code>（edge-tts 免费实现）</td>
+</tr>
+<tr>
+<td>字幕对齐工具</td>
+<td>✅ 2026-08-03 新增</td>
+<td><code>scripts/align_captions.py</code> —— SRT/segments.json → <code>captions[]</code> TS 代码片段（含 keyword 大小写不敏感）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>详细检查结果见 <a href="PROJECT_AUDIT.md">PROJECT_AUDIT.md</a> 章节末段（与本 README 一同维护）。</p>
+</blockquote>
+<hr />
+<h2>核心能力</h2>
+<h3>视觉</h3>
+<ul>
+<li><strong>暖白画布</strong> <code>#f7f8f3</code> + 上下镜像透视格子背景（SVG 实时绘制）</li>
+<li><strong>顶部黑色章节进度条</strong>（白色填充、章节名字高亮）</li>
+<li><strong>底部无底色黑字字幕</strong>（关键词蓝色 <code>#2f6fff</code> 强调）</li>
+<li><strong>默认画幅 1080×1920 @ 30fps 竖屏</strong>（适配公众号图文、抖音/小红书/视频号）</li>
+<li><strong>完全无 PIP</strong> —— 主舞台让给公众号原文图（与 talking-head-remotion 的最大差异）</li>
+</ul>
+<h3>场景</h3>
+<p>7 个场景类型（5 基础 + 2 核心新增）：</p>
+<table>
+<thead>
+<tr>
+<th>kind</th>
+<th>用途</th>
+<th>关键字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cover</code></td>
+<td>开头标题</td>
+<td><code>eyebrow, titleLines, subtitle</code></td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td>步骤、要点、清单</td>
+<td><code>eyebrow, heading, items[]</code></td>
+</tr>
+<tr>
+<td><code>stat</code></td>
+<td>数据、金句</td>
+<td><code>eyebrow, number, unit, title, metrics[]</code></td>
+</tr>
+<tr>
+<td><code>compare</code></td>
+<td>对比、选 A/B</td>
+<td><code>eyebrow, heading, choices[]</code></td>
+</tr>
+<tr>
+<td><code>outro</code></td>
+<td>结尾 CTA</td>
+<td><code>eyebrow, title, subtitle</code></td>
+</tr>
+<tr>
+<td><strong><code>article-image</code></strong></td>
+<td><strong>公众号原文图完整展示（单图）</strong></td>
+<td><code>eyebrow, imageSrc, imageAspect, title, caption?, source?</code></td>
+</tr>
+<tr>
+<td><strong><code>article-image-stack</code></strong></td>
+<td><strong>多图布局：row/column/carousel</strong></td>
+<td><code>eyebrow, title, layout, images[], slideSeconds?, transition?, source?</code></td>
+</tr>
+</tbody>
+</table>
+<p>详见 <a href="references/scene-types.md">references/scene-types.md</a>。</p>
+<h3>动效词汇（4 类）</h3>
+<ul>
+<li><strong>进场</strong>：图片 <code>scale 0.96→1</code> + opacity（0.6s）；eyebrow / 标题 / caption 各错开 0.18s</li>
+<li><strong>持续</strong>：背景 wash / 格子呼吸；图源标签 6s 呼吸一次</li>
+<li><strong>强调</strong>：关键词 <code>1.0x→1.04x→1.0x</code> spring，0.25s</li>
+<li><strong>示意</strong>：多图轮播（<code>article-image-stack</code> 待沉淀）</li>
+</ul>
+<hr />
+<h2>项目结构</h2>
+<pre><code class="language-text">.claude/skills/wechat-article-remotion/
+├── SKILL.md                          # 入口：description / 视觉规范 / pipeline / 硬规则
+├── README.md                         # 本文件
+├── PROJECT_AUDIT.md                  # 项目全面检查报告（与本 README 同步维护）
+│
+├── references/                       # 规范文档
+│   ├── visual-guide.md               # 视觉规范、铁律、抽帧清单
+│   ├── scene-types.md                # 6 场景的 TS 数据模型 + 动效配方
+│   └── beat-checklist.md             # 文章 → 视频 beat 拆稿模板
+│
+├── scripts/                          # 脚手架 + 抓文 + TTS 工具
+│   ├── scaffold_wechat_article_project.py
+│   ├── fetch_article.py
+│   ├── generate_tts.py               # ⭐ 统一入口（auto / minimax / edge-tts）
+│   ├── generate_tts_minimax.py       # MiniMax T2A v2 实现（需 key）
+│   ├── generate_tts_edge_tts.py      # edge-tts 免费实现（无需 key）
+│   └── README.md                     # 脚本使用手册
+│
+└── templates/                        # Remotion 模板（被脚手架复制到目标项目）
+    └── remotion-project/
+        ├── package.json              # 依赖 + npm scripts
+        ├── tsconfig.json             # ES2022 / ESNext / strict
+        ├── .gitignore                # 排除 node_modules / renders / *.mp4 等
+        ├── README.md                 # 模板级 README（用法）
+        ├── PROJECT_BRIEF.md          # 模板级项目说明
+        ├── public/assets/
+        │   ├── article-images/       # 抓回的公众号原文图（.gitkeep 占位）
+        │   ├── audio/                # 配音 + SFX（.gitkeep 占位）
+        │   ├── fonts/                # 字体（脚手架从跨 skill 库播种）
+        │   └── music/                # BGM（按需）
+        ├── renders/                  # 渲染输出（.gitkeep 占位）
+        ├── work/                     # 制作中产物
+        │   ├── source/               # article.md / images.json / notes.md
+        │   ├── audio/                # TTS 临时分段
+        │   ├── captions/             # segments.json / SRT
+        │   └── lessons/LESSONS.md    # 经验沉淀
+        └── src/
+            ├── index.ts              # registerRoot(RemotionRoot)
+            ├── Root.tsx              # Composition 注册
+            ├── ArticleVideo.tsx      # 主组合：背景 + 音频 + scenes + topbar + captions + brand
+            ├── background.tsx        # PremiumGridBackground（SVG 透视格子）
+            ├── sceneTypes.tsx        # 6 场景 View + TopBar + CaptionLayer
+            ├── demoData.ts           # 数据（唯一真相；运行时被 LLM 拆稿填入）
+            ├── shared.ts             # progress / frameFromSeconds / clamp / ease
+            └── theme.ts              # colors / fonts / layout
+</code></pre>
+<hr />
+<h2>依赖清单</h2>
+<h3>Node（package.json 全部锁定）</h3>
+<table>
+<thead>
+<tr>
+<th>包</th>
+<th>版本</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>remotion</code></td>
+<td><code>4.0.484</code></td>
+<td>Remotion 运行时（核心）</td>
+</tr>
+<tr>
+<td><code>@remotion/cli</code></td>
+<td><code>4.0.484</code></td>
+<td><code>studio</code> / <code>render</code> / <code>still</code> 命令</td>
+</tr>
+<tr>
+<td><code>@remotion/media</code></td>
+<td><code>4.0.484</code></td>
+<td>媒体相关 hook</td>
+</tr>
+<tr>
+<td><code>react</code></td>
+<td><code>19.1.0</code></td>
+<td>UI 框架</td>
+</tr>
+<tr>
+<td><code>react-dom</code></td>
+<td><code>19.1.0</code></td>
+<td>UI 框架</td>
+</tr>
+<tr>
+<td><code>@types/node</code></td>
+<td><code>24.0.10</code></td>
+<td>Node 类型</td>
+</tr>
+<tr>
+<td><code>@types/react</code></td>
+<td><code>19.1.8</code></td>
+<td>React 类型</td>
+</tr>
+<tr>
+<td><code>@types/react-dom</code></td>
+<td><code>19.1.6</code></td>
+<td>React DOM 类型</td>
+</tr>
+<tr>
+<td><code>typescript</code></td>
+<td><code>5.8.3</code></td>
+<td>编译器</td>
+</tr>
+</tbody>
+</table>
+<p>无浮动版本（全部 <code>=</code> 锁定），<code>npm install</code> 行为可预测。</p>
+<h3>Python</h3>
+<table>
+<thead>
+<tr>
+<th>包</th>
+<th>用途</th>
+<th>引入位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requests</code></td>
+<td>调 ideaflow API / 下载原文图 / MiniMax T2A</td>
+<td><code>fetch_article.py</code> + <code>generate_tts_minimax.py</code></td>
+</tr>
+<tr>
+<td><code>Pillow</code></td>
+<td>读图宽高 + RGBA → RGB 转换</td>
+<td><code>fetch_article.py</code></td>
+</tr>
+<tr>
+<td><code>edge-tts</code></td>
+<td><strong>免费 TTS 引擎</strong>（无 API key）</td>
+<td><code>generate_tts_edge_tts.py</code></td>
+</tr>
+<tr>
+<td><code>ffmpeg</code> / <code>ffprobe</code>（系统二进制）</td>
+<td>量时长 / 拼接 mp3 / 转 m4a</td>
+<td>两个 TTS 脚本</td>
+</tr>
+</tbody>
+</table>
+<p><strong>已提供 <a href="requirements.txt"><code>requirements.txt</code></a></strong> —— 公共依赖必装，edge-tts 行注释掉，按需取消注释启用免费方案。</p>
+<h3>跨 Skill 共享素材</h3>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th>数量</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>talking-head-remotion/assets/library/fonts/</code></td>
+<td>9 个 ttf</td>
+<td>Noto Sans SC (5 字重) + Space Grotesk (4 字重) + SOURCES.md</td>
+</tr>
+<tr>
+<td><code>talking-head-remotion/assets/library/sfx/</code></td>
+<td>7 个 mp3</td>
+<td>详见 <code>sfx/SOURCES.md</code>（Mixkit License）</td>
+</tr>
+</tbody>
+</table>
+<p>脚手架 <code>seed_from_library()</code> 自动复制到新项目 <code>public/assets/{fonts,audio}/</code>。</p>
+<h3>第三方 API（运行期）</h3>
+<table>
+<thead>
+<tr>
+<th>服务</th>
+<th>用途</th>
+<th>配置位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ideaflow Article-to-Markdown</td>
+<td>公众号 → markdown</td>
+<td>硬编码在 <code>fetch_article.py</code></td>
+</tr>
+<tr>
+<td>MiniMax T2A v2 (<code>speech-02-hd</code>)</td>
+<td>配音（<strong>可选</strong>）</td>
+<td>根目录 <code>.env</code> 的 <code>minimaxi</code> + <code>minimaxi-group-id</code></td>
+</tr>
+<tr>
+<td>Microsoft Edge TTS</td>
+<td>免费配音降级方案</td>
+<td>无需凭据，由 <code>generate_tts.py</code> 自动探测选择</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>环境要求</h2>
+<table>
+<thead>
+<tr>
+<th>依赖</th>
+<th>推荐版本</th>
+<th>检查命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node.js</td>
+<td>20.x 或 22.x</td>
+<td><code>node --version</code></td>
+</tr>
+<tr>
+<td>npm</td>
+<td>10.x+</td>
+<td><code>npm --version</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.10+</td>
+<td><code>python --version</code></td>
+</tr>
+<tr>
+<td>ffmpeg</td>
+<td>6.x+</td>
+<td><code>ffmpeg -version</code></td>
+</tr>
+<tr>
+<td>Chrome / Chromium</td>
+<td>由 Remotion 自动管理</td>
+<td>（无）</td>
+</tr>
+<tr>
+<td>操作系统</td>
+<td>Windows 10/11、macOS、Linux</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><code>package.json</code> 未声明 OS 限制；<code>@types/node@24</code> 建议 Node 22+。</p>
+<hr />
+<h2>快速开始</h2>
+<h3>0. 准备 .env（仅 TTS 步骤需要）</h3>
+<p>仓库根目录（不是 skill 目录）建一个 <code>.env</code>：</p>
+<pre><code class="language-ini">minimaxi=sk-api-你的key
+minimaxi-group-id=你的group_id
+</code></pre>
+<h3>1. 脚手架生成新项目</h3>
+<pre><code class="language-bash"># 从 skill 目录出发
+python3 .claude/skills/wechat-article-remotion/scripts/scaffold_wechat_article_project.py \
+  --project-dir ./my-wx-video \
+  --title &quot;示例公众号文章&quot; \
+  --article-url &quot;https://mp.weixin.qq.com/s/xxxxx&quot;
+</code></pre>
+<p>脚手架会：</p>
+<ol>
+<li>复制 <code>templates/remotion-project/</code> → <code>./my-wx-video/</code></li>
+<li>从 <code>talking-head-remotion/assets/library/{fonts,sfx}/</code> 复制全部素材</li>
+<li>替换占位符：<code>__PROJECT_TITLE__</code> / <code>__DURATION_SECONDS__</code> / <code>__ARTICLE_URL__</code> / <code>__AUDIO_PATH__</code></li>
+<li>写 <code>manifest.json</code></li>
+</ol>
+<h3>2. 抓公众号文章 + 下载原文图</h3>
+<pre><code class="language-bash">cd my-wx-video
+python3 ../.claude/skills/wechat-article-remotion/scripts/fetch_article.py \
+  --url &quot;https://mp.weixin.qq.com/s/xxxxx&quot; \
+  --out-dir .
+</code></pre>
+<p>产物：</p>
+<ul>
+<li><code>work/source/article.md</code> —— 抓回的 markdown</li>
+<li><code>work/source/images.json</code> —— 图片清单（含 width/height/imageAspect）</li>
+<li><code>public/assets/article-images/img-NN.jpg</code> —— 原文图（统一转 jpg）</li>
+</ul>
+<h3>3. 拆稿 → 填 <code>src/demoData.ts</code></h3>
+<p>按 <a href="references/beat-checklist.md">references/beat-checklist.md</a> 在 Claude 会话里用 LLM 拆稿，把结果写进 <code>src/demoData.ts</code> 的 <code>demoProject.scenes[]</code> / <code>captions[]</code> / <code>chapters[]</code>。</p>
+<h3>4. TTS 配音</h3>
+<p><strong>统一入口</strong> <code>scripts/generate_tts.py</code>，<strong>自动按 minimax 凭据探测选择引擎</strong>：</p>
+<pre><code class="language-bash"># 1. 默认（自动选）
+python3 ../.claude/skills/wechat-article-remotion/scripts/generate_tts.py \
+  --script work/source/tts-script.md \
+  --out-dir .
+
+# 2. 强制 edge-tts（无需 key）
+python3 .../generate_tts.py --engine edge-tts --voice zh-CN-XiaoxiaoNeural ...
+
+# 3. 强制 minimax
+python3 .../generate_tts.py --engine minimax --voice-id female-shaonv ...
+</code></pre>
+<blockquote>
+<p>三个脚本的详细参数 + 用法见 <a href="scripts/README.md">scripts/README.md</a>。</p>
+</blockquote>
+<h3>5. 回写字幕 time</h3>
+<p>直接用 <code>scripts/align_captions.py</code> 一键生成 <code>captions[]</code> 数组：</p>
+<pre><code class="language-bash"># 1. 默认（用 segments.json 推 captions）
+python3 ../.claude/skills/wechat-article-remotion/scripts/align_captions.py \
+  --out-dir . --keywords &quot;edge-tts,MiniMax,免费&quot; --print-totals
+
+# 2. 有 ASR 对齐的 SRT 时（更准）
+python3 .../align_captions.py --srt work/captions/captions.srt --keywords &quot;edge-tts,MiniMax&quot;
+
+# 3. 写到文件（直接替换 demoData.ts 的 captions: [...] 块）
+python3 .../align_captions.py --keywords &quot;edge-tts,MiniMax&quot; --out work/captions/captions-snippet.ts
+</code></pre>
+<p><code>align_captions.py</code> 的特性：
+- 输入：<code>work/captions/segments.json</code>（默认）或 <code>--srt</code> 指定的 ASR 对齐 SRT
+- keyword 大小写不敏感（"MiniMax" 也能匹配 "minimax"）
+- 自动按中文标点 / 空格切分长段，每段 ≤ 14 字
+- 输出 TypeScript 代码片段，可直接复制粘贴到 <code>src/demoData.ts</code> 的 <code>captions: [...]</code> 块</p>
+<h3>6. 渲染</h3>
+<pre><code class="language-bash">npm install
+npm run typecheck         # tsc --noEmit
+npm run still             # 渲 1 帧静态图（校对场景布局）
+npm run render:preview    # 低清 proof（先出这个，不要一上来跑 1080p）
+npm run render            # 正式 1080p（仅在用户确认 preview 后再跑）
+</code></pre>
+<hr />
+<h2>端到端 Pipeline</h2>
+<pre><code class="language-text">用户：https://mp.weixin.qq.com/s/xxx
+   │
+   ▼
+[1] scripts/fetch_article.py
+    · ideaflow API → markdown
+    · 提取  + 下载原文图到 public/assets/article-images/img-NN.jpg
+    · PIL 读每张图 WxH → imageAspect
+    · 写 work/source/article.md 和 work/source/images.json
+   │
+   ▼
+[2] 运行时 LLM 拆稿（在本会话里执行）
+    · 按 references/beat-checklist.md 拆 6-12 个 scene
+    · 输出 scenes[]、captions[]、chapters[] 到 src/demoData.ts
+   │
+   ▼
+[3] TTS 配音（统一入口 `scripts/generate_tts.py`）
+    · 默认自动按 minimax 凭据探测选择引擎：
+        - 有 minimax 凭据（`../.env` 里有 `minimaxi=` + `minimaxi-group-id=`）→ 用 MiniMax T2A v2
+        - 无 minimax 凭据 → 自动降级到 edge-tts（**免费 / 无需 key**）
+    · 显式：`--engine minimax` 或 `--engine edge-tts`
+    · 必须 ffprobe 验证每段 mp3 能解码 + 量时长，否则杂音
+    · 产物归档路径（两个引擎输出格式完全一致）：
+        - public/assets/audio/voice.m4a     # 最终 AAC，Remotion 用
+        - public/assets/audio/voice.mp3     # 备用
+        - work/captions/segments.json       # 每段时长 + 累计起点 + engine 元信息
+        - work/audio/tts-segments/seg-NN.mp3 # 临时分段
+        - work/source/narration.md          # TTS 专用稿（每段一段）
+   │
+   ▼
+[4] 用真实音频时长回写 demoData.ts 的 captions time
+   │
+   ▼
+[5] npm run typecheck / still / render:preview
+   │
+   ▼
+[6] Subagent 独立视觉审核
+    · 每场景抽&quot;开始 0.3s&quot;和&quot;中段&quot;两帧
+    · 重点：图片 contain 不裁切、关键词不先于字幕、每场景元素数 ≤ 5
+   │
+   ▼
+[7] 询问用户是否需要最终 1080p 渲染（可选）
+    · 展示 preview 结果：时长、质量、内容覆盖情况
+    · 只有用户明确确认后才跑 `npm run render`
+    · 如果用户满意 preview，无需跑最终版
+</code></pre>
+<hr />
+<h2>6 个场景类型</h2>
+<p>详见 <a href="references/scene-types.md">references/scene-types.md</a>。要点速查：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>数据模型</th>
+<th>进场节奏（推荐）</th>
+<th>何时用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cover</code></td>
+<td><code>{eyebrow, titleLines, subtitle}</code></td>
+<td>eyebrow 0.14s → 标题 0.25s → 副标题 0.52s</td>
+<td>视频开场第一帧</td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td><code>{eyebrow, heading, items[]}</code></td>
+<td>标题栏 0.16~0.24s，每行 0.28+0.1n s</td>
+<td>"三大要点""四个步骤"等结构化内容</td>
+</tr>
+<tr>
+<td><code>stat</code></td>
+<td><code>{eyebrow, number, unit, title, metrics[]}</code></td>
+<td>巨数字 0.16s → 解释 0.28s → mini 数据 0.52+0.08n s</td>
+<td>"95.7%""增长 3 倍"</td>
+</tr>
+<tr>
+<td><code>compare</code></td>
+<td><code>{eyebrow, heading, choices[]}</code></td>
+<td>小标 0.16s → 标题 0.24s → 选项 0.38+0.12n s</td>
+<td>"A vs B""开源 vs 闭源"</td>
+</tr>
+<tr>
+<td><code>outro</code></td>
+<td><code>{eyebrow, title, subtitle}</code></td>
+<td>小标 0.16s → 标题 0.24s → 副标 0.48s</td>
+<td>视频最后一帧</td>
+</tr>
+<tr>
+<td><code>article-image</code></td>
+<td><code>{eyebrow, imageSrc, imageAspect, title, caption?, source?, appearAt?, titleAppearAt?, captionAppearAt?}</code></td>
+<td>eyebrow 0.08s → 图 0.16s → 标题 0.24s → caption 0.5s</td>
+<td>截图、表格、流程图、信息图等带文字的图（单图）</td>
+</tr>
+<tr>
+<td><code>article-image-stack</code></td>
+<td><code>{eyebrow, title, layout: row/column/carousel, images[], slideSeconds?, transition?, source?}</code></td>
+<td>row/column: 每张 0.2s 错开；carousel: 每张 slideSeconds</td>
+<td>同点多图（carousel）、before/after 对比（row）、时间线（column）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>硬规则（不可妥协）</h2>
+<ol>
+<li><strong>公众号图片永远 <code>object-fit: contain</code>，永不裁切</strong> —— Code Review 看到 <code>object-fit: cover</code> 用在 article image 上即 fail。</li>
+<li><strong>每屏 ≤ 5 个文字元素 + 至少一个非文字视觉主体</strong>（沿用 talking-head-remotion 硬规则）。<code>article-image</code> 场景的非文字主体就是那张图。</li>
+<li><strong>逐元素进场</strong>：<code>article-image</code> 场景里图片 / 标题 / 解读 / 图源各有 <code>appearAt</code>，错开 0.18s 进场。</li>
+<li><strong>数据驱动</strong>：<code>demoData.ts</code> 是唯一真相，component 内不写死画面。</li>
+<li><strong>音画强同步</strong>：用「前 1s / 后 0.5s 双帧」抽帧审计，关键词不能先于字幕。</li>
+<li><strong>图文映射规则</strong>（★★★ 曾因搞反导致图文错位 bug）：
+   - <strong>公众号文章的常见结构是「一段介绍 + 一张配图」，图片属于其前面紧邻的段落，不是后面的。</strong> 牢记这个结构，避免把图配到下一个章节。
+   - <code>fetch_article.py</code> 已实现向上扫描：先找图片说明行（如 <code>👇🏼韶关南雄珠玑古巷</code>），再找所属正文段落
+   - <code>images.json</code> 新增 <code>context</code> 字段：当 <code>caption</code> 是图片说明行时，<code>context</code> 存储所属正文段落全文
+   - 写 <code>demoData.ts</code> 前必须先 <code>ls public/assets/article-images/</code> 看实际下载了多少张
+   - 必须读 <code>work/source/article.md</code> 把每张图映射到所属章节：<ul>
+<li>在 <code>article.md</code> 中找到每个 `` 的位置</li>
+<li>该图片属于其<strong>前一个</strong>非空正文段落（向上找，不是向下）</li>
+<li><code>images.json</code> 的 <code>caption</code> / <code>context</code> 字段可作为辅助参考，但最终以 <code>article.md</code> 中的实际位置为准</li>
+<li><strong>图文不是必须一一对应</strong>：某段文字在原文没配图，视频里就不要硬配图，用 <code>list</code> / <code>stat</code> 等非图片场景展示</li>
+<li><strong>某段有多张图就用轮播</strong>（<code>article-image-stack</code> 的 <code>carousel</code> 布局），不要只挑 1 张代表</li>
+<li><strong>尽可能保留正文有用的图片</strong>——内容图、景观图、细节图都该用上；判定为无用（二维码 / 分割线装饰 / 重复 / 模糊缩略图）才能丢，且必须向用户说明丢了几张、为什么</li>
+<li>单图场景停留 ≤ 6s；多图轮播间隔 1.5-3s（更短观感眼花）</li>
+</ul>
+</li>
+<li><strong>共用 talking-head-remotion 公共素材库</strong> —— 字体/SFX 用 <code>seed_from_library()</code> 复制，新动效回流到 <code>talking-head-remotion/assets/library/animations/</code>。</li>
+<li><strong>国际化（i18n）先不处理</strong>，按 user_profile 偏好默认中文。</li>
+</ol>
+<hr />
+<h2>与 talking-head-remotion 的关系</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>talking-head-remotion</th>
+<th>wechat-article-remotion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>场景</td>
+<td>5（cover/list/stat/compare/outro）</td>
+<td>6（+ article-image）</td>
+</tr>
+<tr>
+<td>PIP</td>
+<td>右下圆形 206px</td>
+<td><strong>无</strong></td>
+</tr>
+<tr>
+<td>字幕安全区</td>
+<td>避开 PIP</td>
+<td>主舞台让给图片</td>
+</tr>
+<tr>
+<td>顶栏</td>
+<td>章节进度</td>
+<td>章节进度（一致）</td>
+</tr>
+<tr>
+<td>视觉调性</td>
+<td>Studio 暖白</td>
+<td>Studio 暖白（一致）</td>
+</tr>
+<tr>
+<td>公共素材库</td>
+<td>字体/SFX 宿主</td>
+<td><strong>完全共用</strong>（只读）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>两者是兄弟 skill</strong>：talking-head-remotion 是 <code>assets/library/</code> 的所有者，wechat-article-remotion 通过 <code>seed_from_library()</code> 借用。新动效组件从 wechat-article-remotion 沉淀时，约定回流到 <code>talking-head-remotion/assets/library/animations/</code>。</p>
+<hr />
+<h2>渲染命令参考</h2>
+<pre><code class="language-bash">npm run studio          # 打开 Remotion Studio 实时预览
+npm run typecheck       # tsc --noEmit
+npm run still           # 渲 1 帧静态图（校对场景布局）
+npm run render:preview  # 低清 proof（先出这个，--scale=0.5 --crf=28 --concurrency=2）
+npm run render          # 正式 1080p（仅在用户确认 preview 后再跑）
+</code></pre>
+<h3>渲染调试节奏</h3>
+<ul>
+<li>默认先出低清 proof（<code>npm run render:preview</code>），不要一上来跑 1080×1920 全片。</li>
+<li>preview 完成后，<strong>必须先向用户展示结果，询问是否需要最终版</strong>，得到确认后才跑 <code>npm run render</code>。禁止自动推进到最终渲染。</li>
+<li>长渲染把输出重定向到 <code>work/render.log</code>，只 tail 日志尾部。</li>
+<li>用户打断后先检查后台进程：<code>pgrep -fl "remotion|chrome-headless|Google Chrome for Testing|Chromium"</code>。</li>
+<li>不要用模糊的 CLI 探测命令（如 <code>remotion render --help</code>），优先看 <code>package.json</code> 里已有脚本或官方文档。</li>
+</ul>
+<hr />
+<h2>已知问题与改进方向</h2>
+<h3>文档 / 实现不一致（✅ 2026-08-03 已修复）</h3>
+<ul>
+<li>~~❌ <code>scripts/generate_tts.py</code> ~~ —— 文档引用了不存在的脚本</li>
+<li>✅ <strong>已修复</strong>：抽离为 <code>scripts/generate_tts_minimax.py</code> + <code>scripts/generate_tts_edge_tts.py</code>（免费方案）+ <code>scripts/generate_tts.py</code>（统一入口，自动按 minimax 凭据降级）</li>
+<li>✅ <strong><code>scripts/align_captions.py</code> 已补完</strong>（2026-08-03）：SRT/segments.json → <code>captions[]</code> TS 代码片段，keyword accent 大小写不敏感，端到端跑通（3 段 31.56s / 176 字）。</li>
+<li>❌ 模板 <code>public/assets/audio/.gitkeep</code> 占位存在，但模板 <code>package.json</code> 也没声明 <code>ffmpeg-static</code> 等系统依赖。</li>
+</ul>
+<h3>模板小问题</h3>
+<ul>
+<li><code>.gitkeep</code> 全空（这是占位文件，正常）</li>
+<li>模板 <code>tsconfig.json</code> 写死 <code>"types": ["node"]</code>，未声明 <code>@remotion/*</code> 的类型（Remotion 自己 inject，可忽略）</li>
+<li>模板 <code>package.json</code> 缺 <code>engines</code> 字段（✅ 2026-08-03 已补 <code>node&gt;=20 / npm&gt;=10</code>）</li>
+</ul>
+<h3>建议沉淀到库的新增项</h3>
+<ol>
+<li><strong>真实文章跑通模板</strong>：当前两个 demo 跑通真实公众号 URL，但模板自身只有占位 <code>img-01.jpg</code></li>
+<li><strong>国际化</strong>：按 user_profile 偏好先不做；如果要做，把 <code>RichText</code> 抽象成 <code>&lt;T&gt;</code> 组件支持多语言 fallback</li>
+</ol>
+<hr />
+<h2>贡献指南</h2>
+<h3>改动模板后必跑</h3>
+<pre><code class="language-bash"># 1. 复制一份到 demo
+python3 scripts/scaffold_wechat_article_project.py --project-dir ./test-tpl --force
+cd test-tpl
+npm install
+npm run typecheck
+npm run still
+</code></pre>
+<h3>改公共素材库（fonts / sfx）</h3>
+<p>先改 <code>talking-head-remotion/assets/library/</code>，再跑脚手架验证播种。SFX 必须在 <code>SOURCES.md</code> 补授权说明。</p>
+<h3>改 SKILL.md / references/</h3>
+<p>跟 <code>talking-head-remotion</code> 保持同一行文风格：先讲"是什么 / 为什么"，再讲"怎么做"；硬规则用"❌ 禁止 / ✅ 必须"格式。</p>
+<hr />
+<h2>License</h2>
+<p>项目内字体（SIL Open Font License）和 SFX（Mixkit License）保留原作者声明。代码部分未声明开源协议，默认仅供内部使用。</p>
+<p>感谢 https://linux.do 社区支持</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

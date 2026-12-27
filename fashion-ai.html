@@ -385,6 +385,7 @@
         <div class="hero-badge">Milvus + Qwen 3.5 + Gemini / GPT Image</div>
         <h1>电商AI生图爆款流水线</h1>
         <p>输入新品平铺图，自动检索相似爆款、分析风格，生成专业宣传图。跨境电商商家每出一款新品都需要制作宣传图，传统方式需要请模特、搭场景、拍摄修图，成本高周期长。本项目实现全自动AI生图流水线。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/fashion-ai/01.jpg" alt="电商AI生图爆款流水线" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">3步</span>
@@ -875,6 +876,505 @@ python main.py generate --new-id NEW001 --model gpt-image-pro</pre>
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/fashion-ai/02.jpg" alt="电商AI生图爆款流水线" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/fashion-ai/03.jpg" alt="电商AI生图爆款流水线" loading="lazy"><figcaption>截图 3</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/fashion-ai/04.jpg" alt="电商AI生图爆款流水线" loading="lazy"><figcaption>截图 4</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/fashion-ai/05.jpg" alt="电商AI生图爆款流水线" loading="lazy"><figcaption>截图 5</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/fashion-ai/06.jpg" alt="电商AI生图爆款流水线" loading="lazy"><figcaption>截图 6</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/fashion-ai/07.jpg" alt="电商AI生图爆款流水线" loading="lazy"><figcaption>截图 7</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/fashion-ai/08.jpg" alt="电商AI生图爆款流水线" loading="lazy"><figcaption>截图 8</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/Fashion-AI" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>电商 AI 生图爆款流水线 — 输入新品平铺图，自动检索相似爆款、分析风格，生成专业宣传图。</p>
+<h2>项目简介</h2>
+<p>跨境电商场景中，商家每出一款新品都需要制作宣传图（模特穿着商品的照片）。传统方式需要请模特、搭场景、拍摄修图，成本高、周期长。</p>
+<p>本项目实现了一套全自动的 AI 生图流水线：</p>
+<ol>
+<li><strong>以图搜爆款</strong> — 将新品平铺图与历史爆款库做混合检索（视觉相似 + 关键词匹配 + 销量过滤），找到风格最接近的爆款</li>
+<li><strong>AI 分析风格</strong> — 将爆款参考图发给大语言模型，自动分析场景、灯光、姿势、氛围，生成风格描述 prompt</li>
+<li><strong>AI 生成宣传图</strong> — 将新品图 + 爆款参考 + 风格描述一起发给图像生成模型，输出专业宣传图</li>
+</ol>
+<p>项目灵感来源于教程：Nano Banana2+ Milvus+ qwen3.5，打造电商生图爆款流水线
+文章参考来源：https://mp.weixin.qq.com/s/itMVbtZDW0IzIBhp6e9OHw</p>
+<h3>推广赞助：从素材生成到投放测试</h3>
+<p>这个项目解决的是「新品宣传图生成」问题。<br />
+如果你生成素材后准备拿去 TikTok Ads / TikTok Shop 测试，可以顺手看一下：
+<strong>TikTok Offers Hub</strong><br />
+https://ttoh.app
+收集 TikTok 的广告优惠券，适合跨境卖家、TikTok Shop 商户和投手。</p>
+<h3>为什么用向量数据库？</h3>
+<p>电商最核心的资产是大量经过市场验证的爆款图。模特表现力、场景构图、光影质感，都是花钱试出来的。与其每次从零写 prompt，不如直接从历史爆款中检索最相似的视觉特征，让 AI 继承"爆款基因"。这正是 Milvus 混合检索发挥作用的地方。</p>
+<h3>项目简单使用：</h3>
+<p>使用方式：
+  1. 将真实商品图片放入 images/（替换占位图），新品放入 new_products/
+  2. python main.py setup — 建库 + 编码 + 入库
+  3. python main.py search --new-id NEW001 — 测试检索
+  4. python main.py generate --new-id NEW001 — 完整生图流水线</p>
+<h3>为什么用混合检索（Dense + Sparse + Scalar）？</h3>
+<p>单一检索方式有盲区：</p>
+<table>
+<thead>
+<tr>
+<th>检索方式</th>
+<th>擅长</th>
+<th>弱点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dense 向量（图片 Embedding）</td>
+<td>视觉相似度（颜色、款式、风格）</td>
+<td>不擅长精确关键词匹配</td>
+</tr>
+<tr>
+<td>Sparse 向量（TF-IDF）</td>
+<td>关键词语义（"floral"、"midi"、"chiffon"）</td>
+<td>不理解视觉特征</td>
+</tr>
+<tr>
+<td>标量筛选</td>
+<td>品类过滤、销量排序</td>
+<td>无法理解语义</td>
+</tr>
+</tbody>
+</table>
+<p>三者结合 + RRF（Reciprocal Rank Fusion）重排序，检索精度远超单一方式。</p>
+<h2>技术架构</h2>
+<pre><code>新品平铺图
+    │
+    ▼
+llama-nemotron-embed-vl-1b-v2 (Embedding API)
+    │
+    ├── Dense 向量 (2048d)  ──────────────────┐
+    │                                          ▼
+    └── 文本 → TF-IDF → Sparse 向量 ──→  Milvus 混合检索
+                                              │
+                                   Dense (视觉相似)
+                                +  Sparse (关键词匹配)
+                                +  Scalar (品类 + 销量过滤)
+                                +  RRF 重排序
+                                              │
+                                              ▼
+                                    Top-K 相似爆款宣传图
+                                              │
+                                              ▼
+                                   Qwen 3.5 (多模态 LLM)
+                                   分析场景/灯光/姿势/氛围
+                                   输出风格描述 prompt
+                                              │
+                                              ▼
+                                   Gemini 3.1 Flash / Nano Banana 2
+                                   (新品图 + 爆款参考 + 风格prompt)
+                                              │
+                                              ▼
+                                    生成的宣传图 → output/
+</code></pre>
+<h3>使用的模型</h3>
+<p>所有模型通过 <a href="https://openrouter.ai/" target="_blank" rel="noopener">OpenRouter</a> API 调用，无需本地 GPU。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>用途</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nvidia/llama-nemotron-embed-vl-1b-v2</code></td>
+<td>图片/文本 Embedding</td>
+<td>免费，输出 2048 维向量，支持图文同空间</td>
+</tr>
+<tr>
+<td><code>qwen/qwen3.5-397b-a17b</code></td>
+<td>爆款风格分析</td>
+<td>多模态，可同时理解图片和文本</td>
+</tr>
+</tbody>
+</table>
+<p><strong>宣传图生成模型</strong>（通过 <code>--model</code> 参数切换）：</p>
+<table>
+<thead>
+<tr>
+<th>别名</th>
+<th>模型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nano-banana</code>（默认）</td>
+<td><code>google/gemini-3.1-flash-image-preview</code></td>
+<td>支持多参考图融合、多比例（含 8:1/1:8 超宽超高）、文字渲染，单张约 $0.067，无地区限制</td>
+</tr>
+<tr>
+<td><code>gpt-image</code></td>
+<td><code>openai/gpt-5.4-image-2</code></td>
+<td>OpenAI 最新生图模型，人像融合效果好，<strong>需海外网络环境</strong></td>
+</tr>
+<tr>
+<td><code>gpt-image-pro</code></td>
+<td><code>openai/gpt-5-image</code></td>
+<td>OpenAI 生图 Pro 版，质量更高，<strong>需海外网络环境</strong></td>
+</tr>
+<tr>
+<td><code>gpt-image-mini</code></td>
+<td><code>openai/gpt-5-image-mini</code></td>
+<td>OpenAI 生图轻量版，成本更低，<strong>需海外网络环境</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Milvus 混合 Schema</h3>
+<pre><code>Collection: fashion_products
+├── id              INT64 (主键，自增)
+├── product_id      VARCHAR  — 商品编号
+├── category        VARCHAR  — 品类 (maxi_dress, midi_dress, casual_top)
+├── color           VARCHAR  — 颜色
+├── style           VARCHAR  — 风格 (bohemian, floral, bodycon, ...)
+├── season          VARCHAR  — 季节 (spring, summer, autumn)
+├── sales_count     INT64    — 销量（用于标量过滤）
+├── description     VARCHAR  — 商品描述（用于 TF-IDF）
+├── price           FLOAT    — 价格
+├── dense_vector    FLOAT_VECTOR(2048) — 图片 Embedding
+└── sparse_vector   SPARSE_FLOAT_VECTOR  — TF-IDF 稀疏向量
+</code></pre>
+<h2>项目结构</h2>
+<pre><code>cloth-milvus/
+├── main.py              # CLI 入口 (setup / search / generate)
+├── config.py            # 配置管理，从 .env 读取
+├── utils.py             # 工具函数 (图片编解码)
+├── embeddings.py        # Dense/Sparse 向量生成
+├── milvus_store.py      # Milvus 建库、插入、混合检索
+├── style_analyzer.py    # Qwen3.5 风格分析
+├── image_generator.py   # Nano Banana 2 宣传图生成
+├── data_setup.py        # 示例数据生成 (CSV + 占位图)
+├── requirements.txt     # Python 依赖
+├── .env                 # API Key 配置 (需自行填写)
+│
+├── images/              # 历史爆款商品图片
+├── new_products/        # 新品平铺图
+├── products.csv         # 历史商品元数据 (40条示例)
+├── new_products.csv     # 新品元数据 (4条示例)
+└── output/              # 生成的宣传图输出目录
+</code></pre>
+<h2>快速开始</h2>
+<h3>1. 环境准备</h3>
+<ul>
+<li>Python 3.10+</li>
+<li><a href="https://cloud.zilliz.com/" target="_blank" rel="noopener">Zilliz Cloud</a> 账号（免费 tier 即可）</li>
+<li><a href="https://openrouter.ai/" target="_blank" rel="noopener">OpenRouter</a> 账号和 API Key</li>
+</ul>
+<h3>2. 安装依赖</h3>
+<pre><code class="language-bash">pip install -r requirements.txt
+</code></pre>
+<h3>3. 配置 .env</h3>
+<pre><code class="language-env">OPENROUTER_API_KEY=sk-or-v1-xxxxx
+MILVUS_HOST=https://xxx.gcp.zillizcloud.com
+MILVUS_TOKEN=your-zilliz-api-key
+COLLECTION_NAME=fashion_products
+</code></pre>
+<ul>
+<li><strong>OPENROUTER_API_KEY</strong> — 在 <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a> 获取</li>
+<li><strong>MILVUS_HOST / MILVUS_TOKEN</strong> — 在 Zilliz Cloud 控制台创建集群后获取</li>
+</ul>
+<h3>4. 准备数据</h3>
+<h4>方式一：使用示例数据（快速体验）</h4>
+<p>将商品图片放入对应目录：</p>
+<pre><code>images/
+├── SKU001.jpg    # 历史爆款商品图
+├── SKU002.jpg
+├── ...
+└── SKU040.jpg
+
+new_products/
+├── NEW001.jpg    # 新品平铺图
+├── NEW002.jpg
+├── NEW003.jpg
+└── NEW004.jpg
+</code></pre>
+<p>编辑 <code>products.csv</code> 和 <code>new_products.csv</code> 填入你的真实商品信息。首次运行 <code>setup</code> 时程序会自动创建 CSV 模板和占位图。</p>
+<h4>方式二：使用自己的数据</h4>
+<p>编辑 CSV 文件，字段格式：</p>
+<p><strong>products.csv（历史爆款库）：</strong></p>
+<pre><code class="language-csv">product_id,image_path,category,color,style,season,sales_count,description,price
+SKU001,SKU001.jpg,maxi_dress,pink,bohemian,summer,3200,Bohemian pink maxi dress with tassel tie detail,29.99
+</code></pre>
+<ul>
+<li><code>category</code> — 品类，自由填写，会作为检索过滤条件</li>
+<li><code>sales_count</code> — 历史销量，默认只检索销量 &gt; 1500 的</li>
+<li><code>description</code> — 英文描述，用于 TF-IDF 关键词匹配</li>
+</ul>
+<p><strong>new_products.csv（新品）：</strong></p>
+<pre><code class="language-csv">new_id,image_path,category,style,season,prompt_hint
+NEW001,NEW001.jpg,midi_dress,casual,spring,Knit cardigan on a sunlit cafe terrace
+</code></pre>
+<ul>
+<li><code>prompt_hint</code> — 场景提示词，告诉 AI 你希望生成什么样的宣传场景</li>
+</ul>
+<h3>5. 运行</h3>
+<pre><code class="language-bash"># Step 1: 建库入库（首次运行或数据更新时执行）
+python main.py setup
+
+# Step 2: 测试检索（可选，验证混合检索是否正常）
+python main.py search --new-id NEW001
+
+# Step 3: 完整流水线（检索 → 风格分析 → 生图）
+# 默认使用 Nano Banana 2 生图
+python main.py generate --new-id NEW001
+
+# 使用 GPT-5.4 Image 2 生图
+python main.py generate --new-id NEW001 --model gpt-image
+
+# 使用 GPT-5 Image Pro 生图
+python main.py generate --new-id NEW001 --model gpt-image-pro
+</code></pre>
+<p>生成的宣传图保存在 <code>output/</code> 目录。</p>
+<h2>CLI 参数</h2>
+<h3>setup</h3>
+<p>初始化数据，生成向量，创建 Milvus Collection 并入库。</p>
+<pre><code class="language-bash">python main.py setup
+</code></pre>
+<p>无需额外参数。重复运行会重建 Collection。</p>
+<h3>search</h3>
+<p>为新品检索相似爆款。</p>
+<pre><code class="language-bash">python main.py search [OPTIONS]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--new-id</code></td>
+<td>全部</td>
+<td>指定新品 ID，如 <code>--new-id NEW001</code></td>
+</tr>
+<tr>
+<td><code>--top-k</code></td>
+<td>3</td>
+<td>返回结果数量</td>
+</tr>
+<tr>
+<td><code>--sales-threshold</code></td>
+<td>1500</td>
+<td>最低销量过滤门槛</td>
+</tr>
+</tbody>
+</table>
+<h3>generate</h3>
+<p>完整流水线：混合检索 → 风格分析 → 宣传图生成。</p>
+<pre><code class="language-bash">python main.py generate [OPTIONS]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--new-id</code></td>
+<td>全部</td>
+<td>指定处理某个新品</td>
+</tr>
+<tr>
+<td><code>--top-k</code></td>
+<td>3</td>
+<td>参考爆款数量</td>
+</tr>
+<tr>
+<td><code>--sales-threshold</code></td>
+<td>1500</td>
+<td>最低销量过滤门槛</td>
+</tr>
+<tr>
+<td><code>--aspect-ratio</code></td>
+<td><code>3:4</code></td>
+<td>生成图宽高比（支持 <code>1:1</code>, <code>3:4</code>, <code>4:1</code>, <code>9:16</code> 等）</td>
+</tr>
+<tr>
+<td><code>--image-size</code></td>
+<td><code>2K</code></td>
+<td>生成图分辨率（<code>512px</code>, <code>1K</code>, <code>2K</code>, <code>4K</code>）</td>
+</tr>
+<tr>
+<td><code>--model</code></td>
+<td><code>nano-banana</code></td>
+<td>生图模型：<code>nano-banana</code>, <code>gpt-image</code>, <code>gpt-image-pro</code>, <code>gpt-image-mini</code></td>
+</tr>
+</tbody>
+</table>
+<h2>开发者指南</h2>
+<h3>模块说明</h3>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config.py</code></td>
+<td>所有配置集中管理，从 .env 读取敏感信息</td>
+</tr>
+<tr>
+<td><code>embeddings.py</code></td>
+<td>图片 → Dense 向量（OpenRouter API）、文本 → TF-IDF Sparse 向量</td>
+</tr>
+<tr>
+<td><code>milvus_store.py</code></td>
+<td>Milvus Collection CRUD 和混合检索（Dense + Sparse + RRF）</td>
+</tr>
+<tr>
+<td><code>style_analyzer.py</code></td>
+<td>调用 Qwen3.5 多模态 LLM 分析爆款图片风格</td>
+</tr>
+<tr>
+<td><code>image_generator.py</code></td>
+<td>调用 Gemini/Nano Banana 2 生成宣传图</td>
+</tr>
+<tr>
+<td><code>utils.py</code></td>
+<td>图片 base64 编解码、OpenRouter 响应解析</td>
+</tr>
+</tbody>
+</table>
+<h3>关键技术点</h3>
+<p><strong>1. 混合检索流程</strong></p>
+<pre><code class="language-python"># 两路并行检索
+dense_req = AnnSearchRequest(data=[query_dense], anns_field=&quot;dense_vector&quot;, ...)
+sparse_req = AnnSearchRequest(data=[query_sparse], anns_field=&quot;sparse_vector&quot;, ...)
+
+# RRF 融合
+results = client.hybrid_search(reqs=[dense_req, sparse_req], ranker=RRFRanker(k=60))
+</code></pre>
+<p>RRF（Reciprocal Rank Fusion）算法公式：<code>score(d) = Σ 1/(k + rank(d))</code>，将两路检索的排名融合为一个综合分数。</p>
+<p><strong>2. 多生图模型支持</strong></p>
+<p>所有生图模型统一通过 OpenRouter <code>/api/v1/chat/completions</code> 调用，格式一致：</p>
+<pre><code class="language-python">payload = {
+    &quot;model&quot;: model_id,  # 如 &quot;google/gemini-3.1-flash-image-preview&quot; 或 &quot;openai/gpt-5.4-image-2&quot;
+    &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [...]}],
+    &quot;modalities&quot;: [&quot;image&quot;, &quot;text&quot;],  # 声明输出包含图片
+}
+# Gemini 系列额外支持 image_config 控制分辨率
+if &quot;google&quot; in model_id:
+    payload[&quot;image_config&quot;] = {&quot;aspect_ratio&quot;: &quot;3:4&quot;, &quot;image_size&quot;: &quot;2K&quot;}
+# OpenAI 系列支持 aspect_ratio
+elif &quot;openai&quot; in model_id:
+    payload[&quot;image_config&quot;] = {&quot;aspect_ratio&quot;: &quot;3:4&quot;}
+</code></pre>
+<p>模型差异：</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>Nano Banana 2 (Gemini)</th>
+<th>GPT Image 系列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>超宽/超高比例</td>
+<td>支持 4:1, 1:4, 8:1, 1:8</td>
+<td>标准比例</td>
+</tr>
+<tr>
+<td>分辨率控制</td>
+<td>支持 0.5K~4K</td>
+<td>自动</td>
+</tr>
+<tr>
+<td>文字渲染</td>
+<td>支持多语言、手写体</td>
+<td>支持</td>
+</tr>
+<tr>
+<td>参考图融合</td>
+<td>支持 14 张（10对象+4角色）</td>
+<td>支持多张</td>
+</tr>
+<tr>
+<td>人像融合</td>
+<td>偶有服装贴合问题</td>
+<td>更自然</td>
+</tr>
+</tbody>
+</table>
+<p>通过 <code>--model</code> 参数自由切换，同一套代码适配两种生图引擎。</p>
+<p><strong>3. Qwen 3.x Thinking 模式</strong></p>
+<p>Qwen 3.x 默认启用 thinking，会将推理过程放在 <code>reasoning_content</code> 而非 <code>content</code>。本项目通过 <code>enable_thinking: False</code> 关闭该行为，确保直接返回结果。</p>
+<h3>自定义扩展</h3>
+<ul>
+<li><strong>换模型</strong> — 修改 <code>config.py</code> 中的模型名称，所有模型均走 OpenRouter，无需改动调用代码</li>
+<li><strong>新增品类</strong> — 直接在 CSV 中添加新 category，程序自动适配</li>
+<li><strong>调整检索策略</strong> — 修改 <code>milvus_store.py</code> 中的 <code>filter_expr</code>、<code>RRFRanker</code> 参数或 <code>limit</code> 值</li>
+<li><strong>批量处理</strong> — <code>generate</code> 不带 <code>--new-id</code> 即可批量处理所有新品</li>
+</ul>
+<h2>成本参考</h2>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>单次调用成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Embedding (nvidia)</td>
+<td>免费</td>
+</tr>
+<tr>
+<td>Qwen 3.5</td>
+<td>~$0.001/次</td>
+</tr>
+<tr>
+<td>Gemini 3.1 Flash (Nano Banana 2)</td>
+<td>~$0.067/张</td>
+</tr>
+</tbody>
+</table>
+<p>处理一个新品（1次检索 + 1次风格分析 + 1张生图）约 $0.07。</p>
+<h2>已知限制</h2>
+<ul>
+<li>占位图无法用于实际检索和生图，必须替换为真实商品照片</li>
+<li>图片分辨率影响 Embedding 质量，建议商品图不低于 800x800</li>
+<li>Nano Banana 2 在服装与人体融合上偶尔不自然，可通过分步生图（先生成场景背景，再生成模特）或使用 Pro 版本改善</li>
+<li>Milvus Lite 不支持 Windows，本项目使用 Zilliz Cloud 替代</li>
+</ul>
+<h2>依赖</h2>
+<pre><code>pymilvus&gt;=2.4.0
+openai&gt;=1.0.0
+requests&gt;=2.31.0
+pillow&gt;=10.0.0
+scikit-learn&gt;=1.3.0
+tqdm&gt;=4.65.0
+python-dotenv&gt;=1.0.0
+numpy&gt;=1.24.0
+</code></pre>
+<h2>特别感谢</h2>
+<p>linux.do社区佬友支持：  https://linux.do ，
+感谢 佬友 trader 提供 api支持</p>
+  </div>
+</section>
+
     <footer class="footer" id="contact">
         <div class="container">
         <div class="footer-content">

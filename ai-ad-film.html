@@ -75,6 +75,7 @@
         <div class="hero-badge">视频与动画类 · 3 star</div>
         <h1>想用 AI 做一支商业广告片？它从 Brief 一路管到审片</h1>
         <p>AI 商业广告片制作 Skill。覆盖产品理解、片型与剧本、角色场景资产、生图生视频、Motion、一致性、预算授权与成片审片，强调「AI 执行、人判断」。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/ai-ad-film/01.jpg" alt="想用 AI 做一支商业广告片？它从 Brief 一路管到审片" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">3</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🎬</span><span class="stat-label">视频与动画类</span></div>
@@ -204,6 +205,100 @@
             <div class="category-content">A: 它是给 Agent 用的 Skill，不是视频生成工具；成片依赖外部生图生视频后端。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/ai-ad-film" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>AI 商业广告片制作 Skill。把产品资料、品牌素材和创作目标，变成可执行的剧本、可复用的资产和可交付的成片。</p>
+<p>核心不是“让 AI 直接生成”，而是先完成产品理解、受众判断、片型选择与剧本设计，再进入制作。</p>
+<pre><code class="language-text">Brief → 理解产品与受众 → 选择片型 → 定剧本 → 建资产 → 制作 → 审片交付
+</code></pre>
+<h2>核心原则</h2>
+<ul>
+<li>AI 执行，人判断；用户明确授权时可直接推进。</li>
+<li>先理解产品，再写创意。</li>
+<li>场景短片一个卖点，长片一个核心承诺。</li>
+<li>产品事实必须有来源，不虚构参数、功效、对比和评价。</li>
+<li>产品界面使用真实截图、录屏或组件。</li>
+<li>多镜头先建角色、产品、场景母版，再派生镜头。</li>
+<li>付费调用先报价并等待明确确认，授权不跨项目。</li>
+<li>一版一交付，不自行连续重做。</li>
+</ul>
+<h2>适用任务</h2>
+<ul>
+<li>广告方向、创意概念、脚本与分镜。</li>
+<li>品牌片、产品 PR、场景短片、Motion、口播、案例和教程。</li>
+<li>生图、AI 视频、界面动画、配音、剪辑与审片。</li>
+<li>同场景多段视频的一致性与首尾帧衔接。</li>
+<li>角色、场景、产品和界面资产复用。</li>
+</ul>
+<h2>使用</h2>
+<p>把 <code>ai-ad-film/</code> 放入项目的 <code>.workbuddy/skills/</code>，或当前环境对应的 Skill 目录。</p>
+<p>示例：</p>
+<pre><code class="language-text">给我们的产品拍一条 30 秒信息流广告。
+把这条产品宣传片改成纯 Motion。
+同一个场景拆成三段视频，先做一致性方案。
+看看这条广告哪里不对，给时间点和修改方案。
+</code></pre>
+<h2>目录</h2>
+<pre><code class="language-text">ai-ad-film/
+├── SKILL.md
+├── doc.md
+├── references/
+│   ├── product-and-brand.md
+│   ├── format-and-script.md
+│   ├── motion-and-production.md
+│   ├── production-playbook.md
+│   ├── asset-system.md
+│   ├── review-checklist.md
+│   ├── case-xinhui-chenpi.md
+│   └── source-article.md
+├── assets/
+│   ├── script-template.md
+│   └── asset-bible-template.md
+└── examples/
+    └── test1-chenpi/
+</code></pre>
+<h2>创作方法</h2>
+<p><code>doc.md</code> 是方法论正文，Skill 的骨架就是它的六章，不另立一套：</p>
+<ol>
+<li><strong>怎么与 AI 分工</strong>——AI 干调研、写作、生成、检查；人决定讲什么、选创意、判断因果、决定停版。</li>
+<li><strong>先理解品牌和产品</strong>——观众没听过就先说你是谁，早知道就直接讲故事；写剧本前先答五个问题。</li>
+<li><strong>选择片子类型</strong>——品牌片、长篇产品 PR、场景短片、Motion、口播、案例、教程，按任务选不按流行选。</li>
+<li><strong>定剧本</strong>——产品 PR 先定核心再定创意，概念从产品自带的概念里长出来；场景短片只拍一个卖点，用 AIDA 检查节奏，开头用猎奇 / 痛点 / 反差 / 结果先行，卖点用极限演示 / 对比 / 反差 / 隐喻演出来；Motion 发挥准确、好改、清楚、可控。</li>
+<li><strong>构建资产和体系</strong>——固定角色、设定和画风反复出现，让形象积累、印象延续、新片出得更快。</li>
+<li><strong>检验</strong>——一句话说得清吗、前三秒抓人吗、关声看得懂吗、镜头有因果吗、界面准确吗、品牌一致吗、知道下一步吗、封面吸引吗。</li>
+</ol>
+<p>Skill 在原文之外只补了把方法落地所需的部分：提示语写法、画幅与参数回读、多段视频一致性、预算授权、先交成片。这些在文件里单独标注，不混进原文方法。</p>
+<h2>生产规范</h2>
+<p><code>references/production-playbook.md</code> 覆盖：</p>
+<ul>
+<li>角色、产品、场景和界面资产生产。</li>
+<li>生图与 AI 视频提示语写法。</li>
+<li>同场景多段视频的母版派生与首尾帧衔接。</li>
+<li>声音段的小说式散文写法。</li>
+<li>台词长度粗算与试听核对。</li>
+<li>预算、授权、首批交付与完整成片交付。</li>
+<li>常见一致性与制作故障定位。</li>
+</ul>
+<h2>示例</h2>
+<p><code>references/case-xinhui-chenpi.md</code> 和 <code>examples/test1-chenpi/</code> 展示如何把一张产品包装图转成 30 秒场景短片剧本。</p>
+<p>示例明确区分：</p>
+<ul>
+<li>包装上可见的信息。</li>
+<li>需要补充证据的宣传点。</li>
+<li>没有证据时不能直接宣称的内容。</li>
+<li>可拍摄的画面与制作方式。</li>
+</ul>
+<h2>方法论来源</h2>
+<p><code>doc.md</code> 与 <code>references/source-article.md</code> 保存《用 AI 制作商业广告片》方法论文档。Skill 在其基础上补充了生产执行、一致性、授权与交付规范。</p>
+<h2>License</h2>
+<p>模板与文档结构以 <a href="LICENSE">MIT</a> 许可发布；方法论文字与案例内容的权利归原作者。</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

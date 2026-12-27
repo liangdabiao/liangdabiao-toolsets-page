@@ -71,6 +71,7 @@
         <div class="hero-badge">AI驱动 · 智能投资</div>
         <h1>AI Investor</h1>
         <p>基于大语言模型的智能投资助手，提供股票分析、市场预测、投资建议和风险评估等全方位投资决策支持。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/ai-investor/01.png" alt="AI Investor" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">📈</span><span class="stat-label">市场分析</span></div>
             <div class="stat-item"><span class="stat-number">🤖</span><span class="stat-label">AI预测</span></div>
@@ -197,6 +198,164 @@
             <div class="category-content">A: 需要配置大语言模型API密钥（如OpenAI、Anthropic等），以及可选的股票数据API密钥。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/ai-investor" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>一个基于三段式用户洞察框架的 AI 分析工具。输入你的产品或服务，AI 洞察分析师会用 10 分钟完成传统方法需要数周的用户洞察分析，输出可直接用于产品设计和营销文案的深度洞察。</p>
+<h2>功能特点</h2>
+<ul>
+<li><strong>三段式洞察框架</strong>：用户画像识别 → 情绪动因分析（痛点/痒点/爽点）→ 产品机会转化</li>
+<li><strong>多轮对话</strong>：记住上下文，支持分阶段推进、方案迭代和追问</li>
+<li><strong>画面感洞察</strong>：避开空泛标签，从用户真实行为切入，输出具体到可用于文案的表达</li>
+<li><strong>可落地清单</strong>：P0/P1/P2 优先级排序的产品机会 + 3 个"明天就能干"方向</li>
+<li><strong>一键导出</strong>：把整段对话沉淀为结构化 Markdown 洞察报告</li>
+</ul>
+<h2>技术栈</h2>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>技术</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前端</td>
+<td>React 18 + Vite + TypeScript</td>
+</tr>
+<tr>
+<td>后端</td>
+<td>EdgeOne Makers Agent Runtime</td>
+</tr>
+<tr>
+<td>AI 框架</td>
+<td>OpenAI Agents SDK</td>
+</tr>
+<tr>
+<td>Markdown 渲染</td>
+<td>marked</td>
+</tr>
+<tr>
+<td>部署</td>
+<td>EdgeOne Pages</td>
+</tr>
+</tbody>
+</table>
+<h2>项目结构</h2>
+<pre><code>├── agents/                # Agent 后端
+│   ├── chat/
+│   │   ├── index.ts       # 主聊天端点 (POST /chat)
+│   │   └── _prompt.ts     # Insight 三段式洞察系统提示词
+│   ├── stop.ts            # 中止端点 (POST /stop)
+│   ├── _model.ts          # LLM 模型配置
+│   └── _shared.ts         # SSE 流式响应工具
+├── insight/               # Insight skill 原始方法论（提示词/案例/模板）
+├── src/                   # 前端 React 应用
+│   ├── App.tsx
+│   ├── lib/
+│   │   ├── api.ts         # API 调用 + SSE 解析
+│   │   └── exportReport.ts # 洞察报告导出（Markdown）
+│   └── components/
+│       ├── ChatMessage.tsx # 消息渲染 (Markdown)
+│       ├── Header.tsx      # 顶栏 + 导出报告按钮
+│       ├── InputBar.tsx
+│       └── WelcomeScreen.tsx
+├── edgeone.json           # EdgeOne 部署配置
+└── package.json
+</code></pre>
+<h2>本地开发</h2>
+<pre><code class="language-bash"># 安装依赖
+npm install
+
+# 关联远程项目并拉取环境变量
+edgeone makers link
+edgeone makers env pull
+
+# 启动开发服务器
+edgeone makers dev
+</code></pre>
+<h2>环境变量</h2>
+<p>参考 <code>.env.example</code>：</p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AI_GATEWAY_API_KEY</code></td>
+<td>AI Gateway 密钥（部署时自动配置）</td>
+</tr>
+<tr>
+<td><code>AI_GATEWAY_BASE_URL</code></td>
+<td>AI Gateway 地址（部署时自动配置）</td>
+</tr>
+<tr>
+<td><code>AI_GATEWAY_MODEL</code></td>
+<td>模型名称（可选，默认 deepseek-v4-flash）</td>
+</tr>
+<tr>
+<td><code>WSA_API_KEY</code></td>
+<td>联网搜索 API 密钥（当前未使用，保留以备后续启用）</td>
+</tr>
+</tbody>
+</table>
+<h2>部署</h2>
+<pre><code class="language-bash">edgeone makers deploy
+</code></pre>
+<h2>洞察方法论：三段式框架</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>核心目标</th>
+<th>输出成果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>阶段一：用户画像识别</strong></td>
+<td>找到最有价值的目标用户</td>
+<td>4 类潜在用户画像 + 核心用户判断</td>
+</tr>
+<tr>
+<td><strong>阶段二：情绪动因分析</strong></td>
+<td>拆解用户真实动机</td>
+<td>痛点/痒点/爽点 + 可直接用于营销的文案</td>
+</tr>
+<tr>
+<td><strong>阶段三：产品机会转化</strong></td>
+<td>洞察转为可落地需求</td>
+<td>P0/P1/P2 级产品机会清单</td>
+</tr>
+</tbody>
+</table>
+<h2>多轮对话实现</h2>
+<p>使用 EdgeOne Makers 平台的 <code>context.store</code> 通用 API 实现对话历史持久化：</p>
+<pre><code class="language-typescript">// 读取历史
+const history = await store.getMessages({ conversationId, limit: 50, order: 'asc' });
+// 转为 OpenAI 输入格式
+const inputItems = store.toOpenAIInput(history);
+// 保存用户消息
+await store.appendMessage({ conversationId, role: 'user', content: message });
+// 传入 Agent
+const result = await run(agent, [...inputItems, newMessage], { stream: true });
+// 回复完成后保存助手消息
+await store.appendMessage({ conversationId, role: 'assistant', content: fullContent });
+</code></pre>
+<h2>License</h2>
+<p>MIT</p>
+<h2>特别感谢：</h2>
+<p>https://linux.do 社区佬友 
+https://github.com/liyupi/ai-investor 基础框架参考</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

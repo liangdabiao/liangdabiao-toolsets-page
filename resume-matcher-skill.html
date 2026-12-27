@@ -274,6 +274,7 @@
         <div class="hero-badge">AI Skill · Python · a4cv 编辑器</div>
         <h1>简历批评家</h1>
         <p>一个 AI 简历深度优化助手。把你的简历和目标岗位的 JD（职位描述）发给它，它会像一个资深的 HRBP + 技术面试官一样，帮你找出简历的问题，给出修改建议，并直接交付一份优化后的简历。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/resume-matcher-skill/01.jpg" alt="简历批评家" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">5步</span>
@@ -494,6 +495,118 @@ cd resume-matcher-skill</pre>
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/resume-matcher-skill/02.jpg" alt="简历批评家" loading="lazy"><figcaption>截图 2</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/resume-matcher-skill" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>一个 AI 简历深度优化助手。把你的简历和目标岗位的 JD（职位描述）发给它，它会像一个资深的 HRBP + 技术面试官一样，帮你找出简历的问题，给出修改建议，并直接给你一份优化后的简历。</p>
+<h2>🤔 它能帮你做什么？</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>投简历前</strong></td>
+<td>先让 AI 帮你审一遍，看看哪里还能改</td>
+</tr>
+<tr>
+<td><strong>面试没过</strong></td>
+<td>帮你分析简历和岗位要求之间的差距</td>
+</tr>
+<tr>
+<td><strong>想换方向</strong></td>
+<td>看看现在的简历能不能匹配目标岗位</td>
+</tr>
+<tr>
+<td><strong>简历写好了</strong></td>
+<td>让 AI 从 HR 视角找找毛病</td>
+</tr>
+</tbody>
+</table>
+<h2>🚀 快速上手</h2>
+<h3>第一步：说清楚你要什么</h3>
+<p>直接告诉 AI 你的需求，比如：</p>
+<blockquote>
+<p>"帮我看看这份简历，我想投 AI Agent 工程师"
+"分析一下这个简历和 JD 的匹配度"
+"帮我优化简历，让它更适合这个岗位"</p>
+</blockquote>
+<h3>第二步：提供材料</h3>
+<p>把简历和 JD 发给 AI：</p>
+<ul>
+<li><strong>简历</strong>：可以是 PDF 文件、DOCX 文件，或者直接粘贴文本</li>
+<li><strong>JD</strong>：粘贴目标岗位的职位描述文本</li>
+</ul>
+<blockquote>
+<p>💡 如果没有现成的 JD，告诉 AI 你想投什么岗位，AI 也可以帮你分析</p>
+</blockquote>
+<h3>第三步：拿到分析报告</h3>
+<p>AI 会给你一份完整的 5 步审计报告：</p>
+<pre><code>Step 1 · 第一印象      → 30 秒判断：这个简历能不能过筛
+Step 2 · 地毯式审计    → 逐条指出问题，每条都带修改建议
+Step 3 · 修改蓝图      → 给公式、给例子、给启发式问题
+Step 4 · 优化后简历    → 直接给你一份改好的简历
+Step 5 · 最终裁决      → 总结风险点，给出行动清单
+</code></pre>
+<h3>第四步：可视化编辑（可选）</h3>
+<p>如果你想要更精细地调整排版，还可以打开可视化编辑器：</p>
+<pre><code class="language-bash"># 启动编辑器（需要 Python，无需额外安装）
+python &quot;.agents/skills/resume-matcher/scripts/serve.py&quot;
+</code></pre>
+<p>然后浏览器访问 <code>http://localhost:8765/a4cv/</code>，导入优化后的简历文件，继续微调样式和布局。</p>
+<h2>📦 安装依赖</h2>
+<p>这个 skill 只有一个外部依赖，用于解析 PDF 文件：</p>
+<pre><code class="language-bash">pip install -r &quot;.agents/skills/resume-matcher/requirements.txt&quot;
+</code></pre>
+<blockquote>
+<p>如果只处理 DOCX 文件或粘贴文本，可以不装这个依赖。</p>
+</blockquote>
+<h2>📁 文件说明</h2>
+<pre><code>resume-matcher/
+├── SKILL.md                      ← 技能主文件（AI 的工作指南）
+├── requirements.txt               ← 依赖：pdfminer.six（PDF 解析用）
+├── a4cv/                          ← 可视化简历编辑器（内置，可直接使用）
+├── scripts/
+│   ├── extract-text.py            ← 从 PDF/DOCX 提取文字
+│   ├── normalize-markdown.py      ← 从分析报告提取简历 Markdown
+│   ├── parser.py                  ← 文件解析核心
+│   └── serve.py                   ← 启动 a4cv 编辑器的 HTTP 服务
+└── references/
+    └── a4cv-integration.md        ← 可视化编辑器使用指南
+</code></pre>
+<h2>💡 使用技巧</h2>
+<ul>
+<li><strong>尽量提供完整的 JD</strong>：JD 越详细，分析越精准</li>
+<li><strong>简历格式</strong>：支持 PDF、DOCX、纯文本</li>
+<li><strong>多次优化</strong>：可以针对不同岗位反复优化同一份简历</li>
+<li><strong>配合编辑器</strong>：AI 优化后的简历可以在 a4cv 中微调排版，再导出为 PDF</li>
+</ul>
+<h2>⚠️ 注意事项</h2>
+<ul>
+<li>本 skill 使用 AI 自身的推理能力，不需要外部 API Key</li>
+<li>PDF 解析需要安装 <code>pdfminer.six</code>（见安装依赖）</li>
+<li>图片格式的简历（扫描件/JPG/PNG）无法解析文字</li>
+<li>加密的 PDF 文件无法处理</li>
+</ul>
+<h2>特别感谢</h2>
+<p>https://linux.do 佬友支持</p>
+  </div>
+</section>
+
     <footer class="footer" id="contact">
         <div class="container">
         <div class="footer-content">

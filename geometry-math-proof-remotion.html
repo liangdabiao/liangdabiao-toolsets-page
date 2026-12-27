@@ -61,6 +61,7 @@
         <div class="hero-badge">3Blue1Brown风格 + SVG代码绘制 + TTS配音</div>
         <h1>数学证明动画生成器</h1>
         <p>Agent Skill自动将数学证明（勾股定理、欧拉公式、积分等）转换为3Blue1Brown/Khan Academy风格的Remotion视频，代码绘制几何图形与分步揭示公式。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/geometry-math-proof-remotion/01.jpg" alt="数学证明动画生成器" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">4</span><span class="stat-label">高饱和配色</span></div>
             <div class="stat-item"><span class="stat-number">∞</span><span class="stat-label">几何证明</span></div>
@@ -186,6 +187,456 @@ npm run render         # 1080p最终版</pre>
             <div class="category-content">A: SVG矢量图任意缩放清晰，配合strokeDasharray可实现"绘制动画"，让线条像手写一样出现，效果远优于位图。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/geometry-math-proof-remotion" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<blockquote>
+<p>精准几何风格的数学证明视频生成 skill。深底高饱和配色 + SVG 代码绘制 + 公式逐步揭示 + 字幕驱动时间轴。3Blue1Brown / 可汗学院风格。</p>
+</blockquote>
+<p>本 skill 把数学证明文档(勾股定理、欧拉公式、积分、几何推导、代数恒等式…)自动转成 1920×1080 @ 30fps 的 Remotion 视频。几何元素全部用代码绘制,公式逐行揭示,字幕以真实 TTS 时长驱动时间轴。</p>
+<hr />
+<h2>怎样配置使用</h2>
+<p>在 codex,claude code, workbuddy 等 Agent 命令AI：</p>
+<p>❯ 安装skill: https://github.com/liangdabiao/geometry-math-proof-remotion
+ ，然后需要安装好 remotion。</p>
+<p>配置好，就可以开始使用了。</p>
+<p>在codex,claude code, workbuddy:</p>
+<p>❯ geometry-math-proof-remotion skill 制作视频：证明勾股定理</p>
+<p>demo例子：</p>
+<p>https://www.bilibili.com/video/BV1jgKH6qEu5/</p>
+<h2>目录</h2>
+<ul>
+<li><a href="#项目结构">项目结构</a></li>
+<li><a href="#核心特性">核心特性</a></li>
+<li><a href="#快速开始">快速开始</a></li>
+<li><a href="#依赖清单">依赖清单</a></li>
+<li><a href="#新一集工作流">新一集工作流</a></li>
+<li><a href="#模板项目说明">模板项目说明</a></li>
+<li><a href="#风格-dna">风格 DNA</a></li>
+<li><a href="#常见坑">常见坑</a></li>
+<li><a href="#参考资料">参考资料</a></li>
+<li><a href="#许可证">许可证</a></li>
+</ul>
+<hr />
+<h2>项目结构</h2>
+<pre><code>geometry-math-proof-remotion/
+├── SKILL.md                                # Skill 主文档(Claude 读取,理解工作流)
+├── README.md                               # 本文件(人类阅读,详细说明)
+│
+├── references/                             # 详细模式参考
+│   ├── composition-patterns.md             # SVG 描边、坐标变换、FormulaPanel、CAPTIONS 模式
+│   └── jsx-unicode-pitfalls.md             # TS1351 Unicode 陷阱 + Edit 工具坑
+│
+├── scripts/                                # 跨项目脚本
+│   └── fetch_article.py                    # 微信公众号文章 → markdown + 下载原文图
+│
+└── templates/                              # 视频工程模板
+    └── remotion-project/                   # Remotion 4.0 模板
+        ├── package.json
+        ├── remotion.config.ts
+        ├── tsconfig.json
+        ├── requirements.txt                # Python 依赖清单
+        ├── .env.example                    # 环境变量模板
+        ├── .gitignore
+        ├── src/
+        │   ├── Root.tsx                    # Composition 根
+        │   ├── index.ts                    # registerRoot 入口
+        │   ├── Proof.tsx                   # 主合成组件(改这里实现具体证明)
+        │   ├── geometry.tsx                # 颜色/字体/帧工具/SVG 坐标变换
+        │   ├── formula-panel.tsx           # 右侧公式面板
+        │   ├── caption-strip.tsx           # 底部字幕条
+        │   ├── hooks-overlay.tsx           # 片头/片尾全屏遮罩
+        │   └── top-bar.tsx                 # 顶部信息条
+        ├── scripts/
+        │   └── generate_tts.py             # MiniMax TTS + 字幕时间轴生成
+        ├── public/                         # 静态资产(运行时填充)
+        │   └── assets/
+        │       ├── audio/                  # TTS 输出的 voice.mp3
+        │       └── article-images/         # 抓的公众号原文图
+        ├── work/                           # 中间产物
+        │   ├── source/                     # 稿子 + 抓回来的 markdown
+        │   ├── audio/generated/            # TTS 分段 mp3
+        │   └── captions/                   # captions_aligned.json + captions.srt
+        └── renders/                        # 渲染输出
+            ├── preview-low.mp4             # 0.5x 预览版
+            └── final-1080p.mp4             # 1.0x 1080p 成片
+</code></pre>
+<hr />
+<h2>核心特性</h2>
+<ul>
+<li><strong>深底高饱和配色</strong> — <code>#0d0d12</code> 深底,红/蓝/绿/黄四主色精确控场</li>
+<li><strong>代码绘几何</strong> — 所有图形 SVG + stroke-dasharray 描边动画,无任何位图/图标库/emoji</li>
+<li><strong>公式逐步揭示</strong> — 右侧面板按口播节奏逐行淡入,关键变量黄色高亮,最终结论黄框大字</li>
+<li><strong>字幕驱动时间轴</strong> — TTS 真实时长回写 F 帧,避免"口播三句话完事"</li>
+<li><strong>章节聚焦暗化</strong> — 当前章元素 1.0 透明度,其他章节 0.45 暗化</li>
+<li><strong>历史/人物署名</strong> — 收尾卡 Q.E.D. + 历史/作者/年代,3Blue1Brown 风格</li>
+</ul>
+<hr />
+<h2>快速开始</h2>
+<h3>1. 准备环境</h3>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>版本要求</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node.js</td>
+<td>≥ 18.0.0</td>
+<td>Remotion 运行时</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>≥ 3.8</td>
+<td>TTS 脚本</td>
+</tr>
+<tr>
+<td>Google Chrome</td>
+<td>最新</td>
+<td>Remotion 渲染浏览器(必须 Chrome,Edge 不行)</td>
+</tr>
+<tr>
+<td>FFmpeg</td>
+<td>≥ 4.0</td>
+<td>音频拼接 + 测量时长(<code>ffmpeg</code>/<code>ffprobe</code> 命令)</td>
+</tr>
+<tr>
+<td>Pillow</td>
+<td>≥ 10.0</td>
+<td>公众号文章抓图</td>
+</tr>
+<tr>
+<td>requests</td>
+<td>≥ 2.31</td>
+<td>HTTP 客户端</td>
+</tr>
+<tr>
+<td>MiniMax API Key</td>
+<td>—</td>
+<td>TTS 服务凭据(<code>speech-2.8-hd</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3>2. 复制模板创建新一集</h3>
+<pre><code class="language-bash">mkdir &quot;&lt;VIDEO_WORKSPACE&gt;/&lt;new-proof-name&gt;&quot;
+cp -R &quot;./templates/remotion-project/&quot;* &quot;&lt;VIDEO_WORKSPACE&gt;/&lt;new-proof-name&gt;/&quot;
+cd &quot;&lt;VIDEO_WORKSPACE&gt;/&lt;new-proof-name&gt;&quot;
+
+# ⚠️ 用原生 npm install,不要 rtk npm install(rtk 会翻译成 npm run install 报错)
+npm install
+
+# 配置凭据
+cp .env.example .env
+# 编辑 .env 填入 MiniMax API Key
+</code></pre>
+<h3>3. 编写稿子(分章节 + LINES)</h3>
+<p><code>work/source/script.md</code> 中按"钩子 → 准备 → 推导 1~N → 消项 → 收尾"拆 6~10 章。每章先列 beat checklist(变量定义/几何构造/面积计算/代数化简),再写 LINES。</p>
+<h3>4. 跑 TTS + 回写时间轴</h3>
+<pre><code class="language-bash"># 默认自动选择:有 minimaxi=xxx 配 → 用 MiniMax(高质量),否则用 edge(免费)
+python scripts/generate_tts.py
+
+# 强制指定 provider
+python scripts/generate_tts.py --provider edge       # edge 免费
+python scripts/generate_tts.py --provider minimax    # MiniMax(需 .env 中配 minimaxi=)
+
+# 列出 edge 可用中文 voice
+python scripts/generate_tts.py --list-voices
+</code></pre>
+<p><strong>TTS Provider 选择</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>成本</th>
+<th>质量</th>
+<th>联网</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>edge</strong>(默认)</td>
+<td>免费</td>
+<td>高(微软神经网络)</td>
+<td>必需</td>
+<td>快速出片、零成本、测试稿</td>
+</tr>
+<tr>
+<td><strong>minimax</strong></td>
+<td>付费</td>
+<td>高(MiniMax speech-2.8-hd)</td>
+<td>必需</td>
+<td>成片、对音色有特定要求</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>edge(默认免费)</strong>:基于 Microsoft Edge 在线 TTS(<code>edge-tts</code> Python 库)。无需 API Key,需联网。中文推荐 <code>zh-CN-XiaoxiaoNeural</code>(晓晓,女声)或 <code>zh-CN-YunyangNeural</code>(云扬,男声新闻/旁白风)。在 <code>.env</code> 设 <code>EDGE_VOICE=...</code> 或命令行 <code>--edge-voice ...</code>。</li>
+<li><strong>MiniMax(可选)</strong>:基于 <code>speech-2.8-hd</code>,音色 <code>moss_audio_2ecaeaac-5e5a-11f1-99fb-96e792fde6a1</code>,需在 <code>.env</code> 配 <code>minimaxi=&lt;your-key&gt;</code>。</li>
+</ul>
+<p><strong>自动 fallback 规则</strong>:<code>--provider</code> 命令行 &gt; <code>.env</code> 中 <code>TTS_PROVIDER</code> &gt; 有 <code>minimaxi=xxx</code> 配 → minimax &gt; 默认 edge。</p>
+<p>产出:
+- <code>public/assets/audio/voice.mp3</code> — 整段配音
+- <code>work/captions/captions_aligned.json</code> — Remotion 时间轴来源(总帧数 + 每行 start/end)
+- <code>work/captions/captions.srt</code> — 标准 SRT 字幕</p>
+<p>把 <code>captions_aligned.json</code> 的 <code>total_frames</code> 回写到 <code>src/Root.tsx</code> 的 <code>durationInFrames</code>,把每行末帧写到 <code>src/geometry.tsx</code> 的 <code>F</code> 对象。</p>
+<h3>5. 改 <code>Proof.tsx</code></h3>
+<ul>
+<li>几何坐标:<code>const A = pt(0,0), B = pt(3,0)…</code></li>
+<li>CAPTIONS:从 <code>captions_aligned.json</code> 拆关键词(标 <code>tone: 'accent'</code>)</li>
+<li>STEPS:<code>FormulaStep[]</code>,<code>from</code> 锚到对应章节中段</li>
+<li>HookOverlay / EndingOverlay 的 title/result 用大字公式,attribution 写历史/人物</li>
+</ul>
+<h3>6. 验证循环</h3>
+<pre><code class="language-bash"># TS 类型检查
+npx tsc --noEmit
+
+# 启动 Studio 实时预览
+npm run studio
+# 浏览器访问 http://localhost:3000
+
+# 出低分辨率预览版
+npm run render:preview
+# → renders/preview-low.mp4
+# 用户确认后再出 1080p 成片
+npm run render
+# → renders/final-1080p.mp4
+</code></pre>
+<hr />
+<h2>依赖清单</h2>
+<h3>Node.js 依赖(<code>package.json</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>包</th>
+<th>版本</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>remotion</code></td>
+<td>4.0.484</td>
+<td>Remotion 核心库</td>
+</tr>
+<tr>
+<td><code>@remotion/media</code></td>
+<td>4.0.484</td>
+<td><code>&lt;Audio&gt;</code> 推荐来源(Mediabunny 后端,比 <code>&lt;Html5Audio&gt;</code> 同步更准)</td>
+</tr>
+<tr>
+<td><code>react</code></td>
+<td>19.1.0</td>
+<td>UI 框架</td>
+</tr>
+<tr>
+<td><code>react-dom</code></td>
+<td>19.1.0</td>
+<td>DOM 渲染</td>
+</tr>
+<tr>
+<td><code>@remotion/cli</code></td>
+<td>4.0.484(dev)</td>
+<td>CLI 工具(studio/render)</td>
+</tr>
+<tr>
+<td><code>@types/node</code></td>
+<td>24.0.10(dev)</td>
+<td>Node 类型</td>
+</tr>
+<tr>
+<td><code>@types/react</code></td>
+<td>19.1.8(dev)</td>
+<td>React 类型</td>
+</tr>
+<tr>
+<td><code>@types/react-dom</code></td>
+<td>19.1.6(dev)</td>
+<td>React DOM 类型</td>
+</tr>
+<tr>
+<td><code>typescript</code></td>
+<td>5.8.3(dev)</td>
+<td>TS 编译器</td>
+</tr>
+</tbody>
+</table>
+<h3>Python 依赖(<code>requirements.txt</code>)</h3>
+<pre><code>requests&gt;=2.31.0
+Pillow&gt;=10.0.0
+</code></pre>
+<h3>系统工具(必须)</h3>
+<ul>
+<li><strong>Google Chrome</strong> — Windows 默认 <code>C:\Program Files\Google\Chrome\Application\chrome.exe</code>。Remotion 在中国大陆默认会卡在 <code>storage.googleapis.com</code> 下载 Chrome Headless Shell,改用系统 Chrome(Edge 不行,Remotion 用了旧 headless flag 而 Edge 已移除)。</li>
+<li><strong>FFmpeg + ffprobe</strong> — 用于音频拼接(<code>ffmpeg -f concat</code>)和时长测量(<code>ffprobe -show_entries format=duration</code>)。</li>
+</ul>
+<h3>环境变量(<code>.env</code>)</h3>
+<pre><code class="language-bash"># === TTS Provider 开关(可选 edge|minimax,默认 auto) ===
+TTS_PROVIDER=edge
+
+# === MiniMax TTS API Key(可选,不填自动用 edge 免费方案) ===
+# 获取:https://api.minimaxi.com 控制台
+minimaxi=your_api_key_here
+
+# === Edge TTS voice(可选,默认 zh-CN-XiaoxiaoNeural) ===
+EDGE_VOICE=zh-CN-XiaoxiaoNeural
+</code></pre>
+<hr />
+<h2>新一集工作流</h2>
+<blockquote>
+<p>完整流程详见 <a href="./SKILL.md">SKILL.md</a>,这里是浓缩版。</p>
+</blockquote>
+<ol>
+<li><strong>读源文档</strong> — 把证明拆成 6~10 个章节,每章一个视觉主意</li>
+<li><strong>列 beat checklist</strong> — 变量定义/几何构造/面积计算/代数化简,防止跳步</li>
+<li><strong>写 LINES + 跑 TTS</strong> — <code>python scripts/generate_tts.py</code>,产出 <code>captions_aligned.json</code></li>
+<li><strong>回写 F 时间轴</strong> — 把 <code>total_frames</code> 写到 <code>Root.tsx</code>,每章末帧写到 <code>geometry.tsx</code> 的 <code>F</code></li>
+<li><strong>改 <code>Proof.tsx</code></strong> — 几何坐标/CAPTIONS/STEPS/HookOverlay/EndingOverlay</li>
+<li><strong>验证循环</strong> — <code>npx tsc --noEmit</code> + Studio 实时预览 + 静帧抽查 + 关键词同步检查</li>
+<li><strong>两段式渲染</strong> — <code>npm run render:preview</code> 出 0.5x 给用户确认,再 <code>npm run render</code> 出 1080p 成片</li>
+</ol>
+<hr />
+<h2>模板项目说明</h2>
+<h3>模板定位</h3>
+<p><code>templates/remotion-project/</code> 是<strong>骨架工程</strong>,演示如何把通用组件拼起来。<strong>它不是最终视频</strong>。实际证明需要:</p>
+<ol>
+<li>改 <code>Proof.tsx</code> 中的几何坐标、CAPTIONS、STEPS、TopBar 信息</li>
+<li>改 <code>Root.tsx</code> 的 <code>durationInFrames</code> 为 TTS 真实总帧</li>
+<li>改 <code>geometry.tsx</code> 的 <code>F</code> 对象为各章节帧锚点</li>
+</ol>
+<h3>风格锁定文件(不要改)</h3>
+<ul>
+<li><code>src/geometry.tsx</code> — 调色板/字体栈/帧工具/SVG 坐标变换</li>
+<li><code>src/formula-panel.tsx</code> — 右侧公式面板</li>
+<li><code>src/caption-strip.tsx</code> — 底部字幕条</li>
+<li><code>src/hooks-overlay.tsx</code> — 片头/片尾遮罩</li>
+<li><code>src/top-bar.tsx</code> — 顶部信息条</li>
+</ul>
+<p>如需新组件,在新文件里加,不要改通用文件。</p>
+<h3>占位 Proof.tsx</h3>
+<p>当前 <code>Proof.tsx</code> 是<strong>占位实现</strong>:
+- 几何:单位三角形示例(<code>A=pt(0,0) B=pt(3,0) D=pt(0,4)</code>)
+- CAPTIONS:单条示例字幕
+- STEPS:两条示例公式步骤
+- 整段 1500 帧(50 秒),TTS 未跑前的兜底时长</p>
+<p>实际证明请用真实章节内容替换。</p>
+<hr />
+<h2>风格 DNA(不可变)</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>画布</td>
+<td>1920×1080 @ 30fps,深底 <code>#0d0d12</code></td>
+</tr>
+<tr>
+<td>配色</td>
+<td>红 <code>#e74c3c</code>、蓝 <code>#3498db</code>、绿 <code>#2ecc71</code>、黄 <code>#f1c40f</code>(黄=最终结论/钩子)</td>
+</tr>
+<tr>
+<td>字体</td>
+<td>数学衬线 <code>Cambria Math</code>/<code>STIX Two Math</code>,中文 <code>PingFang SC</code>/<code>Microsoft YaHei</code></td>
+</tr>
+<tr>
+<td>几何</td>
+<td>SVG <code>viewBox 0 0 1100 860</code>,坐标变换 <code>pt(gx,gy)</code>,单位 <code>SCALE=130px/单位</code></td>
+</tr>
+<tr>
+<td>描边</td>
+<td>一切线框都用 <code>strokeDasharray</code>+<code>strokeDashoffset</code> 做"被画出来"动画</td>
+</tr>
+<tr>
+<td>动画</td>
+<td><code>fadeIn</code>/<code>drawIn</code>/<code>fadeOut</code>,缓动统一 <code>bezier(0.4,0,0.2,1)</code>,<strong>没有</strong>弹跳/旋转/滑入</td>
+</tr>
+<tr>
+<td>字幕</td>
+<td>底部 110px 字幕条,关键词 <code>tone:'accent'</code> 黄色加粗高亮</td>
+</tr>
+<tr>
+<td>公式</td>
+<td>右侧 700×820 面板,逐步揭示;最终结论用黄框大字(<code>tone:'result'</code>)</td>
+</tr>
+<tr>
+<td>素材</td>
+<td>全部代码绘制,不用任何位图/图标库/emoji</td>
+</tr>
+<tr>
+<td>配音</td>
+<td>默认 edge-tts(<code>zh-CN-XiaoxiaoNeural</code> 晓晓),1.2x 语速。可选 MiniMax <code>speech-2.8-hd</code>,voice_id <code>moss_audio_2ecaeaac-5e5a-11f1-99fb-96e792fde6a1</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>常见坑</h2>
+<h3>1. JSX 中 <code>²</code> <code>₁₂₃</code> 触发 TS1351</h3>
+<p><strong>症状</strong>:<code>npx tsc --noEmit</code> 报 <code>error TS1351: An identifier or keyword cannot immediately follow a numeric literal</code>。</p>
+<p><strong>根因</strong>:Unicode No 类字符(上标/下标/分数符号)被 TS 解析为数字字面量一部分,在 JSX 文本位置报错。</p>
+<p><strong>解法</strong>:所有含 Unicode 数字符号的 JSX 文本一律包字符串表达式:</p>
+<pre><code class="language-tsx">// ❌ 错误
+&lt;span&gt;a² + b² = c²&lt;/span&gt;
+
+// ✅ 正确
+&lt;span&gt;{'a² + b² = c²'}&lt;/span&gt;
+</code></pre>
+<p>详见 <a href="./references/jsx-unicode-pitfalls.md">references/jsx-unicode-pitfalls.md</a>。</p>
+<h3>2. Edit 工具找不到含 Unicode 的字符串</h3>
+<p>Edit 工具对 <code>²</code> 等 Unicode 字符匹配不稳定。改用 Python <code>str.replace</code> 或整文件 <code>Write</code> 重写。</p>
+<h3>3. Remotion 在中国卡 storage.googleapis.com</h3>
+<p><code>remotion.config.ts</code> 必须设 <code>Config.setBrowserExecutable(&lt;系统 Chrome 路径&gt;)</code>。Edge 不行,Remotion 用了旧 headless flag 而 Edge 已移除。</p>
+<h3>4. 字幕驱动 frames,不要凭口播猜帧数</h3>
+<p>先跑 TTS 拿真实时长再回写 F,不要凭"我估计 30 秒"瞎填。</p>
+<h3>5. preview-low → final-1080p 两段式</h3>
+<p>先 <code>npm run render:preview</code> 出 0.5x 给用户确认,再 <code>npm run render</code> 出 1080p 成片。1080p 渲染 1 分钟视频要十几分钟,返工成本太高。</p>
+<h3>6. <code>rtk npm install</code> 失败</h3>
+<p>用原生 <code>npm install</code>。<code>rtk</code> 会把 <code>npm install</code> 翻译成 <code>npm run install</code>,而 <code>package.json</code> 里没这个 script。</p>
+<h3>7. SVG 透明穿透导致多章节图形重叠</h3>
+<p>所有章节渲染器用 <code>position: absolute</code> 叠在同一坐标,每个用 <code>fadeIn</code> 从 0 淡入到 1 但从不淡出。SVG 画布本身全透明,前章节图形会透过当前章节的透明区域露出来。<strong>必须用条件渲染</strong>,每章只在自己的帧范围挂载:</p>
+<pre><code class="language-tsx">{frame &gt;= F.circuit - 30 &amp;&amp; frame &lt; F.liveNeutral &amp;&amp; &lt;RenderCircuit frame={frame}/&gt;}
+{frame &gt;= F.switch - 30 &amp;&amp; frame &lt; F.fuse &amp;&amp; &lt;RenderSwitch frame={frame}/&gt;}
+</code></pre>
+<p>不要用 <code>opacity</code> 控制章节可见性,要用 <code>React mount/unmount</code>。</p>
+<hr />
+<h2>微信公众号文章特别处理</h2>
+<p>如果源文档是微信公众号文章,先用 <code>scripts/fetch_article.py</code> 抓回 markdown:</p>
+<pre><code class="language-bash">python scripts/fetch_article.py \
+  --url &quot;https://mp.weixin.qq.com/s/xxx&quot; \
+  --out-dir .
+</code></pre>
+<p>输出:
+- <code>work/source/article.md</code> — 抓回的 markdown
+- <code>work/source/images.json</code> — 图片清单(含宽高比)
+- <code>public/assets/article-images/img-NN.jpg</code> — 原文图(统一转 jpg)</p>
+<p>依赖 ideaflow API(<code>https://ideaflow-article-to-markdown.hf.space/resolve/mark</code>)。</p>
+<hr />
+<h2>参考资料</h2>
+<ul>
+<li><a href="./SKILL.md">SKILL.md</a> — Skill 主文档(Claude 优先读这个)</li>
+<li><a href="./references/composition-patterns.md">references/composition-patterns.md</a> — SVG 描边/坐标变换/FormulaPanel/CAPTIONS 详细模式</li>
+<li><a href="./references/jsx-unicode-pitfalls.md">references/jsx-unicode-pitfalls.md</a> — TS1351 Unicode 陷阱 + Edit 工具坑</li>
+<li><a href="https://www.remotion.dev/docs/4-0-migration" target="_blank" rel="noopener">Remotion 4.0 迁移指南</a></li>
+<li><a href="https://www.remotion.dev/docs/media/audio" target="_blank" rel="noopener">Remotion Audio 文档</a></li>
+<li><a href="https://www.remotion.dev/docs/config" target="_blank" rel="noopener">Remotion Config 文档</a></li>
+</ul>
+<hr />
+<h2>许可证</h2>
+<p>本 skill 的代码部分(MIT):可自由使用、修改、分发。
+视频成片版权归作者所有,使用时请遵守源证明文档的版权要求。</p>
+<p>感谢 https://linux.do 社区支持</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

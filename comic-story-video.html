@@ -75,6 +75,7 @@
         <div class="hero-badge">视频与动画类 · 77 star</div>
         <h1>想做那种边画边讲的漫画短视频？它把故事拆成分镜直接出片</h1>
         <p>把任意选题做成 60–90 秒竖屏漫画短视频。线稿被一笔笔描出来，台词气泡逐个弹入，配音和大字幕一起到位；图片在讲故事，不是给旁白配插图。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/comic-story-video/01.png" alt="想做那种边画边讲的漫画短视频？它把故事拆成分镜直接出片" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">77</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🎬</span><span class="stat-label">视频与动画类</span></div>
@@ -204,6 +205,110 @@
             <div class="category-content">A: 它是给 Agent 用的 Skill，产出依赖出站的图片/视频/配音能力。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/comic-story-video" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>把任意选题做成 110–135 秒竖屏漫画短视频：线稿被一笔笔描出来，台词气泡逐个弹入，单口配音 + 大字幕。</p>
+<p>产出一条 <code>out/final.mp4</code>，1080×1920，可直接发抖音 / 视频号 / 小红书。</p>
+<p>示例视频： https://www.bilibili.com/video/BV1wCxm6zE9n/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<hr />
+<h2>它和普通讲解片的区别</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>普通讲解片</th>
+<th>这套方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图是什么</td>
+<td>插图 / 背景板</td>
+<td><strong>分镜</strong>：人物在指、在躲、在僵住</td>
+</tr>
+<tr>
+<td>台词在哪</td>
+<td>底部字幕条，声音不念</td>
+<td><strong>念白念出来，气泡再写一遍</strong>，气泡指着说话的人</td>
+</tr>
+<tr>
+<td>判断标准</td>
+<td>旁白讲清楚了没</td>
+<td><strong>只听不看，能讲出整个故事吗</strong></td>
+</tr>
+</tbody>
+</table>
+<p>一句话：<strong>声音讲事，画面加戏。</strong></p>
+<hr />
+<h2>装环境</h2>
+<p>需要 Python 3.9+ 和 ffmpeg（含 libx264）。</p>
+<pre><code class="language-bash">bash scripts/setup.sh                                          # macOS / Linux / Git Bash
+powershell -ExecutionPolicy Bypass -File scripts/setup.ps1      # Windows
+python scripts/self_test.py                                    # 6 项自检，跑一次就够
+</code></pre>
+<p>配音默认走 apiz（MiniMax 语音），需要 API key。edge-tts 当兜底。</p>
+<hr />
+<h2>图和声音从哪来</h2>
+<p><strong>画面</strong>有两条路，都用同一张「风格锚点图」做参考出图（图生图），这样一条片子里画风才不会一张一个样：</p>
+<ul>
+<li><strong>AGNES（免费）</strong>：适合批量跑稿、反复试错。注意账号分国内站和国际站，密钥和接口地址必须配对——配错了会报「无效的令牌」，看起来像密钥坏了，其实是站错了。</li>
+<li><strong>apiz 的 GPT Image flare（按张计费，很便宜）</strong>：出图快、质量稳，用低分辨率档每张只要一两毛钱，一条片子下来不到一块钱。</li>
+</ul>
+<p>两条路的接法、参数和踩过的坑都写在 <code>references/imagegen-backends.md</code>，出图报错先查它。</p>
+<p><strong>声音</strong>也有两条路：</p>
+<ul>
+<li><strong>apiz 语音（默认）</strong>：语气活，最接近单口讲故事的腔调，按量计费。</li>
+<li><strong>edge-tts（免费兜底）</strong>：微软的朗读声，口条清楚但腔调平；只有当本机被微软封了端口（报 403）才需要换回 apiz。</li>
+</ul>
+<p>不管走哪条，出图前都先把整条文案写完、门禁跑绿——出图是整条流水线里最花钱（或最慢）的一步，文案没定稿就出图，是最贵的一种返工。</p>
+<hr />
+<h2>跑一条片子</h2>
+<pre><code class="language-bash">mkdir -p out/my-story/raw
+cp templates/comic/story.example.json out/my-story/story.json
+
+# ① 填 story.json 头三行 + 每格念白（写法见 references/example.md）
+python scripts/pipeline.py out/my-story --stage script
+
+# ② 出图：打印 prompt，出完放进 raw/
+python scripts/comic_gen.py out/my-story --list
+python scripts/contact_sheet.py out/my-story
+python scripts/pipeline.py out/my-story --stage image
+
+# ③ 一条命令做完剩下的：配音 + 气泡 + 渲染 + 合成
+python scripts/comic_run.py out/my-story
+</code></pre>
+<p>产物 <code>out/my-story/out/final.mp4</code>。</p>
+<hr />
+<h2>目录</h2>
+<pre><code>comic-story-video/
+├── SKILL.md                     给 AI 的执行说明（流程 + 十条硬规则）
+├── references/
+│   ├── example.md               一版合格的八格念白（先看这个）
+│   ├── story.md                 怎么把选题变成故事
+│   ├── production.md            出图 / 气泡 / 配音 / 渲染 / 合成参数
+│   ├── imagegen-backends.md     命令行生图两条路线（apiz flare / AGNES）与踩坑
+│   ├── troubleshooting.md       症状 → 真因 → 处置
+│   ├── prompt-recipes.md        出图 prompt 模板与反向约束词
+│   ├── voice-design.md          音色生成
+│   └── apiz-tts-fallback.md     edge-tts 403 时的替代方案
+├── scripts/                     全部可执行脚本
+├── lib/                         线稿净化、气泡排版、主题
+├── templates/comic/             story.json 与 charts.py 模板
+└── assets/reference/            风格锚点与范例图
+</code></pre>
+<hr />
+<h2>常见问题</h2>
+<p><strong>画面两秒就画满了</strong> → <code>plan.json</code> 里删掉 <code>regions</code>，重跑渲染。不要重出图。</p>
+<p><strong>气泡坐标要对准人</strong> → 默认不用填，自动排版。要指人才写 <code>tail: [x, y]</code>。</p>
+<p><strong>AGNES 报「无效的令牌」</strong> → 大概率不是密钥坏，是站错了：国际站申请的密钥要配国际站的接口地址。对照 <code>references/imagegen-backends.md</code> 的站点表改一下就通。</p>
+<p><strong>出图大概花多少钱</strong> → AGNES 免费；apiz flare 用低分辨率档每张约两毛钱，一条片子四五张线稿，一块钱以内。出过的图有记录，没改文案就重跑不会重复花钱。</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

@@ -894,7 +894,7 @@
                     <p>您的支持是作者把项目继续下去的动力。</p>
                     <div class="donate-qr-container">
                         <div class="donate-qr-wrapper">
-                            <img alt="赞赏码" src="donation-qr.jpg">
+                            
                         </div>
                     </div>
                     <p class="donate-hint">微信扫描上方赞赏码，请作者喝一杯奶茶。</p>
@@ -959,7 +959,7 @@
 
         // 图片
         html = html.replace(/!\[([^\]]*)\]\(([^\)]+)\)/g, (match, alt, url) => {
-            return `<img src="${url}" alt="${alt}" style="max-width: 100%; height: auto;">`;
+            return ``;
         });
 
         // 链接
@@ -1177,7 +1177,7 @@
 
         let typingHTML = `
             <div style="display: flex; flex-direction: row; gap: 0.5rem;">
-                <img width="30px"  height="30px" class="bot-image" src="${botConfigData.botImageURL}" alt="bot-image">
+                
                 <div class="loading" style="display: flex; flex-direction: row; gap: 10px; padding: 12px 16px; background: #f8f9fa; border-radius: 4px 18px 18px 18px;">
                     <svg height="16" width="40" style="max-height: 20px;">
                         <circle class="dot" cx="10" cy="8" r="3" style="fill: var(--chatbot-primary-color);" />

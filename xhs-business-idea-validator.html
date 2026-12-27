@@ -45,6 +45,7 @@
                     采用 MCP (Model Context Protocol) 服务器架构，三智能体协作，AI 内容分析，自动化生成专业市场验证报告。
                     "遇事不决小红书"成为年轻人常用的决策路径，对商家而言，小红书是深入了解消费者需求的必经之路。
                 </p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/xhs-business-idea-validator/01.png" alt="小红书商业创意验证器" loading="eager"></div>
                 <div class="hero-stats">
                     <div class="stat-item">
                         <div class="stat-number">3</div>
@@ -430,6 +431,237 @@ agent_context/checkpoints/{run_id}/
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/XHS_Business_Idea_Validator" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<h2>📋 项目概述</h2>
+<p>小红书收集和分析数据来解析市场需求用户痛点及竞争格局 
+深度！ 评论分析！用户画像！找商机！
+都在说这些，但是感觉都没有人开源，那么我开源一个：</p>
+<p>为什么找市场机会小红书？
+商机在具体的问题里</p>
+<p>小红书这里汇聚着包罗万象的生活问题和经验分享，“遇事不决小红书”成为年轻人常用的决策路径，他们相信能在这里找到答案。</p>
+<p>对商家而言，要想深入了解今年的消费者在苦恼些什么、真正需要些什么，小红书是必经之路。</p>
+<p>消费者不是没有需求，而是需求太具体。</p>
+<p>skill版本：https://github.com/liangdabiao/xhs-business-validator-skill</p>
+<p>agent线上版本：https://xhs-business.liangdabiao.com/</p>
+<h3>核心功能</h3>
+<ul>
+<li>📊 <strong>小红书数据抓取</strong>: 自动抓取相关笔记和评论数据（使用用户输入作为搜索关键词，已移除关键词生成功能）</li>
+<li>🤖 <strong>AI 内容分析</strong>: 使用 LLM 分析用户痛点和市场需求</li>
+<li>📄 <strong>自动化报告生成</strong>: 生成专业的市场验证报告</li>
+</ul>
+<h3>系统流程图</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              系统入口                                         │
+│                    python run_agent.py &quot;业务创意&quot;                              │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                           │
+                                           ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                           环境配置与初始化                                      │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐           │
+│  │  Config     │  │ Context     │  │ MCP Clients │  │ Storage     │           │
+│  │  Manager    │  │  Store      │  │             │  │  Server     │           │
+│  └─────────────┘  └─────────────┘  └─────────────┘  └─────────────┘           │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                           │
+                                           ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        Orchestrator Agent 启动                                │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │ 任务: validate_business_idea                                           │   │
+│  │ 业务创意: &quot;用户输入的业务创意&quot;                                          │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                           │
+                                           ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        1. 数据抓取阶段 (Scraper Agent)                         │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │ 任务: scrape_data                                                     │   │
+│  │ - 使用业务创意作为搜索关键词                                           │   │
+│  │ - 通过 XHS MCP Server 抓取小红书笔记和评论                             │   │
+│  │ - 保存 checkpoint: scraping_complete.json                             │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                           │
+                                           ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        2. 数据分析阶段 (Analyzer Agent)                        │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │ 任务: analyze_data                                                    │   │
+│  │ ├── analyze_posts: 分析笔记内容，提取用户痛点和需求                    │   │
+│  │ ├── analyze_comments: 分析评论情感和用户反馈                           │   │
+│  │ ├── comments_tag_analysis: 评论标签分析                                │   │
+│  │ └── combined_analysis: 综合分析生成市场验证评分                        │   │
+│  │ 保存 checkpoint: analysis_complete.json, comments_tag_analysis_complete.json│ │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                           │
+                                           ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        3. 报告生成阶段 (Reporter Agent)                        │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │ 任务: generate_and_save_report                                        │   │
+│  │ ├── generate_html_report: 生成 HTML 格式报告                          │   │
+│  │ ├── save_report: 保存报告到 reports/ 目录                            │   │
+│  │ └── 保存 checkpoint: report_saved.json                               │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                           │
+                                           ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        4. 结果输出与存储                                      │
+│  ┌─────────────────────────────────────────────────────────────────────────┐   │
+│  │ 输出文件:                                                             │   │
+│  │ ├── reports/{business_idea}_{timestamp}.html                          │   │
+│  │ ├── agent_context/checkpoints/{run_id}/                               │   │
+│  │ │   ├── scraping_complete.json                                        │   │
+│  │ │   ├── analysis_complete.json                                        │   │
+│  │ │   ├── comments_tag_analysis_complete.json                           │   │
+│  │ │   ├── combined_analysis_complete.json                               │   │
+│  │ │   └── report_saved.json                                             │   │
+│  │ └── 小提示: 相关资料请到 agent_context/checkpoints/{run_id}/ 目录下查看 │   │
+│  └─────────────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────────────────────┘
+                                           │
+                                           ▼
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                              任务完成                                         │
+│                    返回 TaskResult 包含执行结果                                │
+└─────────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3>快速开始</h3>
+<pre><code class="language-bash"># 安装依赖
+cd XHS_Business_Idea_Validator
+pip install -r requirements.txt
+
+# 配置 API 密钥 (编辑 agent_system/.env 文件)
+# OPENAI_API_KEY=your_key
+# TIKHUB_TOKEN=your_token
+
+# 运行验证
+python run_agent.py 在深圳卖陈皮
+</code></pre>
+<p>👉 <strong>详细使用指南</strong>: <a href="USER_GUIDE.md">USER_GUIDE.md</a></p>
+<h2>📁 目录结构</h2>
+<pre><code>agent_system/
+├── models/                          # 数据模型
+│   ├── __init__.py
+│   ├── agent_models.py              # TaskResult, ProgressUpdate, ExecutionPlan
+│   ├── context_models.py            # RunContext, ContextQuery
+│   └── business_models.py           # KeywordModel, XhsNoteModel, etc.
+│
+├── agents/                          # Agent 核心
+│   ├── __init__.py
+│   ├── base_agent.py                # Agent 基类
+│   ├── context_store.py             # 上下文存储
+│   ├── config.py                    # 配置管理（支持 .env）
+│   ├── orchestrator.py              # ✅ 主编排 Agent
+│   ├── subagents/                   # ✅ 子 Agents
+│   │   ├── __init__.py
+│   │   ├── scraper_agent.py         # 数据抓取 Agent
+│   │   ├── analyzer_agent.py        # 数据分析 Agent
+│   │   └── reporter_agent.py        # 报告生成 Agent
+│   └── skills/                      # ✅ Skills
+│       ├── __init__.py
+│       ├── scraper_skills.py
+│       ├── analyzer_skills.py
+│       └── reporter_skills.py
+│
+├── mcp_servers/                     # MCP 服务器
+│   ├── __init__.py
+│   ├── xhs_server.py                # 小红书 MCP 服务 ✅
+│   ├── llm_server.py                # LLM MCP 服务 ✅
+│   └── storage_server.py            # 存储服务 ✅
+│
+└── tests/                           # 测试
+    ├── __init__.py
+    ├── test_integration.py          # 集成测试 ✅
+    └── test_e2e.py                  # 端到端测试 ✅
+</code></pre>
+<h2>📊 指标利用情况总结</h2>
+<h3>1. <strong>liked_count (点赞数)</strong> ✅ 已利用</h3>
+<ul>
+<li><strong>用途</strong>：计算互动评分、热门帖子排序</li>
+<li><strong>计算公式</strong>：<code>total_engagement = liked + collected * 2 + shared * 3 + comments</code></li>
+<li><strong>位置</strong>：<a href="#">analyzer_skills.py:1784</a>, <a href="#">analyzer_agent.py:591</a></li>
+</ul>
+<h3>2. <strong>collected_count (收藏数)</strong> ✅ 已利用（加权 2 倍）</h3>
+<ul>
+<li><strong>用途</strong>：计算互动评分，权重更高（×2）</li>
+<li><strong>计算公式</strong>：<code>collected * 2</code></li>
+<li><strong>位置</strong>：<a href="#">analyzer_agent.py:592</a></li>
+<li><strong>理由</strong>：收藏代表更强的用户认可度</li>
+</ul>
+<h3>3. <strong>shared_count (分享数)</strong> ✅ 已利用（加权 3 倍）</h3>
+<ul>
+<li><strong>用途</strong>：计算互动评分，权重最高（×3）</li>
+<li><strong>计算公式</strong>：<code>shared * 3</code></li>
+<li><strong>位置</strong>：<a href="#">analyzer_agent.py:593</a></li>
+<li><strong>理由</strong>：分享代表传播价值最高</li>
+</ul>
+<h3>4. <strong>comments_count (评论数)</strong> ✅ 已利用</h3>
+<ul>
+<li><strong>用途</strong>：计算互动评分、分析评论数量</li>
+<li><strong>计算公式</strong>：<code>comments * 3</code> (在 analyzer_skills.py 中)</li>
+<li><strong>位置</strong>：<a href="#">analyzer_skills.py:1784</a>, <a href="#">analyzer_agent.py:594</a></li>
+</ul>
+<h3>5. <strong>publish_time (发布时间)</strong> ✅ 已利用</h3>
+<ul>
+<li><strong>用途</strong>：分析最近 30 天活跃度</li>
+<li><strong>计算逻辑</strong>：统计 30 天内发布的帖子数量</li>
+<li><strong>位置</strong>：<a href="#">analyzer_agent.py:607-611</a></li>
+</ul>
+<hr />
+<h2>🎯 核心计算逻辑</h2>
+<h3><strong>互动评分 (engagement_score)</strong></h3>
+<pre><code class="language-python">total_engagement = liked + collected * 2 + shared * 3 + comments * 3
+
+if total_engagement &gt; 1000:
+    engagement_score = 10
+elif total_engagement &gt; 500:
+    engagement_score = 8
+elif total_engagement &gt; 100:
+    engagement_score = 6
+elif total_engagement &gt; 50:
+    engagement_score = 4
+else:
+    engagement_score = 2
+</code></pre>
+<h3><strong>加权策略</strong></h3>
+<ul>
+<li>点赞：权重 1×</li>
+<li>收藏：权重 2×（用户认可度高）</li>
+<li>分享：权重 3×（传播价值最高）</li>
+<li>评论：权重 3×（参与度高）</li>
+</ul>
+<hr />
+<h2>📈 指标应用场景</h2>
+<ol>
+<li><strong>热门帖子排序</strong>：按 <code>total_engagement</code> 降序排列，取 TOP 3</li>
+<li><strong>平均互动评分</strong>：所有相关帖子的 <code>engagement_score</code> 平均值</li>
+<li><strong>报告展示</strong>：在 HTML 报告中显示平均互动评分</li>
+<li><strong>活跃度分析</strong>：统计最近 30 天发布的帖子比例</li>
+</ol>
+<hr />
+<h2>💡 总结</h2>
+<p>✅ <strong>所有重要指标都已充分利用</strong>，包括：
+- 点赞、收藏、分享、评论数都参与了互动评分计算
+- 不同指标有合理的权重分配
+- 发布时间用于分析内容活跃度
+- 计算结果用于排序、评分和报告展示</p>
+<p>系统对这些指标的利用是<strong>完整且合理</strong>的。</p>
+<h2>特别感谢</h2>
+<p>https://linux.do 社区支持</p>
+<p>https://github.com/liangdabiao/xhs-business-validator-skill  skill版本 </p>
+  </div>
+</section>
+
     <footer class="footer">
         <div class="container">
             <div class="footer-content">

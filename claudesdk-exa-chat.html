@@ -75,6 +75,7 @@
         <div class="hero-badge">Claude Agent SDK + Exa · 调研平台</div>
         <h1>Exa 对话式调研平台</h1>
         <p>Claude Agent SDK + Exa 搜索引擎的 AI 搜索研究平台：企业调研、外贸市场、竞品研究，对话完成多维度深度分析。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/claudesdk-exa-chat/01.png" alt="Exa 对话式调研平台" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">13</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🔎</span><span class="stat-label">深度研究</span></div>
@@ -210,6 +211,172 @@
             <div class="category-content">A: 输出结构化调研报告，便于直接用于汇报与决策参考。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/claudesdk-exa-chat" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>基于 <strong>Claude Agent SDK</strong> + <strong>Exa 搜索引擎</strong>的 AI 搜索研究平台。集成企业调研、外贸市场分析、竞品研究等专业技能，通过对话交互执行多维度搜索和深度分析，生成结构化调研报告。</p>
+<h2>架构</h2>
+<pre><code>用户浏览器 ←WebSocket→ Express Server ←→ Claude Agent SDK ←→ Exa Skills (MCP)
+                          ↓                                      ↓
+                   exa_reports/  (调研报告)              Exa Search API
+</code></pre>
+<ul>
+<li><strong>后端</strong>: Express + WebSocket + Claude Agent SDK (<code>@anthropic-ai/claude-agent-sdk</code>)</li>
+<li><strong>前端</strong>: React + Tailwind CSS + Vite，三栏布局（调研报告 + 对话 + 执行日志）</li>
+<li><strong>搜索引擎</strong>: Exa MCP Server（company/news/tweet/people 多维度搜索）</li>
+<li><strong>AI 引擎</strong>: 3 个专业技能 + Task Agent 并行搜索</li>
+</ul>
+<h2>核心技能</h2>
+<h3>1. 企业调研 (company-research)</h3>
+<p>通过 Exa 搜索引擎，快速获取企业信息、竞争对手动态、行业新闻。</p>
+<ul>
+<li>四个搜索维度：company（主页/元数据）、news（新闻）、tweet（社交）、people（LinkedIn）</li>
+<li>2-3 个查询变体并行搜索，合并去重</li>
+<li>Task Agent 隔离，保持主上下文清洁</li>
+<li>动态搜索量调整（10-100条，根据用户意图）</li>
+</ul>
+<h3>2. 外贸市场调研 (foreign-trade-research)</h3>
+<p>5 步深度调研法，覆盖品牌商/制造商/经销商三类角色：</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第1步：竞争格局</td>
+<td>TOP20 公司名单（品牌商TOP7 + 制造商TOP7 + 经销商TOP6）</td>
+</tr>
+<tr>
+<td>第2步：深度拆解</td>
+<td>每家公司 5 维度分析（背景/产品线/定价/客户/优劣势）</td>
+</tr>
+<tr>
+<td>第3步：对比矩阵</td>
+<td>横向对比表格 + 竞争格局分析</td>
+</tr>
+<tr>
+<td>第4步：多源验证</td>
+<td>官网/电商/社交/评价交叉验证</td>
+</tr>
+<tr>
+<td>第5步：生成报告</td>
+<td>5000-8000 字完整调研报告</td>
+</tr>
+</tbody>
+</table>
+<h3>3. 项目管理 (effective-harnesses)</h3>
+<p>长时间运行 Agent 框架，支持项目初始化、feature 管理、进度追踪。</p>
+<ul>
+<li><code>/harness-init</code> — 初始化新项目</li>
+<li><code>/harness-add</code> — 添加新 feature</li>
+<li><code>/harness-status</code> — 查看项目进度</li>
+<li><code>/harness-complete</code> — 标记 feature 完成</li>
+</ul>
+<h2>产出物结构</h2>
+<pre><code>exa_reports/[调研主题]/
+├── README.md                          # 概览
+├── [目标国]_[产品]_市场调研报告.md       # 完整调研报告
+├── company_profiles/                   # 企业档案
+├── competitor_matrix.md               # 竞争对手对比矩阵
+└── verification_notes.md              # 验证记录
+</code></pre>
+<h2>快速开始</h2>
+<h3>1. 环境要求</h3>
+<ul>
+<li>Node.js &gt;= 18</li>
+<li>npm &gt;= 9</li>
+<li>Exa API Key（<a href="https://exa.ai" target="_blank" rel="noopener">申请地址</a>）</li>
+</ul>
+<h3>2. 配置环境变量</h3>
+<p>确认项目根目录的 <code>.env</code> 文件：</p>
+<pre><code class="language-env">ANTHROPIC_API_KEY=your-key
+ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+MODEL=deepseek-v4-flash
+EXA_API_KEY=your-exa-api-key
+PORT=3009
+</code></pre>
+<h3>3. 安装依赖</h3>
+<pre><code class="language-bash">npm install
+</code></pre>
+<h3>4. 启动开发模式</h3>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<p>同时启动 Vite 前端和 Express 后端。访问 <code>http://localhost:5173</code>。</p>
+<h3>5. 生产构建</h3>
+<pre><code class="language-bash">npm run build
+npm start
+</code></pre>
+<p>访问 <code>http://localhost:3009</code>。</p>
+<h2>MCP 配置</h2>
+<p>Exa 搜索通过 MCP Server 集成。配置文件位于 <code>.claude/settings.json</code>：</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;exa&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;exa-mcp-server&quot;],
+      &quot;env&quot;: {
+        &quot;EXA_API_KEY&quot;: &quot;your-exa-api-key&quot;
+      }
+    }
+  }
+}
+</code></pre>
+<h2>使用方式</h2>
+<ol>
+<li><strong>企业调研</strong> — "帮我调研一下特斯拉的竞争对手"</li>
+<li><strong>外贸调研</strong> — "做一份印尼市场的电动两轮车外贸调研报告"</li>
+<li><strong>竞品分析</strong> — "分析美国智能家居市场的TOP品牌和制造商"</li>
+<li><strong>快捷模板</strong> — 点击欢迎页的四个模板快速开始</li>
+<li><strong>上传资料</strong> — 点击 📎 上传参考资料</li>
+<li><strong>查看报告</strong> — 左侧「调研报告」面板实时展示生成的报告</li>
+</ol>
+<h2>项目结构</h2>
+<pre><code>exa-chat/
+├── server/
+│   ├── index.ts           # Express + WebSocket 服务器
+│   ├── agent-client.ts    # Claude Agent SDK 封装（含 MCP 工具）
+│   ├── message-queue.ts   # 异步消息队列
+│   └── logger.ts          # 文件日志
+├── src/
+│   ├── App.tsx            # 主界面（三栏蓝色主题）
+│   ├── types.ts           # TypeScript 类型
+│   ├── hooks/
+│   │   ├── useWebSocket.ts  # WebSocket 管理
+│   │   └── useFileUpload.ts # 文件上传
+│   ├── index.css
+│   └── main.tsx
+├── .claude/
+│   ├── settings.json      # MCP 配置（Exa）
+│   └── skills/            # 3 个技能
+│       ├── company-research/
+│       ├── foreign-trade-research/
+│       └── effective-harnesses/
+├── exa_reports/           # 生成的报告
+├── uploads/               # 上传的文件
+└── package.json
+</code></pre>
+<h2>技术栈</h2>
+<ul>
+<li><strong>Claude Agent SDK</strong> — AI Agent 调度、技能系统、MCP 集成</li>
+<li><strong>Exa Search API</strong> — 专业搜索引擎（MCP Server 集成）</li>
+<li><strong>Express</strong> — HTTP + WebSocket 服务器</li>
+<li><strong>React 18</strong> — 前端 UI</li>
+<li><strong>Tailwind CSS 4</strong> — 样式</li>
+<li><strong>Vite 6</strong> — 构建工具</li>
+<li><strong>TypeScript</strong> — 类型安全</li>
+</ul>
+<h2>感谢和参考</h2>
+<p>https://linux.do/  感谢佬友，</p>
+<p>https://github.com/liangdabiao/claudesdk-skill  AI生成claude-agent-sdk 项目</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

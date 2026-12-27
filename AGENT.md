@@ -36,6 +36,14 @@
 - 批量写入/更新：`python F:/all-skill-t0/_audit/attach/inject_agents.py`（幂等，已有 `dl-cta` 的页面跳过；`--dry-run` 预演）。
 - 新增页面若没有 `dl-cta`，先确认对应仓库有 zip 并已上传，再跑一次脚本即可。
 
+## 页面截图与 README（pfix）
+
+- 每个产品页带有 `<!-- pfix -->` 区块：hero 真实截图/封面（`.pfix-cover` / `.pfix-hero-shot`）、底部「📸 项目截图 / 效果展示」画廊（`#screenshots`）、「📖 项目说明（GitHub README 原文）」（`#readme`）。
+- 截图全部本地化在 `assets/readme/<slug>/`（宽 ≤1000 的 JPEG，GIF ≤1.5MB），不依赖 GitHub 外链。
+- 生成/更新脚本在 `F:/all-skill-t0/_audit/agents_fix/`：`collect_images.py`（抓 README/仓库图）→ `apply_fix.py`（改写页面，幂等）→ `optimize_images2.py`（压缩）。
+- 无截图的页面用 `assets/<slug>/01.png` 封面（自动生成品牌封面）。修改图片后重新跑 `apply_fix.py` 需先删掉页面里的 `<!-- pfix -->` 标记。
+- 样式在 `styles.css` 末尾 `.pfix-*` 段。
+
 ## 提交与推送
 
 ```bash

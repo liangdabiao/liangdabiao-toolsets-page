@@ -75,6 +75,7 @@
         <div class="hero-badge">CrewAI 多智能体 · 股票分析</div>
         <h1>CrewAI 智能股票分析系统</h1>
         <p>基于 CrewAI 搭建的股票分析系统：多维度分析、批量处理、实时监控、智能预警一应俱全，还带一个直观的 Web 管理界面。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/crewai-stock-analysis-system/01.png" alt="CrewAI 智能股票分析系统" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">182</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">📈</span><span class="stat-label">金融科技</span></div>
@@ -211,6 +212,977 @@
             <div class="category-content">A: 想学习多智能体系统落地投研场景的开发者，以及需要批量监控工具辅助研究的用户。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/crewai_stock_analysis_system" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>基于 CrewAI 框架构建的智能股票分析系统，采用多 Agent 协作架构和智能流程控制，提供全面的股票投资分析服务。系统充分利用 CrewAI 的 <strong>Crews（团队模式）</strong> 和 <strong>Flows（流程模式）</strong> 实现高效的股票分析。</p>
+<h2>📊 系统特性</h2>
+<h3>🔥 核心功能</h3>
+<ul>
+<li><strong>智能股票分析</strong>: 基于 AI 的多维度股票分析，包括基本面、技术面、行业分析</li>
+<li><strong>批量处理</strong>: 支持多只股票并行分析，提高效率</li>
+<li><strong>实时监控</strong>: 股票价格和指标实时监控与预警</li>
+<li><strong>智能决策</strong>: 基于综合分析的投资建议生成</li>
+<li><strong>报告生成</strong>: 自动生成详细的投资分析报告</li>
+<li><strong>Web界面</strong>: 直观的 Web 管理界面和监控面板</li>
+</ul>
+<h3>🛠️ 技术亮点</h3>
+<ul>
+<li><strong>多 Agent 协作</strong>: 9 个专业化 Agent 分工协作</li>
+<li><strong>双重架构模式</strong>: Crews 模式（团队协作）+ Flows 模式（流程控制）</li>
+<li><strong>智能数据源</strong>: 集成 AkShare、OpenAI、Serper 等数据源</li>
+<li><strong>缓存机制</strong>: 智能缓存提高分析效率</li>
+<li><strong>错误处理</strong>: 完善的异常处理和重试机制</li>
+<li><strong>扩展性</strong>: 模块化设计，易于扩展新功能</li>
+</ul>
+<h2>🏗️ 系统架构</h2>
+<h3>Agent 团队结构</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│                    CrewAI 股票分析系统                        │
+├─────────────────────────────────────────────────────────────┤
+│  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐ │
+│  │  数据收集团队   │  │    分析团队     │  │    决策团队     │ │
+│  │                 │  │                 │  │                 │ │
+│  │ • 市场研究员    │  │ • 基本面分析师  │  │ • 投资顾问      │ │
+│  │ • 财务数据专家  │  │ • 风险评估师    │  │ • 报告生成器    │ │
+│  │ • 技术分析师    │  │ • 行业专家      │  │ • 质量监控员    │ │
+│  │ • 数据验证专家  │  │                 │  │                 │ │
+│  └─────────────────┘  └─────────────────┘  └─────────────────┘ │
+│           │                     │                     │        │
+│           └─────────────────────┼─────────────────────┘        │
+│                                 │                              │
+│  ┌─────────────────────────────────────────────────────────────┐ │
+│  │                  核心工具集                               │ │
+│  │ • AkShare数据工具 • 技术分析工具 • 基本面分析工具        │ │
+│  │ • 报告生成工具 • 风险评估工具 • 市场情绪分析            │ │
+│  └─────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3>核心组件说明</h3>
+<h4>1. 数据收集团队 (DataCollectionCrew)</h4>
+<ul>
+<li><strong>市场研究员</strong>: 收集市场新闻、行业信息和公司动态</li>
+<li><strong>财务数据专家</strong>: 获取财务报表、关键财务指标</li>
+<li><strong>技术分析师</strong>: 收集价格数据、技术指标</li>
+<li><strong>数据验证专家</strong>: 验证数据质量、处理异常值</li>
+</ul>
+<h4>2. 分析团队 (AnalysisCrew)</h4>
+<ul>
+<li><strong>基本面分析师</strong>: 评估公司基本面、财务健康状况</li>
+<li><strong>风险评估师</strong>: 分析投资风险、风险因素识别</li>
+<li><strong>行业专家</strong>: 分析行业地位、竞争环境</li>
+</ul>
+<h4>3. 决策团队 (DecisionCrew)</h4>
+<ul>
+<li><strong>投资策略顾问</strong>: 生成投资建议、策略制定</li>
+<li><strong>报告生成器</strong>: 生成详细分析报告</li>
+<li><strong>质量监控员</strong>: 质量控制、结果验证</li>
+</ul>
+<h2>🔄 核心流程</h2>
+<h3>1. 单股票分析流程</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                          单股票分析主流程                                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  📥 INPUT: [公司名称, 股票代码]                                            │
+│      │                                                                     │
+│      ▼                                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                    StockAnalysisSystem                             │   │
+│  │                          分析协调器                                  │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│      │                                                                     │
+│      ▼                                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                    🏗️ 系统初始化                                      │   │
+│  │  • 加载环境变量                                                       │   │
+│  │  • 初始化三个Crew团队                                                │   │
+│  │  • 设置缓存机制                                                       │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│      │                                                                     │
+│      ▼                                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                  🔍 缓存检查 (可选)                                    │   │
+│  │  • 检查是否有缓存结果                                                 │   │
+│  │  • 验证缓存是否过期                                                   │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│      │                                                                     │
+│      ▼ (缓存未命中)                                                       │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │           📊 第一阶段：数据收集 (DataCollectionCrew)                 │   │
+│  │  ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐           │   │
+│  │  │   市场研究员   │ │  财务数据专家   │ │   技术分析师   │           │   │
+│  │  │                 │ │                 │ │                 │           │   │
+│  │  │ • 收集市场新闻   │ │ • 获取财务报表   │ │ • 获取价格数据   │           │   │
+│  │  │ • 行业信息分析   │ │ • 关键指标提取   │ │ • 技术指标计算   │           │   │
+│  │  │ • 公司动态跟踪   │ │ • 同行业对比     │ │ • 趋势分析       │           │   │
+│  │  └─────────────────┘ └─────────────────┘ └─────────────────┘           │   │
+│  │                    │                    │                           │   │
+│  │                    └────────────────────┼───────────────────────────┘   │
+│      │                                        │                            │
+│      │              ┌─────────────────────────┴─────────────────────────┐   │
+│      │              │              数据验证专家                       │   │
+│      │              │              • 数据质量验证                    │   │
+│      │              │              • 异常值处理                      │   │
+│      │              │              • 数据清洗                        │   │
+│      │              └─────────────────────────────────────────────────┘   │
+│      │                                                                              │
+│      ▼                                                                              │
+│  ┌─────────────────────────────────────────────────────────────────────┐            │
+│  │              📈 第二阶段：综合分析 (AnalysisCrew)                     │            │
+│  │  ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐           │            │
+│  │  │  基本面分析师   │ │   风险评估师   │ │    行业专家    │           │            │
+│  │  │                 │ │                 │ │                 │           │            │
+│  │  │ • 财务比率分析   │ │ • 风险识别       │ │ • 行业地位分析   │           │            │
+│  │  │ • 盈利能力评估   │ │ • 风险量化       │ │ • 竞争环境分析   │           │            │
+│  │  │ • 成长性预测     │ │ • 风险因素分析   │ │ • 发展趋势预测   │           │            │
+│  │  │ • 估值分析       │ │ • 风险控制建议   │ │ • 政策影响评估   │           │            │
+│  │  └─────────────────┘ └─────────────────┘ └─────────────────┘           │            │
+│  │          │                     │                     │                    │            │
+│  │          └─────────────────────┼─────────────────────┘                    │            │
+│  │                                │                                        │            │
+│  │  ┌─────────────────────────────────────────────────────────────────────┐   │            │
+│  │  │                      综合评分计算                                   │   │            │
+│  │  │  • 基本面评分 (40%)  • 风险评分 (30%)  • 行业评分 (30%)              │   │            │
+│  │  └─────────────────────────────────────────────────────────────────────┘   │            │
+│      │                                                                              │
+│      ▼                                                                              │
+│  ┌─────────────────────────────────────────────────────────────────────┐            │
+│  │              🎯 第三阶段：投资决策 (DecisionCrew)                    │            │
+│  │  ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐           │            │
+│  │  │   投资顾问     │ │   报告生成器   │ │   质量监控员   │           │            │
+│  │  │                 │ │                 │ │                 │           │            │
+│  │  │ • 投资建议生成   │ │ • 报告撰写       │ │ • 质量检查       │           │            │
+│  │  │ • 目标价位设定   │ │ • 格式标准化     │ │ • 准确性验证     │           │            │
+│  │  │ • 置信度评估     │ │ • 可读性优化     │ │ • 完整性检查     │           │            │
+│  │  │ • 策略建议       │ │ • 数据可视化     │ │ • 一致性验证     │           │            │
+│  │  └─────────────────┘ └─────────────────┘ └─────────────────┘           │            │
+│      │                                                                              │
+│      ▼                                                                              │
+│  ┌─────────────────────────────────────────────────────────────────────┐            │
+│  │                      📋 结果整合与输出                              │            │
+│  │  • 投资评级 (强烈买入/买入/增持/持有/减持/卖出)                    │            │
+│  │  • 综合评分 (0-100分)                                               │            │
+│  │  • 详细分析报告                                                     │            │
+│  │  • 投资建议和风险提示                                               │            │
+│  │  • 数据导出 (JSON/Markdown)                                          │            │
+│  └─────────────────────────────────────────────────────────────────────┘            │
+│      │                                                                              │
+│      ▼                                                                              │
+│  ┌─────────────────────────────────────────────────────────────────────┐            │
+│  │                      💾 缓存存储                                      │            │
+│  │  • 存储分析结果到缓存                                               │            │
+│  │  • 设置过期时间 (1小时)                                               │            │
+│  │  • 记录分析历史                                                     │            │
+│  └─────────────────────────────────────────────────────────────────────┘            │
+│      │                                                                              │
+│      ▼                                                                              │
+│  ┌─────────────────────────────────────────────────────────────────────┐            │
+│  │                      📤 OUTPUT: 分析结果                              │            │
+│  │  {                                                                     │            │
+│  │    'success': true/false,                                            │            │
+│  │    'company': '公司名称',                                             │            │
+│  │    'ticker': '股票代码',                                              │            │
+│  │    'overall_score': 75.5,                                            │            │
+│  │    'investment_rating': {'rating': '买入', 'code': 'BUY'},        │            │
+│  │    'report_path': 'reports/report_XXX.md',                          │            │
+│  │    'data_path': 'data/data_XXX.json',                               │            │
+│  │    'timestamp': '2024-01-01 12:00:00'                              │            │
+│  │  }                                                                     │            │
+│  └─────────────────────────────────────────────────────────────────────┘            │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3>2. 批量分析流程</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                          批量分析流程                                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  📥 INPUT: [股票列表, 并发数]                                              │
+│      │                                                                     │
+│      ▼                                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                 BatchStockAnalyzer                                  │   │
+│  │                      批量分析器                                    │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│      │                                                                     │
+│      ▼                                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                    📋 任务队列管理                                    │   │
+│  │  • 解析股票列表                                                       │   │
+│  │  • 创建任务队列                                                       │   │
+│  │  • 设置并发限制                                                       │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│      │                                                                     │
+│      ▼                                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │            🔀 智能策略选择                                           │   │
+│  │  ┌─────────────────┐                                               │   │
+│  │  │  并发策略       │  ←─ 股票数量多，系统负载低                    │   │
+│  │  │  • 多线程处理   │                                               │   │
+│  │  │  • 资源利用率高 │                                               │   │
+│  │  └─────────────────┘                                               │   │
+│      │                ┌─────────────────┐                               │   │
+│      │                │  串行策略       │  ←─ 股票数量少，需要精确控制    │   │
+│      │                │  • 顺序处理     │                               │   │
+│      │                │  • 错误易追踪     │                               │   │
+│      │                └─────────────────┘                               │   │
+│      │                                                                     │
+│      ▼ (根据策略选择)                                                      │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                    ⚡ 并发执行                                        │   │
+│  │                                                                             │
+│  │  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐        │   │
+│  │  │   Worker 1     │  │   Worker 2     │  │   Worker 3     │        │   │
+│  │  │                 │  │                 │  │                 │        │   │
+│  │  │  Stock 1       │  │  Stock 2       │  │  Stock 3       │        │   │
+│  │  │  • 数据收集     │  │  • 数据收集     │  │  • 数据收集     │        │   │
+│  │  │  • 分析处理     │  │  • 分析处理     │  │  • 分析处理     │        │   │
+│  │  │  • 决策生成     │  │  • 决策生成     │  │  • 决策生成     │        │   │
+│  │  └─────────────────┘  └─────────────────┘  └─────────────────┘        │   │
+│  │          │                     │                     │                  │   │
+│  │          └─────────────────────┼─────────────────────┘                  │   │
+│  │                                │                                       │   │
+│  │  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │  │                      进度监控                                       │   │
+│  │  │  • 实时进度回调                                                       │   │
+│  │  │  • 错误处理与重试                                                     │   │
+│  │  │  • 资源使用监控                                                       │   │
+│  │  └─────────────────────────────────────────────────────────────────────┘   │
+│      │                                                                     │
+│      ▼                                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                    📊 结果聚合                                        │   │
+│  │  • 收集所有分析结果                                                   │   │
+│  │  • 统计成功率/失败率                                                  │   │
+│  │  • 计算平均评分                                                       │   │
+│  │  • 识别最佳/最差表现                                                 │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│      │                                                                     │
+│      ▼                                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                    📈 批量报告生成                                     │   │
+│  │  • 生成摘要报告                                                       │   │
+│  │  • 排行榜分析                                                         │   │
+│  │  • 投资组合建议                                                       │   │
+│  │  • 数据导出                                                           │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│      │                                                                     │
+│      ▼                                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                      📤 OUTPUT: 批量结果                              │   │
+│  │  {                                                                     │   │
+│  │    'success': true,                                                   │   │
+│  │    'total_stocks': 5,                                                │   │
+│  │    'successful': 4,                                                  │   │
+│  │    'failed': 1,                                                      │   │
+│  │    'success_rate': 80.0,                                             │   │
+│  │    'average_score': 72.5,                                            │   │
+│  │    'top_performers': [...],                                          │   │
+│  │    'bottom_performers': [...],                                       │   │
+│  │    'summary_path': 'reports/batch_XXX.md'                            │   │
+│  │  }                                                                     │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3>3. 智能投资流程 (Flows模式)</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────────────────────┐
+│                         智能投资流程 (Flows)                               │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  📥 INPUT: [用户输入]                                                      │
+│      │                                                                     │
+│      ▼                                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                  SmartInvestmentFlow                                 │   │
+│  │                     智能投资流程                                     │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│      │                                                                     │
+│      ▼                                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                  🎯 初始化分析 (@start)                              │   │
+│  │  • 获取用户输入 (公司名称)                                           │   │
+│  │  • 初始化分析状态                                                    │   │
+│  │  • 设置分析参数                                                      │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│      │                                                                     │
+│      ▼                                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                 🔍 数据质量评估 (@router)                             │   │
+│  │  • 评估数据可获得性                                                   │   │
+│  │  • 检查数据完整性                                                     │   │
+│  │  • 分析公司重要性                                                     │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│      │                                                                     │
+│      ├─── 数据质量高 ──► ┌─────────────────────────────────────────────────┐   │
+│      │                │          📊 深度分析                             │   │
+│      │                │  • 完整基本面分析                                 │   │
+│      │                │  • 详细风险评估                                   │   │
+│      │                │  • 行业深度分析                                   │   │
+│      │                │  • 竞争对手分析                                   │   │
+│      │                └─────────────────────────────────────────────────┘   │
+│      │                                                                             │
+│      └─── 数据质量中等 ─► ┌─────────────────────────────────────────────────┐   │
+│                       │          📈 标准分析                             │   │
+│                       │  • 基本面分析                                     │   │
+│                       │  • 基础风险评估                                   │   │
+│                       │  • 行业概况分析                                   │   │
+│                       └─────────────────────────────────────────────────┘   │
+│                                                                             │
+│      └─── 数据质量低 ──► ┌─────────────────────────────────────────────────┐   │
+│                       │          📋 快速分析                             │   │
+│                       │  • 关键指标分析                                   │   │
+│                       │  • 简单风险评估                                   │   │
+│                       │  • 基本面快照                                     │   │
+│                       └─────────────────────────────────────────────────┘   │
+│                                                                             │
+│      ▼ (根据分析深度)                                                      │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                  🎯 智能决策 (@router)                                 │   │
+│  │  • 基于分析结果评分                                                   │   │
+│  │  • 评估投资价值                                                       │   │
+│  │  • 风险收益分析                                                       │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│      │                                                                     │
+│      ├─── 评分 ≥ 80 ──► ┌─────────────────────────────────────────────────┐   │
+│      │                │         💰 强烈买入                              │   │
+│      │                │  • 详细投资建议                                 │   │
+│      │                │  • 目标价位设定                                 │   │
+│      │                │  • 持有时间建议                                 │   │
+│      │                └─────────────────────────────────────────────────┘   │
+│      │                                                                             │
+│      ├─── 评分 60-79 ──► ┌─────────────────────────────────────────────────┐   │
+│      │                │          📈 买入                                  │   │
+│      │                │  • 适度投资建议                                 │   │
+│      │                │  • 风险提示                                     │   │
+│      │                │  • 分批建仓建议                                 │   │
+│      │                └─────────────────────────────────────────────────┘   │
+│      │                                                                             │
+│      └─── 评分 &lt; 60 ──► ┌─────────────────────────────────────────────────┐   │
+│                       │          ⚠️ 观望/卖出                             │   │
+│                       │  • 风险警告                                     │   │
+│                       │  • 减持建议                                     │   │
+│                       │  • 替代方案                                     │   │
+│                       └─────────────────────────────────────────────────┘   │
+│      │                                                                     │
+│      ▼                                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                  📋 报告生成 (@listen)                                │   │
+│  │  • 生成结构化报告                                                     │   │
+│  │  • 包含图表和数据                                                     │   │
+│  │  • 投资建议总结                                                       │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│      │                                                                     │
+│      ▼                                                                     │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                  📤 OUTPUT: 个性化分析结果                            │   │
+│  │  • 根据用户风险偏好调整建议                                           │   │
+│  │  • 提供多种投资策略选择                                               │   │
+│  │  • 持续监控建议                                                       │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h2>📋 详细功能说明</h2>
+<h3>1. 数据收集功能</h3>
+<h4>AkShare数据集成</h4>
+<ul>
+<li><strong>实时数据获取</strong>: 通过 AkShare 获取 A 股实时数据</li>
+<li><strong>历史数据</strong>: 支持多种时间周期的历史数据查询</li>
+<li><strong>财务数据</strong>: 财务报表、财务指标、行业对比数据</li>
+<li><strong>市场数据</strong>: 行情数据、资金流向、市场情绪</li>
+</ul>
+<h4>数据验证与清洗</h4>
+<ul>
+<li><strong>质量评估</strong>: 自动评估数据质量和完整性</li>
+<li><strong>异常检测</strong>: 识别和处理异常数据点</li>
+<li><strong>数据标准化</strong>: 统一数据格式和单位</li>
+<li><strong>缓存机制</strong>: 智能缓存减少重复请求</li>
+</ul>
+<h3>2. 分析功能</h3>
+<h4>基本面分析</h4>
+<ul>
+<li><strong>财务比率分析</strong>: PE、PB、ROE、ROA 等关键比率</li>
+<li><strong>盈利能力</strong>: 营收增长、净利润率、毛利率分析</li>
+<li><strong>估值分析</strong>: DCF估值、相对估值、行业对比</li>
+<li><strong>财务健康</strong>: 负债率、现金流、偿债能力评估</li>
+</ul>
+<h4>技术分析</h4>
+<ul>
+<li><strong>趋势分析</strong>: 移动平均线、趋势线、支撑阻力位</li>
+<li><strong>技术指标</strong>: RSI、MACD、KDJ、BOLLINGER 等指标</li>
+<li><strong>图表分析</strong>: K线形态、成交量分析、价格形态</li>
+<li><strong>交易信号</strong>: 买入/卖出信号生成</li>
+</ul>
+<h4>行业分析</h4>
+<ul>
+<li><strong>行业地位</strong>: 市场份额、竞争力分析</li>
+<li><strong>行业趋势</strong>: 发展前景、政策影响、技术变革</li>
+<li><strong>对比分析</strong>: 同行业公司对比分析</li>
+<li><strong>SWOT分析</strong>: 优势、劣势、机会、威胁分析</li>
+</ul>
+<h3>3. 风险评估功能</h3>
+<h4>风险识别</h4>
+<ul>
+<li><strong>市场风险</strong>: 系统性风险、市场波动风险</li>
+<li><strong>财务风险</strong>: 偿债风险、流动性风险、盈利风险</li>
+<li><strong>经营风险</strong>: 管理风险、战略风险、运营风险</li>
+<li><strong>行业风险</strong>: 政策风险、技术风险、竞争风险</li>
+</ul>
+<h4>风险量化</h4>
+<ul>
+<li><strong>风险评分</strong>: 0-100分风险量化评分</li>
+<li><strong>VaR计算</strong>: 风险价值评估</li>
+<li><strong>压力测试</strong>: 极端情况下的风险评估</li>
+<li><strong>敏感性分析</strong>: 关键因素变动影响分析</li>
+</ul>
+<h3>4. 投资决策功能</h3>
+<h4>投资建议生成</h4>
+<ul>
+<li><strong>评级系统</strong>: 六级评级体系（强烈买入到卖出）</li>
+<li><strong>目标价位</strong>: 基于估值的目标价格设定</li>
+<li><strong>投资策略</strong>: 长期持有、波段操作、价值投资等策略</li>
+<li><strong>资产配置</strong>: 建议配置比例和分散化建议</li>
+</ul>
+<h4>智能推荐</h4>
+<ul>
+<li><strong>个性化推荐</strong>: 基于用户风险偏好的个性化建议</li>
+<li><strong>时机选择</strong>: 买入/卖出时机建议</li>
+<li><strong>组合优化</strong>: 投资组合优化建议</li>
+<li><strong>替代方案</strong>: 备选投资标的建议</li>
+</ul>
+<h3>5. 报告生成功能</h3>
+<h4>自动报告生成</h4>
+<ul>
+<li><strong>结构化报告</strong>: 标准化的分析报告格式</li>
+<li><strong>图表可视化</strong>: 自动生成图表和数据可视化</li>
+<li><strong>多格式输出</strong>: 支持 Markdown、PDF、HTML 等格式</li>
+<li><strong>模板定制</strong>: 可定制的报告模板</li>
+</ul>
+<h4>智能摘要</h4>
+<ul>
+<li><strong>执行摘要</strong>: 关键结论和投资建议摘要</li>
+<li><strong>亮点突出</strong>: 重点关注的数据和发现</li>
+<li><strong>风险提示</strong>: 重要风险因素提示</li>
+<li><strong>行动建议</strong>: 具体的投资行动建议</li>
+</ul>
+<h3>6. 监控预警功能</h3>
+<h4>实时监控</h4>
+<ul>
+<li><strong>价格监控</strong>: 实时价格变动监控</li>
+<li><strong>指标监控</strong>: 关键指标变动监控</li>
+<li><strong>新闻监控</strong>: 相关新闻和公告监控</li>
+<li><strong>情绪监控</strong>: 市场情绪变化监控</li>
+</ul>
+<h4>智能预警</h4>
+<ul>
+<li><strong>价格预警</strong>: 价格突破预警</li>
+<li><strong>指标预警</strong>: 技术指标信号预警</li>
+<li><strong>新闻预警</strong>: 重要新闻公告预警</li>
+<li><strong>组合预警</strong>: 投资组合风险预警</li>
+</ul>
+<h4>通知系统</h4>
+<ul>
+<li><strong>邮件通知</strong>: 邮件预警通知</li>
+<li><strong>短信通知</strong>: 短信预警通知</li>
+<li><strong>App推送</strong>: 移动端推送通知</li>
+<li><strong>Webhook</strong>: 自定义 Webhook 通知</li>
+</ul>
+<h2>🛠️ 安装和配置</h2>
+<h3>1. 环境要求</h3>
+<ul>
+<li><strong>Python</strong>: 3.8+</li>
+<li><strong>操作系统</strong>: Windows/MacOS/Linux</li>
+<li><strong>内存</strong>: 建议 4GB 以上</li>
+<li><strong>网络</strong>: 需要访问 OpenAI API 和数据源</li>
+</ul>
+<h3>2. 依赖安装</h3>
+<pre><code class="language-bash"># 克隆项目
+git clone &lt;repository-url&gt;
+cd crewai_stock_analysis_system
+
+# 安装依赖
+pip install -r requirements.txt
+
+# 安装 AkShare (可选，用于 A 股数据)
+pip install akshare
+</code></pre>
+<h3>3. 环境配置</h3>
+<p>创建 <code>.env</code> 文件：</p>
+<pre><code class="language-bash"># OpenAI 配置
+OPENAI_API_KEY=your-openai-api-key-here
+OPENAI_MODEL_NAME=gpt-4o
+
+# Serper API (可选，用于网络搜索)
+SERPER_API_KEY=your-serper-api-key-here
+
+# 系统配置
+CACHE_TTL=3600
+MAX_WORKERS=5
+LOG_LEVEL=INFO
+</code></pre>
+<h3>4. 验证安装</h3>
+<pre><code class="language-bash"># 运行系统测试
+python test_final_system.py
+
+# 检查系统信息
+python main.py info
+</code></pre>
+<h2>📖 使用指南</h2>
+<h3>1. 命令行界面</h3>
+<h4>单股票分析</h4>
+<pre><code class="language-bash"># 基本用法
+python main.py single --company &quot;贵州茅台&quot; --ticker &quot;600519&quot;
+python main.py single --company &quot;紫光股份&quot; --ticker &quot;000938&quot;
+
+# 不使用缓存
+python main.py single --company &quot;贵州茅台&quot; --ticker &quot;600519&quot; --no-cache
+</code></pre>
+<h4>批量分析</h4>
+<pre><code class="language-bash"># 使用默认股票列表
+python main.py batch
+
+# 使用自定义股票列表文件
+python main.py batch --stocks-file stocks.txt
+
+# 设置并发数
+python main.py batch --max-workers 5
+</code></pre>
+<h4>交互式流程</h4>
+<pre><code class="language-bash"># 启动智能投资流程
+python main.py interactive
+
+# 启动批量分析流程
+python main.py batch-flow
+</code></pre>
+<p>股票列表文件格式 (<code>stocks.txt</code>):</p>
+<pre><code># 公司名,股票代码
+苹果公司,AAPL
+微软,MSFT
+谷歌,GOOGL
+亚马逊,AMZN
+特斯拉,TSLA
+</code></pre>
+<h3>2. Web界面使用</h3>
+<pre><code class="language-bash"># 启动Web应用
+python src/web_app.py
+
+# 访问地址
+http://localhost:5000
+</code></pre>
+<p>Web界面功能：
+- <strong>实时监控面板</strong>: 显示监控股票的实时状态
+- <strong>分析管理</strong>: 创建和管理分析任务
+- <strong>报告查看</strong>: 查看和下载分析报告
+- <strong>系统设置</strong>: 配置系统参数和预警规则</p>
+<h3>3. 编程接口使用</h3>
+<h4>基础使用</h4>
+<pre><code class="language-python">from src.stock_analysis_system import StockAnalysisSystem
+
+# 创建系统实例
+system = StockAnalysisSystem()
+
+# 分析单只股票
+result = system.analyze_stock(&quot;贵州茅台&quot;, &quot;600519&quot;)
+
+if result['success']:
+    print(f&quot;投资评级: {result['investment_rating']['rating']}&quot;)
+    print(f&quot;综合评分: {result['overall_score']:.1f}/100&quot;)
+    print(f&quot;报告路径: {result['report_path']}&quot;)
+</code></pre>
+<h4>批量分析</h4>
+<pre><code class="language-python"># 批量分析
+stocks = [
+    {'company': '微软', 'ticker': 'MSFT'},
+    {'company': '谷歌', 'ticker': 'GOOGL'},
+    {'company': '亚马逊', 'ticker': 'AMZN'}
+]
+
+results = system.analyze_multiple_stocks(stocks, max_workers=3)
+
+# 处理结果
+for result in results:
+    if result['success']:
+        print(f&quot;{result['company']}: {result['investment_rating']['rating']}&quot;)
+</code></pre>
+<h4>实时监控</h4>
+<pre><code class="language-python">from src.utils.monitor import StockMonitor
+
+# 创建监控器
+monitor = StockMonitor()
+
+# 添加监控股票
+monitor.add_stock_to_monitor(&quot;苹果公司&quot;, &quot;AAPL&quot;, interval=300)
+
+# 添加预警规则
+monitor.add_alert_rule(
+    &quot;price_alert&quot;,
+    &quot;AAPL&quot;,
+    &quot;price&quot;,
+    &quot;above&quot;,
+    180.0,
+    &quot;苹果股价突破180美元&quot;
+)
+
+# 启动监控
+monitor.start_monitoring()
+</code></pre>
+<h3>4. 高级功能使用</h3>
+<h4>自定义分析流程</h4>
+<pre><code class="language-python">from src.flows.investment_flow import SmartInvestmentFlow
+
+# 创建智能流程
+flow = SmartInvestmentFlow()
+
+# 自定义分析参数
+flow.set_analysis_depth(&quot;deep&quot;)
+flow.set_risk_tolerance(&quot;medium&quot;)
+flow.set_investment_horizon(&quot;long_term&quot;)
+
+# 运行流程
+result = flow.kickoff()
+</code></pre>
+<h4>批量分析优化</h4>
+<pre><code class="language-python">from src.utils.batch_analyzer import BatchStockAnalyzer
+
+# 创建批量分析器
+analyzer = BatchStockAnalyzer(max_workers=5)
+
+# 设置进度回调
+def progress_callback(progress):
+    print(f&quot;进度: {progress['percentage']:.1f}%&quot;)
+    print(f&quot;已完成: {progress['completed']}/{progress['total']}&quot;)
+
+analyzer.set_progress_callback(progress_callback)
+
+# 执行分析
+stocks = [
+    {'company': '苹果公司', 'ticker': 'AAPL'},
+    {'company': '微软', 'ticker': 'MSFT'},
+    # ... 更多股票
+]
+
+result = analyzer.analyze_multiple_stocks(
+    stocks,
+    strategy=&quot;adaptive&quot;,  # 自适应策略
+    timeout=300           # 超时时间
+)
+</code></pre>
+<h2>📊 工具和Agent详解</h2>
+<h3>1. 核心工具列表</h3>
+<h4>数据获取工具</h4>
+<ul>
+<li><strong>AkShareTool</strong>: A股数据获取，支持实时和历史数据</li>
+<li><strong>MarketDataTool</strong>: 市场数据获取，包括行情和资金流向</li>
+<li><strong>NewsSearchTool</strong>: 新闻搜索，获取相关新闻和公告</li>
+</ul>
+<h4>分析工具</h4>
+<ul>
+<li><strong>FundamentalAnalysisTool</strong>: 基本面分析，财务指标和估值分析</li>
+<li><strong>TechnicalAnalysisTool</strong>: 技术分析，技术指标和图表分析</li>
+<li><strong>RiskAssessmentTool</strong>: 风险评估，风险识别和量化分析</li>
+<li><strong>SentimentAnalysisTool</strong>: 情绪分析，市场情绪和新闻情绪分析</li>
+</ul>
+<h4>决策工具</h4>
+<ul>
+<li><strong>InvestmentAdvisorTool</strong>: 投资建议，策略制定和目标价位设定</li>
+<li><strong>ReportGenerationTool</strong>: 报告生成，自动化报告生成和格式化</li>
+<li><strong>QualityControlTool</strong>: 质量控制，分析结果验证和质量评估</li>
+</ul>
+<h3>2. Agent配置说明</h3>
+<h4>数据收集团队Agent</h4>
+<pre><code class="language-yaml">market_researcher:
+  role: &quot;市场研究员&quot;
+  goal: &quot;收集{company}的市场新闻、行业信息和公司动态&quot;
+  backstory: &quot;资深市场分析师，精通市场研究和行业分析&quot;
+  tools: [akshare_tool, serper_dev_tool, sentiment_analysis_tool]
+
+financial_data_expert:
+  role: &quot;财务数据专家&quot;
+  goal: &quot;获取并分析{company}的财务报表和关键财务指标&quot;
+  backstory: &quot;金融数据专家，精通财务数据分析和处理&quot;
+  tools: [akshare_tool, financial_calculator_tool]
+</code></pre>
+<h4>分析团队Agent</h4>
+<pre><code class="language-yaml">fundamental_analyst:
+  role: &quot;基本面分析师&quot;
+  goal: &quot;评估{company}的财务状况和内在价值&quot;
+  backstory: &quot;基本面分析专家，擅长财务分析和价值评估&quot;
+  tools: [fundamental_analysis_tool, financial_calculator_tool]
+
+risk_assessment_specialist:
+  role: &quot;风险评估师&quot;
+  goal: &quot;识别和量化{company}的投资风险&quot;
+  backstory: &quot;风险管理专家，精通风险识别和量化分析&quot;
+  tools: [risk_assessment_tool, financial_calculator_tool]
+</code></pre>
+<h4>决策团队Agent</h4>
+<pre><code class="language-yaml">investment_advisor:
+  role: &quot;投资策略顾问&quot;
+  goal: &quot;基于综合分析为{company}提供投资建议&quot;
+  backstory: &quot;资深投资顾问，擅长投资策略制定和风险控制&quot;
+  tools: [investment_advisor_tool, risk_assessment_tool]
+
+report_generator:
+  role: &quot;报告生成器&quot;
+  goal: &quot;生成{company}的详细投资分析报告&quot;
+  backstory: &quot;专业报告撰写员，擅长数据可视化和报告撰写&quot;
+  tools: [report_generation_tool, charting_tool]
+</code></pre>
+<h2>🔧 高级配置</h2>
+<h3>1. 性能优化</h3>
+<h4>缓存配置</h4>
+<pre><code class="language-python"># 在 StockAnalysisSystem 中配置
+system = StockAnalysisSystem()
+system.cache_ttl = 7200  # 2小时缓存
+system.max_cache_size = 1000  # 最大缓存数量
+</code></pre>
+<h4>并发配置</h4>
+<pre><code class="language-python"># 批量分析并发配置
+analyzer = BatchStockAnalyzer(
+    max_workers=10,     # 最大并发数
+    timeout=600,        # 超时时间(秒)
+    retry_count=3,      # 重试次数
+    strategy=&quot;adaptive&quot; # 自适应策略
+)
+</code></pre>
+<h3>2. 自定义工具开发</h3>
+<h4>创建自定义工具</h4>
+<pre><code class="language-python">from src.tools.base_tool import BaseTool
+
+class CustomAnalysisTool(BaseTool):
+    name: str = &quot;Custom Analysis Tool&quot;
+    description: str = &quot;自定义分析工具&quot;
+
+    def _run(self, input_data: str) -&gt; str:
+        # 实现自定义分析逻辑
+        result = self.custom_analysis(input_data)
+        return result
+
+    def custom_analysis(self, data):
+        # 自定义分析实现
+        return &quot;分析结果&quot;
+</code></pre>
+<h4>注册自定义工具</h4>
+<pre><code class="language-yaml"># 在 config/tools.yaml 中添加
+custom_analysis_tool:
+  name: &quot;自定义分析工具&quot;
+  description: &quot;执行自定义分析逻辑&quot;
+  module: &quot;src.tools.custom_tools&quot;
+  class: &quot;CustomAnalysisTool&quot;
+</code></pre>
+<h3>3. 预警规则配置</h3>
+<h4>价格预警</h4>
+<pre><code class="language-python">monitor.add_alert_rule(
+    &quot;price_breakout&quot;,
+    &quot;AAPL&quot;,
+    &quot;price&quot;,
+    &quot;above&quot;,
+    180.0,
+    &quot;苹果股价突破180美元&quot;
+)
+</code></pre>
+<h4>技术指标预警</h4>
+<pre><code class="language-python">monitor.add_alert_rule(
+    &quot;rsi_oversold&quot;,
+    &quot;AAPL&quot;,
+    &quot;indicator&quot;,
+    &quot;below&quot;,
+    30,
+    &quot;RSI指标低于30，超卖信号&quot;
+)
+</code></pre>
+<h4>评分预警</h4>
+<pre><code class="language-python">monitor.add_alert_rule(
+    &quot;score_drop&quot;,
+    &quot;AAPL&quot;,
+    &quot;score&quot;,
+    &quot;below&quot;,
+    60,
+    &quot;综合评分低于60分&quot;
+)
+</code></pre>
+<h2>🧪 测试和调试</h2>
+<h3>1. 单元测试</h3>
+<pre><code class="language-bash"># 运行所有测试
+python -m pytest tests/
+
+# 运行特定测试
+python -m pytest tests/test_stock_analysis_system.py -v
+
+# 运行性能测试
+python -m pytest tests/test_performance.py -v
+</code></pre>
+<h3>2. 集成测试</h3>
+<pre><code class="language-bash"># 运行系统集成测试
+python test_final_system.py
+
+# 测试特定功能
+python main.py single --company &quot;测试公司&quot; --ticker &quot;TEST&quot;
+</code></pre>
+<h3>3. 调试模式</h3>
+<pre><code class="language-bash"># 启用调试日志
+export LOG_LEVEL=DEBUG
+python main.py single --company &quot;苹果公司&quot; --ticker &quot;AAPL&quot;
+
+# 查看详细执行过程
+python src/flows/investment_flow.py
+</code></pre>
+<h2>🔒 安全和合规</h2>
+<h3>1. API密钥管理</h3>
+<ul>
+<li>使用环境变量存储敏感信息</li>
+<li>定期轮换API密钥</li>
+<li>监控API使用情况</li>
+<li>设置使用限额</li>
+</ul>
+<h3>2. 数据安全</h3>
+<ul>
+<li>本地数据加密存储</li>
+<li>安全的文件权限设置</li>
+<li>敏感信息脱敏处理</li>
+<li>访问日志记录</li>
+</ul>
+<h3>3. 合规性考虑</h3>
+<ul>
+<li>遵守数据使用条款</li>
+<li>投资建议免责声明</li>
+<li>风险提示和警示</li>
+<li>监管合规要求</li>
+</ul>
+<h2>📈 性能监控</h2>
+<h3>1. 系统监控</h3>
+<ul>
+<li>CPU和内存使用率</li>
+<li>网络请求延迟</li>
+<li>API调用成功率</li>
+<li>缓存命中率</li>
+</ul>
+<h3>2. 业务监控</h3>
+<ul>
+<li>分析成功率</li>
+<li>平均响应时间</li>
+<li>错误率和异常</li>
+<li>用户满意度</li>
+</ul>
+<h3>3. 性能优化</h3>
+<ul>
+<li>数据库查询优化</li>
+<li>缓存策略优化</li>
+<li>并发处理优化</li>
+<li>内存使用优化</li>
+</ul>
+<h2>🚨 故障排除</h2>
+<h3>1. 常见错误</h3>
+<h4>API密钥错误</h4>
+<pre><code>错误：缺少必要的环境变量: OPENAI_API_KEY
+解决方案：在.env文件中设置正确的API密钥
+</code></pre>
+<h4>网络连接错误</h4>
+<pre><code>错误：网络请求失败
+解决方案：检查网络连接，设置代理，或重试
+</code></pre>
+<h4>数据获取失败</h4>
+<pre><code>错误：数据获取失败
+解决方案：检查股票代码格式，确认数据源可用
+</code></pre>
+<h3>2. 性能问题</h3>
+<h4>响应缓慢</h4>
+<ul>
+<li>减少并发数量</li>
+<li>启用缓存机制</li>
+<li>优化数据查询</li>
+<li>升级硬件配置</li>
+</ul>
+<h4>内存不足</h4>
+<ul>
+<li>减少批量处理数量</li>
+<li>清理缓存数据</li>
+<li>优化数据结构</li>
+<li>增加虚拟内存</li>
+</ul>
+<h3>3. 数据质量问题</h3>
+<h4>数据不完整</h4>
+<ul>
+<li>检查数据源状态</li>
+<li>验证股票代码</li>
+<li>重试数据获取</li>
+<li>使用备用数据源</li>
+</ul>
+<h4>数据异常</h4>
+<ul>
+<li>启用数据验证</li>
+<li>设置异常阈值</li>
+<li>手动数据修正</li>
+<li>质量监控报警</li>
+</ul>
+<h2>🤝 贡献指南</h2>
+<h3>1. 开发环境设置</h3>
+<pre><code class="language-bash"># 克隆项目
+git clone &lt;repository-url&gt;
+cd crewai
+
+# 创建虚拟环境
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+venv\Scripts\activate     # Windows
+
+# 安装开发依赖
+pip install -r requirements-dev.txt
+</code></pre>
+<h3>2. 代码规范</h3>
+<ul>
+<li>遵循PEP 8代码规范</li>
+<li>使用类型注解</li>
+<li>编写单元测试</li>
+<li>添加文档注释</li>
+</ul>
+<h3>3. 提交流程</h3>
+<ol>
+<li>Fork 项目</li>
+<li>创建功能分支</li>
+<li>提交代码变更</li>
+<li>创建 Pull Request</li>
+<li>代码审查和合并</li>
+</ol>
+<h2>📄 许可证</h2>
+<p>本项目采用 MIT 许可证 - 详见 <a href="LICENSE">LICENSE</a> 文件。</p>
+<h2>🙏 致谢</h2>
+<ul>
+<li><a href="https://github.com/joaomdmoura/crewAI" target="_blank" rel="noopener">CrewAI</a> - 多Agent框架</li>
+<li><a href="https://openai.com/" target="_blank" rel="noopener">OpenAI</a> - AI模型支持</li>
+<li><a href="https://github.com/akfamily/akshare" target="_blank" rel="noopener">AkShare</a> - 金融数据获取</li>
+<li><a href="https://serper.dev/" target="_blank" rel="noopener">Serper</a> - 搜索API服务</li>
+</ul>
+<h2>📞 支持和反馈</h2>
+<ul>
+<li>📧 邮箱支持：<a href="mailto:support@example.com">support@example.com</a></li>
+<li>🐛 问题报告：<a href="https://github.com/your-repo/issues" target="_blank" rel="noopener">GitHub Issues</a></li>
+<li>📖 文档：<a href="https://github.com/your-repo/wiki" target="_blank" rel="noopener">项目Wiki</a></li>
+<li>💬 社区讨论：<a href="https://github.com/your-repo/discussions" target="_blank" rel="noopener">GitHub Discussions</a></li>
+</ul>
+<hr />
+<h2>⚠️ 免责声明</h2>
+<p><strong>重要提醒</strong>：本系统提供的分析结果和建议仅供参考，不构成投资建议。投资有风险，决策需谨慎。</p>
+<ul>
+<li>本系统基于公开数据和AI模型分析，可能存在误差</li>
+<li>股票市场具有不确定性，历史表现不代表未来结果</li>
+<li>用户应根据自身风险承受能力做出投资决策</li>
+<li>建议结合多方信息和专业投资顾问建议</li>
+<li>开发者不对使用本系统造成的投资损失负责</li>
+</ul>
+<p><strong>使用本系统即表示您已理解并同意以上免责声明。</strong></p>
+<hr />
+<p><em>最后更新时间：2025-09-18</em>
+<em>版本号：v1.0.0</em>
+<em>维护者：CrewAI股票分析系统团队</em></p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

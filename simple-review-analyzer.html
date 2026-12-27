@@ -75,6 +75,7 @@
         <div class="hero-badge">电商评论 · VOC 用户之声</div>
         <h1>电商评论 VOC 分析工具</h1>
         <p>好评差评混成堆、没空一条条看？丢一份评论 CSV 进去，它还你打标明细、深度洞察报告和一个可视化看板。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/simple-review-analyzer/01.png" alt="电商评论 VOC 分析工具" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">52</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🔍</span><span class="stat-label">商业工具</span></div>
@@ -216,6 +217,153 @@
             <div class="category-content">A: 打标是 AI 理解后的归纳，适合找方向和做展示，关键结论建议回原评论核对。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/simple-review-analyzer" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>AI驱动的电商评论深度分析工具，支持22维度智能标签、用户画像识别、VOC洞察和可视化看板生成。</p>
+<h2>特性</h2>
+<h3>22维度智能标签系统</h3>
+<p>全面覆盖评论信息的8大维度：
+- <strong>人群维度 (4)</strong>: 性别、年龄段、职业、购买角色
+- <strong>场景维度 (1)</strong>: 使用场景
+- <strong>功能维度 (2)</strong>: 满意度、具体功能
+- <strong>质量维度 (3)</strong>: 材质、做工、耐用性
+- <strong>服务维度 (5)</strong>: 发货速度、包装质量、客服响应、退换货、保修
+- <strong>体验维度 (4)</strong>: 舒适度、易用性、外观设计、价格感知
+- <strong>市场维度 (2)</strong>: 竞品对比、复购意愿
+- <strong>情感维度 (1)</strong>: 总体评价</p>
+<h3>三位一体输出</h3>
+<ol>
+<li><strong>CSV标签数据</strong>: 原始评论 + 22维度 AI 标签</li>
+<li><strong>Markdown洞察报告</strong>: 战略机会点、痛点、优化建议</li>
+<li><strong>HTML可视化看板</strong>: 交互式图表、黑金设计</li>
+</ol>
+<h2>快速开始</h2>
+<h3>安装</h3>
+<pre><code class="language-bash"># 克隆到 Claude Code skills 目录
+cp -r review-analyzer-skill ~/.claude/skills/
+
+# 或直接使用
+cd review-analyzer-skill
+</code></pre>
+<h3>使用</h3>
+<p>在 Claude Code 中用自然语言调用：</p>
+<pre><code class="language-bash"># 示例1：指定文件分析
+请分析这个产品的评论：reviews.csv
+
+# 示例2：描述需求
+帮我做一下竞品评论的深度分析
+
+# 示例3：指定数量
+分析最近100条评论数据
+</code></pre>
+<h2>CSV 文件格式要求</h2>
+<p><strong>必需列</strong>（自动模糊匹配）：
+- 评论内容：内容/评价/body/review/text/comment
+- 评分：打分/rating/score/star</p>
+<p><strong>可选列</strong>：
+- 时间：时间/date/日期/time
+- 标题：标题/title/summary
+- 用户名：用户/user/username</p>
+<h2>输出文件</h2>
+<p>分析完成后，将在 <code>output/</code> 目录生成三种报告：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>格式</th>
+<th>内容说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>评论采集及打标数据_{ASIN}.csv</code></td>
+<td>CSV</td>
+<td>原始评论 + 22维度标签数据</td>
+</tr>
+<tr>
+<td><code>分析洞察报告_{ASIN}.md</code></td>
+<td>Markdown</td>
+<td>深度洞察分析与建议</td>
+</tr>
+<tr>
+<td><code>可视化洞察报告_{ASIN}.html</code></td>
+<td>HTML</td>
+<td>高品质可视化看板</td>
+</tr>
+</tbody>
+</table>
+<h2>目录结构</h2>
+<pre><code>review-analyzer-skill/
+├── skill.md              # Skill 定义文件
+├── README.md             # 说明文档
+├── prompts/              # 提示词模板
+│   ├── tagging.txt      # 单条评论打标
+│   ├── tagging_batch.txt # 批量打标
+│   └── insights.txt     # 洞察报告生成
+├── templates/            # 输出模板
+│   └── report.html      # HTML 可视化模板
+├── utils/               # 工具脚本
+│   ├── csv_reader.sh    # CSV 读取
+│   ├── tagging_core.sh  # 标签提取核心
+│   ├── insights_generator.sh  # 洞察报告生成
+│   ├── html_generator.sh  # HTML 生成
+│   ├── analyzer_controller.sh  # 主控制器
+│   ├── merge_csv.py     # CSV 合并工具
+│   └── test.sh          # 测试脚本
+└── output/              # 输出目录
+</code></pre>
+<h2>工作流程</h2>
+<ol>
+<li><strong>参数收集</strong>：询问分析数量（100条/300条/全部）</li>
+<li><strong>CSV解析</strong>：读取并处理CSV文件</li>
+<li><strong>批量打标</strong>：每批最多30条评论并发处理</li>
+<li><strong>统计分析</strong>：计算情感分布、用户画像等</li>
+<li><strong>报告生成</strong>：生成洞察报告和可视化看板</li>
+</ol>
+<h2>测试</h2>
+<p>运行测试脚本验证安装：</p>
+<pre><code class="language-bash">cd utils
+chmod +x test.sh
+./test.sh
+</code></pre>
+<h2>依赖</h2>
+<ul>
+<li><strong>必需</strong>: Bash, sed, awk, grep</li>
+<li><strong>推荐</strong>: Python3 (用于CSV合并)</li>
+<li><strong>推荐</strong>: jq (用于JSON处理)</li>
+</ul>
+<h2>使用场景</h2>
+<h3>场景1：产品优化</h3>
+<p>分析自己产品的评论，发现用户痛点，优化产品功能和设计。</p>
+<h3>场景2：竞品分析</h3>
+<p>分析竞品评论，了解竞争对手的优势和劣势，寻找差异化机会。</p>
+<h3>场景3：市场调研</h3>
+<p>批量分析多个产品的评论，了解市场需求、用户偏好和行业趋势。</p>
+<h3>场景4：用户洞察</h3>
+<p>深度了解目标用户群体，构建精准用户画像，优化营销策略。</p>
+<h2>注意事项</h2>
+<ol>
+<li><strong>分析数量</strong>: 推荐选择 100 条评论以平衡速度与质量</li>
+<li><strong>并发限制</strong>: 每批最多处理 30 条评论</li>
+<li><strong>输出目录</strong>: 默认 output/，可自定义</li>
+<li><strong>编码支持</strong>: UTF-8/GBK/GB2312 自动检测</li>
+</ol>
+<h2>技术架构</h2>
+<ul>
+<li><strong>不依赖 Python</strong>: 使用 Bash 脚本处理核心逻辑</li>
+<li><strong>AI 驱动</strong>: 使用 Claude 内置模型进行标签提取和分析</li>
+<li><strong>批量处理</strong>: 支持并发处理提高效率</li>
+<li><strong>模块化设计</strong>: 各模块独立，易于维护和扩展</li>
+</ul>
+<h2>License</h2>
+<p>MIT</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

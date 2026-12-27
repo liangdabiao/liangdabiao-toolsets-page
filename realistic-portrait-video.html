@@ -75,6 +75,7 @@
         <div class="hero-badge">视频与动画类 · 63 star</div>
         <h1>给一张人物照片，怎么让 AI 拍出真人感视频而不是塑料脸？</h1>
         <p>真人质感 AI 视频的提示词和管线。两条路：单张人物图生视频——不换脸、有真人质感的中文提示词和防崩负面词；多镜头短片——文→资→视→剪全流程，连对白口型一起做。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/realistic-portrait-video/01.png" alt="给一张人物照片，怎么让 AI 拍出真人感视频而不是塑料脸？" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">63</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🎬</span><span class="stat-label">视频与动画类</span></div>
@@ -204,6 +205,362 @@
             <div class="category-content">A: 它是给 Agent 用的 Skill，不是视频模型本身；出片质量取决于参考图和模型。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/realistic-portrait-video" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<blockquote>
+<p>一句话：<strong>把人物照片或一段故事，变成「AI 视频模型」能看懂的中文提示词与可执行管线——不换脸、没有 AI 味、像真实摄影机拍出来的。</strong></p>
+<p>覆盖两类任务：<strong>单条图生视频</strong>（一张照片 → 一条会动的视频）与<strong>多镜头叙事短片</strong>（一个故事 → 一支分镜短片）。
+适用于 即梦、Seedance、可灵、Veo、Runway 等所有图生视频 / 多模态参考类模型。</p>
+</blockquote>
+<hr />
+<h2>实际测试效果：</h2>
+<p>B站视频地址：https://www.bilibili.com/video/BV1Z9kCzVEBj/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<p>https://www.bilibili.com/video/BV1wzkzzME7i/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<h2>一、它解决什么问题？</h2>
+<p>用 AI 让照片里的人物动起来，你大概率踩过这三个坑：</p>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>换脸</strong></td>
+<td>提示词照抄别人的爆款，出来的人变成另一个人</td>
+<td>图像和文字打架时，<strong>模型更听文字</strong>——文字里写了别人的五官、痣、光影，脸就跟着文字走了</td>
+</tr>
+<tr>
+<td><strong>AI 味</strong></td>
+<td>皮肤像磨皮蜡像、背景像贴图</td>
+<td>提示词只写形容词（"唯美、精致、高级感"），模型只能用训练集里的"平均值"补细节，<strong>平均值就是 AI 味的来源</strong></td>
+</tr>
+<tr>
+<td><strong>机械感</strong></td>
+<td>眨眼像节拍器、转头像提线木偶</td>
+<td>手写的时间点是等间隔的，眼睛、头、头发一起动</td>
+</tr>
+</tbody>
+</table>
+<p>做短片时还会踩第四个坑：</p>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>场景断裂</strong></td>
+<td>三段视频像是三个不同的故事</td>
+<td>多段视频<strong>各自独立生成</strong>，没有任何跨镜约束——哪怕共用同一张参考图</td>
+</tr>
+</tbody>
+</table>
+<p>这个 Skill 把这四个坑全部用<strong>可执行的规则</strong>堵死。</p>
+<hr />
+<h2>二、两条核心思想（随任务类型切换）</h2>
+<h3>1. 单条图生视频：<strong>脸交给图，文字只管动作。</strong></h3>
+<p>这是方法论起点，不是硬约束。拆开说就是两条默认做法：</p>
+<ol>
+<li><strong>五官默认一个字都不写。</strong> 长相交给首帧照片锁定，提示词里只放一句"用首帧锁定同一张脸……五官比例全程不变"。任何"瓜子脸、高挺鼻、杏仁眼"都可能和照片打架。若用户明确要求某种长相或表情，按需求写。</li>
+<li><strong>优先写"能被摄影机拍下来的物理事实"。</strong> 不写"她很温柔"，而写"约 1.62 秒她眨了一次眼，上睑下落，1.67 秒睫毛压成细线，1.83 秒回到原开度"。写得越物理，模型越没有"自由发挥（编造平均值）"的空间。抽象情绪词在表演需要时仍可用。</li>
+</ol>
+<p>配套的还有一套<strong>帧级时间轴</strong>：所有动作时间点严格落在视频帧率的整数帧上（如 24fps 的 1.62 = 第 39 帧），眨眼间隔长短不一（1.96s / 1.33s / 1.38s / 2.58s），并且结尾<strong>在一次眨眼合闭后的回升途中准时切断</strong>——像从一段真实拍摄里剪出来的。</p>
+<h3>2. 多镜头短片：<strong>提示词是故事，不是检查表。</strong></h3>
+<p>弧线、轴线、因果、承接、运镜是<strong>内在功底</strong>，化进句子里，不当术语标签贴进正文。同时：</p>
+<ul>
+<li><strong>一致性靠参考图，不靠文字禁令。</strong> 角色一张图（纯白底、i2i 派生锁脸）、场景一张图（<strong>无人</strong>、t2i 生成）、道具一张图——<strong>一张图只管一件事</strong>。</li>
+<li><strong>多镜头不要多条视频拼。</strong> 多条独立视频之间没有任何跨镜约束。<strong>一次生成一条含多镜头段落的视频</strong>，物理上不可能有接缝。</li>
+<li><strong>Seedance 原生出语音与口型。</strong> 台词逐字写在角色说话的那一刻，只写音效会导致成片全哑。</li>
+</ul>
+<p>详见 <a href="references/storyboard-protocol.md"><code>references/storyboard-protocol.md</code></a>。</p>
+<hr />
+<h2>三、Skill 的完整工作流</h2>
+<h3>路线 A · 单条图生视频</h3>
+<pre><code class="language-text">你的照片
+   │
+   ▼
+① 首帧体检 ──── 查水印/按钮/第二张脸 → 提醒裁图
+   │            判断鼻尖朝向 → 定安全转头方向（优先不翻出没拍到的半边脸）
+   │            盘点照片里真实存在的元素（痣、耳环、发丝、光源……）
+   ▼
+② 推演时间轴 ── 直接推理出整帧对齐、非等间隔的逐秒表演节奏（不跑脚本）
+   ▼
+③ 撰写提示词 ── 按 7 段式骨架 + 动态负面词，产出可直接复制的成品
+   ▼
+④ 交付前自查 ─ 五官描述 / 安全转向 / 不无中生有 / 整帧非等间隔 / 先后链 / 表演幅度 / 即拿即用
+</code></pre>
+<ul>
+<li><strong>模式 A · 看图直出</strong>：丢一张人物图进来 → 直接得到成品提示词 + 负面词。</li>
+<li><strong>模式 B · 爆款手术改写</strong>：丢一张<strong>你的</strong>图 + 一条<strong>别人的</strong>爆款提示词 → 按"保留怎么动、删掉长什么样"做手术，输出适配你这张图的版本。</li>
+</ul>
+<h3>路线 B · 分镜短片</h3>
+<pre><code class="language-text">故事 / 大纲
+   │
+   ▼
+① 文 ── 剧本（每集 15 秒，镜头 △ 开头，台词带情绪标注）
+   ▼
+② 资 ── 角色 C01（i2i 白底，锁脸）· 场景 S01（t2i，无人）· 道具 P01
+   │        资产跨集复用，这是跨集不换脸换景的唯一依据
+   ▼
+③ 视 ── 分镜提示词（弧线 + 时间轴 + 逐字对白 + 声音散文）
+   │        一次生成一条含多镜头段落的视频，m2v 挂资产图
+   ▼
+④ 剪 ── 抽帧接力 / 延长视频 / 残次镜头修补
+   ▼
+⑤ 成片自检 ─ 抽 5 帧查一致性 · 查景别变化 · 查关键道具 · 分段 RMS 查音轨
+</code></pre>
+<hr />
+<h2>四、目录结构</h2>
+<pre><code class="language-text">realistic-portrait-video/
+├── README.md                              ← 本文件
+├── SKILL.md                               ← 主流程：任务路由、铁律、模式 A/B/C 工作流
+└── references/
+    ├── methodology-and-anatomy.md         ← 8 大物理支柱、安全转向几何、解剖级眨眼光学词库、负面词动态增删表（模式 A/B）
+    ├── prompt-template-and-example.md     ← 7 段式骨架 + 9 秒完整范例 + 模式 B 手术改写规范（模式 A/B）
+    ├── storyboard-protocol.md             ← 分镜短片完整协议：资产法、剧本、模板、声音写法、检查表（模式 C）
+    └── seedance-cli-reference.md          ← 即梦 CLI 实测事实：模式语义、参考图规则、命令、踩坑
+</code></pre>
+<blockquote>
+<p><strong>本 skill 不含脚本。</strong> 时间轴推演、景别编排、台词语速核算、声音动态线设计，全部由 LLM 直接推理完成——这些是创作判断，写成脚本反而会退化成机械执行。CLI 调用、轮询、下载、校验这类确定性动作，由 Agent 直接用 shell 执行，不需要封装。</p>
+</blockquote>
+<hr />
+<h2>五、快速开始</h2>
+<h3>方式 1 · 作为 ZCode / Claude Code 等 Agent 的 Skill 安装</h3>
+<p>把整个 <code>realistic-portrait-video/</code> 文件夹放进项目的 <code>.agents/skills/</code>（项目级）或 <code>~/.agents/skills/</code>（全局）：</p>
+<pre><code class="language-bash"># 项目级（推荐，只在当前项目生效）
+cp -r realistic-portrait-video 你的项目/.agents/skills/
+
+# 全局（所有项目生效）
+cp -r realistic-portrait-video ~/.agents/skills/
+</code></pre>
+<p>然后直接对 Agent 说：</p>
+<ul>
+<li><em>"帮我把这张照片做成逼真视频提示词"</em>（附图）</li>
+<li><em>"这是我的图和一条别人的爆款提示词，帮我改写成不换脸的版本"</em>（附图 + 提示词）</li>
+</ul>
+<h3>方式 2 · 没有 Agent 环境？手动用法照样能用</h3>
+<ol>
+<li>把 <code>references/</code> 下两个文件 + 你的照片发给任意 AI（ChatGPT / Claude / Gemini）；</li>
+<li>告诉它："严格按照这两个文档的方法，为我的照片生成 7 段式图生视频提示词"；</li>
+<li>把生成的提示词复制到你的视频模型即可。</li>
+</ol>
+<hr />
+<h2>六、产出长什么样？（7 段式结构速览）</h2>
+<pre><code class="language-text">（总控段）时长/画幅/帧率 + 镜头方式 + 全片动作弧线（含口型与表情，按表演需要写）
+开场构图与镜头      构图沿用首帧 + 转头时的画框偏移 + 背景透视锁定
+人物面貌与近摄细节  一致性锁定句 + 照片里真实的标记 + 解剖级眨眼机制
+光、色彩与清晰度    唯一光源 + 眼神光随眼球走 + 光斑固定在空间原位
+头发、呼吸与动作幅度 发丝滞后/耳环摆动/衣料光泽 + 呼吸压制 + 眼→头→发丝先后链
+逐秒表演            按整帧时间轴逐段展开，结尾在眨眼回升途中切断
+连续性              全片契约：同一个人 / 同一扇窗 / 同一个镜头 / 眨眼各不相同
+负面提示词          按你的照片动态裁剪的防崩清单（约 50 项）
+</code></pre>
+<p>每一项都只写<strong>你照片里真实存在的东西</strong>——照片里没有耳环，提示词和负面词里就不会出现耳环。</p>
+<hr />
+<h2>七、核心规则速查（推荐做法与原因）</h2>
+<h3>通用铁律</h3>
+<table>
+<thead>
+<tr>
+<th>规则</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>先报价 → 等用户明确确认 → 才执行</strong></td>
+<td>"报了价"不等于"拿到确认"；授权是<strong>项目级</strong>的，不能跨项目继承</td>
+</tr>
+<tr>
+<td>生成前把<strong>实际推送的提示语原文 + 参考图清单 + 命令</strong>给用户过目</td>
+<td>用户要的是逐条可核对，不是自我评估摘要</td>
+</tr>
+<tr>
+<td>交付<strong>成片文件本身</strong>，不用抽帧拼图代替</td>
+<td>用户要看的永远是视频本身</td>
+</tr>
+<tr>
+<td>发现问题<strong>不自行重做</strong>，先说明方案等确认</td>
+<td>积分很贵，重做一次是真金白银</td>
+</tr>
+<tr>
+<td>水印默认不管，<strong>不要为躲水印牺牲画面</strong></td>
+<td>平台行为，提示词写了也去不掉</td>
+</tr>
+</tbody>
+</table>
+<h3>单条图生视频（模式 A/B）</h3>
+<table>
+<thead>
+<tr>
+<th>推荐做法</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>五官默认只写一致性锁定句，不写形态形容词（用户另有要求时按需求写）</td>
+<td>模型听文字不听图，五官形态词可能诱发换脸</td>
+</tr>
+<tr>
+<td>转头优先朝鼻尖已朝向的一侧，避免翻出没拍到的半边脸（表演需要时可放宽）</td>
+<td>模型只能现编未见侧 → 可能退化成"默认脸"</td>
+</tr>
+<tr>
+<td>照片里没有的东西不主动写（痣/毛孔/绒毛/光斑）</td>
+<td>文字与图打架 → 五官漂移</td>
+</tr>
+<tr>
+<td>时间点尽量落在整数帧，眨眼间隔长短不一</td>
+<td>等间隔 = 节拍器 → 机械感</td>
+</tr>
+<tr>
+<td>动作先后链：眼先动 → 头跟上 → 发丝/配饰最后</td>
+<td>同步动 = 提线木偶感</td>
+</tr>
+<tr>
+<td>镜头、口型、表情幅度按作品需要定；大幅动作是变脸高发点，用负面词和首帧锁定控制</td>
+<td>变脸风险与表演需求之间取平衡</td>
+</tr>
+<tr>
+<td>负面词逐条点名真实穿帮，并按照片动态增删</td>
+<td>笼统的"低画质、模糊"毫无用处</td>
+</tr>
+</tbody>
+</table>
+<h3>分镜短片（模式 C）</h3>
+<table>
+<thead>
+<tr>
+<th>推荐做法</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生视频用 <strong><code>m2v</code></strong>，不用首帧模式</td>
+<td>首帧模式把构图钉死在原图上，场景无法自由展开</td>
+</tr>
+<tr>
+<td><strong>一张图只管一件事</strong>：角色一张 / 场景一张 / 道具一张</td>
+<td>一张图想同时锁脸锁景 → 人物背景污染场景</td>
+</tr>
+<tr>
+<td><strong>角色资产用 i2i 从目标照片派生</strong></td>
+<td>t2i 重新生成的脸 = 换脸</td>
+</tr>
+<tr>
+<td><strong>场景资产必须无人</strong></td>
+<td>场景图里有人 → 那个人被当成主体，身份错乱</td>
+</tr>
+<tr>
+<td><strong>一次生成一条含多镜头段落的视频</strong></td>
+<td>多条独立视频之间没有任何跨镜约束，必然断裂</td>
+</tr>
+<tr>
+<td>提示词写成<strong>电影小说</strong>，不写检查表/坐标/负面词段</td>
+<td>施工表文体出片会被评"死板、愚蠢、笨拙"</td>
+</tr>
+<tr>
+<td><strong>台词逐字写在说话那一刻</strong> + 【声音】段声明口型同步</td>
+<td>Seedance 原生出语音口型；只写音效会成片全哑</td>
+</tr>
+<tr>
+<td>一致性靠<strong>资产图</strong>，不写"全程一致/禁止换脸"</td>
+<td>文字禁令对扩散模型无效，参考图才有效</td>
+</tr>
+<tr>
+<td>成本只跟<strong>总时长</strong>走，切几段不影响价格</td>
+<td>别用"分段能省钱"当决策理由——那是假理由</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>八、实测效果</h2>
+<h3>单条图生视频（小云雀 Pippit 平台）</h3>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>配置</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seedance 2.5 Flash</td>
+<td>480p · 4s · 首帧模式</td>
+<td>✅ 全片零换脸，动作弧线逐秒命中</td>
+</tr>
+<tr>
+<td>Seedance 2.0 Mini</td>
+<td>720p · 9s · 首帧模式</td>
+<td>✅ 同上，且 720p 细节更扎实</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>以下为 2026-12-03 那两次测试的实际观察记录，仅描述当时设定，不代表本 skill 的要求。
+两次生成中：人物骨相、花钿、步摇、耳环全程零漂移；眨眼间隔自然（1.96/1.33/1.38/2.58s）；全程闭口；单一窗光稳定；固定机位无运镜。</p>
+</blockquote>
+<h3>分镜短片（即梦 CLI · 史湘云梦蝶 · 2026-12-03）</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>配置</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>角色资产 C01</td>
+<td>Seedream 5.5 · i2i · 3:4 · 2K</td>
+<td>✅ 人从原背景剥到白底，发髻/绢花/珍珠流苏/耳坠/服饰全保留，脸零漂移</td>
+</tr>
+<tr>
+<td>场景资产 S01</td>
+<td>Seedream 5.5 · t2i · 9:16 · 2K</td>
+<td>✅ 无人芍药圃 + 青石板 + 白墙黛瓦，正打机位，光从右上</td>
+</tr>
+<tr>
+<td>视频 E01</td>
+<td>Seedance 2.5 Flash · m2v · 480p · 15s</td>
+<td>✅ 5 个镜头段落全部执行（景别按 中景→近景→特写→近景→后拉变化）；场景五帧完全统一；无换脸</td>
+</tr>
+</tbody>
+</table>
+<p>抽帧验证记录：第 1 帧中景握酒盏 → 第 2 帧近景酒盏滑落 → 第 3 帧面部特写眼皮下眼球急转 → 第 4 帧蝴蝶停在鼻尖前、嘴部张开说台词 → 第 5 帧后拉全景躺石板。<strong>背景、光位、花丛、墙垣全程一致</strong>。</p>
+<p>音轨验证（分段 RMS）：4–5s 酒盏磕石面脆响峰值；<strong>10–12s 台词段明显峰值</strong>；其余为环境底噪。台词未被吞掉。</p>
+<blockquote>
+<p>同一项目的前一版（3 条独立 5 秒视频拼接）因场景完全断裂被判失败，复盘结论已写入 <code>references/storyboard-protocol.md</code> 第一节。</p>
+</blockquote>
+<hr />
+<h2>九、来源与致谢</h2>
+<ul>
+<li>方法论源自 <strong>WaytoAGI 转载文章《一条 6000 字的 Muse 提示词，为什么能逼真到这个程度？翻车全记录与保姆级 skill》</strong>（原文：<code>https://x.com/Kainative/status/212622002</code>，2026-11-27）；</li>
+<li>原始提示词来自 X 用户 <strong>@bobolv235824</strong> 公开分享的实拍对照视频（<code>https://x.com/bobolv235824/status/2125565638341263658</code>）；</li>
+<li>模式 C 的资产法与分镜范式吸收了 <code>seedance-storyboard-generator-realman</code> 的实践结论，并结合 2026-12-03 史湘云梦蝶项目的失败复盘（多镜场景断裂）修正；</li>
+<li>本仓库是对该公开方法论的工程化整理：拆解成可复现的规则、脚本与提示词骨架。感谢原作者的慷慨分享。</li>
+<li>仅用于学习与个人创作，请遵守各视频平台的内容规范。</li>
+<li>感谢社区支持： https://linux.do</li>
+</ul>
+<hr />
+<h2>十、License</h2>
+<p>MIT</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

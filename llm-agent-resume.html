@@ -44,6 +44,7 @@
                     基于大型语言模型（LLM）的智能简历筛选系统，通过自然语言交互、智能信息提取、量化匹配算法等功能，显著提高招聘流程中简历筛选环节的效率和准确性。
                     让HR从繁琐的简历筛选工作中解放出来，专注于更重要的人才评估环节。
                 </p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/llm-agent-resume/01.png" alt="智能简历筛选系统" loading="eager"></div>
                 <div class="hero-stats">
                     <div class="stat-item">
                         <div class="stat-number">95%</div>
@@ -540,6 +541,868 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000</code></pre>
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/llm-agent-resume/02.png" alt="智能简历筛选系统" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/llm-agent-resume/03.jpg" alt="智能简历筛选系统" loading="lazy"><figcaption>截图 3</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/LLM-Agent-Resume" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<div align="center">
+
+**基于 LLM + 向量检索的智能简历筛选系统**
+
+上传简历 → 用一句话描述岗位需求 → 自动解析、检索、过滤、评分、排序并生成候选人分析报告
+
+[快速开始](#-快速开始-5-分钟跑通) · [Web 界面](#-使用-web-界面) · [API 参考](#-api-参考) · [向量库切换](#-切换向量数据库) · [测试](#-测试) · [常见问题](#-常见问题-faq)
+
+</div>
+
+<hr />
+<h2>📋 目录</h2>
+<ul>
+<li><a href="#-这是什么">这是什么</a></li>
+<li><a href="#-核心特性">核心特性</a></li>
+<li><a href="#-快速开始-5-分钟跑通">快速开始（5 分钟跑通）</a></li>
+<li><a href="#️-系统架构">系统架构</a></li>
+<li><a href="#-目录结构">目录结构</a></li>
+<li><a href="#-详细安装">详细安装</a></li>
+<li><a href="#️-配置说明环境变量">配置说明（环境变量）</a></li>
+<li><a href="#-运行服务">运行服务</a></li>
+<li><a href="#-使用-web-界面">使用 Web 界面</a></li>
+<li><a href="#-api-参考">API 参考</a></li>
+<li><a href="#-数据模型">数据模型</a></li>
+<li><a href="#-评分与排序机制">评分与排序机制</a></li>
+<li><a href="#-硬性条件过滤">硬性条件过滤</a></li>
+<li><a href="#-切换向量数据库">切换向量数据库</a></li>
+<li><a href="#-测试">测试</a></li>
+<li><a href="#-常见问题-faq">常见问题 FAQ</a></li>
+<li><a href="#-安全须知">安全须知</a></li>
+<li><a href="#-技术栈">技术栈</a></li>
+</ul>
+<hr />
+<h2>💡 这是什么</h2>
+<p>一个面向招聘场景的智能简历筛选后端 + 内置 Web 界面。HR 或开发者只需：</p>
+<ol>
+<li>上传一批简历（<code>.txt</code> / <code>.md</code> / <code>.pdf</code>）；</li>
+<li>用自然语言输入岗位需求，例如「招一名 3 年以上 Python 后端，熟悉 FastAPI，本科以上，工作地点北京」；</li>
+<li>系统自动完成 <strong>解析 → 语义检索 → 硬性过滤 → 多维评分 → 排序 → LLM 分析</strong>，返回排好序的候选人列表与逐人分析报告。</li>
+</ol>
+<p>系统兼容任何 <strong>OpenAI 接口规范</strong> 的大模型服务（默认配置为智谱 BigModel <code>glm-4.7-flashx</code> + <code>embedding-3</code>），向量库默认本地 <strong>ChromaDB</strong>，可一键切换到 <strong>Milvus / Zilliz Cloud</strong>。</p>
+<hr />
+<h2>✨ 核心特性</h2>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🗣️ <strong>自然语言需求</strong></td>
+<td>一句话岗位描述，LLM 自动解析为结构化查询条件</td>
+</tr>
+<tr>
+<td>📄 <strong>多格式简历解析</strong></td>
+<td>支持 <code>.txt</code> / <code>.md</code> / <code>.pdf</code>，LLM 抽取结构化元数据</td>
+</tr>
+<tr>
+<td>🔍 <strong>语义检索 + 硬性过滤</strong></td>
+<td>向量召回 + 技能/经验/地点/学历过滤，对 LLM 抽取不完美做模糊匹配与全文兜底</td>
+</tr>
+<tr>
+<td>📊 <strong>多维加权评分</strong></td>
+<td>技能、行业、薪资、学历、地点、标签 6 维度加权综合打分</td>
+</tr>
+<tr>
+<td>📝 <strong>候选人分析报告</strong></td>
+<td>LLM 为每位候选人生成匹配度分析</td>
+</tr>
+<tr>
+<td>🖥️ <strong>开箱即用 Web UI</strong></td>
+<td>FastAPI 自带静态前端，无需单独部署前端工程</td>
+</tr>
+<tr>
+<td>🔌 <strong>可插拔向量库</strong></td>
+<td>默认 ChromaDB（本地零依赖），可选 Milvus / Zilliz Cloud</td>
+</tr>
+<tr>
+<td>🧩 <strong>接口兼容设计</strong></td>
+<td>两种向量库实现同一接口，切换后端业务代码零改动</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>📸 效果展示（真实运行截图）</h2>
+<blockquote>
+<p>以下截图来自本地实际运行：上传 3 份真实简历 → 输入自然语言岗位需求 → 调用智谱 <code>glm-4.7-flashx</code> + <code>embedding-3</code> 完成端到端筛选，结果由浏览器实测截取。</p>
+</blockquote>
+<p><strong>1. 首页（上传简历 + 输入岗位需求）</strong></p>
+<p><strong>2. 简历上传后，列表实时刷新</strong></p>
+<p><strong>3. 筛选结果：候选人排序 + LLM 逐人分析报告</strong></p>
+<hr />
+<h2>🚀 快速开始（5 分钟跑通）</h2>
+<pre><code class="language-bash"># 1. 进入项目目录
+cd resume_screening
+
+# 2. 安装依赖（建议先创建虚拟环境）
+pip install -r requirements.txt
+
+# 3. 配置密钥：复制模板并填入你的 API Key
+cp .env.example .env
+#   然后编辑 .env，至少填写 LLM_API_KEY / EMBEDDING_API_KEY
+
+# 4. 启动服务（含内置 Web 界面）
+uvicorn app.main:app --reload --port 8000
+</code></pre>
+<p>打开浏览器访问 <strong>http://localhost:8000/</strong> 即可使用界面；接口文档在 <strong>http://localhost:8000/docs</strong>。</p>
+<blockquote>
+<p>💡 默认使用本地 ChromaDB，无需任何额外数据库服务即可运行。</p>
+</blockquote>
+<hr />
+<h2>🏗️ 系统架构</h2>
+<pre><code>                         ┌──────────────────────────────────────────────┐
+   浏览器  /ui/  ───────▶ │              FastAPI  (app/main.py)            │
+   REST API /api/v1 ────▶ │   CORS 中间件 + 静态前端 + APIRouter            │
+                         └──────────────────────┬───────────────────────┘
+                                                │
+        ┌───────────────────────────────────────┴───────────────────────────────────┐
+        │                                                                             │
+   📥 上传简历流程                                                              🔎 查询筛选流程
+        │                                                                             │
+   ┌────▼─────┐  ┌──────────┐  ┌───────────┐  ┌──────────────┐      ┌───────────┐  ┌──────────┐
+   │ 解析文本  │─▶│ 抽取元数据 │─▶│ 生成向量   │─▶│  向量库入库    │      │ 解析查询   │─▶│ 语义检索  │
+   │ parser   │  │ extractor│  │ embedding │  │ vector store │      │ query LLM │  │ retriever│
+   └──────────┘  └────(LLM)──┘  └───────────┘  └──────────────┘      └────(LLM)──┘  └────┬─────┘
+                                                                                         │
+                                          ┌──────────────────────────────────────────────┘
+                                          ▼
+                              ┌─────────┐  ┌────────┐  ┌────────┐  ┌──────────┐  ┌──────────┐
+                              │ 硬性过滤 │─▶│ 多维评分 │─▶│ 综合排序 │─▶│ 候选人分析 │─▶│ 结果格式化 │
+                              │ filter  │  │ scorer │  │ ranker │  │ analyzer │  │formatter │
+                              └─────────┘  └────────┘  └────────┘  └───(LLM)───┘  └──────────┘
+</code></pre>
+<p><strong>核心模块（<code>app/core/</code>）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>document_parser.py</code></td>
+<td>解析 txt / pdf 文本</td>
+</tr>
+<tr>
+<td><code>extractor.py</code></td>
+<td>调用 LLM 抽取简历结构化元数据</td>
+</tr>
+<tr>
+<td><code>query_parser.py</code></td>
+<td>调用 LLM 把自然语言需求解析为结构化查询</td>
+</tr>
+<tr>
+<td><code>vector_store.py</code></td>
+<td>ChromaDB 向量库管理器</td>
+</tr>
+<tr>
+<td><code>milvus_store.py</code></td>
+<td>Milvus / Zilliz 向量库管理器（与 Chroma 同接口）</td>
+</tr>
+<tr>
+<td><code>vector_store_factory.py</code></td>
+<td>按 <code>VECTOR_DB</code> 配置选择后端</td>
+</tr>
+<tr>
+<td><code>retriever.py</code></td>
+<td>语义检索，统一格式化结果</td>
+</tr>
+<tr>
+<td><code>filter.py</code></td>
+<td>硬性条件过滤（模糊匹配 + 全文兜底）</td>
+</tr>
+<tr>
+<td><code>scorer.py</code></td>
+<td>6 维度加权评分</td>
+</tr>
+<tr>
+<td><code>ranker.py</code></td>
+<td>综合排序与 Top-N</td>
+</tr>
+<tr>
+<td><code>analyzer.py</code></td>
+<td>LLM 生成候选人分析报告</td>
+</tr>
+<tr>
+<td><code>result_formatter.py</code></td>
+<td>整理为 API 响应结构</td>
+</tr>
+<tr>
+<td><code>metadata_utils.py</code></td>
+<td>元数据序列化/反序列化与类型兜底</td>
+</tr>
+<tr>
+<td><code>llm_client.py</code></td>
+<td>LLM 调用封装</td>
+</tr>
+<tr>
+<td><code>cache_manager.py</code></td>
+<td>结果缓存</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>📁 目录结构</h2>
+<pre><code>resume_screening/
+├── app/
+│   ├── main.py                  # 应用入口：CORS + 静态页面挂载 + 路由
+│   ├── api/
+│   │   ├── routes.py            # 全部 REST 接口
+│   │   └── models.py            # 请求/响应 Pydantic 模型
+│   ├── core/                    # 核心业务模块（见上表）
+│   └── models/
+│       └── metadata.py          # ResumeMetadata / QueryMetadata
+├── config/
+│   └── config.py                # 集中式配置（读取环境变量）
+├── static/                      # 内置 Web 前端
+│   ├── index.html
+│   ├── app.js
+│   └── style.css
+├── tests/                       # 单元测试（pytest，假嵌入、不联网）
+├── integration_test.py          # 全链路集成测试（真实 key）
+├── milvus_live_test.py          # Milvus / Zilliz 在线连通测试
+├── requirements.txt
+├── .env.example                 # 配置模板（复制为 .env）
+└── README.md
+</code></pre>
+<hr />
+<h2>📦 详细安装</h2>
+<h3>前置要求</h3>
+<ul>
+<li><strong>Python 3.10+</strong></li>
+<li>一个兼容 OpenAI 接口的 LLM 服务密钥（如智谱 BigModel、OpenAI 等）</li>
+<li>（可选）Milvus / Zilliz Cloud 实例，仅在使用 Milvus 后端时需要</li>
+</ul>
+<h3>安装步骤</h3>
+<pre><code class="language-bash">cd resume_screening
+
+# 建议使用虚拟环境
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -r requirements.txt
+</code></pre>
+<blockquote>
+<p><code>pymilvus</code> 已包含在依赖中，但仅在 <code>VECTOR_DB=milvus</code> 时才会被导入；默认 ChromaDB 路径不依赖它。</p>
+</blockquote>
+<h3>获取智谱 API Key（示例）</h3>
+<ol>
+<li>访问 <a href="https://open.bigmodel.cn/" target="_blank" rel="noopener">智谱 BigModel 开放平台</a>，注册并登录；</li>
+<li>在「API Keys」中创建密钥；</li>
+<li>对话模型与向量模型可使用同一密钥，Base URL 为 <code>https://open.bigmodel.cn/api/paas/v4/</code>。</li>
+</ol>
+<hr />
+<h2>⚙️ 配置说明（环境变量）</h2>
+<p>复制模板并按需修改：</p>
+<pre><code class="language-bash">cp .env.example .env
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>说明</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LLM_API_KEY</code></td>
+<td>对话模型 API Key</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>LLM_BASE_URL</code></td>
+<td>对话模型 Base URL（OpenAI 兼容）</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>LLM_MODEL</code></td>
+<td>对话模型名</td>
+<td><code>gpt-4o</code></td>
+</tr>
+<tr>
+<td><code>LLM_TEMPERATURE</code></td>
+<td>采样温度</td>
+<td><code>0.0</code></td>
+</tr>
+<tr>
+<td><code>EMBEDDING_API_KEY</code></td>
+<td>向量模型 Key（缺省回退 <code>LLM_*</code> / <code>OPENAI_*</code>）</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>EMBEDDING_BASE_URL</code></td>
+<td>向量模型 Base URL</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>EMBEDDING_MODEL</code></td>
+<td>向量模型名</td>
+<td><code>text-embedding-3-small</code></td>
+</tr>
+<tr>
+<td><code>EMBEDDING_DIMENSIONS</code></td>
+<td>向量维度（智谱 embedding-3 支持 256~2048）</td>
+<td><code>2048</code></td>
+</tr>
+<tr>
+<td><code>VECTOR_DB</code></td>
+<td>向量库后端：<code>chroma</code> / <code>milvus</code></td>
+<td><code>chroma</code></td>
+</tr>
+<tr>
+<td><code>CHROMA_PERSIST_DIR</code></td>
+<td>ChromaDB 持久化目录</td>
+<td><code>./chroma_db</code></td>
+</tr>
+<tr>
+<td><code>MILVUS_URI</code></td>
+<td>Milvus/Zilliz 完整连接 URI（优先级最高）</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>MILVUS_HOST</code> / <code>MILVUS_PORT</code></td>
+<td>未提供 URI 时自动拼接</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>MILVUS_TOKEN</code></td>
+<td>Milvus/Zilliz 鉴权 Token</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>MILVUS_COLLECTION</code></td>
+<td>简历集合名</td>
+<td><code>resume_screening</code></td>
+</tr>
+<tr>
+<td><code>INDEX</code> / <code>MILVUS_INDEX</code></td>
+<td>向量索引类型（<code>AUTOINDEX</code>/<code>IVF_FLAT</code>/<code>HNSW</code>…）</td>
+<td><code>AUTOINDEX</code></td>
+</tr>
+<tr>
+<td><code>SERVER_ALLOWED_ORIGINS</code></td>
+<td>允许的前端来源（逗号分隔，留空=允许全部）</td>
+<td><code>*</code></td>
+</tr>
+<tr>
+<td><code>CACHE_DIR</code></td>
+<td>缓存目录</td>
+<td><code>./cache</code></td>
+</tr>
+<tr>
+<td><code>LOG_LEVEL</code></td>
+<td>日志级别</td>
+<td><code>INFO</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>最小可用配置示例（<code>.env</code>）：</strong></p>
+<pre><code class="language-env">LLM_API_KEY=你的智谱key
+LLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4/
+LLM_MODEL=glm-4.7-flashx
+
+EMBEDDING_API_KEY=你的智谱key
+EMBEDDING_BASE_URL=https://open.bigmodel.cn/api/paas/v4/
+EMBEDDING_MODEL=embedding-3
+EMBEDDING_DIMENSIONS=2048
+
+VECTOR_DB=chroma
+</code></pre>
+<blockquote>
+<p><strong>兼容性</strong>：如果未设置 <code>LLM_*</code> / <code>EMBEDDING_*</code>，系统会回退到统一的 <code>OPENAI_API_KEY</code> / <code>OPENAI_BASE_URL</code>。</p>
+<p>⚠️ <strong>向量维度一致性</strong>：<code>EMBEDDING_DIMENSIONS</code> 必须与向量库已存数据维度一致。<strong>切换维度后必须重建集合</strong>（删除 <code>CHROMA_PERSIST_DIR</code> 目录，或删除 Milvus 集合），否则检索会报维度不匹配。</p>
+</blockquote>
+<hr />
+<h2>▶️ 运行服务</h2>
+<h3>开发模式（热重载）</h3>
+<pre><code class="language-bash">uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+</code></pre>
+<h3>生产模式（多进程）</h3>
+<pre><code class="language-bash">uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
+</code></pre>
+<p>启动后：</p>
+<ul>
+<li>🖥️ Web 界面：<code>http://localhost:8000/</code>（根路径自动重定向到 <code>/ui/</code>）</li>
+<li>📚 Swagger 文档：<code>http://localhost:8000/docs</code></li>
+<li>📖 ReDoc 文档：<code>http://localhost:8000/redoc</code></li>
+</ul>
+<hr />
+<h2>🖥️ 使用 Web 界面</h2>
+<p>界面分为左右两栏，操作流程：</p>
+<ol>
+<li><strong>左栏 · 上传简历</strong>：点击选择一个或多个 <code>.txt</code> / <code>.pdf</code> 文件 → 点击「上传」。上传日志会实时显示成功/失败，并自动刷新下方「已上传简历」列表。</li>
+<li><strong>右栏 · 输入岗位需求</strong>：在文本框输入自然语言描述，例如：<blockquote>
+<p>招聘一名有 3 年以上经验的 Python 后端工程师，熟悉 FastAPI 和分布式系统，本科及以上学历，工作地点北京。</p>
+</blockquote>
+</li>
+<li><strong>开始筛选</strong>：点击「开始筛选」，系统执行完整管线（解析 → 检索 → 过滤 → 评分 → 排序 → 分析）。</li>
+<li><strong>查看结果</strong>：右栏渲染排好序的候选人卡片，含排名、综合评分、联系方式、期望地点/薪资、技能标签与 LLM 分析报告。</li>
+</ol>
+<blockquote>
+<p>顶部状态徽标会每 30 秒自动检测后端健康状态。</p>
+</blockquote>
+<hr />
+<h2>🔌 API 参考</h2>
+<p>所有接口前缀为 <code>/api/v1</code>。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/health</code></td>
+<td>健康检查</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/resumes</code></td>
+<td>列出已上传简历（摘要）</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/resumes</code></td>
+<td>上传简历（<code>multipart/form-data</code>，字段名 <code>file</code>）</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/resumes/{resume_id}</code></td>
+<td>获取单份简历详情</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/queries</code></td>
+<td>提交岗位需求查询</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/results/{query_id}</code></td>
+<td>执行筛选并返回排序结果</td>
+</tr>
+</tbody>
+</table>
+<h3>1) 上传简历</h3>
+<pre><code class="language-bash">curl -F &quot;file=@resume.txt&quot; http://localhost:8000/api/v1/resumes
+</code></pre>
+<p>响应：</p>
+<pre><code class="language-json">{ &quot;resume_id&quot;: &quot;42834ae2-...&quot;, &quot;message&quot;: &quot;简历 'resume.txt' 上传成功&quot; }
+</code></pre>
+<h3>2) 列出简历</h3>
+<pre><code class="language-bash">curl http://localhost:8000/api/v1/resumes
+</code></pre>
+<pre><code class="language-json">{
+  &quot;total&quot;: 2,
+  &quot;resumes&quot;: [
+    { &quot;resume_id&quot;: &quot;42834ae2-...&quot;, &quot;filename&quot;: &quot;zhangsan.txt&quot;, &quot;name&quot;: &quot;张三&quot;, &quot;created_at&quot;: &quot;2026-06-20T20:00:27&quot; }
+  ]
+}
+</code></pre>
+<h3>3) 提交查询</h3>
+<pre><code class="language-bash">curl -X POST http://localhost:8000/api/v1/queries \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;query_text&quot;:&quot;3年以上Python后端、熟悉FastAPI、北京&quot;}'
+</code></pre>
+<pre><code class="language-json">{ &quot;query_id&quot;: &quot;7b602c7b-...&quot;, &quot;message&quot;: &quot;查询提交成功&quot; }
+</code></pre>
+<h3>4) 获取筛选结果</h3>
+<pre><code class="language-bash">curl http://localhost:8000/api/v1/results/7b602c7b-...
+</code></pre>
+<pre><code class="language-json">{
+  &quot;query_id&quot;: &quot;7b602c7b-...&quot;,
+  &quot;query_text&quot;: &quot;3年以上Python后端、熟悉FastAPI、北京&quot;,
+  &quot;total_candidates&quot;: 1,
+  &quot;candidates&quot;: [
+    {
+      &quot;id&quot;: &quot;42834ae2-...&quot;,
+      &quot;rank&quot;: 1,
+      &quot;name&quot;: &quot;张三&quot;,
+      &quot;email&quot;: &quot;zhangsan@example.com&quot;,
+      &quot;phone&quot;: &quot;13800000000&quot;,
+      &quot;overall_score&quot;: 0.84,
+      &quot;skills&quot;: [&quot;Python&quot;, &quot;Django&quot;, &quot;FastAPI&quot;, &quot;PostgreSQL&quot;],
+      &quot;preferred_locations&quot;: [&quot;北京&quot;],
+      &quot;expected_salary&quot;: null,
+      &quot;work_experience&quot;: [ { &quot;company&quot;: &quot;...&quot;, &quot;title&quot;: &quot;...&quot;, &quot;start_date&quot;: &quot;2019-01&quot;, &quot;end_date&quot;: &quot;2024-01&quot; } ],
+      &quot;education&quot;: [ { &quot;major&quot;: &quot;计算机科学&quot;, &quot;degree&quot;: &quot;本科&quot; } ],
+      &quot;skill_scores&quot;: [ { &quot;name&quot;: &quot;Python&quot;, &quot;score&quot;: 0.8 } ],
+      &quot;analysis&quot;: &quot;该候选人拥有 5 年 Python 后端经验……&quot;
+    }
+  ],
+  &quot;created_at&quot;: &quot;2026-06-20T20:03:11&quot;
+}
+</code></pre>
+<blockquote>
+<p>典型用法：先 <code>POST /queries</code> 拿到 <code>query_id</code>，再 <code>GET /results/{query_id}</code> 触发完整筛选流程。</p>
+</blockquote>
+<hr />
+<h2>🧬 数据模型</h2>
+<h3>ResumeMetadata（简历结构化元数据，由 LLM 抽取）</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>str</td>
+<td>姓名</td>
+</tr>
+<tr>
+<td><code>email</code> / <code>phone</code> / <code>address</code></td>
+<td>str?</td>
+<td>联系方式</td>
+</tr>
+<tr>
+<td><code>work_experience</code></td>
+<td>list[dict]</td>
+<td>工作经历（company / title / start_date / end_date / description）</td>
+</tr>
+<tr>
+<td><code>education</code></td>
+<td>list[dict]</td>
+<td>教育背景（institution / major / degree / start_date / end_date）</td>
+</tr>
+<tr>
+<td><code>skills</code></td>
+<td>list[str]</td>
+<td>技能</td>
+</tr>
+<tr>
+<td><code>projects</code></td>
+<td>list[dict]</td>
+<td>项目经历</td>
+</tr>
+<tr>
+<td><code>languages</code></td>
+<td>list[str]</td>
+<td>语言能力</td>
+</tr>
+<tr>
+<td><code>certifications</code></td>
+<td>list[str]</td>
+<td>证书</td>
+</tr>
+<tr>
+<td><code>expected_salary</code></td>
+<td>str?</td>
+<td>期望薪资</td>
+</tr>
+<tr>
+<td><code>preferred_locations</code></td>
+<td>list[str]</td>
+<td>期望工作地点</td>
+</tr>
+<tr>
+<td><code>summary</code></td>
+<td>str?</td>
+<td>个人简介</td>
+</tr>
+</tbody>
+</table>
+<h3>QueryMetadata（查询结构化条件，由 LLM 解析）</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>keywords</code></td>
+<td>list[str]</td>
+<td>关键词</td>
+</tr>
+<tr>
+<td><code>required_skills</code> / <code>preferred_skills</code></td>
+<td>list[str]</td>
+<td>必需 / 优先技能</td>
+</tr>
+<tr>
+<td><code>min_experience_years</code></td>
+<td>int?</td>
+<td>最少经验年限</td>
+</tr>
+<tr>
+<td><code>required_education</code></td>
+<td>str?</td>
+<td>学历要求</td>
+</tr>
+<tr>
+<td><code>required_industries</code> / <code>preferred_industries</code></td>
+<td>list[str]</td>
+<td>必需 / 优先行业</td>
+</tr>
+<tr>
+<td><code>salary_range</code></td>
+<td>dict?</td>
+<td>薪资范围</td>
+</tr>
+<tr>
+<td><code>locations</code></td>
+<td>list[str]</td>
+<td>工作地点</td>
+</tr>
+<tr>
+<td><code>required_languages</code></td>
+<td>list[str]</td>
+<td>语言要求</td>
+</tr>
+<tr>
+<td><code>required_certifications</code></td>
+<td>list[str]</td>
+<td>证书要求</td>
+</tr>
+<tr>
+<td><code>custom_conditions</code></td>
+<td>str?</td>
+<td>其他自定义条件</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>📊 评分与排序机制</h2>
+<p>候选人通过硬性过滤后，<code>scorer.py</code> 计算 6 个维度得分（均归一化到 <code>0~1</code>），再加权求综合分：</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>权重</th>
+<th>计算逻辑（简述）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>技能 <code>skill_score</code></td>
+<td><strong>0.30</strong></td>
+<td>必需技能命中率 ×0.8 + 优先技能命中率 ×0.2</td>
+</tr>
+<tr>
+<td>行业 <code>industry_score</code></td>
+<td><strong>0.20</strong></td>
+<td>工作经历与所需行业匹配度</td>
+</tr>
+<tr>
+<td>地点 <code>location_score</code></td>
+<td><strong>0.20</strong></td>
+<td>期望地点与岗位地点匹配度</td>
+</tr>
+<tr>
+<td>薪资 <code>salary_score</code></td>
+<td><strong>0.10</strong></td>
+<td>期望薪资与薪资范围匹配度</td>
+</tr>
+<tr>
+<td>学历 <code>education_score</code></td>
+<td><strong>0.10</strong></td>
+<td>学历层级是否达标</td>
+</tr>
+<tr>
+<td>标签 <code>tag_score</code></td>
+<td><strong>0.10</strong></td>
+<td>关键词/自定义条件匹配度</td>
+</tr>
+</tbody>
+</table>
+<pre><code>overall_score = skill*0.3 + industry*0.2 + location*0.2 + salary*0.1 + education*0.1 + tag*0.1
+</code></pre>
+<p><code>ranker.py</code> 按 <code>overall_score</code> 降序排序并赋予 <code>rank</code>。当某维度无对应查询条件时，该维度记满分（不惩罚候选人）。</p>
+<hr />
+<h2>🛡️ 硬性条件过滤</h2>
+<p><code>filter.py</code> 在评分前先按硬性条件初筛，并针对「LLM 抽取不完美」做了健壮性增强：</p>
+<ul>
+<li><strong>双向模糊匹配</strong>：大小写不敏感的双向子串匹配。如查询「北京」可命中「北京市」，查询「Django」可命中「Django框架」。</li>
+<li><strong>全文兜底</strong>：结构化字段（如 <code>skills</code>）未命中时，回退到简历正文 + 摘要做子串匹配，避免漏掉只在正文中提及技能的合格候选人。</li>
+<li><strong>缺失即宽松</strong>：候选人该字段为空时不直接淘汰，交由后续评分区分。</li>
+</ul>
+<p>过滤维度：经验年限、学历、技能、工作地点、语言、证书。</p>
+<hr />
+<h2>🗄️ 切换向量数据库</h2>
+<h3>默认：ChromaDB（本地，零依赖）</h3>
+<pre><code class="language-env">VECTOR_DB=chroma
+CHROMA_PERSIST_DIR=./chroma_db
+</code></pre>
+<p>无需额外服务，数据持久化到本地目录，适合开发与中小规模使用。</p>
+<h3>可选：Milvus / Zilliz Cloud</h3>
+<pre><code class="language-env">VECTOR_DB=milvus
+MILVUS_HOST=https://your-instance.serverless.cloud.zilliz.com.cn
+MILVUS_PORT=80
+MILVUS_TOKEN=你的token
+MILVUS_COLLECTION=resume_screening
+INDEX=AUTOINDEX
+</code></pre>
+<p><strong>实现要点：</strong></p>
+<ul>
+<li><code>MilvusVectorStoreManager</code>（<code>app/core/milvus_store.py</code>）实现了与 ChromaDB 版<strong>完全一致的接口</strong>，查询结果统一返回 Chroma 风格的二维结构，因此上层检索/过滤/评分逻辑<strong>零改动</strong>。</li>
+<li>集合 schema：<code>id</code>(VARCHAR 主键) + <code>vector</code>(FLOAT_VECTOR) + <code>document</code>(VARCHAR) + <code>metadata</code>(JSON)。<code>metadata</code> 为原生 JSON 字段，可直接存储嵌套 list/dict，无需序列化。</li>
+<li>使用<strong>独立的简历集合</strong>，不会污染同一实例上的其他业务集合。</li>
+<li>也可直接提供完整 <code>MILVUS_URI</code> 代替 <code>HOST</code>+<code>PORT</code>。</li>
+</ul>
+<blockquote>
+<p>⚠️ <strong>Zilliz Serverless 免费实例通常有 5 个集合上限</strong>。若已达上限将无法创建新集合，请在控制台释放槽位或升级实例。</p>
+</blockquote>
+<hr />
+<h2>✅ 测试</h2>
+<p>本项目提供三层测试，覆盖从单元到真实在线的完整链路：</p>
+<pre><code class="language-bash">cd resume_screening
+
+# 1) 单元测试：假嵌入、固定 chroma 后端、不联网（最快，CI 友好）
+python -m pytest tests/ -q
+#   预期：82 passed
+
+# 2) 全链路集成测试：使用 .env 真实 key，覆盖 上传→查询→结果 + 内置 UI
+python integration_test.py
+#   预期：ALL INTEGRATION CHECKS PASSED
+
+# 3) Milvus / Zilliz 在线连通测试：临时集合，测试后自动清理
+python milvus_live_test.py
+#   预期：ALL MILVUS LIVE CHECKS PASSED
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>测试</th>
+<th>是否联网</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pytest tests/</code></td>
+<td>否（假嵌入）</td>
+<td>模块逻辑回归，CI 必跑</td>
+</tr>
+<tr>
+<td><code>integration_test.py</code></td>
+<td>是（LLM+Embedding）</td>
+<td>真实业务流程 + UI 验证</td>
+</tr>
+<tr>
+<td><code>milvus_live_test.py</code></td>
+<td>是（Milvus）</td>
+<td>向量库连通与读写验证</td>
+</tr>
+</tbody>
+</table>
+<p><strong>测试设计说明：</strong></p>
+<ul>
+<li>单元测试通过 <code>tests/conftest.py</code> 注入确定性假嵌入并固定 <code>VECTOR_DB=chroma</code>，不发起任何真实网络请求。</li>
+<li><code>milvus_live_test.py</code> 使用带时间戳的临时集合 <code>resume_screening_tmp_&lt;ts&gt;</code>，完成 创建→插入→检索→删除；若实例已达集合上限，会在验证连通性后安全跳过写入测试，<strong>不删除任何已有业务集合</strong>。</li>
+</ul>
+<hr />
+<h2>❓ 常见问题 FAQ</h2>
+<p><strong>Q：启动报 <code>EMBEDDING_API_KEY ... is not set</code>？</strong>
+A：<code>.env</code> 未配置或未被加载。确认在 <code>resume_screening/</code> 目录下存在 <code>.env</code> 并填写了 <code>EMBEDDING_API_KEY</code>（或 <code>LLM_API_KEY</code> / <code>OPENAI_API_KEY</code> 作为回退）。</p>
+<p><strong>Q：检索报维度不匹配 / dimension mismatch？</strong>
+A：<code>EMBEDDING_DIMENSIONS</code> 与已存数据维度不一致。删除 <code>CHROMA_PERSIST_DIR</code> 目录（或删除 Milvus 集合）后重新上传简历。</p>
+<p><strong>Q：筛选结果为空 / 候选人为 0？</strong>
+A：通常是没有上传相关简历，或查询条件过严。系统已对 LLM 抽取做了模糊匹配与全文兜底，但仍需简历库中存在相关数据。</p>
+<p><strong>Q：上传 PDF 解析为空？</strong>
+A：扫描件/图片型 PDF 无法直接抽取文本，请使用文本型 PDF 或先 OCR。</p>
+<p><strong>Q：切到 Milvus 后报 <code>exceeded the limit number of collections</code>？</strong>
+A：Zilliz Serverless 免费实例集合数已达上限（通常 5 个），请释放一个集合或升级实例。</p>
+<p><strong>Q：前端跨域报错？</strong>
+A：将前端来源加入 <code>SERVER_ALLOWED_ORIGINS</code>（逗号分隔），生产环境不要使用通配 <code>*</code>。</p>
+<hr />
+<h2>🔐 安全须知</h2>
+<ul>
+<li><code>.env</code> 已加入 <code>.gitignore</code>，<strong>切勿提交真实密钥</strong>；仅提交 <code>.env.example</code> 占位模板。</li>
+<li>生产环境通过 <code>SERVER_ALLOWED_ORIGINS</code> 限制跨域来源，避免通配 <code>*</code>。</li>
+<li>简历/查询数据当前存储在<strong>内存字典</strong>中（进程重启即丢失），生产环境应替换为持久化数据库。</li>
+<li>向量库与 LLM 服务的 Key/Token 请通过环境变量或密钥管理服务注入，勿硬编码。</li>
+</ul>
+<hr />
+<h2>🧰 技术栈</h2>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>选型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web 框架</td>
+<td>FastAPI + Uvicorn</td>
+</tr>
+<tr>
+<td>LLM / Embedding</td>
+<td>OpenAI 兼容接口（默认智谱 BigModel <code>glm-4.7-flashx</code> + <code>embedding-3</code>）</td>
+</tr>
+<tr>
+<td>LLM 编排</td>
+<td>LangChain</td>
+</tr>
+<tr>
+<td>向量数据库</td>
+<td>ChromaDB（默认） / Milvus · Zilliz Cloud（可选）</td>
+</tr>
+<tr>
+<td>文档解析</td>
+<td>pypdf</td>
+</tr>
+<tr>
+<td>数据校验</td>
+<td>Pydantic</td>
+</tr>
+<tr>
+<td>日志</td>
+<td>loguru</td>
+</tr>
+<tr>
+<td>测试</td>
+<td>pytest</td>
+</tr>
+<tr>
+<td>前端</td>
+<td>原生 HTML + CSS + JavaScript（FastAPI StaticFiles 内置）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div align="center">
+
+如有问题或建议，欢迎提交 Issue 🙌
+
+感谢 https://linux.do 社区支持
+</div>
+  </div>
+</section>
+
     <footer class="footer">
         <div class="container">
             <div class="footer-content">

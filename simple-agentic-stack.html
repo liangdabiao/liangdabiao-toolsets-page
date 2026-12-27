@@ -289,6 +289,7 @@
         <div class="hero-badge">MCP + Skill + LLM 编排系统</div>
         <h1>Simple Agentic Stack</h1>
         <p>基于 MCP（Model Context Protocol）和 Skill 驱动的 AI Agent 编排系统。LLM 通过自然语言编写的 Skill 按步骤调用 MCP Server 提供的工具，完成复杂的多数据源联动任务。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/simple-agentic-stack/01.jpg" alt="Simple Agentic Stack" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">MCP</span>
@@ -643,6 +644,201 @@ OPS_DB=./ops.db python server_test.py</pre>
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/simple-agentic-stack/02.jpg" alt="Simple Agentic Stack" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/simple-agentic-stack/03.jpg" alt="Simple Agentic Stack" loading="lazy"><figcaption>截图 3</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/simple-agentic-stack/04.jpg" alt="Simple Agentic Stack" loading="lazy"><figcaption>截图 4</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/Simple-Agentic-Stack" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>基于 MCP（Model Context Protocol）和 Skill 驱动的 AI Agent 编排系统。LLM 通过自然语言编写的 Skill 按步骤调用 MCP Server 提供的工具，完成复杂的多数据源联动任务。</p>
+<blockquote>
+<p>传统编程和 LLM Agent 系统之间的对应关系：<strong>Skill 是程序，MCP 是库，LLM 是语言</strong>。</p>
+</blockquote>
+<h2>以下是参考资料：</h2>
+<p>在本地跑一个完整 AI Agent 系统：Ollama、MCP 和 Skill 到底怎么串起来，
+https://mp.weixin.qq.com/s/1mZjxN5jb8FGYTS5gQlb8w</p>
+<h2>系统架构</h2>
+<pre><code>orchestrator.py (编排器)
+    │
+    ├── DeepSeek API (LLM 运行时，Anthropic 兼容接口)
+    │
+    ├── skills/oncall_holiday_check.md (Skill - 自然语言&quot;程序&quot;)
+    │
+    └── MCP Servers (工具库)
+        ├── holidays_server.py → date.nager.at 公共假日 API
+        └── ops_server.py      → 本地 SQLite 运维数据库
+</code></pre>
+<h2>演示场景</h2>
+<p><strong>值班假日检查</strong>：判断当前值班工程师所在国家今天是否有公共假日，若有则列出其名下的高优先级问题，以便安排备班人员。</p>
+<p>示例输出：</p>
+<pre><code>=== 最终回答 ===
+
+值班正常：Sara Chen（美国），今天是正常工作日。其名下的 P1 问题如下：
+- #4 Auth token refresh fails for SSO users
+- #1 API gateway returns 502 under load
+</code></pre>
+<h2>项目结构</h2>
+<pre><code>skill-mcp/
+├── .env                          # API 密钥和模型配置（不入库）
+├── config.json                   # 全局配置：模型、MCP Server、Skill 路径
+├── requirements.txt              # Python 依赖
+├── orchestrator.py               # 编排器：连接 LLM、MCP Server、Skill
+├── seed_db.py                    # 生成 SQLite 测试数据
+├── server_test.py                # MCP Server 独立测试脚本
+├── ops.db                        # 自动生成的数据库（运行 seed_db.py 后生成）
+├── mcp_servers/
+│   ├── holidays_server.py        # 外部 API 包装型 MCP Server
+│   └── ops_server.py             # 纯本地型 MCP Server（SQLite）
+└── skills/
+    └── oncall_holiday_check.md   # 值班假日检查 Skill
+</code></pre>
+<h2>快速开始</h2>
+<h3>1. 环境准备</h3>
+<pre><code class="language-bash">python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+</code></pre>
+<h3>2. 配置 API 密钥</h3>
+<p>复制示例文件并填入你的 API 密钥：</p>
+<pre><code class="language-bash">cp .env.example .env
+</code></pre>
+<p><code>.env</code> 文件内容：</p>
+<pre><code class="language-env">ANTHROPIC_AUTH_TOKEN=your-api-key-here
+ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+MODEL=deepseek-v4-flash
+</code></pre>
+<p>本项目使用 DeepSeek API 的 Anthropic 兼容接口，也支持任何兼容 Anthropic Messages API 的服务端点（如 OpenRouter、自部署 vLLM 等）。</p>
+<h3>3. 初始化数据库</h3>
+<pre><code class="language-bash">python seed_db.py
+</code></pre>
+<p>生成包含 5 名工程师（分布在美国、意大利、印度、德国、日本）、10 个轮班周期、12 条开放问题的测试数据库。</p>
+<h3>4. 运行</h3>
+<pre><code class="language-bash"># 使用默认问题
+python orchestrator.py
+
+# 指定问题
+python orchestrator.py &quot;本周谁在值班？他们有没有 P0 问题？&quot;
+</code></pre>
+<h2>各组件说明</h2>
+<h3>MCP Server：工具库</h3>
+<p>每个 MCP Server 通过 <code>@mcp.tool()</code> 装饰器暴露工具接口。模型只能看到函数名、docstring 和类型注解——这就是工具的"语义契约"。</p>
+<ul>
+<li><strong>holidays_server.py</strong> — 对外封装 <a href="https://date.nager.at" target="_blank" rel="noopener">date.nager.at</a> 公共假日 API，提供 <code>is_public_holiday</code> 和 <code>list_country_holidays</code> 两个工具。</li>
+<li><strong>ops_server.py</strong> — 直接查询本地 SQLite 数据库，提供 <code>get_current_oncall</code>、<code>list_open_issues</code>、<code>get_engineer</code>、<code>list_engineers</code> 四个工具。</li>
+</ul>
+<h3>Skill：自然语言程序</h3>
+<p>Skill 不是普通 prompt，而是用自然语言编写的带执行逻辑的程序，明确告诉模型按什么步骤组合哪些工具。包含三部分：</p>
+<ol>
+<li><strong>目的</strong> — 这个 Skill 做什么</li>
+<li><strong>可用工具</strong> — 列出所有工具，标注主流程是否需要</li>
+<li><strong>执行步骤 + 约束</strong> — 明确的执行顺序、输出模板和硬约束</li>
+</ol>
+<h3>编排器：串联一切</h3>
+<p><code>orchestrator.py</code> 是整套系统的胶水层：</p>
+<ol>
+<li>读取 <code>config.json</code>，将每个 MCP Server 作为子进程拉起</li>
+<li>收集所有工具定义，转换为 Anthropic tool schema</li>
+<li>将 Skill 注入 system prompt</li>
+<li>运行工具调用循环，直到模型给出最终回答</li>
+</ol>
+<p>编排器对任何具体的 MCP Server 和 Skill 一无所知——<code>config.json</code> 才是真正的程序入口。</p>
+<h3>配置文件</h3>
+<p><code>config.json</code> 管理所有可变部分：</p>
+<pre><code class="language-json">{
+  &quot;model&quot;: &quot;deepseek-v4-flash&quot;,
+  &quot;api_base_url&quot;: &quot;https://api.deepseek.com/anthropic&quot;,
+  &quot;max_steps&quot;: 10,
+  &quot;skill_path&quot;: &quot;skills/oncall_holiday_check.md&quot;,
+  &quot;default_question&quot;: &quot;当前值班工程师所在国家今天是否有公共假日？...&quot;,
+  &quot;mcp_servers&quot;: {
+    &quot;holidays&quot;: {
+      &quot;script&quot;: &quot;mcp_servers/holidays_server.py&quot;,
+      &quot;env&quot;: { &quot;HOLIDAY_API_BASE&quot;: &quot;https://date.nager.at/api/v3&quot; }
+    },
+    &quot;ops&quot;: {
+      &quot;script&quot;: &quot;mcp_servers/ops_server.py&quot;,
+      &quot;env&quot;: { &quot;OPS_DB&quot;: &quot;{root}/ops.db&quot; }
+    }
+  }
+}
+</code></pre>
+<ul>
+<li><code>max_steps</code> — 限制工具调用最大轮次</li>
+<li><code>skill_path</code> — 换个路径就是换个任务</li>
+<li><code>mcp_servers</code> — 每个条目包含脚本路径和环境变量，<code>{root}</code> 自动展开为项目根目录</li>
+</ul>
+<p>想换一套完全不同的任务？改 <code>skill_path</code>、换掉 <code>mcp_servers</code> 里的条目，一行 Python 都不用动。</p>
+<h2>测试</h2>
+<p>单独验证 MCP Server 是否正常：</p>
+<pre><code class="language-bash"># 测试假日查询 Server
+python server_test.py
+
+# 测试运维数据库 Server（需先 seed_db.py）
+OPS_DB=./ops.db python server_test.py
+</code></pre>
+<h2>技术栈</h2>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>技术</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LLM 运行时</td>
+<td>DeepSeek API（Anthropic 兼容接口）</td>
+<td>理解指令、调用工具、生成回答</td>
+</tr>
+<tr>
+<td>工具库</td>
+<td>MCP Server（FastMCP）</td>
+<td>标准化工具接口，模型通过语义契约调用</td>
+</tr>
+<tr>
+<td>程序逻辑</td>
+<td>Markdown Skill</td>
+<td>自然语言编写的执行步骤和约束</td>
+</tr>
+<tr>
+<td>编排器</td>
+<td>Python + Anthropic SDK</td>
+<td>串联 LLM、MCP、Skill，驱动工具调用循环</td>
+</tr>
+</tbody>
+</table>
+<h2>依赖</h2>
+<ul>
+<li><code>mcp[cli]&gt;=1.10</code> — MCP Server/Client 框架</li>
+<li><code>anthropic&gt;=0.40</code> — Anthropic SDK（用于调用兼容 API）</li>
+<li><code>httpx&gt;=0.27</code> — 异步 HTTP 客户端</li>
+<li><code>python-dotenv&gt;=1.0</code> — 环境变量管理</li>
+</ul>
+<h2>扩展</h2>
+<ul>
+<li><strong>加新工具</strong>：在 <code>mcp_servers/</code> 下新建 Server，在 <code>config.json</code> 的 <code>mcp_servers</code> 中加一条</li>
+<li><strong>换任务</strong>：写新 Skill，改 <code>config.json</code> 的 <code>skill_path</code></li>
+<li><strong>换模型</strong>：改 <code>.env</code> 中的 <code>MODEL</code> 和 <code>ANTHROPIC_BASE_URL</code></li>
+<li><strong>换 LLM 提供商</strong>：任何兼容 Anthropic Messages API 的服务都可直接替换</li>
+</ul>
+<h2>License</h2>
+<p>MIT</p>
+<h2>特别感谢</h2>
+<p>https://linux.do 社区</p>
+  </div>
+</section>
+
     <footer class="footer" id="contact">
         <div class="container">
         <div class="footer-content">

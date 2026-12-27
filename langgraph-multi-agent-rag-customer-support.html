@@ -44,6 +44,7 @@
                     基于多智能体架构和RAG技术的企业级客服系统，支持航班预订、酒店预订、租车、行程推荐、WooCommerce电商集成等功能。
                     具备完整的安全护栏机制和人工审核流程，确保企业级应用的安全性和可靠性。
                 </p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/langgraph-multi-agent-rag-customer-support/01.png" alt="LangGraph多智能体RAG客服系统" loading="eager"></div>
                 <div class="hero-stats">
                     <div class="stat-item">
                         <div class="stat-number">7+</div>
@@ -612,6 +613,231 @@ WOOCOMMERCE_API_SECRET="your_woocommerce_api_secret"</code></pre>
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/langgraph-multi-agent-rag-customer-support/02.png" alt="LangGraph多智能体RAG客服系统" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/langgraph-multi-agent-rag-customer-support/03.gif" alt="LangGraph多智能体RAG客服系统" loading="lazy"><figcaption>截图 3</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/langgraph-multi-agent-rag-customer-support/04.png" alt="LangGraph多智能体RAG客服系统" loading="lazy"><figcaption>截图 4</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/langgraph-multi-agent-rag-customer-support/05.png" alt="LangGraph多智能体RAG客服系统" loading="lazy"><figcaption>截图 5</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/langgraph_multi-agent-rag-customer-support" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<h2>项目简介</h2>
+<p>本项目实现了一个基于多智能体（Multi-Agent）和检索增强生成（Retrieval-Augmented Generation, RAG）技术的客户支持系统。它利用 Python、LangChain 和 LangGraph 构建了一个能够处理各种旅行相关查询的对话式 AI，包括航班预订、租车、酒店预订和行程推荐。还有对接了woocommerce商城进行商品查询，文章查询，表单提交，订单查询等商城功能。
+本项目fork自 https://github.com/ro-anderson/multi-agent-rag-customer-support ，一个基础的框架。</p>
+<p>本项目在原基础上进行了重大功能扩展，新增了安全护栏机制（越狱防护和相关性检查）和基于 GoHumanLoop 的人工审核流程，极大地提升了系统的安全性和可控性。</p>
+<h3>系统功能演示</h3>
+<h3>多智能体RAG系统流程图</h3>
+<h2>架构概览</h2>
+<p>系统采用多智能体架构，使用 LangGraph 实现为状态图。以下是主要组件说明：</p>
+<ol>
+<li><strong>主助手 (Primary Assistant)</strong>: 用户查询的入口点。它根据用户需求将对话路由到专门的助手。</li>
+<li><strong>专业助手 (Specialized Assistants)</strong>:<ul>
+<li><strong>航班预订助手</strong>: 处理航班相关的查询和预订。</li>
+<li><strong>租车助手</strong>: 管理租车请求。</li>
+<li><strong>酒店预订助手</strong>: 处理酒店预订查询。</li>
+<li><strong>行程推荐助手</strong>: 处理旅行和活动推荐。</li>
+<li><strong>WooCommerce助手</strong>: 处理电商产品和订单查询。</li>
+<li><strong>表单提交助手</strong>: 处理用户表单提交。</li>
+<li><strong>博客搜索助手</strong>: 处理博客文章搜索。</li>
+</ul>
+</li>
+<li><strong>工具节点 (Tool Nodes)</strong>: 每个助手都可以访问 <em><code>安全</code></em> 和 <em><code>敏感</code></em> 工具。安全工具无需用户确认即可使用，而敏感工具在执行前需要用户确认。</li>
+<li><strong>路由逻辑 (Routing Logic)</strong>: 系统使用 <em><code>条件边</code></em> 根据当前状态和用户输入在助手和 <em><code>工具节点</code></em> 之间路由对话。</li>
+<li><strong>用户确认 (User Confirmation)</strong>: 对于敏感操作，系统会暂停并请求用户确认后再继续。</li>
+<li><strong>内存和状态管理 (Memory and State Management)</strong>: 系统维护对话状态，并使用 <em><code>内存检查点</code></em> 保存进度。</li>
+<li><strong>安全与确认机制 (Security and Confirmation Mechanisms)</strong>:<ul>
+<li><strong>敏感操作确认</strong>: 用户必须确认所有可能修改数据的操作。</li>
+<li><strong>安全护栏</strong>: 在处理用户输入前，系统会通过AI代理进行越狱防护和相关性检查。</li>
+<li><strong>人工审核 (GoHumanLoop)</strong>: 敏感操作在用户确认后，还需通过 GoHumanLoop 框架发送给管理员进行最终审核（例如通过飞书通知）。</li>
+</ul>
+</li>
+</ol>
+<p>这种架构允许以灵活和模块化的方式处理各种客户支持场景，同时为敏感操作内置了多重安全措施。</p>
+<h2>项目可观测性</h2>
+<p>为了确保有效的监控和调试能力，项目集成了 LangSmith 以增强可观测性。LangSmith 有助于跟踪请求的生命周期，包括工具使用、代理响应和错误，使开发人员能够了解多智能体系统随时间的性能表现。</p>
+<h2>本地运行环境要求</h2>
+<ul>
+<li>Python 3.12+</li>
+<li><a href="https://python-poetry.org/docs/#installation" target="_blank" rel="noopener">Poetry</a></li>
+<li>Docker 和 Docker Compose</li>
+<li>OpenAI API Key</li>
+<li>LangSmith API Key (可选，用于追踪)</li>
+</ul>
+<h2>如何运行？</h2>
+<h3>本地环境设置</h3>
+<ol>
+<li>
+<p>克隆代码仓库并导航到项目目录。</p>
+</li>
+<li>
+<p>从 <code>.dev.env</code> 创建 <code>.env</code> 文件:</p>
+</li>
+</ol>
+<pre><code class="language-bash">cp .dev.env .env
+</code></pre>
+<ol start="3">
+<li>编辑 <code>.env</code> 文件并填入所需值:</li>
+</ol>
+<pre><code class="language-bash">OPENAI_API_KEY=&quot;your_openai_api_key&quot;
+LANGCHAIN_API_KEY=&quot;your_langsmith_api_key&quot; # 可选
+# 如需配置 GoHumanLoop，请添加:
+# GOHUMANLOOP_API_KEY=&quot;your_gohumanloop_api_key&quot;
+# 如需配置 QDRANT，请添加:
+# QDRANT_URL=&quot;your_QDRANT_URL&quot;
+# woocommerce接口相关
+# WOOCOMMERCE_API_URL=&quot;your_WOOCOMMERCE_API_URL&quot;
+# WOOCOMMERCE_API_KEY=&quot;your_WOOCOMMERCE_API_KEY&quot;
+# WOOCOMMERCE_API_SECRET=&quot;your_WOOCOMMERCE_API_SECRET&quot;
+
+</code></pre>
+<ol start="4">
+<li>安装依赖:</li>
+</ol>
+<pre><code class="language-bash">poetry install
+</code></pre>
+<ol start="5">
+<li>启动 Qdrant 向量数据库（可选，或者直接使用云qdrant):</li>
+</ol>
+<pre><code class="language-bash">docker compose up qdrant -d
+</code></pre>
+<p>你可以通过以下地址访问 Qdrant UI: http://localhost:6333/dashboard#</p>
+<ol start="6">
+<li>生成向量嵌入:</li>
+</ol>
+<pre><code class="language-bash">poetry run python vectorizer/app/main.py
+</code></pre>
+<ol start="7">
+<li>运行客户支持聊天系统:</li>
+</ol>
+<p>命令行版本：</p>
+<pre><code class="language-bash">poetry run python ./customer_support_chat/app/main.py
+</code></pre>
+<p>web界面版本：</p>
+<pre><code class="language-bash">poetry run uvicorn web_app.app.main:app --reload --host 0.0.0.0 --port 8000
+</code></pre>
+<h2>项目结构</h2>
+<p>本项目包含两个主要服务:</p>
+<ol>
+<li><strong>Vectorizer</strong>: 为知识库生成向量嵌入。</li>
+<li><strong>Customer Support Chat</strong>: 主对话式 AI 系统。</li>
+<li><strong>faq_documents</strong>: 知识库文档，用于生成向量嵌入。</li>
+<li><strong>web_app</strong>: web界面版本，用于与用户交互。</li>
+<li><strong>graphs</strong>: 包含系统图的目录，用于可视化系统架构。</li>
+<li><strong>faq_extension</strong>: 新增的知识库文档目录，用于独立的生成向量嵌入。</li>
+</ol>
+<p>Customer Support Chat 服务依赖于 Vectorizer 生成的向量数据库。</p>
+<h2>数据源与向量数据库</h2>
+<p>本项目使用两个主要数据源:</p>
+<ol>
+<li>
+<p><strong>旅行数据库</strong>:
+    一个来自 LangGraph 的旅行数据库基准。这个 SQLite 数据库存储了航班、预订、乘客和其他旅行相关数据。</p>
+<p>数据来源: <a href="https://storage.googleapis.com/benchmarks-artifacts/travel-db" target="_blank" rel="noopener">LangGraph Travel DB Benchmark</a></p>
+</li>
+<li>
+<p><strong>Qdrant</strong>:
+    一个用于存储和查询旅行数据库向量嵌入的向量数据库。</p>
+</li>
+</ol>
+<h2>服务代码概览</h2>
+<ul>
+<li><a href="./vectorizer/README.md">vectorizer</a></li>
+<li><a href="./customer_support_chat/README.md">customer_support_chat</a></li>
+<li><a href="./web_app/README.md">web_app</a></li>
+<li><a href="./graphs/README.md">graphs</a></li>
+<li><a href="./faq_extension/README.md">faq_extension</a></li>
+</ul>
+<h2>详细功能和技术文档</h2>
+<p>系统功能说明文档-技术实现版.md ,  系统功能说明文档.md , </p>
+<h2>系统未来改进方向</h2>
+<p>为了继续改进多智能体RAG系统，以下是一些直接相关的增强方向：</p>
+<p><strong>工具优化:</strong>
+利用先进的 RAG 技术改进现有工具的潜力巨大：
+*   在现有的搜索工具 (<code>search_flights</code>, <code>search_hotels</code>, <code>search_car_rentals</code> 等) 中实现 <a href="https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_adaptive_rag/" target="_blank" rel="noopener"><code>自适应 RAG</code></a> 方法，通过集成更精细的过滤来提高从向量数据库 (VecDB) 检索的准确性。
+*   当 VecDB 结果不足时，对网络搜索工具应用 <a href="https://arxiv.org/abs/2401.15884" target="_blank" rel="noopener"><code>纠正性 RAG</code></a>，确保回退搜索更相关且高效。
+*   利用 <a href="https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_self_rag_local/" target="_blank" rel="noopener"><code>自我 RAG</code></a> 来评估生成的答案是否基于检索到的数据（来自 VecDB 或网络搜索）。如果不是，代理可以在响应前请求更准确或额外的信息，确保最终输出的数据完整性。</p>
+<p><strong>图架构优化:</strong>
+*   <strong>图优化</strong>: 通过在 <code>graph.py</code> 中为不同代理添加更详细的条件路径来增强逻辑，确保基于用户查询和检索文档做出更好的决策。</p>
+<p><strong>集成内存:</strong>
+*   实现一个缓存数据库来存储用户状态和对话历史，允许代理参考过去的交互以提供更个性化和情境感知的响应。目前是直接保存个人用户数据在独立的json(user_data文件夹里面)</p>
+<h2>介绍文章：</h2>
+<p>大家好，今天想跟大家分享一个我最近在研究和改进的 AI 项目：一个基于多智能体（Multi-Agent）和 RAG 技术的智能客服系统。这个项目原本是用来处理旅行相关问题的，比如查航班、订酒店之类的。但我觉得它有更大的潜力，所以花了一些时间给它“升级”了一下，让它变得更强大、也更安全。</p>
+<hr />
+<h3><strong>一、 这个项目是做什么的？它解决了什么问题？</strong></h3>
+<p>简单来说，这个项目是一个能和你“聊天”的 AI 客服。你问它问题，它不是简单地从网上搜一段文字粘贴给你，而是像一个真正的客服专员一样，理解你的需求，调用不同的工具（比如查数据库、查政策、甚至帮你下单），然后给你一个准确、完整的回答。</p>
+<p><strong>它解决的核心问题</strong>是：<strong>如何让 AI 客服变得更“聪明”、更“专业”、更“安全”？</strong></p>
+<ol>
+<li>
+<p><strong>“聪明”</strong>：很多 AI 聊天机器人，问简单问题还行，一旦问题复杂一点，比如“我想把后天的航班改到大后天，然后顺便看看目的地附近有什么推荐的酒店？”，它就容易懵圈或者给出不相关的回答。这个项目通过“多智能体”架构，让不同的“专家”（助手）各司其职。一个专门管航班，一个专门管酒店，一个专门管租车……主助手负责统筹，把复杂问题拆解，派给对应的“专家”去处理，最后再整合答案。这样就能很好地处理复杂的、需要跨领域知识的问题。</p>
+</li>
+<li>
+<p><strong>“专业”</strong>：为了让 AI 的回答有根有据，不是凭空捏造，项目用了 <strong>RAG（检索增强生成）</strong> 技术。它会先去一个专门的“知识库”（这里是一个向量数据库）里查找和你问题最相关的信息，然后再基于这些信息来生成回答。这就像给 AI 配了一个“外挂”的、随时可以查阅的“工作手册”，确保它的回答是基于真实数据的，而不是瞎编。</p>
+</li>
+<li>
+<p><strong>“安全”</strong>：这是我觉得这次改进最重要的部分。任何涉及到“真金白银”或“个人隐私”的操作，比如“取消我的机票”、“修改我的酒店订单”，都是非常敏感的。如果这些操作没有足够的保护，万一被恶意利用或者 AI 误解了用户意图，后果不堪设想。原始项目已经有了一层“用户确认”保护，但我觉得还不够。</p>
+</li>
+</ol>
+<hr />
+<h3><strong>二、 原始项目有什么不足？为什么需要改进？</strong></h3>
+<p>原始项目已经很棒了，但它在“安全”方面还有提升空间，主要有两点：</p>
+<ol>
+<li><strong>缺乏对“坏问题”的过滤</strong>：它没有能力判断用户输入的问题是否是恶意的“越狱”尝试（比如试图让 AI 忽略所有规则，或者探查它的系统提示词），或者是不是完全不相关的“乱入”（比如问“怎么做红烧肉”）。这些无效的输入会干扰系统，降低效率，甚至可能带来风险。</li>
+<li><strong>人工审核环节缺失</strong>：虽然用户需要确认敏感操作，但对于企业级应用来说，仅靠用户确认是不够的。很多情况下，特别是涉及高价值操作时，需要有一个“管理员”进行最终的审核和批准，才能确保万无一失。</li>
+</ol>
+<hr />
+<h3><strong>三、 我是怎么改进的？用了什么方法？</strong></h3>
+<p>针对以上两个“安全”方面的不足，我主要做了两方面的改进：</p>
+<ol>
+<li>
+<p><strong>加装“安全护栏” (Security Guardrails)</strong>：</p>
+<ul>
+<li><strong>越狱防护 (Jailbreak Guardrail)</strong>：在用户提问后、主助手处理前，我增加了一个专门的 AI “安全检查员”。这个“检查员”会快速分析用户的最新一句话，判断是否有越狱或攻击的企图。如果有，系统会直接拦截，并礼貌地告诉用户“这个问题我无法回答”。</li>
+<li><strong>相关性检查 (Relevance Guardrail)</strong>：这个“检查员”还会判断用户的问题是否和我们的客服系统“业务范围”相关。比如，问航班、酒店是相关的，问“怎么做菜”就是不相关的。对于不相关的问题，系统会记录下来（或者给出提示），但不会让它干扰正常的客服流程。</li>
+</ul>
+</li>
+<li>
+<p><strong>引入“人工审核” (GoHumanLoop)</strong>：</p>
+<ul>
+<li>对于所有标记为“敏感”的操作（如取消机票、修改订单），在用户点击“确认”之后，系统并不会立刻执行。它会通过一个叫 <strong>GoHumanLoop</strong> 的框架，自动将这个操作请求发送给后台的管理员（比如通过飞书）。</li>
+<li>管理员会收到一条清晰的通知，上面写着用户要做什么操作。管理员需要判断这个操作是否合理，然后点击“批准”或“拒绝”。</li>
+<li><strong>只有在管理员批准后，操作才会真正执行。</strong> 这就形成了一个“用户确认 + 管理员审核”的双重保险，极大地提升了系统的安全性。</li>
+</ul>
+</li>
+</ol>
+<p>通过这两套机制，系统就像有了一个“智能门卫”（安全护栏）和一个“最终审批官”（人工审核），从入口和出口两个环节牢牢把关，确保系统的安全和稳定。</p>
+<hr />
+<h3><strong>四、 这个项目有什么价值？我们能从中学到什么？</strong></h3>
+<p>这个项目的价值在于它提供了一套<strong>构建安全、可靠、专业的企业级 AI 客服系统</strong>的完整思路和实践方法。</p>
+<p><strong>对开发者来说</strong>：
+*   它是一个很好的 <strong>LangGraph</strong> 和 <strong>LangChain</strong> 学习案例，展示了如何用代码构建复杂的多智能体协作流程。
+*   它提供了一套可以复用的<strong>安全机制模板</strong>（安全护栏 + 人工审核），可以应用到其他类似的 AI 应用中。
+*   它整合了 <strong>RAG、工具调用 (Function Calling)、状态管理、工作流编排</strong> 等多种关键技术，是一个很好的综合实践项目。</p>
+<p><strong>对企业或产品经理来说</strong>：
+*   它清晰地展示了如何在追求 AI 能力的同时，<strong>不以牺牲安全性为代价</strong>。
+*   “多智能体”架构的思想可以应用到各种需要复杂决策和跨领域协作的业务场景中。
+*   “人工审核”作为最后一道防线，在关键业务中是必不可少的，这个项目提供了如何将其自动化、流程化的参考。</p>
+<hr />
+<h3><strong>五、 如果你对这个项目感兴趣，建议你怎么做？</strong></h3>
+<ol>
+<li><strong>动手试试</strong>：代码我都放在 GitHub 上了。如果你是开发者，强烈建议你 clone 下来跑一跑。代码结构清晰，文档也比较全（我自己刚更新过），跟着 <code>README.md</code> 的步骤，应该能顺利运行起来。</li>
+<li><strong>理解思路</strong>：不一定非得完全照搬我的代码，但里面的“多智能体”、“RAG”、“安全护栏”、“人工审核”的设计思路是非常值得借鉴的。理解了这些，你就能在自己的项目中灵活运用。</li>
+<li><strong>思考改进</strong>：这个项目还有很多可以优化的地方，比如我 README 里提到的“自适应 RAG”、“内存集成”等等。把它当作一个起点，去思考如何让它变得更强大。</li>
+</ol>
+<p>总的来说，这个项目不只是一个“能聊天”的 AI，它更是一个展示如何构建一个<strong>既强大又可靠</strong>的智能系统的范例。希望我的分享能给你带来一些启发！</p>
+<p>感谢：
+https://linux.do</p>
+  </div>
+</section>
+
     <footer class="footer">
         <div class="container">
             <div class="footer-content">

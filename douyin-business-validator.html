@@ -75,6 +75,7 @@
         <div class="hero-badge">市场与选题调研类 · 43 star</div>
         <h1>有个生意点子想先在抖音验证？它替你读评论、打分出报告</h1>
         <p>抖音商业创意验证器。用 douyin-open-cli（扫码登录，无需 API Key）搜相关视频、读全文稿和高赞评论，摸清竞争格局，输出 0–100 评分和 HTML 报告。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/douyin-business-validator/01.png" alt="有个生意点子想先在抖音验证？它替你读评论、打分出报告" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">43</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🔍</span><span class="stat-label">市场与选题调研类</span></div>
@@ -204,6 +205,151 @@
             <div class="category-content">A: 它是给 Agent 用的 Skill；数据来自公开视频和评论，评分只是参考。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/douyin-business-validator" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<blockquote>
+<p>把你的商业想法扔进抖音验证一下：搜相关视频、读全文稿和高赞评论、摸清竞争格局，输出 0-100 评分和 HTML 报告。</p>
+</blockquote>
+<p>数据来自<strong>抖音开放 CLI</strong>（<code>douyin-open-cli</code>，扫码登录即用，无需 API Key），分析方法论移植自小红书业务创意验证器（xhs-business-validator），并新增抖音独有的<strong>内容打法分析</strong>和<strong>供给侧竞争分析</strong>。</p>
+<h2>怎么用</h2>
+<p>对话里直接说：</p>
+<pre><code>用户：帮我验证一下在深圳摆摊卖柠檬茶这个想法
+AI：⚡快速模式（2-3分钟）还是 🐢完整模式（8-15分钟）？
+</code></pre>
+<p>也可以指定：<code>/douyin-business-validator 验证做二手自行车翻新直播</code></p>
+<h2>两种模式</h2>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>耗时</th>
+<th>数据量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚡ 快速</td>
+<td>2-3 分钟</td>
+<td>1-2 词 × 1 页，top 5 视频，每条 30 条评论</td>
+</tr>
+<tr>
+<td>🐢 完整</td>
+<td>8-15 分钟</td>
+<td>3-6 词 × 2 页，top 20 视频，每条 50 条评论 + 同行账号抽查</td>
+</tr>
+</tbody>
+</table>
+<h2>输出什么</h2>
+<ol>
+<li><strong>一句话结论</strong> — 评分 + 判断（如「72/100 🟡 有一定市场潜力」）</li>
+<li><strong>关键发现</strong> — 痛点、现有方案、市场机会、行动建议</li>
+<li><strong>内容打法</strong> — 这个生意在抖音怎么选题、什么钩子在起量（抖音独有）</li>
+<li><strong>HTML 报告</strong> — 存在 <code>reports/</code>，浏览器打开</li>
+</ol>
+<h3>评分说明</h3>
+<table>
+<thead>
+<tr>
+<th>分数</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80-100 🟢</td>
+<td>市场机会很大，可以冲</td>
+</tr>
+<tr>
+<td>60-79 🟡</td>
+<td>有一定潜力，值得深入</td>
+</tr>
+<tr>
+<td>40-59 🟠</td>
+<td>需要再验证，别急着投钱</td>
+</tr>
+<tr>
+<td>0-39 🔴</td>
+<td>风险较高，建议换个方向</td>
+</tr>
+</tbody>
+</table>
+<p>评分是 AI 基于五维分析的结果（需求热度/需求明确度/竞争格局/内容可行性/商业信号），数据是抖音搜索头部样本，无播放量数据，是方向判断不是市场容量测算。</p>
+<h2>实际产出长什么样：验证「在深圳卖陈皮」</h2>
+<p>这是本 skill 的真实首跑案例（2026-12-04），完整报告见 <a href="examples/example1-chenpi-shenzhen_20261204_1615.html">examples/example1-chenpi-shenzhen_20261204_1615.html</a>，案例解析见 <a href="examples/example1-chenpi-shenzhen.md">examples/example1-chenpi-shenzhen.md</a>。</p>
+<p><strong>结论：73/100 🟡 有一定市场潜力</strong>（小红书端同题验证 70/100 🟡，两平台互相印证）</p>
+<p>报告里你会得到这样的内容（节选）：</p>
+<blockquote>
+<p><strong>市场验证摘要</strong>：抖音数据显示「陈皮」健康消费心智极强——医生账号的养生内容 78 万赞、20 万收藏（收藏超点赞的极端「存起来」结构）。最大缺口与小红书端结论一致：<strong>真假鉴别与信任</strong>——评论区高频出现「陈皮是橘子皮吗」「最不敢买的就是陈皮」「帮我看看我这个」。供给端密集但集中在产地（源头果农/仓储/老字号，4万–56万粉），深圳本地可信渠道几乎空白。适合以「本地可信 + 鉴别服务 + 新手教育」切入，不拼货源。</p>
+</blockquote>
+<p><strong>关键痛点</strong>（全部带评论原话支撑）：认知混乱（「到底什么是陈皮？？与桔子皮有什么区别？？」）、信任危机（「这里面有工艺皮，广西皮，水太深了啊」）、求鉴定无门（「博主看看这个是不是工业皮」）、渠道迷茫（「上哪买真正的好陈皮？」）。</p>
+<p><strong>抖音独有产出</strong>（小红书验证器给不了的）：</p>
+<table>
+<thead>
+<tr>
+<th>产出</th>
+<th>这个案例里的样子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>供给侧竞争分析</td>
+<td>「新会陈皮」搜出 10 个账号 9 个真商家 → 产地端红海，深圳本地空白</td>
+</tr>
+<tr>
+<td>内容打法分析</td>
+<td>4 种被验证打法 + 钩子规律，直接回答「这个生意在抖音怎么做内容」</td>
+</tr>
+<tr>
+<td>高赞视频拆解</td>
+<td>Top1 医生视频收藏&gt;点赞（存起来结构）、警示类新闻转发&gt;点赞（裂变属性）</td>
+</tr>
+<tr>
+<td>跨平台互证</td>
+<td>同一创意两端同向信号 → 结论可信度倍增</td>
+</tr>
+</tbody>
+</table>
+<h2>安装</h2>
+<ol>
+<li>抖音开放 CLI：<code>douyin-open-cli --version</code> 没有就按 <code>references/data-access.md</code> 安装，扫码登录。 安装指南：https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/douyin-open-cli-installation-guide.md ），扫码登录。</li>
+<li>把本 skill <strong>克隆/复制到你的项目目录</strong>下使用（如 <code>&lt;你的项目&gt;/douyin-business-validator/</code>），不装用户主目录。</li>
+<li>脚本只依赖 Python 标准库，无需装包。</li>
+</ol>
+<h2>文件结构</h2>
+<pre><code>douyin-business-validator/
+├── SKILL.md               # 技能定义（给 AI 看的）
+├── README.md              # 本文件
+├── references/
+│   ├── data-access.md         # CLI 安装、接口行为与坑（v1.0.5 实测）
+│   └── analysis-methodology.md       # 分析框架（评分/标签/画像/供给侧）
+├── scripts/
+│   ├── search_videos.py   # 关键词搜索+四项互动+文稿补全+互动评分排序
+│   └── get_comments.py    # 头部视频高赞评论拉取
+├── examples/              # 真实案例：报告 HTML + 案例解析
+├── experience/lessons.md      # 接口真实行为（经验回流机制）
+├── data/                  # 运行时原始数据（只留本机，不入库）
+└── reports/               # HTML 验证报告（运行时产物，不入库）
+</code></pre>
+<h2>边界</h2>
+<ul>
+<li>本 skill <strong>只读</strong>：不点赞、不评论、不关注、不投稿。</li>
+<li>搜索结果是头部样本不是全集；无播放量/完播数据，无法估算曝光转化。</li>
+<li>评论无 IP 属地，用户画像地域只能从评论文字推断。</li>
+<li>数据拉取基于你自己的账号授权（可在抖音「设置—授权管理」撤销）；分析经过你使用的模型服务。</li>
+</ul>
+<h2>致谢</h2>
+<ul>
+<li>数据能力参考：<a href="https://github.com/alchaincyf/huashu-douyin-kit" target="_blank" rel="noopener">huashu-douyin-kit</a>（花叔）</li>
+<li>分析方法论参考：xhs-business-validator（小红书业务创意验证器）</li>
+<li>社区支持 https://linux.do</li>
+</ul>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

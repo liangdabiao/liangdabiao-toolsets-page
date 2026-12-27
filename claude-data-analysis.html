@@ -331,7 +331,6 @@
             <div class="product-hero">
                 <div class="product-hero-content">
                     <div>
-                        <div class="product-hero-icon">📊</div>
                         <h1>Claude 数据分析助手</h1>
                         <p class="subtitle">
                             基于 Claude Code/Codex/Workbuddy  构建的智能数据分析平台，使用 AI 子代理、斜杠命令和自动化钩子，
@@ -370,12 +369,7 @@
                             <a href="/" class="btn btn-secondary">返回首页</a>
                         </div>
                     </div>
-                    <div class="product-hero-visual">
-                        <div style="text-align: center;">
-                            <div style="font-size: 8rem; margin-bottom: 1rem;">📊</div>
-                            <div style="font-size: 1.25rem; color: var(--text-secondary);">智能驱动的数据分析工具</div>
-                        </div>
-                    </div>
+                    <div class="product-hero-visual"><img class="pfix-hero-shot" src="assets/claude-data-analysis/01.png" alt="Claude 数据分析助手" loading="eager"></div>
                 </div>
             </div>
 
@@ -621,6 +615,243 @@
             </div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/claude-data-analysis" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>A modern, intelligent data analysis platform built with Claude Code's sub-agents, slash-commands, and hooks. Transform your data analysis workflow with AI-powered assistance.</p>
+<h2>🚀 Quick Start</h2>
+<h3>1. Set Up Your Data</h3>
+<p>Place your dataset in the <code>data_storage/</code> directory:</p>
+<pre><code class="language-bash">cp your_data.csv ./data_storage/
+</code></pre>
+<h3>2. Start Analysis</h3>
+<p>Use intuitive slash commands to analyze your data:</p>
+<pre><code class="language-bash"># Basic exploratory analysis
+/analyze user_behavior_sample.csv exploratory
+
+# Create visualizations
+/visualize user_behavior_sample.csv all
+
+# Generate analysis code
+/generate python data-cleaning
+
+# Create comprehensive report
+/report user_behavior_sample.csv complete markdown
+</code></pre>
+<h2>🎯 Key Features</h2>
+<h3>Intelligent Sub-Agents</h3>
+<ul>
+<li><strong>data-explorer</strong>: Expert statistical analysis and pattern discovery</li>
+<li><strong>visualization-specialist</strong>: Beautiful, insightful charts and graphs</li>
+<li><strong>code-generator</strong>: Production-ready analysis code</li>
+<li><strong>report-writer</strong>: Comprehensive analysis reports</li>
+<li><strong>quality-assurance</strong>: Data validation and quality control</li>
+<li><strong>hypothesis-generator</strong>: Research hypothesis and insights</li>
+</ul>
+<h3>Intuitive Slash Commands</h3>
+<ul>
+<li><code>/analyze [dataset] [type]</code> - Perform data analysis</li>
+<li><code>/visualize [dataset] [type]</code> - Create visualizations</li>
+<li><code>/generate [language] [type]</code> - Generate analysis code</li>
+<li><code>/report [dataset] [format]</code> - Generate reports</li>
+<li><code>/quality [dataset] [action]</code> - Quality assurance</li>
+<li><code>/hypothesis [dataset] [domain]</code> - Generate hypotheses</li>
+</ul>
+<h3>Automated Workflows</h3>
+<ul>
+<li><strong>Data Validation</strong>: Automatic quality checks on data upload</li>
+<li><strong>Smart Context</strong>: Project-aware analysis suggestions</li>
+<li><strong>Reproducible Analysis</strong>: Complete documentation and code generation</li>
+</ul>
+<h2>📊 Usage Examples</h2>
+<h3>User Behavior Analysis</h3>
+<pre><code class="language-bash"># Complete analysis workflow
+/analyze user_behavior.csv exploratory
+/visualize user_behavior.csv trends
+/quality user_behavior.csv clean
+/report user_behavior.csv complete html
+/generate python user-segmentation
+</code></pre>
+<h3>Sales Data Analysis</h3>
+<pre><code class="language-bash"># Sales performance analysis
+/analyze sales_data.csv statistical
+/visualize sales_data.csv trends
+/generate sql revenue-analysis
+/report sales_data.csv executive pdf
+</code></pre>
+<h3>Customer Analytics</h3>
+<pre><code class="language-bash"># Customer segmentation
+/analyze customer_data.csv predictive
+/visualize customer_data.csv distribution
+/generate r clustering-analysis
+/hypothesis customer_data churn-prediction
+</code></pre>
+<h2>🛠️ Project Structure</h2>
+<pre><code>claude-data-analysis/
+├── .claude/
+│   ├── agents/          # Sub-agent configurations
+│   ├── commands/        # Slash command definitions
+│   ├── hooks/          # Automation scripts
+│   └── settings.json   # Claude Code settings
+├── data_storage/       # Your data files
+├── visualizations/     # Generated charts
+├── generated_code/     # Analysis code
+├── analysis_reports/   # Analysis reports
+├── examples/          # Example datasets and workflows
+└── docs/             # Documentation
+</code></pre>
+<h2>🎨 Sample Data</h2>
+<p>The project includes sample data to get you started:</p>
+<ul>
+<li><strong>user_behavior_sample.csv</strong>: Sample user behavior data with user actions, devices, locations, and revenue</li>
+<li><strong>Field descriptions</strong>: user_id, session_id, timestamp, action, page_url, device_type, location, revenue</li>
+</ul>
+<h2>🔧 Configuration</h2>
+<h3>Environment Setup</h3>
+<p>The project uses Claude Code's configuration system. Key settings:</p>
+<ol>
+<li><strong>Hooks</strong>: Automated validation and context loading</li>
+<li><strong>Sub-agents</strong>: Specialized AI assistants for different tasks</li>
+<li><strong>Commands</strong>: Custom slash commands for common operations</li>
+</ol>
+<h3>Requirements</h3>
+<ul>
+<li>Python 3.8+ for data analysis</li>
+<li>Claude Code with sub-agents enabled</li>
+<li>Data files in CSV, JSON, or Excel format</li>
+</ul>
+<h2>📚 Getting Started Guide</h2>
+<h3>For New Users</h3>
+<ol>
+<li><strong>Place your data</strong> in <code>data_storage/</code></li>
+<li><strong>Run exploratory analysis</strong>: <code>/analyze your_data.csv exploratory</code></li>
+<li><strong>Create visualizations</strong>: <code>/visualize your_data.csv all</code></li>
+<li><strong>Generate report</strong>: <code>/report your_data.csv complete markdown</code></li>
+</ol>
+<h3>For Advanced Users</h3>
+<ol>
+<li><strong>Customize agents</strong>: Modify <code>.claude/agents/</code> configurations</li>
+<li><strong>Create custom commands</strong>: Add new commands in <code>.claude/commands/</code></li>
+<li><strong>Set up automation</strong>: Configure hooks in <code>.claude/settings.json</code></li>
+<li><strong>Extend functionality</strong>: Add custom analysis scripts</li>
+</ol>
+<h2>🎯 Analysis Types</h2>
+<h3>Exploratory Analysis</h3>
+<ul>
+<li>Data quality assessment</li>
+<li>Summary statistics</li>
+<li>Pattern discovery</li>
+<li>Initial insights</li>
+</ul>
+<h3>Statistical Analysis</h3>
+<ul>
+<li>Hypothesis testing</li>
+<li>Correlation analysis</li>
+<li>Regression analysis</li>
+<li>Confidence intervals</li>
+</ul>
+<h3>Predictive Analysis</h3>
+<ul>
+<li>Feature importance</li>
+<li>Predictive modeling</li>
+<li>Variable relationships</li>
+<li>Model recommendations</li>
+</ul>
+<h3>Complete Analysis</h3>
+<ul>
+<li>All analysis types</li>
+<li>Comprehensive reports</li>
+<li>Visualizations</li>
+<li>Actionable insights</li>
+</ul>
+<h2>📈 Visualization Types</h2>
+<h3>All Visualizations</h3>
+<ul>
+<li>Comprehensive dashboard</li>
+<li>Multiple chart types</li>
+<li>Interactive exploration</li>
+<li>Executive summary</li>
+</ul>
+<h3>Specific Charts</h3>
+<ul>
+<li><strong>Trends</strong>: Time series, moving averages</li>
+<li><strong>Distribution</strong>: Histograms, box plots, density plots</li>
+<li><strong>Correlation</strong>: Heatmaps, scatter plots, correlation matrices</li>
+<li><strong>Comparison</strong>: Bar charts, grouped charts, small multiples</li>
+</ul>
+<h2>🔍 Code Generation</h2>
+<h3>Supported Languages</h3>
+<ul>
+<li><strong>Python</strong>: Pandas, NumPy, Scikit-learn, Matplotlib</li>
+<li><strong>R</strong>: Tidyverse, ggplot2, caret</li>
+<li><strong>SQL</strong>: All major dialects</li>
+<li><strong>JavaScript</strong>: D3.js, Plotly.js, TensorFlow.js</li>
+</ul>
+<h3>Analysis Types</h3>
+<ul>
+<li>Data cleaning and preprocessing</li>
+<li>Statistical analysis</li>
+<li>Machine learning</li>
+<li>Visualization code</li>
+<li>Custom analysis</li>
+</ul>
+<h2>📋 Project Status</h2>
+<p><strong>Current Phase</strong>: Week 1.1 - Project Initialization ✅</p>
+<h3>Completed Features</h3>
+<ul>
+<li>[x] Project structure and configuration</li>
+<li>[x] Data Explorer sub-agent</li>
+<li>[x] Visualization Specialist sub-agent</li>
+<li>[x] Core slash commands (/analyze, /visualize, /generate)</li>
+<li>[x] Automation hooks</li>
+<li>[x] Sample data and documentation</li>
+</ul>
+<h3>Upcoming Features</h3>
+<ul>
+<li>[ ] Report Writer sub-agent</li>
+<li>[ ] Quality Assurance sub-agent</li>
+<li>[ ] Hypothesis Generator sub-agent</li>
+<li>[ ] Advanced slash commands</li>
+<li>[ ] Interactive dashboards</li>
+<li>[ ] Integration with external tools</li>
+</ul>
+<h2>🤝 Contributing</h2>
+<p>We welcome contributions! Please follow these steps:</p>
+<ol>
+<li><strong>Fork the repository</strong></li>
+<li><strong>Create a feature branch</strong></li>
+<li><strong>Add your improvements</strong></li>
+<li><strong>Test your changes</strong></li>
+<li><strong>Submit a pull request</strong></li>
+</ol>
+<h3>Development Guidelines</h3>
+<ul>
+<li>Follow the established code style</li>
+<li>Add comprehensive documentation</li>
+<li>Include unit tests for new features</li>
+<li>Update the README as needed</li>
+</ul>
+<h2>📄 License</h2>
+<p>This project is licensed under the MIT License. See the LICENSE file for details.</p>
+<h2>🙏 Acknowledgments</h2>
+<ul>
+<li>Built with <a href="https://claude.ai/code" target="_blank" rel="noopener">Claude Code</a></li>
+<li>Inspired by the <a href="https://github.com/starpig1129/DATAGEN" target="_blank" rel="noopener">DATAGEN</a> project</li>
+<li>Powered by modern data science tools and frameworks</li>
+</ul>
+<h2>📞 Support</h2>
+<p>For support and questions:
+- Check the documentation in the <code>docs/</code> directory
+- Review the examples in <code>examples/</code>
+- Use the <code>/help</code> command for usage assistance</p>
+<hr />
+<p><strong>Start analyzing your data smarter, not harder!</strong> 🚀</p>
+  </div>
+</section>
 
     <footer class="footer">
         <div class="container">

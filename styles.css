@@ -2479,3 +2479,36 @@ section {
     .qr-item img { width: 160px; height: 160px; }
     .qr-float { bottom: 16px; right: 16px; }
 }
+
+/* ---------- 截图展示与 README（pfix） ---------- */
+.pfix-cover{
+  display:block;width:100%;max-width:420px;height:auto;margin:0 auto 22px;
+  border-radius:16px;box-shadow:0 12px 34px rgba(15,23,42,.18);background:#fff;
+  border:1px solid var(--border-color);
+}
+.pfix-block{max-width:1100px;margin:0 auto;padding:56px 20px 20px;border-top:1px solid var(--border-color)}
+.pfix-block h2.pfix-title{font-size:1.8rem;font-weight:800;text-align:center;margin-bottom:10px;color:var(--text-primary)}
+.pfix-block p.pfix-sub{text-align:center;color:var(--text-secondary);margin-bottom:30px;font-size:.98rem}
+.pfix-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.pfix-shot{margin:0;background:#fff;border:1px solid var(--border-color);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-md);display:flex;flex-direction:column}
+.pfix-shot img{display:block;width:100%;height:auto;object-fit:contain;background:#f8fafc}
+.pfix-shot figcaption{padding:12px 14px;font-size:.86rem;color:var(--text-secondary);border-top:1px solid var(--border-color);word-break:break-all}
+.pfix-readme{max-width:920px;margin:0 auto;background:#fff;border:1px solid var(--border-color);border-radius:16px;padding:34px 38px;box-shadow:var(--shadow-sm);font-size:1rem;line-height:1.85}
+.pfix-readme h1,.pfix-readme h2{font-size:1.45rem;font-weight:800;margin:26px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border-color)}
+.pfix-readme h3{font-size:1.15rem;font-weight:700;margin:22px 0 8px}
+.pfix-readme p{margin:12px 0;color:#334155}
+.pfix-readme ul,.pfix-readme ol{margin:12px 0 12px 1.5em;color:#334155}
+.pfix-readme li{margin:6px 0}
+.pfix-readme code{background:#f1f5f9;padding:2px 6px;border-radius:5px;font-size:.9em;font-family:Consolas,Menlo,monospace}
+.pfix-readme pre{background:#0f172a;color:#e2e8f0;padding:16px 18px;border-radius:10px;overflow:auto;margin:14px 0;font-size:.9rem;line-height:1.6}
+.pfix-readme pre code{background:none;color:inherit;padding:0}
+.pfix-readme table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem;display:block;overflow-x:auto}
+.pfix-readme th,.pfix-readme td{border:1px solid var(--border-color);padding:8px 10px;text-align:left}
+.pfix-readme th{background:var(--surface);font-weight:700}
+.pfix-readme blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--primary-color);background:var(--surface);border-radius:0 8px 8px 0;color:#475569}
+.pfix-readme img{max-width:100%;height:auto;border-radius:8px}
+.pfix-readme a{color:var(--primary-color);text-decoration:none}
+.pfix-readme a:hover{text-decoration:underline}
+.pfix-src{text-align:center;color:var(--text-secondary);font-size:.86rem;margin-top:18px}
+.pfix-hero-shot{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 14px 36px rgba(15,23,42,.2);background:#fff;border:1px solid var(--border-color)}
+.pfix-hero-media{max-width:880px;margin:30px auto 0;padding:0 20px}

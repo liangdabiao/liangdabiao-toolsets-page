@@ -71,6 +71,7 @@
         <div class="hero-badge">电商详情页图片提取</div>
         <h1>Ecom Details Image UI</h1>
         <p>电商详情页图片提取与展示工具，支持主流电商平台商品图片批量提取、分类整理和智能展示，助力商品内容创作和数据分析。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/ecom-details-image-ui/01.png" alt="Ecom Details Image UI" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">多平台</span><span class="stat-label">支持</span></div>
             <div class="stat-item"><span class="stat-number">批量</span><span class="stat-label">提取</span></div>
@@ -192,6 +193,413 @@
             <div class="category-content">A: 下载速度取决于网络状况和目标网站的反爬机制，建议合理控制提取频率。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/ecom-details-image-ui" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<blockquote>
+<p>用一句中文描述你的产品，30 秒拿到一张专业电商图。上传参考图还能改造（保留产品本身，换场景/姿态/风格）。</p>
+</blockquote>
+<ul>
+<li>在线体验（已部署）：<strong><a href="https://ecom-image.liangdabiao.com/" target="_blank" rel="noopener">https://ecom-image.liangdabiao.com/</a></strong></li>
+<li>GitHub 仓库：<strong><a href="https://github.com/liangdabiao/ecom-details-image-ui" target="_blank" rel="noopener">https://github.com/liangdabiao/ecom-details-image-ui</a></strong></li>
+</ul>
+<p>点击上面的按钮，5 分钟部署一个你自己的实例到腾讯云 EdgeOne Makers（需要先准备好 EdgeOne AI Gateway 和 Agnes AI 的密钥，详见 <a href="#环境变量">环境变量</a>）。</p>
+<hr />
+<h2>目录</h2>
+<ul>
+<li><a href="#这是什么">这是什么</a></li>
+<li><a href="#能做什么功能亮点">能做什么（功能亮点）</a></li>
+<li><a href="#普通用户使用指南">普通用户使用指南</a></li>
+<li><a href="#开发者指南">开发者指南</a></li>
+<li><a href="#架构总览">架构总览</a></li>
+<li><a href="#技术栈">技术栈</a></li>
+<li><a href="#本地开发">本地开发</a></li>
+<li><a href="#部署到-edgeone-makers">部署到 EdgeOne Makers</a></li>
+<li><a href="#环境变量">环境变量</a></li>
+<li><a href="#项目结构">项目结构</a></li>
+<li><a href="#已知限制">已知限制</a></li>
+<li><a href="#常见问题-faq">常见问题 FAQ</a></li>
+<li><a href="#致谢">致谢</a></li>
+</ul>
+<hr />
+<h2>这是什么</h2>
+<p>EcomImageChat 是一个跑在腾讯云 <strong>EdgeOne Makers</strong> 边缘云平台上的 AI 电商视觉创作 Web 应用。</p>
+<ul>
+<li>你用中文描述产品（"蓝色蓝牙耳机"、"米色陶瓷咖啡杯"）和需求（"白底主图"、"小红书氛围图"）</li>
+<li>AI 自动匹配 25 个电商场景模板（白底图、社媒、信息图、UGC 等），按 GPT-Image-2 铁律写 prompt</li>
+<li>调用 <strong>Agnes AI Image 2.1 Flash</strong> 同步生图，约 15-30 秒返回一张图</li>
+<li>上传参考图后，<strong>强制走图生图</strong>：保留产品本身的颜色/材质/印花/版型，只改造场景/姿态/光线/风格</li>
+</ul>
+<p>底层基于 <strong>Claude Agent SDK</strong>，主聊天模型用 DeepSeek（走 Anthropic 兼容协议），图片识别用 Agnes-2.0-Flash，生图用 Agnes Image 2.1 Flash。</p>
+<hr />
+<h2>能做什么（功能亮点）</h2>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文生图</td>
+<td>描述需求 → AI 写 prompt → 直接出图</td>
+</tr>
+<tr>
+<td>图生图（参考图）</td>
+<td>上传产品图 → AI 用 Agnes vision 分析 → 强制图生图保留主体</td>
+</tr>
+<tr>
+<td>25 个电商场景模板</td>
+<td>白底主图 / 场景图 / 细节微距 / 小红书 / UGC / 模特展示 / 信息图 / 爆炸图 / 包装礼盒 / 多角度网格 等</td>
+</tr>
+<tr>
+<td>GPT-Image-2 铁律</td>
+<td>hex 颜色码、数字占比、显式留白、否定清单、平台预留空间、3 层信息架构</td>
+</tr>
+<tr>
+<td>转化驱动力诊断</td>
+<td>商品任务自动判断视觉驱动 / 痛点驱动 / 情感驱动，影响 prompt 走向</td>
+</tr>
+<tr>
+<td>多角度镜头规则</td>
+<td>多图任务自动避免连续相同角度、强制俯仰拍搭配</td>
+</tr>
+<tr>
+<td>Campaign Style Lock</td>
+<td>多图任务锁定色板/光线/字体/背景/构图，整套风格一致（PoC 单张生图模式下未触发，规则保留在 skill 里）</td>
+</tr>
+<tr>
+<td>实时进度 SSE</td>
+<td>上传、识别、提交、下载、存储每一步都通过 SSE 推到前端</td>
+</tr>
+<tr>
+<td>单图约束</td>
+<td>120 秒 wall-clock 限制下一次会话只生成 1 张图，保证响应稳定</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>普通用户使用指南</h2>
+<h3>5 分钟上手</h3>
+<ol>
+<li>打开 <a href="https://ecom-image.liangdabiao.com/" target="_blank" rel="noopener">https://ecom-image.liangdabiao.com/</a></li>
+<li>在底部输入框描述你的需求，例如 <code>帮我生成一款蓝色蓝牙耳机的白底主图</code></li>
+<li>点「发送」，等 15-30 秒</li>
+<li>看到工具进度条 → 最终图片</li>
+</ol>
+<h3>三种典型场景</h3>
+<p><strong>场景 1：从零文生图（最常用）</strong></p>
+<p>直接描述产品 + 场景：</p>
+<pre><code>帮我生成一款蓝色蓝牙耳机的白底主图
+</code></pre>
+<pre><code>设计一款咖啡杯的小红书风格氛围图，直接出图
+</code></pre>
+<pre><code>为我做一个护肤品精华液的详情页信息图
+</code></pre>
+<p>带「生图 / 生成 / 出图」关键词会自动出图；不带的话只输出 prompt 文本（Brief 模式）。</p>
+<p><strong>场景 2：上传参考图改造（图生图）</strong></p>
+<ol>
+<li>点输入框左边的 📎 按钮，选一张产品图（PNG/JPG/WEBP，≤8MB）</li>
+<li>看到缩略图后，描述要<strong>改什么</strong>：</li>
+</ol>
+<pre><code>保持产品构图，换成深绿色背景
+</code></pre>
+<pre><code>换成 ins 风室内坐姿图，柔和自然光
+</code></pre>
+<pre><code>改成小红书氛围，俯拍桌面，加一杯咖啡做道具
+</code></pre>
+<p>AI 会强制走图生图：保留产品本身的颜色/材质/印花，只改你说的部分。</p>
+<p><strong>场景 3：让 AI 帮你写 prompt（不生图）</strong></p>
+<pre><code>帮我写一个蓝牙耳机的白底主图 prompt
+</code></pre>
+<p>不带「生图」关键词 → AI 只输出可执行的英文 Prompt + Visual Brief，你可以拿去别的工具用。</p>
+<h3>支持的画幅</h3>
+<table>
+<thead>
+<tr>
+<th>比例</th>
+<th>像素尺寸</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1:1</td>
+<td><code>1024x1024</code></td>
+<td>默认，电商主图</td>
+</tr>
+<tr>
+<td>16:9</td>
+<td><code>1024x768</code></td>
+<td>横版 banner / 海报</td>
+</tr>
+<tr>
+<td>3:4</td>
+<td><code>768x1024</code></td>
+<td>详情页竖版</td>
+</tr>
+<tr>
+<td>4:5</td>
+<td><code>819x1024</code></td>
+<td>网页配图</td>
+</tr>
+<tr>
+<td>2:3</td>
+<td><code>768x1152</code></td>
+<td>杂志风</td>
+</tr>
+<tr>
+<td>9:16</td>
+<td><code>720x1280</code></td>
+<td>社媒竖图（小红书/抖音/INS Story）</td>
+</tr>
+</tbody>
+</table>
+<p>AI 会根据场景自动选择，你也可以在消息里指定（如「竖版 9:16」）。</p>
+<hr />
+<h2>开发者指南</h2>
+<h3>架构总览</h3>
+<pre><code>浏览器（React + Tailwind v4）
+  │
+  │  ① POST /chat（SSE 流式）  +  makers-conversation-id header
+  │  ② POST /api/upload（multipart）—— 仅带参考图时
+  │  ③ GET /api/img?key=&lt;blobKey&gt;—— 加载图片
+  ▼
+┌─────────────────────────────────────────────────────┐
+│  EdgeOne Makers                                      │
+│                                                      │
+│  agents/chat.ts  (Agent Node Runtime)                │
+│  ├─ 如有 imageKey：                                   │
+│  │   1. Blob 读 upload bytes → base64 Data URI        │
+│  │   2. callAgnesVision(agnes-2.0-flash)             │
+│  │      → 结构化 JSON（产品/颜色/材质/构图/光线）       │
+│  │   3. 把 JSON 拼到用户消息后                         │
+│  ├─ query() → Claude Agent SDK                       │
+│  │   ├─ 主聊天模型：DeepSeek（Anthropic 兼容）         │
+│  │   ├─ systemPrompt = ECOM_SYSTEM_PROMPT             │
+│  │   └─ MCP 工具：generate_image                      │
+│  └─ 工具处理器：                                       │
+│      ├─ 如有 imageKey → Blob 读 → base64              │
+│      ├─ callAgnesImage(agnes-image-2.1-flash, ...)    │
+│      │   ├─ 文生图：extra_body={response_format:url}  │
+│      │   └─ 图生图：extra_body={image:[dataUri],...}   │
+│      ├─ 下载图片字节                                  │
+│      ├─ Blob store.set('gen/&lt;convId&gt;/&lt;file&gt;')         │
+│      └─ SSE file_output 事件推前端                    │
+│                                                      │
+│  cloud-functions/api/upload.ts                       │
+│  └─ multipart → Blob uploads/&lt;convId&gt;/&lt;file&gt;          │
+│                                                      │
+│  cloud-functions/api/img.ts                          │
+│  └─ Blob get(type:arrayBuffer) + getMetadata         │
+│     ⚠️ 不能用 getWithHeaders（返回 string，二进制会   │
+│        被 UTF-8 解码/编码损坏）                        │
+└─────────────────────────────────────────────────────┘
+</code></pre>
+<h3>技术栈</h3>
+<ul>
+<li><strong>平台</strong>：腾讯云 EdgeOne Makers（Agent Node Runtime + Cloud Functions + Blob Storage）</li>
+<li><strong>AI 框架</strong>：<a href="https://github.com/anthropics/claude-agent-sdk" target="_blank" rel="noopener">Claude Agent SDK</a> <code>^0.1.11</code></li>
+<li><strong>主聊天模型</strong>：<code>@makers/deepseek-v4-flash</code>（走 EdgeOne AI Gateway，Anthropic 兼容协议）</li>
+<li><strong>图片识别</strong>：<code>agnes-2.0-flash</code>（OpenAI 兼容 chat completions，支持 vision）</li>
+<li><strong>图片生成</strong>：<code>agnes-image-2.1-flash</code>（同步 API，支持文生图 + 图生图）</li>
+<li><strong>前端</strong>：React 18 + Tailwind CSS v4 + Vite 6 + react-markdown</li>
+<li><strong>协议</strong>：SSE（替代 WebSocket）+ fetch</li>
+<li><strong>存储</strong>：<code>@edgeone/pages-blob</code> namespace <code>ecom-images</code>（两个前缀：<code>gen/</code> 生成图、<code>uploads/</code> 上传图）</li>
+</ul>
+<h3>本地开发</h3>
+<pre><code class="language-bash"># 1. 装 CLI（&gt;= 1.6.0）
+npm install -g edgeone@latest
+edgeone -v
+
+# 2. 登录（China / Global）
+edgeone login --site china
+# 或 edgeone login --site global
+
+# 3. 装依赖
+npm install
+
+# 4. 拉远端环境变量到本地 .env
+edgeone makers env pull
+
+# 5. 启动本地预览（带热重载）
+edgeone makers dev
+# 浏览器打开 http://localhost:8088/
+</code></pre>
+<p>类型检查：</p>
+<pre><code class="language-bash">npm run typecheck
+</code></pre>
+<h3>部署到 EdgeOne Makers</h3>
+<h4>方式 A：一键部署（推荐新手）</h4>
+<p>点击下面的按钮，会跳转到 EdgeOne Makers 控制台并自动填好仓库地址和所需环境变量：</p>
+<p><strong>部署步骤：</strong></p>
+<ol>
+<li>点击按钮 → 跳转到 EdgeOne Makers 控制台（首次需要登录腾讯云账号）</li>
+<li>仓库地址已自动填好（<code>liangdabiao/ecom-details-image-ui</code>），框架会自动识别为 <code>claude-agent-sdk</code></li>
+<li>在「环境变量」区填入你自己的密钥（控制台会列出 7 个变量名，必填 5 个）：
+   - <code>AI_GATEWAY_API_KEY</code> — EdgeOne AI Gateway 密钥
+   - <code>AI_GATEWAY_BASE_URL</code> — AI Gateway 入口
+   - <code>AI_GATEWAY_MODEL</code> — 默认 <code>@makers/deepseek-v4-flash</code>
+   - <code>IMG_BASE_URL</code> — Agnes 入口，填 <code>https://apihub.agnes-ai.com/v1</code>
+   - <code>IMG_API_KEY</code> — 你的 Agnes API Key（在 <a href="https://agnes-ai.com/" target="_blank" rel="noopener">Agnes 控制台</a> 申请）
+   - <code>IMG_MODEL</code> — 默认 <code>agnes-image-2.1-flash</code>
+   - <code>IMG_CHAT_MODEL</code> — 默认 <code>agnes-2.0-flash</code>（图片识别用）</li>
+<li>选择部署区域（国内用户选中国大陆）</li>
+<li>点「部署」 → 等 1-2 分钟构建完成</li>
+<li>拿到 <code>*.edgeone.cool</code> 预览 URL，可以立即访问</li>
+</ol>
+<p><strong>建议立刻做的事：</strong>
+- 在「域名管理」绑定自定义域名 + 部署 SSL 证书，去掉 <code>eo_token</code> 限制（详见 <a href="#常见问题-faq">FAQ</a>）</p>
+<h4>方式 B：CLI 手动部署（推荐开发者）</h4>
+<p>适合要改代码、本地预览、CI/CD 集成的场景：</p>
+<pre><code class="language-bash"># 1. 克隆仓库
+git clone https://github.com/liangdabiao/ecom-details-image-ui.git
+cd ecom-details-image-ui
+
+# 2. 装 CLI 并登录
+npm install -g edgeone@latest
+edgeone login --site china
+
+# 3. 装依赖
+npm install
+
+# 4. 拉环境变量（在控制台先配好）
+edgeone makers env pull
+
+# 5. 本地预览
+edgeone makers dev
+
+# 6. 部署
+edgeone makers deploy --json
+</code></pre>
+<p>输出示例：</p>
+<pre><code class="language-json">{
+  &quot;status&quot;: &quot;success&quot;,
+  &quot;url&quot;: &quot;https://ecom-image-chat-xxx.edgeone.cool?eo_token=...&quot;,
+  &quot;consoleUrl&quot;: &quot;https://console.cloud.tencent.com/edgeone/pages/project/...&quot;
+}
+</code></pre>
+<p><strong>生产域名建议：</strong> 默认的 <code>*.edgeone.cool</code> 预览域名带 <code>eo_token</code> 保护（cookie 3 小时过期）。给生产用户用，建议在控制台 → 域名管理 → 绑定自定义域名 + 部署 SSL 证书，去掉 token 限制。</p>
+<h3>环境变量</h3>
+<p>控制台 → 项目设置 → 环境变量 中配置（<strong>不要用 <code>edgeone makers env set</code> CLI，会静默失败</strong>）：</p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>用途</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AI_GATEWAY_API_KEY</code></td>
+<td>EdgeOne AI Gateway 密钥（主聊天）</td>
+<td>控制台分配</td>
+</tr>
+<tr>
+<td><code>AI_GATEWAY_BASE_URL</code></td>
+<td>AI Gateway 入口</td>
+<td>https://ai-gateway.edgeone.link/anthropic</td>
+</tr>
+<tr>
+<td><code>AI_GATEWAY_MODEL</code></td>
+<td>主聊天模型（可选）</td>
+<td><code>@makers/deepseek-v4-flash</code></td>
+</tr>
+<tr>
+<td><code>IMG_BASE_URL</code></td>
+<td>Agnes AI 入口</td>
+<td><code>https://apihub.agnes-ai.com/v1</code></td>
+</tr>
+<tr>
+<td><code>IMG_API_KEY</code></td>
+<td>Agnes API key</td>
+<td><code>sk-xxx</code></td>
+</tr>
+<tr>
+<td><code>IMG_MODEL</code></td>
+<td>图片生成模型</td>
+<td><code>agnes-image-2.1-flash</code></td>
+</tr>
+<tr>
+<td><code>IMG_CHAT_MODEL</code></td>
+<td>图片识别模型（可选，默认 <code>agnes-2.0-flash</code>）</td>
+<td><code>agnes-2.0-flash</code></td>
+</tr>
+</tbody>
+</table>
+<p>CLI 同步本地：<code>edgeone makers env pull</code></p>
+<hr />
+<h2>项目结构</h2>
+<pre><code>ecom-image-chat/
+├── edgeone.json              # framework: claude-agent-sdk
+├── agents/                   # Agent Node Runtime 入口
+│   ├── _shared.ts            # SSE helper（createSSEResponse / sseEvent / logger）
+│   ├── _model.ts             # AI_GATEWAY_* → ANTHROPIC_* 映射
+│   ├── _skill.ts             # ECOM_SYSTEM_PROMPT（25 模板 + 铁律 + 图生图规则）
+│   └── chat.ts               # 主入口：vision 预处理 + SDK + generate_image MCP 工具
+├── cloud-functions/          # EdgeOne Cloud Functions
+│   └── api/
+│       ├── upload.ts         # multipart 上传 → Blob
+│       └── img.ts            # Blob → 浏览器（图片代理）
+├── src/                      # React 前端
+│   ├── App.tsx               # 单文件 UI（消息列表 + 输入框 + 上传按钮）
+│   ├── main.tsx
+│   ├── types.ts              # ChatMessage / Attachment / SSEEvent 类型
+│   └── index.css             # Tailwind v4 + 自写 prose 样式（替代 typography 插件）
+├── index.html
+├── vite.config.ts
+├── tsconfig.json
+├── package.json
+└── README.md                 # 本文件
+</code></pre>
+<hr />
+<h2>已知限制</h2>
+<ol>
+<li><strong>单张生图</strong> — EdgeOne Cloud Function 120 秒 wall-clock 上限约束，一次会话只生成 1 张图。整套 PDP（9 张）需要前端拆分多次请求（PoC 未实现）。</li>
+<li><strong>无文件持久画廊</strong> — 不扫描 Blob 列表展示历史图片。需要可以加 <code>/api/images</code> 接口调用 <code>store.list({ prefix: 'gen/' })</code>。</li>
+<li><strong>会话不恢复</strong> — 每次刷新页面是新会话（虽然 <code>makers-conversation-id</code> header 已传入）。</li>
+<li><strong>中文字渲染</strong> — Agnes Image 模型对中文字准确率约 95%，建议放大核对笔画，复杂字（赢、鬱、餮）换简单同义字。</li>
+<li><strong>生图速度</strong> — 文生图 15-30 秒；图生图稍慢（base64 体积大 + img2img 模型本身耗时），偶发接近 120s 超时。</li>
+<li><strong>图片大小</strong> — 上传参考图限制 8MB。建议前端 canvas 压缩到 ≤1MB（目前未实现）。</li>
+</ol>
+<hr />
+<h2>常见问题 FAQ</h2>
+<p><strong>Q：上传参考图后，AI 没用它直接重新画了一张？</strong></p>
+<p>A：那是历史 bug，已修复。当前规则：<strong>只要上传了参考图，必走图生图，没有例外</strong>。如果还遇到，检查工具进度条是否显示「mode=图生图(img2img)」。</p>
+<p><strong>Q：图片加载失败 / 显示裂图？</strong></p>
+<p>A：可能原因：
+1. 旧 Blob 数据是历史损坏的（之前用错了 Blob API）→ 重新生成一张就好
+2. 预览域名 eo_token 过期了（3 小时）→ 用自定义域名 <code>ecom-image.liangdabiao.com</code>
+3. 自定义域名 SSL 证书没生效 → 控制台部署免费 DV 证书</p>
+<p><strong>Q：可以改用真正的 Claude（不是 DeepSeek）吗？</strong></p>
+<p>A：可以。把环境变量 <code>AI_GATEWAY_MODEL</code> 改成 <code>@makers/claude-sonnet-4-6</code> 或 <code>@makers/claude-opus-4-7</code>，重启即可。Claude 原生支持 vision，可以省掉 Agnes vision 预处理那一步（但当前代码还是会走 Agnes，因为更稳定）。</p>
+<p><strong>Q：可以换其他生图 API 吗？</strong></p>
+<p>A：可以。修改 <code>agents/chat.ts:callAgnesImage</code> 函数和 <code>IMG_*</code> 环境变量。需要支持：
+- 同步 POST 返回图片 URL（避免 120s 超时）
+- 图生图支持（如果保留参考图功能）</p>
+<p><strong>Q：为什么不用 Claude Agent SDK 自带的 vision？</strong></p>
+<p>A：本项目主聊天模型是 DeepSeek（无 vision），所以 vision 必须外包给 Agnes-2.0-Flash。如果你切换到真正的 Claude 模型，可以删掉 <code>callAgnesVision</code> 那段，直接在 <code>query()</code> 里传 image content block。</p>
+<hr />
+<h2>致谢</h2>
+<ul>
+<li><a href="https://github.com/anthropics/claude-agent-sdk" target="_blank" rel="noopener">Claude Agent SDK</a> — Anthropic 官方 Agent 框架</li>
+<li><a href="https://edgeone.cloud.tencent.com/" target="_blank" rel="noopener">EdgeOne Makers</a> — 腾讯云边缘云 Serverless 平台</li>
+<li><a href="https://agnes-ai.com/" target="_blank" rel="noopener">Agnes AI</a> — 多模态 AI 模型服务（图片识别 + 图片生成）</li>
+<li>原始 ecom-details-image skill 的 prompt 工程体系来自 <a href="https://github.com/liangdabiao/claudesdk-skill" target="_blank" rel="noopener">claudesdk-skill</a></li>
+<li><a href="https://linux.do/" target="_blank" rel="noopener">linux.do</a> 社区佬友的讨论与启发</li>
+</ul>
+<hr />
+<blockquote>
+<p>GitHub 仓库持续维护中，欢迎 Issue / PR / Star：<a href="https://github.com/liangdabiao/ecom-details-image-ui" target="_blank" rel="noopener">https://github.com/liangdabiao/ecom-details-image-ui</a></p>
+</blockquote>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

@@ -333,7 +333,6 @@
             <div class="product-hero">
                 <div class="product-hero-content">
                     <div>
-                        <div class="product-hero-icon">💼</div>
                         <h1>商业创意验证器</h1>
                         <p class="subtitle">
                             AI驱动的市场调研应用，输入商业创意自动分析小红书、Reddit等平台用户评论。
@@ -372,12 +371,7 @@
                             <a href="/" class="btn btn-secondary">返回首页</a>
                         </div>
                     </div>
-                    <div class="product-hero-visual">
-                        <div style="text-align: center;">
-                            <div style="font-size: 8rem; margin-bottom: 1rem;">💼</div>
-                            <div style="font-size: 1.25rem; color: var(--text-secondary);">智能驱动的商业调研工具</div>
-                        </div>
-                    </div>
+                    <div class="product-hero-visual"><img class="pfix-hero-shot" src="assets/readme/business-idea-validator/01.jpg" alt="商业创意验证器" loading="eager"></div>
                 </div>
             </div>
 
@@ -651,6 +645,201 @@ python app_reddit.py
             </div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/business-idea-validator/02.jpg" alt="商业创意验证器" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/business-idea-validator/03.jpg" alt="商业创意验证器" loading="lazy"><figcaption>截图 3</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/business-idea-validator/04.jpg" alt="商业创意验证器" loading="lazy"><figcaption>截图 4</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/business-idea-validator/05.jpg" alt="商业创意验证器" loading="lazy"><figcaption>截图 5</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/business-idea-validator/06.png" alt="商业创意验证器" loading="lazy"><figcaption>截图 6</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/business-idea-validator/07.jpg" alt="商业创意验证器" loading="lazy"><figcaption>截图 7</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/business-idea-validator/08.png" alt="商业创意验证器" loading="lazy"><figcaption>截图 8</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/Business_Idea_Validator" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<h3># 商业创意验证器 评论调研应用程序</h3>
+<p>我开发了一个市场调研AI，输入一个生意点子，例如“在苏州卖陈皮”，随意都可以，商业调研：“新会陈皮在深圳人的口碑” 等等， 然后AI就到小红书大量收集资料和评论分析，得出这个生意靠谱不，用户怎样评价等等</p>
+<h1>开发 #创新解决方案 #开发新客户 #技术解决方案 #开发者选项 #行业研究 #研究报告 #个人开发者 #开发者模式 #产品经理 #AI工具</h1>
+<p>这是一种 AI 驱动的工具，可通过自动 Web 抓取和智能分析来验证业务概念。该系统通过分析在线讨论和生成评分验证报告来评估市场需求、竞争水平和可行性。
+这是一款专业的商业调研应用程序，为用户提供友好的界面来：1.验证商业创意 ， 2.分析用户评论。</p>
+<p>该应用通过分析网络讨论，识别与您商业创意相关的痛点、兴奋信号和竞争对手。 分析用户评论,得出多维度商业数据分析。</p>
+<p>目前数据收集主要在：小红书，公众号，reddit，hacker news,其他社交媒体和重要渠道都可以轻松加入， 整合了多个第三方数据方案。第三方数据方案:
+https://www.scraperapi.com/ , https://api.tikhub.io ,等等。</p>
+<p>参考教程：https://juejin.cn/post/7511247197331456027 《基于AI大模型开发一个小红书商业调研应用》
+https://juejin.cn/post/7504007819075862555 《教你一键分析小红书评论-利用chatgpt+web scraper分析喜茶“芝芝柑普”》</p>
+<p>需要amazon评论分析,trustpilot评论分析，请看看我的另一个项目： https://github.com/liangdabiao/easy-amazon-voc</p>
+<p>本项目灵感和基础代码参考：github.com/hassancs91/scraper-api ，我增加大量功能和修改，适合国内用户进行商业调研，收集数据，可视化分析，评论分析，多渠道商业分析等等。</p>
+<h2>功能特点</h2>
+<ul>
+<li>输入商业创意并获取验证结果</li>
+<li>通过交互式图表可视化验证评分</li>
+<li>查看痛点、兴奋信号和竞争对手的详细分析</li>
+<li>获取包含建议的专业执行摘要</li>
+<li>支持JSON格式报告下载</li>
+</ul>
+<h2>系统要求</h2>
+<ul>
+<li>Python 3.9+</li>
+<li>依赖项详见<code>requirements.txt</code></li>
+</ul>
+<h2>安装指南</h2>
+<ol>
+<li>克隆本代码库</li>
+<li>安装所需依赖：</li>
+</ol>
+<pre><code class="language-bash">pip install -r requirements.txt
+</code></pre>
+<ol start="3">
+<li>秘钥配置：</li>
+</ol>
+<p>数据接口key配置在 business_validator/config.py
+OPENAI_API等大模型key 配置：openai_llm.py</p>
+<h2>使用说明</h2>
+<ol>
+<li>运行应用入口：</li>
+</ol>
+<pre><code class="language-bash">streamlit run business_validator_ui.py   # hackernews reddit 商业调研
+streamlit run business_validator_ui_cn.py   # 小红书商业调研
+python app.py   # 小红书评论分析
+python app_reddit.py # reddit评论分析
+</code></pre>
+<ol start="2">
+<li>
+<p>打开浏览器访问终端显示的URL（通常是http://localhost:8501）</p>
+</li>
+<li>
+<p>在文本区域输入商业创意，点击"验证商业创意"</p>
+</li>
+<li>
+<p>等待验证流程完成</p>
+</li>
+<li>
+<p>查看结果并按需下载报告</p>
+</li>
+</ol>
+<h2>工作原理</h2>
+<p>商业创意验证器：</p>
+<ol>
+<li>接收用户输入的商业创意</li>
+<li>生成相关关键词</li>
+<li>在Reddit、ProductHunt、小红书等平台搜索相关讨论</li>
+<li>使用AI分析内容并提取：
+   - 用户痛点
+   - 市场兴奋信号
+   - 竞争对手信息
+   - 代表性用户评论
+   - 潜在风险信号</li>
+<li>基于分析结果计算评分</li>
+<li>生成包含建议的执行摘要</li>
+</ol>
+<p>Analysis Framework
+分析框架</p>
+<p>Content analysis uses structured Pydantic models to ensure consistent data extraction:
+内容分析使用结构化的 Pydantic 模型来确保一致的数据提取：</p>
+<p>TextWithRelevance: Associates text content with relevance scores (0-10)
+TextWithRelevance：将文本内容与相关性分数关联 （0-10）
+BusinessIdeaAnalysis: Comprehensive analysis including pain points, excitement signals, competitors, notable quotes, red flags, and coherence scores
+BusinessIdeaAnalysis：综合分析，包括痛点、兴奋信号、竞争对手、值得注意的引述、危险信号和连贯性分数
+KeywordModel: Validated list of generated keywords
+KeywordModel：已验证的已生成关键字列表</p>
+<h2>配置说明</h2>
+<p>应用通过 文件配置：</p>
+<ul>
+<li>ScraperAPI和OpenAI的API密钥</li>
+<li>不同因素的评分权重</li>
+<li>验证阈值设置</li>
+<li>每个站点的抓取页数</li>
+<li>生成关键词数量</li>
+</ul>
+<h2>许可协议</h2>
+<p>本项目采用MIT许可证，详见LICENSE文件。
+代码参考开源项目： github.com/hassancs91/scraper-api</p>
+<h2>展示图片报告</h2>
+<p>小红书商业调研：</p>
+<p>小红书评论分析：</p>
+<p>reddit评论分析：</p>
+<p>reddit商业调研：</p>
+<p>A professional Streamlit application that provides a user-friendly interface for validating business ideas. This app analyzes online discussions to identify pain points, excitement signals, and competitors related to your business idea.</p>
+<h2>Features</h2>
+<ul>
+<li>Input your business idea and get it validated</li>
+<li>Visualize validation scores with interactive charts</li>
+<li>View detailed analysis of pain points, excitement signals, and competitors</li>
+<li>Get professional executive summary with recommendations</li>
+<li>Download reports in JSON format</li>
+</ul>
+<h2>Requirements</h2>
+<ul>
+<li>Python 3.9+</li>
+<li>Dependencies listed in <code>requirements.txt</code></li>
+</ul>
+<h2>Installation</h2>
+<ol>
+<li>Clone this repository</li>
+<li>Install the required dependencies:</li>
+</ol>
+<pre><code class="language-bash">pip install -r requirements.txt
+</code></pre>
+<h2>Usage</h2>
+<ol>
+<li>Run the Streamlit app:</li>
+</ol>
+<pre><code class="language-bash">streamlit run business_validator_ui.py   # hackernews reddit 商业调研
+streamlit run business_validator_ui_cn.py   # 小红书  商业调研
+python app.py   # 小红书评论分析
+python app_reddit.py #reddit评论分析
+</code></pre>
+<ol start="2">
+<li>
+<p>Open your web browser and navigate to the URL displayed in the terminal (typically http://localhost:8501)</p>
+</li>
+<li>
+<p>Enter your business idea in the text area and click "Validate Business Idea"</p>
+</li>
+<li>
+<p>Wait for the validation process to complete</p>
+</li>
+<li>
+<p>Review the results and download reports if needed</p>
+</li>
+</ol>
+<h2>How It Works</h2>
+<p>The Business Idea Validator:</p>
+<ol>
+<li>Takes your business idea as input</li>
+<li>Generates relevant keywords</li>
+<li>Searches online platforms (Reddit, ProductHunt) for discussions related to these keywords</li>
+<li>Analyzes the content using AI to extract:
+   - Pain points
+   - Excitement signals
+   - Competitors
+   - Notable quotes
+   - Red flags</li>
+<li>Calculates scores based on the findings</li>
+<li>Generates an executive summary with recommendations</li>
+</ol>
+<h2>Configuration</h2>
+<p>The app uses the following configuration from <code>test_enhanced.py</code>:</p>
+<ul>
+<li>API keys for ScraperAPI and OpenAI</li>
+<li>Scoring weights for different factors</li>
+<li>Validation thresholds</li>
+<li>Number of pages to fetch per site</li>
+<li>Number of keywords to generate</li>
+</ul>
+<h2>License</h2>
+<p>This project is licensed under the MIT License - see the LICENSE file for details.</p>
+  </div>
+</section>
 
     <footer class="footer">
         <div class="container">

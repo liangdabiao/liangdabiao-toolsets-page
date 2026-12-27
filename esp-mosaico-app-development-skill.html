@@ -75,6 +75,7 @@
         <div class="hero-badge">硬件与掌机类 · 2 star</div>
         <h1>给 ESP-Mosaico 写应用总踩坑？这份经验包让 Agent 少走弯路</h1>
         <p>给 AI 编码助手用的开发经验包。沉淀 ESP-Mosaico 平台上开发应用和固件时实际跑通的工作流、平台能力与踩坑记录，先用模拟器、单测等便宜检查拦住问题，再做十几分钟起步的固件构建和上机验证。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/esp-mosaico-app-development-skill/01.png" alt="给 ESP-Mosaico 写应用总踩坑？这份经验包让 Agent 少走弯路" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">2</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🎮</span><span class="stat-label">硬件与掌机类</span></div>
@@ -204,6 +205,113 @@
             <div class="category-content">A: 这是给 Agent 用的 Skill，不是手机 App；实际开发仍需要硬件与工具链。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/esp-mosaico-app-development-skill" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>这是一个给 <strong>AI 编码助手（Agent）</strong> 用的经验包（skill），沉淀了在 ESP-Mosaico 平台上
+开发应用/固件时<strong>实际跑通过</strong>的工作流、平台能力和踩坑记录。目标是让 Agent 在拿到一个
+新应用需求时，少走弯路：先用便宜的检查（模拟器、单元测试）拦住问题，再花时间做
+十几分钟起步的固件构建和上机验证。</p>
+<blockquote>
+<p>通俗地说：<code>SKILL.md</code> 是"老师傅带新人的操作手册"，<code>references/</code> 是手册后面附的
+三本参考书。Agent 在开发 ESP-Mosaico 应用时会自动读取它们。</p>
+</blockquote>
+<h2>适用场景</h2>
+<p>只要满足其中一条，Agent 就应该加载本 skill：</p>
+<ul>
+<li>在 <code>projects/</code> 下创建或修改任何 ESP-Mosaico 应用（游戏、工具、业务 App）；</li>
+<li>构建固件或运行宿主（电脑端）测试；</li>
+<li>接入触摸输入、中文显示、音效、NVS 存储、页面导航；</li>
+<li>排查构建失败（ninja 索引损坏、esp-gsp 组件源失效、编译器缺失、并发构建锁）。</li>
+</ul>
+<h2>文件结构</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+<th>什么时候读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SKILL.md</code></td>
+<td>入口：环境基线、构建工作流、宿主测试工作流、平台能力速查</td>
+<td>总是先读</td>
+</tr>
+<tr>
+<td><code>references/app-patterns.md</code></td>
+<td>通用应用模式：页面状态机、触摸热区、存档、音效、中文渲染、长文本滚动、宿主测试范式</td>
+<td>写应用代码时</td>
+</tr>
+<tr>
+<td><code>references/known-issues.md</code></td>
+<td><strong>40 条</strong>实测坑位，每条都有症状/根因/处置</td>
+<td>按编号被 SKILL.md 引用时精读对应条目</td>
+</tr>
+<tr>
+<td><code>references/platform-capabilities.md</code></td>
+<td>BSP 硬件能力地图：480×480 触摸屏、ES8311 音频、NVS/NAND、传感器</td>
+<td>接硬件能力时</td>
+</tr>
+</tbody>
+</table>
+<h2>核心工作流（30 秒版）</h2>
+<ol>
+<li><strong>环境基线</strong>：核对 ESP-IDF 固定提交与 <code>IDF_PATH</code>/<code>IDF_TOOLS_PATH</code> 配对（见 known-issues #8）；</li>
+<li><strong>两道便宜的门</strong>：生成物 <code>--check</code> 同步检查 → 模拟器跑通（30 秒抓编译/版式问题）；</li>
+<li><strong>构建</strong>：走每工程固化的构建脚本（增量优先，全量构建要 9–27 分钟）；</li>
+<li><strong>宿主测试</strong>：业务逻辑写成纯 C11，先在电脑上验证，再上设备；</li>
+<li><strong>上机</strong>：刷机前先清过期设备所有权，重试刷机用 <code>--skip-build</code>。</li>
+</ol>
+<h2>使用前需要按本机调整的三处</h2>
+<p>文档里的路径一律使用占位符，换机器后按实际情况替换：</p>
+<table>
+<thead>
+<tr>
+<th>占位/概念</th>
+<th>含义</th>
+<th>怎么确定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;IDF-A&gt;</code> / <code>&lt;IDF-B&gt;</code></td>
+<td>本机 ESP-IDF checkout 的安装根目录</td>
+<td>看你把 ESP-IDF 装在了哪里；每份 checkout 绑定哪个工具目录，记在该工程构建脚本里</td>
+</tr>
+<tr>
+<td>宿主编译器</td>
+<td>电脑上跑单元测试用的 gcc</td>
+<td>自行安装 w64devkit 或 <code>zig cc</code>，把路径写进构建脚本</td>
+</tr>
+<tr>
+<td>带 PIL 的 python</td>
+<td>跑模拟器出图用的解释器</td>
+<td><code>python -c "import PIL"</code> 能通过的那个</td>
+</tr>
+</tbody>
+</table>
+<h2>隐私与安全说明</h2>
+<ul>
+<li>本 skill <strong>不含</strong>任何密码、API 密钥、令牌、证书或账号信息；</li>
+<li>示例中的本地路径均为占位符（<code>&lt;IDF-A&gt;</code>、<code>&lt;工作区路径&gt;</code>、<code>%USERPROFILE%</code> 等），
+  不指向任何真实个人目录；</li>
+<li>引用的外部仓库（<code>esp-mosaico-claw</code> 等）只提仓库名，不引用其内部私有路径。</li>
+</ul>
+<h2>相关文档</h2>
+<ul>
+<li>工作区总规则：<a href="../../AGENTS.md">AGENTS.md</a></li>
+<li>用户文档索引：<a href="../../../docs/README.md">docs/README.md</a></li>
+<li>相邻 skill：<code>mosaico-game-development</code>、<code>mosaico-ui</code>、<code>gsp-sim</code>、
+  <code>idf-low-noise-build</code>、<code>espressif-env-setup</code>、<code>mosaico-device-operations</code></li>
+</ul>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

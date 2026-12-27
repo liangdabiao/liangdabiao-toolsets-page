@@ -278,6 +278,7 @@
         <div class="hero-badge">Claude Code/Codex/Workbuddy  + OpenClaw + Monica CRM</div>
         <h1>Monica CRM Claude 技能</h1>
         <p>聊天就是 CRM - 通过自然对话轻松管理客户关系、联系人信息、提醒事项和待办任务</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/monica-crm-claude-skill/01.png" alt="Monica CRM Claude 技能" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">对话</span>
@@ -549,6 +550,327 @@ docker-compose up -d</pre>
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/monica-crm-claude-skill" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>一个功能完整的 Monica Personal CRM API 集成工具，用于管理联系人、笔记、活动、任务、提醒和标签。
+聊天就是CRM - claude skill 做一个crm，直接通讯聊天管理crm - 在claude code , openclaw 方便使用
+claude code , openclaw 是有记忆功能，但是crm往往比较复杂和严肃，如果有一个系统的crm整理客户信息，显然会更好 。所以有这个项目。直接聊天就是CRM - claude skill 做一个crm。</p>
+<h2>项目结构</h2>
+<pre><code>.
+├── .claude/
+│   └── skills/
+│       └── crm/
+│           ├── references/         # API 参考文档
+│           │   └── api.md
+│           ├── scripts/            # Python 脚本
+│           │   ├── __pycache__/
+│           │   └── monica_api.py   # 核心 API 客户端
+│           ├── monica-api-documentation.md  # Monica API 文档
+│           └── skill.md            # 技能描述文件
+├── .env.example                    # 环境变量示例文件
+├── .gitignore                      # Git 忽略文件
+└── README.md                       # 项目说明文件
+</code></pre>
+<h2>功能特性</h2>
+<ul>
+<li><strong>自动配置检测</strong>：自动检测并加载 <code>.env</code> 文件</li>
+<li><strong>完整的 API 覆盖</strong>：支持所有 Monica CRM API 端点</li>
+<li><strong>智能联系人管理</strong>：查找、创建、更新联系人</li>
+<li><strong>丰富的字段支持</strong>：添加电话、邮箱等联系人字段</li>
+<li><strong>笔记管理</strong>：为联系人添加和管理笔记</li>
+<li><strong>活动跟踪</strong>：记录与联系人的互动活动</li>
+<li><strong>任务管理</strong>：创建和跟踪任务</li>
+<li><strong>提醒功能</strong>：设置重要提醒</li>
+<li><strong>标签系统</strong>：为联系人添加标签进行分类</li>
+<li><strong>命令行界面</strong>：方便的 CLI 工具</li>
+<li><strong>Python API</strong>：可集成到其他项目中</li>
+</ul>
+<h2>快速开始</h2>
+<h3>1. 安装依赖</h3>
+<pre><code class="language-bash">申请一个免费crm: https://app.monicahq.com
+</code></pre>
+<h3>2. 配置环境变量</h3>
+<p>复制 <code>.env.example</code> 文件并填写你的 Monica API 令牌：</p>
+<pre><code class="language-bash">cp .env.example .env
+# 编辑 .env 文件，填写你的 API 令牌
+</code></pre>
+<p><strong>.env 文件示例：</strong></p>
+<pre><code class="language-env"># Monica CRM Configuration
+# Get your API token from: https://app.monicahq.com/settings
+MONICA_API_TOKEN=your_monica_api_token_here
+MONICA_BASE_URL=https://app.monicahq.com/api
+
+# Rate Limiting (Optional - Monica API limit is 60 req/min)
+# RATE_LIMIT_REQUESTS=60
+# RATE_LIMIT_PERIOD=60
+</code></pre>
+<h3>3. 基本使用</h3>
+<h4>命令行界面</h4>
+<pre><code class="language-bash"># 列出所有联系人
+python .claude/skills/crm/scripts/monica_api.py contacts
+
+# 添加新联系人（带电话和备注）
+python .claude/skills/crm/scripts/monica_api.py add-contact &quot;John Doe&quot; --phone &quot;1234567890&quot; --note &quot;新客户&quot;
+
+# 查找或创建联系人
+python .claude/skills/crm/scripts/monica_api.py find-or-create &quot;Jane Smith&quot; --phone &quot;9876543210&quot;
+
+# 添加笔记到联系人
+python .claude/skills/crm/scripts/monica_api.py add-note 123 &quot;会议笔记&quot;
+
+# 管理任务
+python .claude/skills/crm/scripts/monica_api.py tasks list
+python .claude/skills/crm/scripts/monica_api.py tasks create &quot;跟进客户&quot; --due-date &quot;2025-01-31&quot;
+
+# 管理提醒
+python .claude/skills/crm/scripts/monica_api.py reminders list
+python .claude/skills/crm/scripts/monica_api.py reminders create &quot;生日提醒&quot; --date &quot;2025-02-15&quot; --contact-id 123
+
+# 管理标签
+python .claude/skills/crm/scripts/monica_api.py tags list
+python .claude/skills/crm/scripts/monica_api.py tags create &quot;VIP&quot;
+python .claude/skills/crm/scripts/monica_api.py tags set 123 &quot;VIP&quot; &quot;客户&quot;
+</code></pre>
+<h4>Python API</h4>
+<pre><code class="language-python">from .claude.skills.crm.scripts.monica_api import MonicaAPI
+
+# 自动从 .env 加载配置
+api = MonicaAPI()
+
+# 获取联系人列表
+contacts = api.list_contacts(limit=50, query=&quot;john&quot;)
+
+# 查找联系人
+contact = api.find_contact(&quot;John Doe&quot;)
+
+# 查找或创建联系人
+contact, created = api.find_or_create_contact(&quot;John&quot;, &quot;Doe&quot;)
+
+# 创建新联系人
+new_contact = api.create_contact(first_name=&quot;Jane&quot;, gender_id=2)
+
+# 添加联系人字段（电话、邮箱等）
+api.set_contact_field(contact['id'], 'phone', '1234567890', is_favorite=True)
+api.set_contact_field(contact['id'], 'email', 'jane@example.com')
+
+# 添加笔记
+note = api.create_note(body=&quot;会议笔记&quot;, contact_id=contact['id'])
+
+# 创建活动
+activity = api.create_activity(
+    activity_type_id=2,
+    summary=&quot;电话会议&quot;,
+    happened_at=&quot;2025-01-15&quot;,
+    contacts=[contact['id']]
+)
+
+# 创建任务
+task = api.create_task(
+    title=&quot;跟进项目&quot;,
+    due_date=&quot;2025-01-31&quot;,
+    contact_id=contact['id']
+)
+
+# 创建提醒
+reminder = api.create_reminder(
+    title=&quot;项目截止提醒&quot;,
+    date=&quot;2025-01-30&quot;,
+    contact_id=contact['id']
+)
+
+# 管理标签
+api.set_contact_tags(contact_id=contact['id'], tags=['VIP', '客户'])
+</code></pre>
+<h2>核心功能</h2>
+<h3>联系人管理</h3>
+<ul>
+<li><strong>列出联系人</strong>：支持分页、搜索和排序</li>
+<li><strong>查找联系人</strong>：通过名称查找联系人</li>
+<li><strong>创建联系人</strong>：添加新联系人</li>
+<li><strong>更新联系人</strong>：修改联系人信息</li>
+<li><strong>删除联系人</strong>：移除联系人</li>
+<li><strong>添加联系人字段</strong>：添加电话、邮箱等字段</li>
+</ul>
+<h3>笔记管理</h3>
+<ul>
+<li><strong>添加笔记</strong>：为联系人添加笔记</li>
+<li><strong>获取笔记</strong>：查看联系人的笔记</li>
+</ul>
+<h3>活动管理</h3>
+<ul>
+<li><strong>创建活动</strong>：记录与联系人的互动</li>
+<li><strong>列出活动</strong>：查看所有活动</li>
+</ul>
+<h3>任务管理</h3>
+<ul>
+<li><strong>创建任务</strong>：设置待办事项</li>
+<li><strong>列出任务</strong>：查看所有任务</li>
+<li><strong>更新任务</strong>：修改任务状态</li>
+<li><strong>删除任务</strong>：移除任务</li>
+</ul>
+<h3>提醒管理</h3>
+<ul>
+<li><strong>创建提醒</strong>：设置重要提醒</li>
+<li><strong>列出提醒</strong>：查看所有提醒</li>
+<li><strong>获取提醒</strong>：查看提醒详情</li>
+<li><strong>删除提醒</strong>：移除提醒</li>
+</ul>
+<h3>标签管理</h3>
+<ul>
+<li><strong>创建标签</strong>：添加新标签</li>
+<li><strong>列出标签</strong>：查看所有标签</li>
+<li><strong>为联系人设置标签</strong>：分类联系人</li>
+<li><strong>删除标签</strong>：移除标签</li>
+</ul>
+<h2>环境变量配置</h2>
+<table>
+<thead>
+<tr>
+<th>变量名</th>
+<th>描述</th>
+<th>必填</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MONICA_API_TOKEN</code></td>
+<td>Monica CRM API 令牌</td>
+<td>是</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>MONICA_BASE_URL</code></td>
+<td>Monica API 基础 URL</td>
+<td>是</td>
+<td><code>https://app.monicahq.com/api</code></td>
+</tr>
+<tr>
+<td><code>RATE_LIMIT_REQUESTS</code></td>
+<td>速率限制请求数</td>
+<td>否</td>
+<td>60</td>
+</tr>
+<tr>
+<td><code>RATE_LIMIT_PERIOD</code></td>
+<td>速率限制周期（秒）</td>
+<td>否</td>
+<td>60</td>
+</tr>
+</tbody>
+</table>
+<h2>命令行参考</h2>
+<h3>联系人命令</h3>
+<pre><code class="language-bash"># 列出联系人
+python .claude/skills/crm/scripts/monica_api.py contacts [--limit LIMIT] [--page PAGE] [--query QUERY] [--sort SORT]
+
+# 查找联系人
+python .claude/skills/crm/scripts/monica_api.py find NAME
+
+# 获取联系人详情
+python .claude/skills/crm/scripts/monica_api.py get ID [--with-fields]
+
+# 添加联系人（查找或创建）
+python .claude/skills/crm/scripts/monica_api.py add-contact NAME [--phone PHONE] [--email EMAIL] [--note NOTE] [--gender GENDER]
+
+# 查找或创建联系人
+python .claude/skills/crm/scripts/monica_api.py find-or-create NAME [--phone PHONE] [--note NOTE]
+
+# 添加笔记到联系人
+python .claude/skills/crm/scripts/monica_api.py add-note CONTACT_ID BODY
+</code></pre>
+<h3>任务命令</h3>
+<pre><code class="language-bash"># 列出任务
+python .claude/skills/crm/scripts/monica_api.py tasks list [--limit LIMIT] [--page PAGE]
+
+# 创建任务
+python .claude/skills/crm/scripts/monica_api.py tasks create TITLE --due-date DATE [--contact-id CONTACT_ID]
+
+# 删除任务
+python .claude/skills/crm/scripts/monica_api.py tasks delete TASK_ID
+</code></pre>
+<h3>提醒命令</h3>
+<pre><code class="language-bash"># 列出提醒
+python .claude/skills/crm/scripts/monica_api.py reminders list [--limit LIMIT] [--page PAGE]
+
+# 创建提醒
+python .claude/skills/crm/scripts/monica_api.py reminders create TITLE --date DATE [--contact-id CONTACT_ID]
+
+# 删除提醒
+python .claude/skills/crm/scripts/monica_api.py reminders delete REMINDER_ID
+</code></pre>
+<h3>标签命令</h3>
+<pre><code class="language-bash"># 列出标签
+python .claude/skills/crm/scripts/monica_api.py tags list [--limit LIMIT] [--page PAGE]
+
+# 创建标签
+python .claude/skills/crm/scripts/monica_api.py tags create NAME
+
+# 删除标签
+python .claude/skills/crm/scripts/monica_api.py tags delete TAG_ID
+
+# 为联系人设置标签
+python .claude/skills/crm/scripts/monica_api.py tags set CONTACT_ID TAG1 TAG2 ...
+</code></pre>
+<h2>性别 ID 参考</h2>
+<ul>
+<li><code>1</code> - 男性</li>
+<li><code>2</code> - 女性</li>
+<li><code>3</code> - 非二元性别</li>
+<li><code>4</code> - 其他</li>
+</ul>
+<h2>已知问题和解决方案</h2>
+<h3>笔记 API 问题</h3>
+<p><strong>问题</strong>：Monica Notes API (<code>POST /notes/</code>) 存在一个 bug，当指定 <code>contact_id</code> 时，它返回的是不同联系人的笔记数据。请求会成功（HTTP 200），但笔记不会与预期的联系人关联。</p>
+<p><strong>解决方案</strong>：使用联系人的 <code>description</code> 字段来存储笔记，而不是使用 Notes API：</p>
+<pre><code class="language-python">from .claude.skills.crm.scripts.monica_api import MonicaAPI
+api = MonicaAPI()
+
+# 更新联系人描述（可靠方法）
+api.update_contact(contact_id, description=&quot;会议笔记内容&quot;)
+</code></pre>
+<h3>联系人字段 API 问题</h3>
+<p><strong>问题</strong>：Monica Contact Fields API 要求 <code>contact field type id</code> 字段，但此 ID 在不同 Monica 实例中可能不同。</p>
+<p><strong>解决方案</strong>：目前，<code>add-contact</code> 和 <code>find-or-create</code> 命令会将电话号码和邮箱添加到笔记中，而不是使用 Contact Fields API。</p>
+<h2>技术细节</h2>
+<ul>
+<li><strong>自动配置检测</strong>：自动检测并加载当前或父目录中的 <code>.env</code> 文件</li>
+<li><strong>API URL 处理</strong>：自动处理 <code>/api</code> 后缀，只需使用基础 URL</li>
+<li><strong>日期格式</strong>：活动使用 <code>YYYY-MM-DD</code> 格式</li>
+<li><strong>联系人 ID</strong>：整数类型，作为数字传递，而非字符串</li>
+<li><strong>幂等操作</strong>：<code>add-contact</code> 命令会自动查找现有联系人或创建新联系人</li>
+</ul>
+<h2>依赖</h2>
+<ul>
+<li><strong>Python 3.7+</strong></li>
+<li><strong>可选依赖</strong>：</li>
+<li><code>requests</code>：用于 HTTP 请求</li>
+<li><code>python-dotenv</code>：用于加载环境变量</li>
+</ul>
+<h2>安全注意事项</h2>
+<ul>
+<li><strong>API 令牌</strong>：不要将你的 Monica API 令牌提交到版本控制系统</li>
+<li><strong>环境变量</strong>：使用 <code>.env</code> 文件存储敏感信息，并确保 <code>.env</code> 文件被添加到 <code>.gitignore</code></li>
+<li><strong>速率限制</strong>：Monica API 限制为每分钟 60 个请求，请合理使用</li>
+</ul>
+<h2>许可证</h2>
+<p>MIT 许可证</p>
+<h2>贡献</h2>
+<p>欢迎提交问题和拉取请求！</p>
+<h2>鸣谢</h2>
+<ul>
+<li><a href="https://www.monicahq.com/" target="_blank" rel="noopener">Monica Personal CRM</a> - 优秀的个人 CRM 系统</li>
+<li><a href="https://www.python.org/" target="_blank" rel="noopener">Python</a> - 强大的编程语言</li>
+</ul>
+<h2>联系方式</h2>
+<p>如果有任何问题或建议，请随时联系我们。</p>
+  </div>
+</section>
+
     <footer class="footer" id="contact">
         <div class="container">
         <div class="footer-content">

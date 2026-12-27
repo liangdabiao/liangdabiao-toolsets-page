@@ -75,6 +75,7 @@
         <div class="hero-badge">研究与智能体框架类 · 7 star</div>
         <h1>一个问题派 10 个 AI 去查？它把深度研究做成了并行流水线</h1>
         <p>基于 Claude Agent SDK 的多 Agent 并行深度研究平台。输入问题后，调度 deep-research 主 Agent，部署 1–10 个并行研究子 Agent，用 web_search、web_fetch、Playwright 独立研究，最后综合撰写报告并自动加来源引用。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/claudesdk-deep-research-chat/01.png" alt="一个问题派 10 个 AI 去查？它把深度研究做成了并行流水线" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">7</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🤖</span><span class="stat-label">研究与智能体框架类</span></div>
@@ -204,6 +205,139 @@
             <div class="category-content">A: 这是完整 Web 应用仓库，不只是 Skill 文档；需要运行服务。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/claudesdk-deep-research-chat" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>基于 <strong>Claude Agent SDK</strong> 的多 Agent 并行深度研究平台。用户输入研究问题后，系统自动调度 deep-research 主 Agent，部署 1-10 个并行研究子 Agent，使用 web_search + web_fetch + Playwright 进行独立研究，最终综合撰写完整报告并自动添加来源引用。</p>
+<h2>架构</h2>
+<pre><code>用户浏览器 ←WebSocket→ Express Server ←→ Claude Agent SDK ←→ 3 个 Skills
+                          ↓                              ↓
+                 research_reports/              Web Search + Fetch
+                     (研究报告)                  Playwright MCP
+</code></pre>
+<h2>核心技能</h2>
+<h3>1. deep-research（研究总调度）</h3>
+<p>自动判断查询类型并部署并行子 Agent：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>策略</th>
+<th>子 Agent</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>深度型</td>
+<td>多视角分析</td>
+<td>3-4</td>
+<td>"2008金融危机的成因？"</td>
+</tr>
+<tr>
+<td>广度型</td>
+<td>独立子题</td>
+<td>2-5</td>
+<td>"比较 AWS/Azure/GCP"</td>
+</tr>
+<tr>
+<td>直线型</td>
+<td>单 Agent</td>
+<td>1</td>
+<td>"东京人口是多少？"</td>
+</tr>
+</tbody>
+</table>
+<h3>2. research-subagent（研究执行者）</h3>
+<p>OODA 方法论（Observe → Orient → Decide → Act）执行聚焦研究：
+- web_search → web_fetch → 分析循环
+- Playwright 自动回退处理动态内容
+- 工具预算 3-20 次调用
+- 来源质量评估和交叉验证</p>
+<h3>3. citations（引用标注）</h3>
+<ul>
+<li>footnotes / inline 引用格式</li>
+<li>保持原文不变，仅添加引用</li>
+<li>聚焦重要可验证声明</li>
+</ul>
+<h2>工作流程</h2>
+<pre><code>用户提问 → [deep-research] 评估分类
+  ├── Task(subagent-1) → web_search → web_fetch → 返回发现
+  ├── Task(subagent-2) → web_search → web_fetch → 返回发现
+  └── Task(subagent-3) → web_search → web_fetch → 返回发现
+[deep-research] 综合撰写报告
+[citations] 添加引用 → 保存到 research_reports/
+</code></pre>
+<h2>产出物结构</h2>
+<pre><code>research_reports/[主题]/
+├── README.md              # 概览
+├── full_report.md         # 完整研究报告
+├── cited_report.md        # 带引用的报告
+└── sources.md             # 来源列表
+</code></pre>
+<h2>快速开始</h2>
+<h3>1. 环境要求</h3>
+<ul>
+<li>Node.js &gt;= 18</li>
+</ul>
+<h3>2. 配置环境变量</h3>
+<pre><code class="language-env">ANTHROPIC_API_KEY=your-key
+ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+MODEL=deepseek-v4-flash
+PORT=3011
+</code></pre>
+<h3>3. 安装依赖</h3>
+<pre><code class="language-bash">npm install
+</code></pre>
+<h3>4. 启动开发模式</h3>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<p>访问 <code>http://localhost:5173</code>。</p>
+<h3>5. 生产构建</h3>
+<pre><code class="language-bash">npm run build
+npm start
+</code></pre>
+<p>访问 <code>http://localhost:3011</code>。</p>
+<h2>使用方式</h2>
+<ol>
+<li><strong>学术研究</strong> — "帮我深度研究量子计算的最新进展"</li>
+<li><strong>行业分析</strong> — "帮我做一个新能源汽车行业的竞争分析"</li>
+<li><strong>技术评估</strong> — "帮我评估 React vs Vue vs Svelte"</li>
+<li><strong>市场调研</strong> — "帮我做一个东南亚电商市场的深度调研"</li>
+<li><strong>快捷模板</strong> — 点击欢迎页的四个模板</li>
+<li><strong>上传资料</strong> — 点击 📎 上传 PDF/Word 等参考资料</li>
+<li><strong>查看报告</strong> — 左侧「研究报告」面板实时展示</li>
+</ol>
+<h2>MCP 配置</h2>
+<p>Playwright MCP 用于动态网页渲染（<code>.claude/settings.json</code>）：</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;playwright&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;@anthropic-ai/mcp-playwright&quot;]
+    }
+  }
+}
+</code></pre>
+<h2>技术栈</h2>
+<ul>
+<li><strong>Claude Agent SDK</strong> — AI Agent 调度、技能系统</li>
+<li><strong>Playwright MCP</strong> — 动态网页渲染回退</li>
+<li><strong>Express</strong> — HTTP + WebSocket 服务器</li>
+<li><strong>React 18</strong> — 前端 UI（三栏青色主题）</li>
+<li><strong>Tailwind CSS 4</strong> — 样式</li>
+<li><strong>Vite 6</strong> — 构建工具</li>
+<li><strong>TypeScript</strong> — 类型安全</li>
+</ul>
+<h2>感谢和参考</h2>
+<p>https://linux.do/  感谢佬友，</p>
+<p>https://github.com/liangdabiao/claudesdk-skill  AI生成claude-agent-sdk 项目</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

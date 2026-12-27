@@ -75,6 +75,7 @@
         <div class="hero-badge">教育科普与数学类 · 33 star</div>
         <h1>想做能转着看的 3D 实验课件？它给你一套可运行的模板</h1>
         <p>3D 交互科学课件制作 Skill。从 54 门「铜匠实验室」课件逆向出方法论：教学设计、单文件 HTML 架构契约、可运行 starter 模板和视觉规范，做高中物理/化学/生物/地理的实验室风格课件。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/3d-courseware/01.png" alt="想做能转着看的 3D 实验课件？它给你一套可运行的模板" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">33</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🎓</span><span class="stat-label">教育科普与数学类</span></div>
@@ -204,6 +205,90 @@
             <div class="category-content">A: 它是给 Agent 用的 Skill，不是课件软件；产出是一个可直接在浏览器打开的 HTML 文件。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/3d-courseware" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p><strong>一句话</strong>：用「铜匠实验室」54 门高中科学 3D 课件总结出的完整方法，做出同样质量的互动课件——
+<strong>一个 HTML 文件，双击就能打开，断网也能上课，投影和电子白板都可用。</strong></p>
+<p>这是一个 <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Agent Skill</a>（也可以当普通模板用）：既能让人照着做，也能让 AI 编程助手（ZCode / Claude Code 等）加载后按同样的标准产出课件。</p>
+<hr />
+<h2>能做出什么样的课件？</h2>
+<p>每一门课件都是一个 3D「虚拟实验台」：</p>
+<ul>
+<li>🧊 <strong>3D 场景</strong>（three.js）：实验台、器材、工业流程、地貌沙盘……可自由环绕、拉近拉远</li>
+<li>📋 <strong>步骤条 + 中控台</strong>：老师按「下一步」从头讲到尾；右侧仪表盘的滑杆、开关与 3D 画面联动</li>
+<li>❓ <strong>主线问题驱动</strong>：顶栏常驻一个学生真正关心的问题（例：「一块银白色的小金属，为什么着火时连水都不能浇？」）</li>
+<li>✋ <strong>每步动手</strong>：学生必须完成一个操作（拖滑杆/开开关/记录数据）才能解锁结论</li>
+<li>🎯 <strong>考核关</strong>：保持某个目标 15 秒才算过，<strong>中途还会出突发状况</strong>（「有人把灭火器换成了水……」）</li>
+<li>📝 <strong>随堂检测</strong>：选择题的每个错误选项都是真实的学生迷思概念，答错可跳回对应章节</li>
+</ul>
+<p>适用学科：<strong>物理 / 化学 / 生物 / 地理 / 数学</strong>（初高中均可）。</p>
+<hr />
+<h2>三步做一门课件</h2>
+<pre><code class="language-bash"># 1. 复制模板
+cp -r assets/starter/  我的课件/
+cd 我的课件/
+npm install
+
+# 2. 写内容（照着示例课写四块：内容 C / 3D 世界 world / 仿真模型 model / 中控台 console）
+#    打开 src/course/course.demo.js 照抄结构即可
+
+# 3. 构建
+node build.js     # 产出 dist/&lt;课件名&gt;.html —— 双击即用
+</code></pre>
+<p>不想装 Node？把课件内容按 <code>references/architecture.md</code> 的约定手写进一个 HTML 也行（three.js 在模板的 node_modules 里就有，离线可用）。</p>
+<hr />
+<h2>给 AI 编程助手用</h2>
+<p>把整个 <code>3d-courseware/</code> 目录放到技能目录（<code>~/.agents/skills/</code> 或项目的 <code>.agents/skills/</code>），
+然后对 AI 说「<strong>帮我做一门 XX 课件</strong>」即可。AI 会自动按以下流程工作：</p>
+<ol>
+<li><strong>教学设计</strong>（先内容后代码）：主线问题 → 知识链 → 7–9 个步骤 → 每步「动手-观察-结论-考点-易错点防护」五件套</li>
+<li><strong>搭建</strong>：复制 starter 模板，写 <code>C / world / model / console</code> 四块</li>
+<li><strong>验收</strong>：运行时用内置调试 API <code>window.__lab</code> 核对每个数字、跑通考核流程</li>
+</ol>
+<p>配套文档都在 <code>references/</code>：教学方法论、架构契约、学科差异化模式、视觉规范，以及三份真实课件的 C 对象范例。</p>
+<hr />
+<h2>目录结构</h2>
+<pre><code>3d-courseware/
+├── SKILL.md                 # AI 技能入口（工作流 + 验收红线）
+├── references/
+│   ├── pedagogy.md          # 教学设计方法论（这套课件的内容内核）
+│   ├── architecture.md      # 四块架构契约与字段手册
+│   ├── subjects.md          # 物理/化学/生物/地理 各自的场景骨架与特效手法
+│   ├── visual-spec.md       # 「清透实验室」视觉规范（玻璃拟态 UI + 3D 质感）
+│   └── exemplars/           # 三份真实课件的内容对象范例（可读中文版）
+└── assets/
+    ├── step-shell.css       # 界面设计系统原件
+    └── starter/             # ⭐ 可运行模板（three + esbuild 已配好）
+        ├── build.js         # 一键打包成单文件 HTML
+        └── src/
+            ├── framework/   # 步骤引擎、界面外壳、3D 基建（所有课件共用）
+            └── course/      # 单摆示例课（照着写你的课）
+</code></pre>
+<h2>示例课件</h2>
+<p><code>assets/starter/dist/pendulum-demo.html</code> —— <strong>单摆：为什么摆能数时间</strong>（8 步完整流程，含考核与检测，双击打开即玩）。</p>
+<p>用这套工具已实际制作：《总统证法：用一把梯形证明勾股定理》（数学史 × 勾股定理，1876 年加菲尔德的梯形证法）。</p>
+<hr />
+<h2>课件质量红线（这套方法的灵魂）</h2>
+<ul>
+<li>每一步必有五件套：<strong>驱动问题 → 动手任务 → 带具体数字的观察清单 → 教材原话结论 → 「去掉这一步学生会……」的迷思概念防护</strong></li>
+<li>所有 expect 数字必须与仿真公式一致（不许写一个算不出来的数）</li>
+<li>考核没有新知识：考「会不会用前面所有的开关与读数」，且有中途突发事件</li>
+<li>每个读数都标注依据（教材页码 / 按公式计算 / 课件设定）</li>
+</ul>
+<hr />
+<h2>致谢与许可</h2>
+<ul>
+<li>方法论与视觉风格逆向总结自 <strong>铜匠实验室</strong>（https://lab.tongjiang.app ）的 54 门课件，作者「铜匠十点睡觉」——感谢这份出色的开源教学资产。</li>
+<li><code>assets/step-shell.css</code> 与 <code>references/exemplars/</code> 来自铜匠实验室，遵循 <strong>CC BY-NC 4.0</strong>（署名-非商业）。</li>
+<li>本仓库其余部分（starter 模板、框架代码、文档）可自由使用与修改。</li>
+</ul>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

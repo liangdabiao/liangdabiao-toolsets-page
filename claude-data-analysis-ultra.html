@@ -46,6 +46,7 @@
                     让小白都可以一键进行数据分析，两个核心命令，12个专业技能，6个智能子代理，
                     全自动多技能分析，生成专业的 HTML 综合报告。
                 </p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/claude-data-analysis-ultra/01.jpg" alt="Claude 数据分析终极版" loading="eager"></div>
                 <div class="hero-stats">
                     <div class="stat-item">
                         <div class="stat-number">2</div>
@@ -467,6 +468,928 @@ complete_analysis/ # /do-all 输出</code></pre>
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/claude-data-analysis-ultra/02.jpg" alt="Claude 数据分析终极版" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claude-data-analysis-ultra/03.jpg" alt="Claude 数据分析终极版" loading="lazy"><figcaption>截图 3</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claude-data-analysis-ultra/04.jpg" alt="Claude 数据分析终极版" loading="lazy"><figcaption>截图 4</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claude-data-analysis-ultra/05.jpg" alt="Claude 数据分析终极版" loading="lazy"><figcaption>截图 5</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claude-data-analysis-ultra/06.jpg" alt="Claude 数据分析终极版" loading="lazy"><figcaption>截图 6</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claude-data-analysis-ultra/07.jpg" alt="Claude 数据分析终极版" loading="lazy"><figcaption>截图 7</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/claude-data-analysis-ultra/08.jpg" alt="Claude 数据分析终极版" loading="lazy"><figcaption>截图 8</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/claude-data-analysis-ultra-main" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>基于 Claude Skill 架构的智能数据分析平台。提供两套完整的技能体系：</p>
+<ol>
+<li><strong>通用数据分析技能</strong> - 6阶段完整分析流程</li>
+<li><strong>互联网数据分析技能</strong> - 7个专业分析模块 + 1个入口技能</li>
+</ol>
+<hr />
+<h2>🚀 快速开始</h2>
+<h3>1. 准备数据</h3>
+<p>将数据集放入 <code>data_storage/</code> 目录：</p>
+<pre><code>data_storage/
+├── olist_orders_dataset.csv
+├── olist_customers_dataset.csv
+├── olist_order_items_dataset.csv
+├── olist_order_reviews_dataset.csv
+└── house.csv
+</code></pre>
+<h3>2. 调用 Skills 分析</h3>
+<h4>方式0: 小白一键模式（推荐）</h4>
+<pre><code class="language-bash">❯ data_storage/ 是需要进行数据分析的文件， 请你先浏览一下，然后利用skill进行数据分析，尽可能深度洞察出情况
+</code></pre>
+<h4>方式1: 互联网数据分析（推荐）</h4>
+<pre><code class="language-bash"># 通过入口技能，一站式互联网分析
+@internet-data-analysis 对 olist 电商数据进行全面分析
+
+# 或直接使用专业技能
+@ltv-predictor 进行客户生命周期价值分析
+@content-analysis 分析用户评论情感
+@funnel-analysis 分析转化漏斗
+@growth-model-analyzer 制定增长策略
+@ab-testing-analyzer 设计AB测试
+@attribution-analysis-modeling 渠道归因分析
+@data-exploration-visualization 探索性分析
+</code></pre>
+<h4>方式2: 通用数据分析</h4>
+<pre><code class="language-bash"># 直接使用 Skill
+@data-explorer 分析 olist 电商数据
+@visualization-specialist 创建销售可视化
+@report-writer 生成分析报告
+
+# 通过主 Skill (支持高级分析模式)
+@data-analysis 对 olist数据进行 statistical 分析
+</code></pre>
+<hr />
+<h2>🌐 互联网分析模式 (Internet Analysis Mode)</h2>
+<p><strong>重要功能</strong>：专为互联网业务场景设计的专业技能体系，提供针对电商、内容、增长等场景的深度分析能力。</p>
+<h3>为什么使用互联网分析模式？</h3>
+<ul>
+<li><strong>场景聚焦</strong>：针对互联网业务特点设计</li>
+<li><strong>专业深度</strong>：提供 LTV 预测、归因分析、AB 测试等专业能力</li>
+<li><strong>灵活组合</strong>：可单独使用，也可通过入口技能协调组合</li>
+<li><strong>开箱即用</strong>：提供 templates/、guide/、examples/ 完整配套</li>
+</ul>
+<h3>互联网分析技能列表</h3>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>核心能力</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>internet-data-analysis</strong></td>
+<td>入口协调技能</td>
+<td>需要综合分析时使用</td>
+</tr>
+<tr>
+<td><strong>ltv-predictor</strong></td>
+<td>客户生命周期价值预测</td>
+<td>客户价值分层、获客成本优化</td>
+</tr>
+<tr>
+<td><strong>content-analysis</strong></td>
+<td>文本内容分析</td>
+<td>评论情感分析、主题挖掘</td>
+</tr>
+<tr>
+<td><strong>funnel-analysis</strong></td>
+<td>转化漏斗分析</td>
+<td>流失节点识别、转化率优化</td>
+</tr>
+<tr>
+<td><strong>growth-model-analyzer</strong></td>
+<td>增长策略分析</td>
+<td>AARRR 框架、Uplift 建模</td>
+</tr>
+<tr>
+<td><strong>ab-testing-analyzer</strong></td>
+<td>A/B测试设计与分析</td>
+<td>实验设计、统计检验</td>
+</tr>
+<tr>
+<td><strong>attribution-analysis-modeling</strong></td>
+<td>渠道归因分析</td>
+<td>营销渠道评估、预算优化</td>
+</tr>
+<tr>
+<td><strong>data-exploration-visualization</strong></td>
+<td>数据探索与可视化</td>
+<td>基础分析、数据概览</td>
+</tr>
+</tbody>
+</table>
+<h3>互联网分析技能使用示例</h3>
+<pre><code class="language-bash"># 综合电商分析（入口技能自动协调）
+@internet-data-analysis 对 olist 数据进行全面分析
+
+# 专项分析 - 只做 LTV
+@ltv-predictor 分析 olist 客户生命周期价值
+
+# 专项分析 - 只做评论分析
+@content-analysis 分析 olist 用户评论
+
+# 专项分析 - 只做增长策略
+@growth-model-analyzer 制定 olist 增长策略
+</code></pre>
+<hr />
+<h2>⚡ 高级分析模式 (Advanced Mode)</h2>
+<p><strong>重要功能</strong>：系统支持高级分析模式，用户可以指定详细的分析类型，控制分析的深度、范围和输出形式。</p>
+<h3>为什么要使用高级分析模式？</h3>
+<ul>
+<li><strong>精细控制</strong>：根据需求选择合适的分析深度</li>
+<li><strong>效率提升</strong>：避免过度分析或分析不足</li>
+<li><strong>场景匹配</strong>：不同场景使用不同的分析策略</li>
+</ul>
+<h3>高级模式支持的类型</h3>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>类型数量</th>
+<th>可用类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>data-analysis</td>
+<td>4种</td>
+<td>exploratory, statistical, predictive, complete</td>
+</tr>
+<tr>
+<td>visualization-specialist</td>
+<td>6种</td>
+<td>all, trends, distribution, correlation, comparison, custom</td>
+</tr>
+<tr>
+<td>report-writer</td>
+<td>5种</td>
+<td>summary, complete, executive, technical, custom</td>
+</tr>
+<tr>
+<td>code-generator</td>
+<td>5种</td>
+<td>data-cleaning, statistical, visualization, machine-learning, custom</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>📊 data-analysis 高级模式</h3>
+<p><strong>用途</strong>：控制数据分析的深度</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>英文</th>
+<th>深度</th>
+<th>分析内容</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>探索性</td>
+<td>exploratory</td>
+<td>⭐</td>
+<td>数据结构、描述性统计、质量检查、基础可视化</td>
+<td>快速了解数据</td>
+</tr>
+<tr>
+<td>统计性</td>
+<td>statistical</td>
+<td>⭐⭐</td>
+<td>+假设检验、相关性分析、回归分析、异常值检测</td>
+<td>需要深度统计</td>
+</tr>
+<tr>
+<td>预测性</td>
+<td>predictive</td>
+<td>⭐⭐⭐</td>
+<td>+特征工程、机器学习模型准备、客户分群</td>
+<td>需要预测建模</td>
+</tr>
+<tr>
+<td>完整性</td>
+<td>complete</td>
+<td>⭐⭐⭐⭐</td>
+<td>以上全部 + 综合报告、可视化仪表板</td>
+<td>全面分析</td>
+</tr>
+</tbody>
+</table>
+<p><strong>使用示例</strong>：</p>
+<pre><code class="language-bash"># 快速了解数据结构
+@data-analysis 分析 house.csv 类型=exploratory
+
+# 需要统计检验
+@data-analysis 分析 olist 数据 类型=statistical
+
+# 需要预测分析
+@data-analysis 分析 customer.csv 类型=predictive
+
+# 完整分析
+@data-analysis 分析 sales.csv 类型=complete
+</code></pre>
+<hr />
+<h3>📈 visualization-specialist 高级模式</h3>
+<p><strong>用途</strong>：控制图表的类型和用途</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>英文</th>
+<th>图表内容</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整仪表板</td>
+<td>all</td>
+<td>综合仪表板、多图表组合</td>
+<td>数据概览</td>
+</tr>
+<tr>
+<td>趋势分析</td>
+<td>trends</td>
+<td>折线图、移动平均、季节性分析</td>
+<td>时间序列数据</td>
+</tr>
+<tr>
+<td>分布分析</td>
+<td>distribution</td>
+<td>直方图、密度图、箱线图</td>
+<td>了解数据分布</td>
+</tr>
+<tr>
+<td>相关性分析</td>
+<td>correlation</td>
+<td>散点图、热力图、配对图</td>
+<td>变量关系</td>
+</tr>
+<tr>
+<td>对比分析</td>
+<td>comparison</td>
+<td>分组条形图、堆叠图</td>
+<td>多组对比</td>
+</tr>
+<tr>
+<td>自定义</td>
+<td>custom</td>
+<td>根据需求定制</td>
+<td>特殊需求</td>
+</tr>
+</tbody>
+</table>
+<p><strong>使用示例</strong>：</p>
+<pre><code class="language-bash"># 创建销售趋势图
+@visualization-specialist 创建 olist 销售趋势图 类型=trends
+
+# 创建分布图
+@visualization-specialist 分析价格分布 类型=distribution
+
+# 创建相关性热力图
+@visualization-specialist 分析变量相关 类型=correlation
+</code></pre>
+<hr />
+<h3>📝 report-writer 高级模式</h3>
+<p><strong>用途</strong>：控制报告的形式和受众</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>英文</th>
+<th>内容特点</th>
+<th>适用对象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>简要</td>
+<td>summary</td>
+<td>关键发现、核心指标</td>
+<td>快速查阅</td>
+</tr>
+<tr>
+<td>完整</td>
+<td>complete</td>
+<td>执行摘要、详细分析、可视化</td>
+<td>全面了解</td>
+</tr>
+<tr>
+<td>高管</td>
+<td>executive</td>
+<td>战略摘要、关键指标、行动项</td>
+<td>决策层</td>
+</tr>
+<tr>
+<td>技术</td>
+<td>technical</td>
+<td>方法论、统计细节、代码</td>
+<td>技术团队</td>
+</tr>
+<tr>
+<td>自定义</td>
+<td>custom</td>
+<td>根据需求定制</td>
+<td>特殊需求</td>
+</tr>
+</tbody>
+</table>
+<p><strong>使用示例</strong>：</p>
+<pre><code class="language-bash"># 生成简要报告
+@report-writer 生成 olist 报告 类型=summary
+
+# 生成高管报告
+@report-writer 生成 olist 报告 类型=executive
+
+# 生成技术报告
+@report-writer 生成 olist 报告 类型=technical
+</code></pre>
+<hr />
+<h3>💻 code-generator 高级模式</h3>
+<p><strong>用途</strong>：控制生成代码的类型</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>英文</th>
+<th>代码内容</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据清洗</td>
+<td>data-cleaning</td>
+<td>缺失值处理、标准化、去重</td>
+<td>数据预处理</td>
+</tr>
+<tr>
+<td>统计分析</td>
+<td>statistical</td>
+<td>描述统计、假设检验、相关分析</td>
+<td>统计分析</td>
+</tr>
+<tr>
+<td>可视化</td>
+<td>visualization</td>
+<td>Matplotlib/Seaborn/Plotly 图表</td>
+<td>数据展示</td>
+</tr>
+<tr>
+<td>机器学习</td>
+<td>machine-learning</td>
+<td>特征工程、模型训练、评估</td>
+<td>预测建模</td>
+</tr>
+<tr>
+<td>自定义</td>
+<td>custom</td>
+<td>根据需求定制</td>
+<td>特殊需求</td>
+</tr>
+</tbody>
+</table>
+<p><strong>使用示例</strong>：</p>
+<pre><code class="language-bash"># 生成数据清洗代码
+@code-generator 生成 python 数据清洗 代码类型=data-cleaning
+
+# 生成统计代码
+@code-generator 生成 r 统计分析 代码类型=statistical
+
+# 生成可视化代码
+@code-generator 生成 python 可视化 代码类型=visualization
+
+# 生成机器学习代码
+@code-generator 生成 python 预测模型 代码类型=machine-learning
+</code></pre>
+<hr />
+<h2>📦 Skills 架构</h2>
+<p>项目包含两套完整的技能体系：</p>
+<h3>体系 1: 互联网分析技能（新增）</h3>
+<pre><code>.claude/skills/
+├── internet-data-analysis/       # 入口技能（协调者）
+├── ab-testing-analyzer/         # AB测试分析
+├── attribution-analysis-modeling/# 归因分析建模
+├── content-analysis/            # 内容分析（NLP）
+├── data-exploration-visualization/# 数据探索与可视化
+├── funnel-analysis/             # 漏斗分析
+├── growth-model-analyzer/       # 增长模型分析
+└── ltv-predictor/               # LTV预测
+</code></pre>
+<h4>各互联网分析 Skill 功能</h4>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>核心功能</th>
+<th>配套资源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>internet-data-analysis</strong></td>
+<td>统筹全部互联网分析技能</td>
+<td>SKILL.md</td>
+</tr>
+<tr>
+<td><strong>ab-testing-analyzer</strong></td>
+<td>实验设计、样本量计算、统计检验</td>
+<td>templates/ + guide/ + examples/</td>
+</tr>
+<tr>
+<td><strong>attribution-analysis-modeling</strong></td>
+<td>首次/末次/线性/马尔可夫/Shapley值归因</td>
+<td>templates/ + guide/ + examples/</td>
+</tr>
+<tr>
+<td><strong>content-analysis</strong></td>
+<td>情感分析、关键词提取、主题建模</td>
+<td>templates/ + guide/ + examples/</td>
+</tr>
+<tr>
+<td><strong>data-exploration-visualization</strong></td>
+<td>数据概览、分布分析、可视化</td>
+<td>templates/ + guide/ + examples/</td>
+</tr>
+<tr>
+<td><strong>funnel-analysis</strong></td>
+<td>漏斗分析、流失节点识别、转化优化</td>
+<td>templates/ + guide/ + examples/</td>
+</tr>
+<tr>
+<td><strong>growth-model-analyzer</strong></td>
+<td>AARRR框架、Uplift建模、增长策略</td>
+<td>templates/ + guide/ + examples/</td>
+</tr>
+<tr>
+<td><strong>ltv-predictor</strong></td>
+<td>RFM分群、LTV预测、价值分层</td>
+<td>templates/ + guide/ + examples/</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>体系 2: 通用数据分析技能（保留）</h3>
+<pre><code>.Claude/skills/
+├── data-analysis/           # 主 Skill（协调者）
+├── data-explorer/         # 数据分析
+├── visualization-specialist/  # 数据可视化
+├── report-writer/        # 报告生成
+├── code-generator/        # 代码生成
+├── hypothesis-generator  # 假设生成
+└── quality-assurance     # 质量保证
+</code></pre>
+<h3>各通用分析 Skill 功能说明</h3>
+<h3>1. data-analysis (主 Skill)</h3>
+<p>入口 Skill，协调完整分析流程。</p>
+<p><strong>功能</strong>：
+- 完整工作流：质量验证 → 数据分析 → 假设生成 → 可视化 → 报告
+- 快速分析：EDA → 可视化 → 简要报告
+- <strong>支持 analysis_type</strong>: exploratory, statistical, predictive, complete</p>
+<p><strong>使用场景</strong>：
+- 需要全面分析时调用
+- 需要协调多个子 Skill 时使用</p>
+<h3>2. data-explorer (数据分析) ⭐ 核心</h3>
+<p><strong>功能</strong>：
+- 描述性统计（均值、中位数、标准差、四分位数）
+- 深度统计分析（假设检验、p 值、置信区间）
+- 分布分析（偏度、峰度、正态性检验）
+- 异常值检测（IQR、Z-score）
+- 相关性分析（Pearson、Spearman）
+- 客户分群（RFM 分析、K-means）
+- 模式发现（聚类、趋势分析）</p>
+<p><strong>关键处理规则</strong>（必须遵守）：</p>
+<table>
+<thead>
+<tr>
+<th>数据类型</th>
+<th>正确处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>订单金额</td>
+<td><strong>必须按 order_id 汇总</strong> (price + freight_value)，不能直接平均 order_items</td>
+</tr>
+<tr>
+<td>评分</td>
+<td>按 order_id 取平均值</td>
+</tr>
+<tr>
+<td>配送时间</td>
+<td>delivered_date - purchase_date</td>
+</tr>
+</tbody>
+</table>
+<p><strong>使用场景</strong>：
+- 需要探索性数据分析（EDA）
+- 需要统计检验和推断
+- 需要发现数据模式和客户分群</p>
+<h3>3. visualization-specialist (数据可视化)</h3>
+<p><strong>功能</strong>：
+- 统计图表（直方图、箱线图、散点图）
+- 分布图、热力图
+- 时间序列图
+- 交互式仪表板
+- <strong>支持 chart_type</strong>: all, trends, distribution, correlation, comparison, custom</p>
+<p><strong>使用场景</strong>：
+- 需要创建图表
+- 需要数据可视化
+- 需要交互式仪表板</p>
+<h3>4. report-writer (报告生成)</h3>
+<p><strong>功能</strong>：
+- 执行摘要
+- 技术报告
+- 业务洞察文档
+- <strong>支持 report_type</strong>: summary, complete, executive, technical, custom</p>
+<p><strong>使用场景</strong>：
+- 需要生成书面报告
+- 需要文档化分析结果
+- 需要业务建议文档</p>
+<h3>5. code-generator (代码生成)</h3>
+<p><strong>功能</strong>：
+- Python/R/SQL 代码
+- 数据处理管道
+- 机器学习代码
+- <strong>支持 code_type</strong>: data-cleaning, statistical, visualization, machine-learning, custom</p>
+<p><strong>使用场景</strong>：
+- 需要可重用代码
+- 需要自动化分析脚本
+- 需要生产级代码</p>
+<h3>6. hypothesis-generator (假设生成)</h3>
+<p><strong>功能</strong>：
+- 可检验假设形成
+- A/B 测试设计
+- 样本量计算
+- 实验方法论</p>
+<p><strong>使用场景</strong>：
+- 需要从数据洞察生成假设
+- 需要设计实验
+- 需要研究方法论</p>
+<h3>7. quality-assurance (质量保证)</h3>
+<p><strong>功能</strong>：
+- 数据质量验证
+- 缺失值检查
+- 重复检测
+- 一致性验证</p>
+<p><strong>使用场景</strong>：
+- 需要数据质量检查
+- 需要结果验证
+- 需要交叉验证</p>
+<hr />
+<h2>📊 分析工作流</h2>
+<h3>完整工作流</h3>
+<pre><code>1. quality-assurance: 数据质量验证
+   ↓
+2. data-explorer: 探索性数据分析 + 深度统计分析
+   ↓
+3. hypothesis-generator: 基于发现生成假设
+   ↓
+4. visualization-specialist: 创建可视化图表
+   ↓
+5. code-generator: 生成可重用代码
+   ↓
+6. report-writer: 生成完整分析报告
+</code></pre>
+<h3>快速工作流</h3>
+<pre><code>1. data-explorer: 快速 EDA
+2. visualization-specialist: 关键可视化
+3. report-writer: 简要报告
+</code></pre>
+<hr />
+<h2>📁 目录结构</h2>
+<pre><code>.
+├── data_storage/           # 输入数据目录
+├── analysis_reports/       # 分析报告输出
+├── visualizations/         # 可视化图表输出
+├── generated_code/        # 生成的代码输出
+├── .claude/               # 原 Claude Agent 配置（保留）
+├── .Claude/                 # 通用数据分析 Skills 配置
+│   └── skills/
+│       ├── data-analysis/
+│       ├── data-explorer/
+│       ├── visualization-specialist/
+│       ├── report-writer/
+│       ├── code-generator/
+│       ├── hypothesis-generator/
+│       └── quality-assurance/
+├── .claude/                  # 互联网分析 Skills 配置（新增）
+│   └── skills/
+│       ├── internet-data-analysis/
+│       ├── ab-testing-analyzer/
+│       │   ├── templates/      # 报告模板
+│       │   ├── guide/          # 操作指南
+│       │   └── examples/       # 示例代码
+│       ├── attribution-analysis-modeling/
+│       │   ├── templates/
+│       │   ├── guide/
+│       │   └── examples/
+│       ├── content-analysis/
+│       │   ├── templates/
+│       │   ├── guide/
+│       │   └── examples/
+│       ├── data-exploration-visualization/
+│       │   ├── templates/
+│       │   ├── guide/
+│       │   └── examples/
+│       ├── funnel-analysis/
+│       │   ├── templates/
+│       │   ├── guide/
+│       │   └── examples/
+│       ├── growth-model-analyzer/
+│       │   ├── templates/
+│       │   ├── guide/
+│       │   └── examples/
+│       └── ltv-predictor/
+│           ├── templates/
+│           ├── guide/
+│           └── examples/
+├── CLAUDE.md               # 项目详细文档
+└── README.md               # 本文件
+</code></pre>
+<hr />
+<h2>🔧 数据处理规范</h2>
+<h3>Pandas vs Pure Python</h3>
+<p>系统会自动检测环境，优先使用 Pandas（性能更好）：</p>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>推荐方式</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据量 &gt; 10,000 行</td>
+<td>Pandas</td>
+<td>向量化操作，C底层优化</td>
+</tr>
+<tr>
+<td>数据量 &lt; 10,000 行</td>
+<td>Pandas</td>
+<td>代码简洁易维护</td>
+</tr>
+<tr>
+<td>环境无 pandas</td>
+<td>Pure Python</td>
+<td>降级兼容</td>
+</tr>
+</tbody>
+</table>
+<p><strong>自动检测代码</strong>:</p>
+<pre><code class="language-python">try:
+    import pandas as pd
+    import numpy as np
+    USE_PANDAS = True
+except ImportError:
+    USE_PANDAS = False
+</code></pre>
+<h3>电商数据处理（必须遵守）</h3>
+<pre><code class="language-python"># ❌ 错误：直接平均 order_items
+prices = [float(item['price']) for item in order_items]
+avg_price = sum(prices) / len(prices)  # 错误！
+
+# ✅ 正确：按订单汇总
+from collections import defaultdict
+order_amounts = defaultdict(float)
+for item in order_items:
+    order_amounts[item['order_id']] += float(item['price']) + float(item.get('freight_value', 0))
+
+amounts = list(order_amounts.values())
+avg_amount = sum(amounts) / len(amounts)  # 正确！
+</code></pre>
+<h3>样本量要求</h3>
+<ul>
+<li><strong>始终使用全量数据</strong>（除非数据量 &gt; 100万行）</li>
+<li>在报告中明确标注样本量</li>
+<li>避免因样本限制导致统计偏差</li>
+</ul>
+<hr />
+<h2>📖 完整使用示例</h2>
+<h3>示例 A: 互联网数据分析 - 电商综合分析</h3>
+<pre><code>用户: 对 olist 电商数据进行全面互联网分析
+
+调用: @internet-data-analysis
+输出:
+1. 数据探索 (@data-exploration-visualization)
+2. 漏斗分析 (@funnel-analysis)
+3. LTV 预测 (@ltv-predictor)
+4. 内容分析 (@content-analysis)
+5. 增长策略 (@growth-model-analyzer)
+</code></pre>
+<h3>示例 B: 互联网数据分析 - 专项分析</h3>
+<pre><code>用户: 分析 olist 客户生命周期价值
+
+调用: @ltv-predictor
+输出: RFM 分群、LTV 分层、价值预测、策略建议
+</code></pre>
+<pre><code>用户: 分析 olist 用户评论
+
+调用: @content-analysis
+输出: 情感分析、关键词、主题建模、用户洞察
+</code></pre>
+<hr />
+<h3>示例 1: 基础 EDA（通用分析）</h3>
+<pre><code>用户: 分析 house.csv 数据
+
+调用: data-explorer
+输出: 描述性统计、分布分析、相关性矩阵
+</code></pre>
+<h3>示例 2: 指定分析类型</h3>
+<pre><code>用户: 对 olist 电商数据进行 statistical 分析
+
+调用: data-analysis (analysis_type=statistical)
+输出: 假设检验、相关性分析、回归分析
+</code></pre>
+<h3>示例 3: 完整分析</h3>
+<pre><code>用户: 对 olist 电商数据进行 complete 分析
+
+调用流程:
+1. quality-assurance → 数据质量报告
+2. data-explorer → 深度统计分析
+3. hypothesis-generator → 业务假设
+4. visualization-specialist → 可视化仪表板
+5. report-writer → 完整分析报告
+</code></pre>
+<h3>示例 4: 生成可视化图表</h3>
+<pre><code>用户: 创建 olist 销售趋势图
+
+调用: visualization-specialist (chart_type=trends)
+输出: 时间序列趋势图
+</code></pre>
+<h3>示例 5: 生成报告</h3>
+<pre><code>用户: 生成 olist 高管报告
+
+调用: report-writer (report_type=executive)
+输出: 高管摘要报告
+</code></pre>
+<hr />
+<h2>🎯 Skill 调用场景对照表</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>调用 Skill</th>
+<th>可选类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>探索数据、理解结构</td>
+<td>data-explorer</td>
+<td>-</td>
+</tr>
+<tr>
+<td>深度统计分析</td>
+<td>data-analysis</td>
+<td>exploratory/statistical/predictive/complete</td>
+</tr>
+<tr>
+<td>创建图表、可视化</td>
+<td>visualization-specialist</td>
+<td>all/trends/distribution/correlation/comparison</td>
+</tr>
+<tr>
+<td>生成书面报告</td>
+<td>report-writer</td>
+<td>summary/complete/executive/technical</td>
+</tr>
+<tr>
+<td>编写可重用代码</td>
+<td>code-generator</td>
+<td>data-cleaning/statistical/visualization/machine-learning</td>
+</tr>
+<tr>
+<td>生成研究假设</td>
+<td>hypothesis-generator</td>
+<td>-</td>
+</tr>
+<tr>
+<td>验证数据质量</td>
+<td>quality-assurance</td>
+<td>-</td>
+</tr>
+<tr>
+<td>完整分析流程</td>
+<td>data-analysis</td>
+<td>complete</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>📝 输出规范</h2>
+<p>所有输出必须使用<strong>中文</strong>：
+- 报告内容：中文
+- 可视化标签：中文
+- 代码注释：中文
+- 文件命名：英文（保持一致）</p>
+<hr />
+<h2>🔄 与原 Claude Agent 的关系</h2>
+<p>Skills 版本保留了原 Agent 的核心能力：</p>
+<table>
+<thead>
+<tr>
+<th>原 Agent 能力</th>
+<th>Skill 实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>data-explorer</td>
+<td>data-explorer</td>
+</tr>
+<tr>
+<td>visualization-specialist</td>
+<td>visualization-specialist</td>
+</tr>
+<tr>
+<td>report-writer</td>
+<td>report-writer</td>
+</tr>
+<tr>
+<td>code-generator</td>
+<td>code-generator</td>
+</tr>
+<tr>
+<td>hypothesis-generator</td>
+<td>hypothesis-generator (新增)</td>
+</tr>
+<tr>
+<td>quality-assurance</td>
+<td>quality-assurance (新增)</td>
+</tr>
+<tr>
+<td>分析类型 (analysis types)</td>
+<td>全部支持 ✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>主要改进</strong>：
+1. ✅ 更清晰的数据处理规范（特别是订单金额计算）
+2. ✅ 强制使用全量数据
+3. ✅ 更详细的统计分析能力
+4. ✅ 更完整的分析工作流
+5. ✅ <strong>高级分析模式 (Advanced Mode)</strong> 支持多种分析类型</p>
+<hr />
+<h2>📞 支持</h2>
+<ul>
+<li>数据格式：CSV、Excel、JSON、Parquet</li>
+<li>分析类型：exploratory, statistical, predictive, complete</li>
+<li>图表类型：all, trends, distribution, correlation, comparison</li>
+<li>报告类型：summary, complete, executive, technical</li>
+<li>代码类型：data-cleaning, statistical, visualization, machine-learning</li>
+<li>输出格式：Markdown、HTML、PNG、交互式图表</li>
+</ul>
+<hr />
+<h2>📊 项目产出记录</h2>
+<h3>Olist 电商数据分析（已完成）</h3>
+<p><strong>分析时间</strong>: 2026-05-09</p>
+<p><strong>使用技能</strong>:
+- @internet-data-analysis (入口)
+- @ltv-predictor (LTV预测)
+- @content-analysis (内容分析)
+- @growth-model-analyzer (增长分析)
+- @funnel-analysis (漏斗分析)</p>
+<p><strong>关键发现</strong>:
+1. 订单转化漏斗健康：97% 完成率
+2. 用户满意度高：平均 4.09 星，77% 用户给 4-5 星
+3. 复购率有待提升：当前仅 3.0%
+4. 高价值客户（25%）贡献 50% 收入
+5. 物流和产品质量是用户最关心的话题</p>
+<p><strong>分析产出文件</strong>:
+- <code>olist_internet_analysis.py</code> - 综合分析脚本
+- <code>analyze_olist.py</code> - 基础分析脚本
+- <code>deep_ltv_analysis.py</code> - LTV深度分析
+- <code>deep_content_analysis.py</code> - 内容深度分析
+- <code>deep_growth_analysis.py</code> - 增长深度分析
+- <code>customer_ltv_analysis.csv</code> - LTV分析结果
+- <code>reviews_content_analysis.csv</code> - 评论分析结果
+- <code>customer_growth_analysis.csv</code> - 增长分析结果</p>
+<p><strong>策略建议优先级</strong>:
+1. 🔴 高优先级：复购率提升、高价值客户运营、负面评论响应
+2. 🟡 中优先级：休眠客户召回、产品品类优化、物流服务优化
+3. 🟢 低优先级：数据驱动体系建设、NLP内容分析升级</p>
+<h2>特别感谢</h2>
+<p>https://linux.do 感谢佬友们支持</p>
+  </div>
+</section>
+
     <footer class="footer">
         <div class="container">
             <div class="footer-content">

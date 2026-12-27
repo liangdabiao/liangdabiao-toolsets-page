@@ -75,6 +75,7 @@
         <div class="hero-badge">研究与智能体框架类 · 9 star</div>
         <h1>想在网页里让 5 个 AI 研究员一起干活？它把流程做成了对话</h1>
         <p>基于 Claude Agent SDK 的 AI 深度研究助手 Web 应用。输入研究问题后，调度 5 个专业研究技能，走问题细化、多路并行调研、综合验证到报告生成的全流程。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/claudesdk-research-chat/01.png" alt="想在网页里让 5 个 AI 研究员一起干活？它把流程做成了对话" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">9</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🤖</span><span class="stat-label">研究与智能体框架类</span></div>
@@ -204,6 +205,139 @@
             <div class="category-content">A: 这是完整 Web 应用仓库，不只是 Skill 文档；需要运行服务。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/claudesdk-research-chat" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>基于 <strong>Claude Agent SDK</strong> 的多 Agent 并行深度研究平台。用户输入研究问题后，系统自动调度 5 个专业研究技能，执行从问题细化、多路并行调研、综合验证到报告生成的全流程。</p>
+<h2>架构</h2>
+<pre><code>用户浏览器 ←WebSocket→ Express Server ←→ Claude Agent SDK ←→ Skills
+                          ↓
+                   research_output/  (结构化研究报告)
+</code></pre>
+<ul>
+<li><strong>后端</strong>: Express + WebSocket + Claude Agent SDK (<code>@anthropic-ai/claude-agent-sdk</code>)</li>
+<li><strong>前端</strong>: React + Tailwind CSS + Vite，三栏布局（研究报告侧栏 + 对话区 + 执行日志）</li>
+<li><strong>AI 引擎</strong>: 通过 Skills 系统驱动 5 个研究技能协同工作</li>
+</ul>
+<h2>Skills 研究流水线</h2>
+<table>
+<thead>
+<tr>
+<th>技能</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>question-refiner</code></td>
+<td>将模糊问题细化为结构化研究 Prompt</td>
+</tr>
+<tr>
+<td><code>research-executor</code></td>
+<td>7 阶段深度研究流程，部署 3-5 个并行研究智能体</td>
+</tr>
+<tr>
+<td><code>got-controller</code></td>
+<td>Graph of Thoughts 框架，多路径探索复杂主题</td>
+</tr>
+<tr>
+<td><code>synthesizer</code></td>
+<td>综合多个研究智能体的发现，解决矛盾，提取共识</td>
+</tr>
+<tr>
+<td><code>citation-validator</code></td>
+<td>逐一验证引用准确性，标注 A-E 质量评级</td>
+</tr>
+</tbody>
+</table>
+<h2>产出物结构</h2>
+<pre><code>research_output/[研究主题]/
+├── README.md              # 概览导航
+├── executive_summary.md   # 执行摘要
+├── full_report.md         # 完整研究报告
+├── data/                  # 统计数据
+├── sources/               # 参考书目 + 质量表
+├── research_notes/        # 研究笔记
+└── appendices/            # 方法论文档
+</code></pre>
+<h2>快速开始</h2>
+<h3>1. 环境要求</h3>
+<ul>
+<li>Node.js &gt;= 18</li>
+<li>npm &gt;= 9</li>
+</ul>
+<h3>2. 配置环境变量</h3>
+<p>复制项目根目录的 <code>.env</code> 文件，确认以下配置：</p>
+<pre><code class="language-env">ANTHROPIC_API_KEY=your-api-key
+ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic   # 或其他兼容 API
+MODEL=deepseek-v4-flash                                    # 模型名称
+PORT=3007
+</code></pre>
+<h3>3. 安装依赖</h3>
+<pre><code class="language-bash">npm install
+</code></pre>
+<h3>4. 启动开发模式</h3>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<p>这会同时启动：
+- Vite 开发服务器（前端热更新）→ <code>http://localhost:5173</code>
+- Express 后端服务器 → <code>http://localhost:3007</code></p>
+<p>访问 <code>http://localhost:5173</code> 即可使用。</p>
+<h3>5. 生产构建</h3>
+<pre><code class="language-bash">npm run build
+npm start
+</code></pre>
+<p>访问 <code>http://localhost:3007</code>。</p>
+<h2>使用方式</h2>
+<ol>
+<li><strong>直接提问</strong> — 在输入框输入任何研究问题，如「帮我研究大语言模型在医疗领域的应用现状」</li>
+<li><strong>快捷模板</strong> — 点击欢迎页的四个模板快速开始：
+   - 📚 学术研究
+   - 📊 市场调研
+   - 🔧 技术评估
+   - 🏢 竞品分析</li>
+<li><strong>上传资料</strong> — 点击 📎 按钮上传 PDF/Word/TXT/CSV 等文件作为研究参考资料</li>
+<li><strong>查看报告</strong> — 左侧「研究报告」面板实时展示生成的报告文件，点击可预览</li>
+<li><strong>执行日志</strong> — 右侧面板显示 AI 调用的工具和执行状态</li>
+</ol>
+<h2>项目结构</h2>
+<pre><code>research-chat/
+├── server/
+│   ├── index.ts           # Express + WebSocket 服务器
+│   ├── agent-client.ts    # Claude Agent SDK 封装
+│   ├── message-queue.ts   # 异步消息队列
+│   └── logger.ts          # 文件日志
+├── src/
+│   ├── App.tsx            # 主界面组件
+│   ├── types.ts           # TypeScript 类型定义
+│   ├── hooks/
+│   │   ├── useWebSocket.ts  # WebSocket 连接管理
+│   │   └── useFileUpload.ts # 文件上传管理
+│   ├── index.css          # Tailwind 样式
+│   └── main.tsx           # 入口
+├── .claude/skills/        # 5 个研究技能
+├── research_output/       # 生成的报告（自动创建）
+├── uploads/               # 上传的文件（自动创建）
+└── package.json
+</code></pre>
+<h2>技术栈</h2>
+<ul>
+<li><strong>Claude Agent SDK</strong> — AI Agent 调度和技能系统</li>
+<li><strong>Express</strong> — HTTP + WebSocket 服务器</li>
+<li><strong>React 18</strong> — 前端 UI</li>
+<li><strong>Tailwind CSS 4</strong> — 样式</li>
+<li><strong>Vite 6</strong> — 构建工具</li>
+<li><strong>TypeScript</strong> — 类型安全</li>
+</ul>
+<h2>感谢和参考</h2>
+<p>https://linux.do/  感谢佬友，</p>
+<p>https://github.com/liangdabiao/claudesdk-skill  AI生成claude-agent-sdk 项目</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

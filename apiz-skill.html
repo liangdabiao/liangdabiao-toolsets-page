@@ -62,6 +62,7 @@
         <div class="hero-badge">6款图像 + 24款视频 + 7款音频模型</div>
         <h1>APIZ 多模型创作Skill</h1>
         <p>两个互补的Claude/Codex Skill封装apiz.ai网关——apiz（图像/视频/音频模型CLI完整参考）+ apiz-use（中国电商实战剧本：淘宝主图改版、产品视频、角色一致性、图片本地化）。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/apiz-skill/01.png" alt="APIZ 多模型创作Skill" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">37</span><span class="stat-label">款模型</span></div>
             <div class="stat-item"><span class="stat-number">2</span><span class="stat-label">个Skill</span></div>
@@ -185,6 +186,208 @@
             <div class="category-content">A: 淘宝主图改版、产品视频生成、角色一致性、图片本地化、对口型、分镜脚本等中国电商常见场景。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/apiz-skill" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>本仓库提供两个互补的 Skill，封装 <a href="https://apiz.ai" target="_blank" rel="noopener">apiz.ai</a> API 网关服务，让 Claude 能够通过 apiz 访问数百种主流 AI 模型，涵盖<strong>图像生成、视频生成、音频处理</strong>等能力。</p>
+<ul>
+<li><strong><code>apiz</code></strong> — CLI 完全参考。所有命令、所有参数、所有模型（含 ID / 成功率 / 价格）。适合需要精确控制命令时使用。</li>
+<li><strong><code>apiz-use</code></strong> — 国内电商场景实战手册。面向淘宝/天猫主图重构、产品宣传视频、角色一致性、图片本地化翻译等真实业务，提供可直接复制的命令模板、提示词框架和避坑指南。</li>
+</ul>
+<h2>能力概览</h2>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th style="text-align: center;">模型数量</th>
+<th>典型模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🖼️ 图片生成</td>
+<td style="text-align: center;">6</td>
+<td>Image 4.0, ChatGPT Images 2.0, Nano Banana Pro, Gemini 3 Pro Image</td>
+</tr>
+<tr>
+<td>🎬 视频生成</td>
+<td style="text-align: center;">24</td>
+<td>Kling V3/O3, Seedance 2.0, Sora 2, Veo 3.1, Grok Imagine Video</td>
+</tr>
+<tr>
+<td>🎵 音频处理</td>
+<td style="text-align: center;">7</td>
+<td>海螺语音合成/克隆/音乐生成, 火山语音识别/字幕</td>
+</tr>
+</tbody>
+</table>
+<h2>安装和使用方法</h2>
+<p>1 注册获得key: https://apiz.ai/#/ ,按指示一键安装好apiz cli</p>
+<p>2 在你的 codex ,claude code, workbuddy 等 直接命令：</p>
+<p>从 github: https://github.com/liangdabiao/apiz-skill 下载和安装 apiz skill， key=XXX</p>
+<p>3 告诉你的AI：
+- 以后 <strong>生图 / imagegen</strong> 直接使用 <strong>apiz</strong> skill 替代。
+- 遇到 <strong>国内电商任务</strong>（淘宝主图、产品海报、宣传视频、图片翻译等）使用 <strong>apiz-use</strong> skill。</p>
+<h2>apiz-use — 国内电商实战 Skill</h2>
+<p><code>apiz-use</code> 是专为国内电商日常工作设计的场景化手册，目标是让 agent 不用查文档、不用记参数，直接按工作流产出可用素材。</p>
+<p><strong>覆盖场景</strong></p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>典型任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🛒 电商图片</td>
+<td>淘宝/天猫主图重构、产品海报、九宫格宣传图、手绘风格海报、产品换背景/换模特</td>
+</tr>
+<tr>
+<td>🎬 视频生成</td>
+<td>产品宣传视频、分镜短剧、原生中文对白视频、故事板转视频、口型同步</td>
+</tr>
+<tr>
+<td>🧑 角色设计</td>
+<td>原创角色设定、角色一致性保持、微表情（开心/生气/伤心/害羞）控制</td>
+</tr>
+<tr>
+<td>🌐 图片本地化</td>
+<td>中文海报翻译成英/日/韩文版本、模特本地化替换、产品外观保持不变</td>
+</tr>
+<tr>
+<td>🔧 实用工具</td>
+<td>淘宝/天猫素材批量下载、Codex/CLI 环境配置、提示词模板库</td>
+</tr>
+</tbody>
+</table>
+<p><strong>核心原则（agent 会自动遵守）</strong></p>
+<ol>
+<li>先出 1 张样图确认风格，再批量生产</li>
+<li>所有参考图必须先 <code>apiz upload</code> 到 APIZ CDN（电商 URL 防盗链会失败）</li>
+<li>视频提示词必加负向约束（不要分屏 / 边框 / 字幕 / 水印 / logo）</li>
+<li>重要任务用高成功率模型（如 <code>fal-ai/kling-video/o3/pro/image-to-video</code> ~100%），避免 <code>super-seed2-lite</code> 偶发超时</li>
+<li>文字渲染必写完整文案，并要求"文字必须准确，不能错字"</li>
+<li>批量任务前 <code>apiz account balance</code> 查余额避免超支</li>
+</ol>
+<p><strong>傻瓜式提问示例</strong>（agent 自动翻译成正确命令）</p>
+<ul>
+<li>"帮我把这个划线笔产品做一套 6 张淘宝主图，第一张突出锋利，后面分别展示刀头、多材质、划线效果、握感、规格"</li>
+<li>"用这张挡风被产品图做一条 15 秒抖音竖版宣传视频"</li>
+<li>"把这张中文防晒披风海报翻译成英文版本，模特换成 28 岁金发白人女生，产品形状颜色一点不能改"</li>
+<li>"帮我设计一个原创角色林知夏，27 岁中国女生，再做 5 种不同表情"</li>
+</ul>
+<p>完整内容见 <a href="skills/apiz-use/README.md">skills/apiz-use/README.md</a> 和 <a href="skills/apiz-use/SKILL.md">skills/apiz-use/SKILL.md</a>。</p>
+<h2>CLI 全部命令</h2>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apiz auth login --api-key &lt;key&gt;</code></td>
+<td>登录</td>
+</tr>
+<tr>
+<td><code>apiz account balance</code></td>
+<td>查余额</td>
+</tr>
+<tr>
+<td><code>apiz account checkin</code></td>
+<td>每日签到</td>
+</tr>
+<tr>
+<td><code>apiz models list --category &lt;cat&gt;</code></td>
+<td>列出模型</td>
+</tr>
+<tr>
+<td><code>apiz models info &lt;id&gt; --lang zh</code></td>
+<td>模型详情</td>
+</tr>
+<tr>
+<td><code>apiz models docs &lt;id&gt; --lang zh</code></td>
+<td>模型教程</td>
+</tr>
+<tr>
+<td><code>apiz generate &lt;prompt&gt; --model &lt;id&gt;</code></td>
+<td>生成任务</td>
+</tr>
+<tr>
+<td><code>apiz tasks get &lt;task-id&gt;</code></td>
+<td>查询任务</td>
+</tr>
+<tr>
+<td><code>apiz tasks wait &lt;task-id&gt;</code></td>
+<td>等待任务</td>
+</tr>
+<tr>
+<td><code>apiz voices list</code></td>
+<td>列出音色</td>
+</tr>
+<tr>
+<td><code>apiz speak &lt;text&gt;</code></td>
+<td>语音合成</td>
+</tr>
+<tr>
+<td><code>apiz align &lt;text&gt; --audio &lt;url&gt;</code></td>
+<td>字幕对齐</td>
+</tr>
+<tr>
+<td><code>apiz parse &lt;share-url&gt;</code></td>
+<td>视频解析</td>
+</tr>
+<tr>
+<td><code>apiz transfer &lt;url&gt;</code></td>
+<td>URL 镜像</td>
+</tr>
+<tr>
+<td><code>apiz upload &lt;file&gt;</code></td>
+<td>文件上传</td>
+</tr>
+</tbody>
+</table>
+<h2>文件结构</h2>
+<pre><code>skills/
+├── apiz/                          # CLI 完全参考 Skill
+│   ├── SKILL.md                   # 主指令文件（完整命令参考 + 模型列表）
+│   └── references/
+│       ├── image-models.md        # 图片模型参考（含使用建议）
+│       ├── video-models.md        # 视频模型参考（按能力分类）
+│       ├── audio-models.md        # 音频模型参考（含详细说明）
+│       ├── sdk-api-reference.md   # SDK 方法映射
+│       └── mcp-server.md          # MCP Server 配置
+└── apiz-use/                      # 国内电商实战 Skill
+    ├── SKILL.md                   # 场景决策树 + 核心原则
+    └── references/
+        ├── 00-command-cheatsheet.md   # CLI 命令速查 + 参数表
+        ├── 10-ecommerce-image.md      # 电商图片工作流
+        ├── 20-video-generation.md     # 视频生成工作流
+        ├── 21-seedance2-deep-guide.md # Seedance 2.0 深度指南
+        ├── 30-character-design.md     # 角色设计
+        ├── 40-image-localization.md   # 图片本地化翻译
+        ├── 50-cli-workflows.md        # 工具链与素材下载
+        ├── prompt-library.md          # 提示词模板库
+        └── troubleshooting.md         # 常见错误排查
+</code></pre>
+<h2>Skill 设计原则</h2>
+<p>Agent 使用这两个 skill 时 <strong>无需运行任何查询命令</strong>，所有模型信息、参数说明、使用示例均内嵌在 SKILL.md 中。包括：
+- 全部 6 个图片模型 ID、名称、成功率、适用参数
+- 全部 24 个视频模型 ID、按能力分组（文生/图生/多图参考/动作迁移）
+- 全部 7 个音频模型 ID、使用方式
+- 每个 CLI 命令的完整参数说明
+- 每种场景的典型使用示例</p>
+<p>数据来源：<code>apiz models list --json</code> + 官方 SDK 源码分析（cli/internal/api），数据截至 <strong>2026-07-30</strong>。</p>
+<h3>感谢支持</h3>
+<p>https://linux.do</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

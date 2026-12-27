@@ -274,6 +274,7 @@
         <div class="hero-badge">Python + 智谱 GLM-5.3-Flash 视觉大模型</div>
         <h1>GLM-5.3-Flash 视觉RAG技能集</h1>
         <p>同一套"让 AI 看懂资料"的技术嫁接到智谱 GLM-5.3-Flash 视觉大模型上，做成三件趁手工具：看懂 PDF、看懂视频、把带货视频变成提示词。回答必须可核对：PDF 版给原页截图、视频版给关键时刻关键帧和可播放片段、提示词版给逐镜头原片画面对照。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/glm-5.3-flash-vision-rag/01.png" alt="GLM-5.3-Flash 视觉RAG技能集" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">3个</span>
@@ -507,6 +508,212 @@ export ZHIPU_API_KEY=your_glm_api_key</pre>
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/glm-5.3-flash-vision-rag" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<blockquote>
+<p>同一套"让 AI 看懂资料"的技术，嫁接到智谱 <strong>GLM-5.3-Flash</strong> 视觉大模型上，
+做成了三件趁手的工具：<strong>看懂 PDF</strong>、<strong>看懂视频</strong>、<strong>把带货视频变成提示词</strong>。</p>
+</blockquote>
+<p>在codex/workbuddy 等agent，直接 给url下载skill, 直接给ai 你的 glm key, 然后就可以对话使用了！</p>
+<hr />
+<h2>一句话认识它们</h2>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>目录名</th>
+<th>干什么</th>
+<th>一个典型场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📄 PDF 视觉 RAG</td>
+<td><code>glm-5.3-flash-vision-rag</code></td>
+<td>把整本 PDF 读一遍建索引，之后提问秒级回答，答案带页码和原页截图</td>
+<td>扔给它一本 120 页手册："四种模式是哪四种？" https://skillhub.cn/skills/user_8bb4b4f5/glm53-flash-vision-video-rag</td>
+</tr>
+<tr>
+<td>🎬 视频视觉 RAG</td>
+<td><code>glm-5.3-flash-vision-video-rag</code></td>
+<td>把视频按时间轴读一遍建索引，提问回答带时间戳，能切出可播放片段</td>
+<td>给它一段录像："关羽和吕布交战的动作细节？" https://skillhub.cn/skills/user_8bb4b4f5/glm53-flash-pdf-rag</td>
+</tr>
+<tr>
+<td>🛒 带货视频→提示词</td>
+<td><code>glm-ecom-video-seedance-prompt</code></td>
+<td>拆解带货视频的镜头语言，生成可直接粘贴进即梦(Seedance)的复刻提示词</td>
+<td>给它一条爆款广告："复刻它，改成自然流版本" https://skillhub.cn/skills/user_8bb4b4f5/glm-ecom-video-seedance-prompt</td>
+</tr>
+</tbody>
+</table>
+<p>三个都遵守同一个约定：<strong>回答/产出必须可核对</strong>——PDF 版给原页截图、视频版给
+关键时刻的关键帧和可播放片段、提示词版给逐镜头的原片画面对照。</p>
+<hr />
+<h2>它们共同的底层逻辑：先"做笔记"，再"翻笔记"</h2>
+<p>直接把整份资料反复塞给 AI 又贵又慢。三个 skill 都分两个阶段：</p>
+<pre><code>阶段一：通读一遍，写卡片（ingest/analyze，每份资料只做一次，永久缓存）
+─────────────────────────────────────────────────
+PDF：  每页渲染成图片 → 视觉模型逐页阅读 → 每页一张卡片
+        （这页讲什么/有什么标题/关键词/有没有图表）
+视频：  抽帧 → 视觉模型逐帧观看 → 每帧一张卡片
+        （这个时刻画面里有什么/发生了什么/可见文字/运动强度）
+
+阶段二：按卡片定位，只精读命中的部分（ask/replicate，每次几秒钟）
+─────────────────────────────────────────────────
+你的问题 → 本地查卡片筛出候选（免费） → 模型看图确认（1次调用）
+        → 只对命中部分深度阅读作答（1次调用）
+</code></pre>
+<p>省钱的秘密就在这个漏斗：120 页的书不用每次全读，问一次只需读其中六七页；
+15 秒的视频不用逐帧分析，问一次只深读相关的十几帧。</p>
+<hr />
+<h2>Skill 1️⃣：PDF 视觉 RAG</h2>
+<h3>是什么</h3>
+<p>一本 PDF 的"机器版读书笔记"。索引建好后，你用自然语言问任何关于这本
+书的问题，它回答并注明答案出自第几页，同时把那一页的原图给你看。</p>
+<h3>能干什么</h3>
+<ul>
+<li>通读型问题："这本书整体讲了什么？目录结构是什么？"</li>
+<li>定位型问题："§05 在第几页？主要讲什么？"</li>
+<li>细节型问题："审批策略出厂默认是什么？"（答：默认「问」，并给出 p5/6/14/15/16 五处依据）</li>
+<li>兼容扫描版 PDF（看的是页面图像不是文字层）、图表表格代码都能理解</li>
+</ul>
+<h3>GLM 版实测成绩（120 页中文技术书）</h3>
+<ul>
+<li>全量索引 <strong>188 秒</strong>、6 次调用、零失败页，还正确识别出 10 页附录</li>
+<li>问"四种模式是哪四种"：四模式名称+机制全部正确，引用页与 DeepSeek 版交叉吻合，
+  且给出了比 DeepSeek 更细的机制描述（如极简模式在 Windows 跑不起来）</li>
+<li>只索引前 8 页就追问全书问题时，明确回答"§03 正文不在提供页面中"，不编造</li>
+</ul>
+<hr />
+<h2>Skill 2️⃣：视频视觉 RAG</h2>
+<h3>是什么</h3>
+<p>一段视频的"带时间轴的读书笔记"。它能回答剧情类问题（"这段讲了什么"）、
+定位类问题（"击杀发生在几点"）、细节类问题（"瞄准动作有什么毛病"）——
+并且把对应时刻的画面切出来：关键帧 + <strong>可直接播放的短视频片段</strong> + 一个双击就能
+看的 HTML 预览页（内嵌播放器）。</p>
+<h3>两个独门设计</h3>
+<ol>
+<li><strong>两级采样</strong>：平时低密度看全局（省token）；问到快速动作时自动对该时刻以
+   12fps 高密度重新抽帧放大分析——一次甩枪只有 150 毫秒，匀速抽帧必漏</li>
+<li><strong>微观层</strong>：就是上面那个"高密度放大"环节，问题里含"瞄准/击杀/瞬间/轨迹"
+   这类词会自动触发，也可手动指定时间窗</li>
+</ol>
+<h3>GLM 版实测成绩（三英战吕布动画片段，15 秒）</h3>
+<ul>
+<li>索引 18 秒完成；动作细节问题<strong>自动触发微观层</strong></li>
+<li>输出了完整的逐帧攻防链：关羽眉眼特写怒视 → 兵器碰撞爆出橙金光芒 → 战马受惊
+  嘶鸣 → 长枪缓慢收回 → 对手额角渗汗神情由怒转惊——这是宏观 1fps 根本看不到的细节</li>
+<li>局限照旧如实声明：无音频模态（听不到声音）；时间戳是采样估计（±2 秒）</li>
+</ul>
+<hr />
+<h2>Skill 3️⃣：复刻带货视频 → Seedance 提示词</h2>
+<h3>是什么</h3>
+<p>一条爆款带货视频的"逆向工程机"。它先把视频拆解成专业分镜表（每个镜头什么
+景别、什么运镜、什么光影、动作分几步、承载什么卖点），再按照一套被称为
+S-A-C-S-C 的编导方法论（主体/动作/场景/镜头/色彩五要素缺一不可），生成
+<strong>可以直接粘贴进即梦 Seedance 的完整提示词包</strong>。</p>
+<p>方法论内核蒸馏自 6 篇实战长文（带货口播框架、黄金3秒钩子、自然流vs付费流
+五维差异、负面词模板等），已内置为生成时的编导规则。</p>
+<h3>每次生成交付什么</h3>
+<ul>
+<li>每个镜头一条提示词（≤200字，带时间锚点和 @参考图占位）</li>
+<li>整片完整版提示词（≤800字，直接粘贴即梦）</li>
+<li>中文约束 + 英文负面提示词（防脸崩/穿模/抖动的保险绳）</li>
+<li>@参考图清单（产品图人物图各拍几张、怎么拍才过审）</li>
+<li>与原片的差异说明 + 升级建议</li>
+<li>自包含 HTML：<strong>每条镜头提示词旁边就是原片关键帧</strong>，逐镜对照检查</li>
+</ul>
+<h3>三种风格一键切换</h3>
+<table>
+<thead>
+<tr>
+<th><code>--style faithful</code> 忠实复刻</th>
+<th><code>--style organic</code> 自然流种草</th>
+<th><code>--style paid</code> 千川付费</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>最大还原原片</td>
+<td>真实感、补促单镜头、缓节奏</td>
+<td>强钩子、极致特写、快节奏行动号召</td>
+</tr>
+</tbody>
+</table>
+<h3>GLM 版实测成绩（即梦生成的商业广告，10.1 秒）</h3>
+<ul>
+<li>4 个镜头的切分与 DeepSeek 版<strong>完全一致</strong>；额外认出了画面里的 Fabletics 品牌裤装</li>
+<li>自然流改版时主动做了编导判断：保留骨架、把夸张甩头降速为"轻甩"、灯光统一改
+  自然光、弱化原片的品牌元素（PINKPONY/FASHION NOVA）——因为它判断原片是付费流
+  逻辑，改自然流就要去掉营销味</li>
+<li>生成的提示词含完整 S-A-C-S-C 五要素 + 约束尾，@参考图占位规范</li>
+</ul>
+<hr />
+<h2>成本速查（GLM 实测口径）</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>API 调用次数</th>
+<th>耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PDF 索引（120 页）</td>
+<td>6 次</td>
+<td>≈3 分钟</td>
+</tr>
+<tr>
+<td>PDF 提问</td>
+<td>2 次</td>
+<td>十几秒</td>
+</tr>
+<tr>
+<td>视频索引（15~30 秒短片）</td>
+<td>1~2 次</td>
+<td>≈20 秒</td>
+</tr>
+<tr>
+<td>视频提问（普通 / 动作类+微观）</td>
+<td>2 / 3 次</td>
+<td>十几秒~半分钟</td>
+</tr>
+<tr>
+<td>带货视频拆解（10s 广告）</td>
+<td>5 次</td>
+<td>≈40 秒</td>
+</tr>
+<tr>
+<td>复刻提示词生成（任一风格）</td>
+<td>1 次</td>
+<td>≈80 秒</td>
+</tr>
+</tbody>
+</table>
+<p>索引永远只建一次（缓存键=文件内容指纹，文件一变自动重算）；同一条带货视频出
+三种风格 = 1 次拆解缓存复用 + 3 次生成。</p>
+<p>同一个需求可以在两个引擎上跑，然后对照答案——本次开发中发现过一次有价值的
+分歧（同一广告片，一边判自然流一边判付费流，各有道理）：<strong>当判断影响真金白银时，
+双引擎互验是个便宜稳妥的习惯。</strong></p>
+<h2>已知边界（诚实清单）</h2>
+<ul>
+<li>无音频理解：视频里的说话声/BGM 内容不在能力范围（音效线索只能从画面推断）</li>
+<li>时间戳/页码语义：页码=物理第几张图（可能与你习惯的印刷页码差一个前言偏移）；
+  时间戳=采样估计 ±2 秒（要精确请播放切出的片段）</li>
+<li>快速动作分析需要触发微观层才有高精度；超长素材建议先切片处理</li>
+</ul>
+<h2>特别感谢</h2>
+<p>https://linux.do 社区支持</p>
+<p>https://github.com/liangdabiao/deepseek-v4-flash-vision-video-rag  deepseek视觉版本</p>
+  </div>
+</section>
+
     <footer class="footer" id="contact">
         <div class="container">
         <div class="footer-content">

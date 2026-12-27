@@ -62,6 +62,7 @@
         <div class="hero-badge">4层模型 + apiz CLI绿幕抠像 + 遮挡造深度</div>
         <h1>剪纸分层动画生成器</h1>
         <p>Agent Skill将故事板脚本转换为剪纸分层视频：背景、主角、配角、前景分别渲染为独立PNG，以不同节奏运动，通过遮挡（非3D）创造纵深感。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/paper-cutout-remotion/01.jpg" alt="剪纸分层动画生成器" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">4</span><span class="stat-label">图层模型</span></div>
             <div class="stat-item"><span class="stat-number">3</span><span class="stat-label">角色运动</span></div>
@@ -185,6 +186,333 @@ npx remotion render Episode out/my-video.mp4</pre>
             <div class="category-content">A: apiz CLI生成绿幕角色表（fal-ai/nano-banana-pro），split_sheet_green.py自动色键抠像，分离为独立角色PNG序列。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/paper-cutout-remotion" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>Agent skill : 把一份分镜脚本变成<strong>纸片分层风格</strong>的视频：背景、主角、配角、前景分别做成独立 PNG 素材，每一层按不同节奏运动，靠前后遮挡制造纵深立体感。</p>
+<blockquote>
+<p>真正的纸片动画，核心不是生成一张漂亮的图，而是让每一张图都承担明确的叙事位置。</p>
+</blockquote>
+<hr />
+<h2>这是什么</h2>
+<p>一套用 AI 生成素材 + Remotion 控制动画的视频生产 <strong>skill</strong>。适合做：</p>
+<ul>
+<li>🏯 古诗词 / 历史人物 / 朝代叙事（唐宋明清…）</li>
+<li>📚 知识科普（人物 + 概念图解）</li>
+<li>💼 商业故事（创始人/产品/用户分层）</li>
+<li>🌆 城市发展、人物关系、任何能拆成"背景+人物+前景"的画面</li>
+</ul>
+<p><strong>已验证案例</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>时长</th>
+<th>场景</th>
+<th>角色</th>
+<th>风格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静夜思（李白）</td>
+<td>62s</td>
+<td>6</td>
+<td>李白×3 姿态</td>
+<td>冷蓝夜色·思乡静谧</td>
+</tr>
+<tr>
+<td>念奴娇·赤壁怀古（苏轼）</td>
+<td>104s</td>
+<td>8</td>
+<td>周瑜×2 / 小乔 / 苏东坡</td>
+<td>赭红青灰·怀古磅礴</td>
+</tr>
+</tbody>
+</table>
+<p>成品案例：
+<a href="https://www.bilibili.com/video/BV1uagX6tEUk/?vd_source=86926e418c83af75f6850b5546388a79" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1uagX6tEUk/?vd_source=86926e418c83af75f6850b5546388a79</a></p>
+<p><a href="https://www.bilibili.com/video/BV1akKF6KEw9/?vd_source=86926e418c83af75f6850b5546388a79" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1akKF6KEw9/?vd_source=86926e418c83af75f6850b5546388a79</a></p>
+<hr />
+<h2>怎样配置使用</h2>
+<p>首先需要安装好 apiz cli , 这是能够利用生图能力和配音能力，利用世界最好的模型生成图片和配音。
+<a href="https://apiz.ai/#/" target="_blank" rel="noopener">https://apiz.ai/#/</a>  ，然后需要安装好 remotion。</p>
+<p>配置好，就可以开始使用了。
+在codex,claude code, workbuddy:</p>
+<p>❯ paper-cutout-remotion skill 制作： 制作一个纸片风分层动画视频：  苏东坡 赤壁怀古</p>
+<hr />
+<h2>核心原理：为什么必须"分层"</h2>
+<p>很多人做纸片风视频，只是把一张完整图片放大、缩小，再加点镜头移动。<strong>这样能动，但没有层次。</strong></p>
+<p>真正的纸片分层动画，把每个镜头拆成四层独立素材：</p>
+<pre><code>背景层(山水/宫殿)  ← 最慢，轻微推镜
+    ↓ zIndex 0
+后排层(远处群臣)   ← 小幅移动，避免抢戏
+    ↓ zIndex 1-2
+主体层(主角)       ← 最大，入场最有力量
+    ↓ zIndex 3-4
+前景层(近处人物)   ← 稍快，遮挡主体制造纵深
+    ↓ zIndex 5-6
+文字/字幕          ← 最上层
+</code></pre>
+<p><strong>立体感来自遮挡关系，不是 3D。</strong> 前景故意挡住主体的边缘，观众的大脑会自动脑补出空间前后。这是纸片风的灵魂——详见 <a href="references/layering.md"><code>references/layering.md</code></a>。</p>
+<hr />
+<h2>工具链</h2>
+<p>一条本地视频流水线，每个工具承担明确职责：</p>
+<pre><code>分镜脚本(narration.yaml)
+        │
+        ├─→ apiz (nano-banana-pro) 生成【无人物背景底板】
+        │       └─ gen_plates.py
+        │
+        ├─→ apiz 生成【角色素材表】(纯绿背景)
+        │       └─ gen_characters.py
+        │            ↓
+        │       Python 绿幕抠图 + 拆独立 PNG
+        │       └─ split_sheet_green.py  ★核心
+        │
+        ├─→ 旁白 TTS 生成【配音】（三级兜底：apiz → minimaxi → edge-tts）
+        │       └─ gen_tts.py
+        │
+        └─→ Remotion (React) 控制图层/动画/字幕 → 渲染 MP4
+                └─ scenes.tsx + Root.tsx
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>职责</th>
+<th>必需</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>apiz CLI</strong></td>
+<td>生成图片（背景底板 + 角色）、TTS 配音</td>
+<td>✅ 核心</td>
+</tr>
+<tr>
+<td><strong>Python + Pillow + NumPy</strong></td>
+<td>绿幕抠图、拆素材表</td>
+<td>✅ 核心</td>
+</tr>
+<tr>
+<td><strong>MiniMax TTS</strong></td>
+<td>中文旁白配音（apiz speak 优先，minimaxi 直连为辅）</td>
+<td>可选 — 无 KEY 时自动 fallback edge-tts</td>
+</tr>
+<tr>
+<td><strong>edge-tts</strong></td>
+<td>微软免费 TTS 兜底（无 minimaxi KEY 时自动启用）</td>
+<td><code>pip install edge-tts</code>（强烈推荐）</td>
+</tr>
+<tr>
+<td><strong>Remotion 4 + React 19</strong></td>
+<td>控制图层/动画/字幕、渲染 MP4</td>
+<td>✅ 核心</td>
+</tr>
+<tr>
+<td><strong>FFmpeg / ffprobe</strong></td>
+<td>检查时长、抽帧验收</td>
+<td>推荐</td>
+</tr>
+</tbody>
+</table>
+<p><strong>配音三级兜底</strong>（<code>gen_tts.py</code> 内部自动切换，控制台会打印用了哪条路径）：
+1. <strong>apiz speak</strong> — 统一鉴权，优先尝试（需 apiz 余额）
+2. <strong>minimaxi 直连</strong> — <code>.env</code> 配 <code>minimaxi=KEY</code> 时使用
+3. <strong>edge-tts 兜底</strong> — 微软免费 TTS，无 KEY/无余额也能跑（<code>pip install edge-tts</code>）</p>
+<p><strong>前置条件</strong>：</p>
+<ul>
+<li>安装 apiz CLI 并配置 API key（<code>apiz auth login</code>）</li>
+<li>Node.js + Python（Pillow、NumPy、PyYAML）</li>
+<li><code>pip install edge-tts</code>（强烈推荐 — 配音兜底必需,无 minimaxi KEY 时自动启用）</li>
+<li>本机已装 Chrome（渲染用，避免下载 113MB 的 Headless Shell）</li>
+<li><strong>可选</strong>：<code>.env</code> 配 <code>minimaxi=KEY</code>（无 KEY 时 edge-tts 自动接管）</li>
+</ul>
+<hr />
+<h2>快速开始（5 步）</h2>
+<h3>1. 脚手架</h3>
+<pre><code class="language-bash">cp -R .claude/skills/paper-cutout-remotion/templates/remotion-project videos/my-video/
+cd videos/my-video
+npm install
+mkdir -p public/assets/{plates,layers,source} public/audio/narration
+</code></pre>
+<h3>2. 写分镜脚本</h3>
+<p>新建 <code>narration.yaml</code>（每个场景一段旁白，决定镜头时长）：</p>
+<pre><code class="language-yaml">voice: female-shaonv
+speed: 0.9
+scenes:
+  - id: s01
+    text: 你的旁白文案……
+  - id: s02
+    text: ……
+</code></pre>
+<p>新建 <code>plates_spec.yaml</code> 和 <code>assets_spec.yaml</code>（背景和角色的描述清单，格式见 <code>videos/chibi-huaigu/</code> 的实例）。</p>
+<h3>3. 生素材（apiz）</h3>
+<pre><code class="language-bash"># 背景底板（无人物纯环境）
+python ../../.claude/skills/paper-cutout-remotion/scripts/gen_plates.py \
+    --batch plates_spec.yaml public/assets/plates/
+
+# 角色素材表（纯绿背景，待抠图）
+python ../../.claude/skills/paper-cutout-remotion/scripts/gen_characters.py \
+    assets_spec.yaml public/assets/source/
+
+# 旁白配音
+python ../../.claude/skills/paper-cutout-remotion/scripts/gen_tts.py narration.yaml
+</code></pre>
+<h3>4. 抠图 + 写动画</h3>
+<pre><code class="language-bash"># 绿幕抠图（单人物）
+python ../../.claude/skills/paper-cutout-remotion/scripts/split_sheet_green.py \
+    public/assets/source/角色.png public/assets/layers 角色 1
+</code></pre>
+<p>然后用真实配音时长（<code>timeline.json</code> 的 <code>frames_source</code>）回写 <code>src/Root.tsx</code> 的 SCENES 表，并在 <code>src/scenes.tsx</code> 里按四层模型组装画面。<strong>只改这两个文件</strong>，不要动 <code>theme.ts</code> / <code>ui.tsx</code> / <code>cutout.tsx</code>（风格锁定文件）。</p>
+<h3>5. 预览 + 渲染</h3>
+<pre><code class="language-bash">npm run dev                                    # Remotion Studio 逐帧预览
+npx tsc --noEmit                               # 类型检查
+npx remotion still Episode out/check.png --frame=300   # 抽帧验收
+npx remotion render Episode out/my-video.mp4   # 渲染 MP4（⚠️ 一次只跑一个）
+</code></pre>
+<hr />
+<h2>目录结构</h2>
+<pre><code>paper-cutout-remotion/
+├── README.md                         ← 本文件（入口介绍）
+├── SKILL.md                          ← 执行指令（给 agent 看：10步工作流+验收清单+常见坑）
+├── references/                       ← 深度参考文档
+│   ├── components.md                   组件 API 速查（ui/cutout/Root 怎么用）
+│   ├── layering.md                     四层拆分方法论（纸片风灵魂，必读）
+│   └── prompt-recipes.md               apiz 生图提示词配方
+├── scripts/                          ← Python 工具链
+│   ├── lib_apiz.py                     apiz CLI 封装（生图/TTS/上传 + URL 提取）
+│   ├── gen_plates.py                   生成无人物背景底板
+│   ├── gen_characters.py               生成角色素材表（纯绿背景）
+│   ├── split_sheet_green.py  ★         绿幕 chroma key 抠图 + 网格拆分
+│   └── gen_tts.py                      MiniMax 配音（apiz speak / 直连 fallback）
+└── templates/remotion-project/       ← cp -R 脚手架
+    ├── package.json                    remotion 4 + react 19
+    ├── remotion.config.ts              Chrome 检测 + concurrency=2（已配好）
+    ├── tsconfig.json
+    └── src/
+        ├── theme.ts          🔒风格锁定  配色 + 字体栈
+        ├── ui.tsx            🔒风格锁定  prog/Paper/Title/Caption/PoemVerse
+        ├── cutout.tsx        🔒风格锁定  PaperActor + roleMotion + 白边投影
+        ├── Root.tsx          ✏️每集改    SCENES 表（场景顺序+时长+音频）
+        ├── scenes.tsx        ✏️每集改    场景组件（四层排版+动画）
+        └── index.ts                     registerRoot 入口
+</code></pre>
+<p><strong>🔑 关键纪律</strong>：🔒 锁定文件不要改视觉参数（保证不同视频风格一致），✏️ 只改 Root.tsx 和 scenes.tsx。</p>
+<hr />
+<h2>关键概念速查</h2>
+<h3>PaperActor（最常用组件）</h3>
+<p>加载透明角色 PNG，按角色档位错峰入场：</p>
+<pre><code class="language-tsx">&lt;PaperActor
+  src=&quot;assets/layers/zhouyu.png&quot;   // 抠好的透明 PNG
+  x={960} y={1030}                  // 脚底中心坐标
+  width={400}                       // 显示宽度（⚠️ 见下方坐标公式）
+  role=&quot;primary&quot;                    // primary/secondary/tertiary 三档动画
+  delay={10}                        // 入场延迟帧（错峰）
+  zIndex={3}                        // 层级（遮挡关系）
+  seed=&quot;s3zhouyu&quot;                   // 漂浮相位（场景前缀+编号）
+/&gt;
+</code></pre>
+<h3>⚠️ 坐标公式（最易犯的错）</h3>
+<p><code>y</code> 是脚底位置，人物显示高度 = <code>width × (图片高/宽比)</code>。竖长条人物（高/宽常 2\~2.5）很容易头顶超出 1080 画布：</p>
+<pre><code>width × 高宽比 ≤ y - 60     （留 60px 头顶余量）
+</code></pre>
+<p>设坐标前先用 Python 量真实尺寸：</p>
+<pre><code class="language-python">from PIL import Image
+w, h = Image.open('layers/角色.png').size   # trim 后的尺寸
+ratio = h / w
+max_width = (1030 - 60) / ratio             # y=1030 时的最大 width
+</code></pre>
+<h3>frames_source vs frames_playback（第二易犯的错）</h3>
+<p><code>gen_tts.py</code> 产出的 <code>timeline.json</code> 有两个字段：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+<th>何时用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>frames_source</code></td>
+<td><code>ceil(音频秒×30)+15</code>，原速实际帧数</td>
+<td><strong>音频原速播放时</strong>（默认，古诗词推荐）</td>
+</tr>
+<tr>
+<td><code>frames_playback</code></td>
+<td><code>ceil(frames_source/1.2)</code>，1.2x 加速后</td>
+<td>仅当音频挂了 <code>playbackRate={1.2}</code> 时</td>
+</tr>
+</tbody>
+</table>
+<p><strong>用错会导致旁白没说完就被切场。</strong> 详见 SKILL.md「常见坑」。</p>
+<h3>roleMotion 三档</h3>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>移动距离</th>
+<th>入场缩放</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>primary</code></td>
+<td>78px</td>
+<td>0.86→1</td>
+<td>主角，最大最有分量</td>
+</tr>
+<tr>
+<td><code>secondary</code></td>
+<td>58px</td>
+<td>0.90→1</td>
+<td>配角，错峰补充</td>
+</tr>
+<tr>
+<td><code>tertiary</code></td>
+<td>38px</td>
+<td>0.95→1</td>
+<td>后排，避免抢戏</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>FAQ</h2>
+<p><strong>Q: 为什么用绿幕抠图而不是 rembg？</strong>
+A: 纸片风要求边缘"脆"。绿幕 chroma key 边界最干净、不依赖 170MB 模型。实测 apiz（nano-banana-pro）对"纯绿背景"服从度极高，抠图绿残留 <strong>0.00%</strong>。代价是提示词必须强制纯绿背景——脚本已自动追加此约束。</p>
+<p><strong>Q: 为什么渲染前要</strong> <strong><code>Config.setConcurrency(2)</code>？</strong>
+A: 实测踩过的坑——默认高并发 + 同时跑多个 render 会导致 Windows temp 目录竞争，音频混合（audio-mixing）失败。模板已配好。⚠️ <strong>绝对不要同时跑多个</strong> <strong><code>remotion render</code></strong>。</p>
+<p><strong>Q: 为什么用本机 Chrome 而不是下载 Headless Shell？</strong>
+A: Remotion 用真实 Chrome 逐帧渲染网页截图（保真）。国内网络下载 113MB 的 Headless Shell 经常超时。模板的 <code>remotion.config.ts</code> 自动检测本机 Chrome，跳过下载。两者渲染等价。</p>
+<p><strong>Q: 一个视频要花多少 apiz 积分？</strong>
+A: 以赤壁怀古（8场景）为例：7 底板×60 + 4 角色×60 + TTS ≈ 700 积分（约 7 元）。静夜思（6场景）约 500 积分。</p>
+<p><strong>Q: 能换别的绘图模型吗？</strong>
+A: 能。<code>gen_plates.py</code> / <code>gen_characters.py</code> 都有 <code>--model</code> 参数。apiz 可选 <code>fal-ai/nano-banana-pro</code>（默认，纸片插画风最佳）、<code>openai/gpt-image-2</code>、<code>image4.0</code> 等。</p>
+<p><strong>Q: 角色素材抠出来后比例不对（比如特别宽）怎么办？</strong>
+A: 先用 Python 检查 <code>Image.open(path).size</code> 的真实高宽比。如果异常宽（&lt; 1.2），可能是生图时把环境/道具画进了人物图。按配角逻辑调小 width，或用更严格的提示词重新生成（强化"只画人物本体，无场景"）。</p>
+<hr />
+<h2>进一步阅读</h2>
+<ul>
+<li><strong>执行指令</strong>（给 agent）：<a href="SKILL.md"><code>SKILL.md</code></a> — 10 步工作流 + 风格 DNA + 验收清单 + 常见坑</li>
+<li><strong>组件 API</strong>：<a href="references/components.md"><code>references/components.md</code></a></li>
+<li><strong>四层方法论</strong>：<a href="references/layering.md"><code>references/layering.md</code></a> — 纸片风灵魂，必读</li>
+<li><strong>提示词配方</strong>：<a href="references/prompt-recipes.md"><code>references/prompt-recipes.md</code></a></li>
+<li><strong>实例工程</strong>：<code>videos/jingyesi-paper/</code>（静夜思）、<code>videos/chibi-huaigu/</code>（赤壁怀古）</li>
+<li><strong>灵感来源</strong>：<a href="https://waytoagi.feishu.cn/wiki/PDZtwSjt2iycuok37Ptckjgbnnd" target="_blank" rel="noopener">https://waytoagi.feishu.cn/wiki/PDZtwSjt2iycuok37Ptckjgbnnd</a></li>
+</ul>
+<hr />
+<h2>适用范围</h2>
+<p>只要画面能拆成"背景、主角、配角、前景"，就能用这套流程。不限于古诗——历史叙事、知识科普、商业故事、人物关系、城市发展都适用。真正让纸片动画有层次的，不是多生成几张图，而是让每张图都承担明确的叙事位置。
+参考：<a href="https://x.com/vbjby3/article/2076530524110369070" target="_blank" rel="noopener">https://x.com/vbjby3/article/2076530524110369070</a></p>
+<p>感谢 https://linux.do 社区支持</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

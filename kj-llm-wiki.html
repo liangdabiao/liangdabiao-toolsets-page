@@ -250,6 +250,7 @@
         <div class="hero-badge">LLM-Wiki + Quartz + Markdown + 跨境电商</div>
         <h1>📖 跨境电商AI Wiki</h1>
         <p>Karpathy-llm-wiki方法的实战应用，生成wiki网站分享实战代码，聚焦跨境电商AI自动化相关wiki文档。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/kj-llm-wiki/01.png" alt="📖 跨境电商AI Wiki" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">8+</span>
@@ -468,6 +469,144 @@ npx quartz build --publish</pre>
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/kj-llm-wiki" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<blockquote>
+<p>AI 驱动的个人知识库构建系统。你提供素材，AI 完成所有的整理、链接和维护工作。</p>
+</blockquote>
+<p>基于 <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">Karpathy 的 llm-wiki 方法论</a>：知识被<strong>编译一次，持续维护</strong>，而不是每次查询都从原始文档重新推导。</p>
+<p>特别感谢佬友：https://linux.do/</p>
+<h2>核心思路</h2>
+<p>传统 RAG 的问题：每次问问题，AI 都要从头阅读原始文件，没有积累。</p>
+<p>llm-wiki 的做法：把碎片化的信息（网页、公众号、推文、PDF、笔记）整理成互相链接的 wiki 页面。随着素材增加，知识库自己长出来——实体之间产生关联，主题自动汇聚，矛盾主动浮现。</p>
+<p><strong>你负责</strong>：喂素材、提问、判断价值。
+<strong>AI 负责</strong>：提取要点、创建实体页/主题页、维护交叉引用、检测矛盾、生成图谱。</p>
+<h2>如何使用</h2>
+<p>把资料（链接、文件、文本）扔给 AI，AI 自动整理成互相链接的 wiki 页面。有问题直接问 AI，AI 从知识库中检索并给出带引述的深度解答。</p>
+<pre><code>有资料 → 丢给 AI → AI 整理成 wiki 页面（摘要、实体、主题、交叉引用）
+有疑问 → 问 AI → AI 从 wiki 检索，综合多篇素材回答，并继续生成新页面
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>你做的</th>
+<th>AI 做的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>给链接 / 文件 / 粘贴文本</td>
+<td>提取内容，生成摘要页、实体页、主题页</td>
+</tr>
+<tr>
+<td>"关于 XX"、"查询 XX"</td>
+<td>搜索知识库，综合回答并标注来源</td>
+</tr>
+<tr>
+<td>"深度分析 XX"、"综述 XX"</td>
+<td>跨素材生成深度报告，保存到 <code>wiki/synthesis/</code></td>
+</tr>
+<tr>
+<td>"检查知识库"</td>
+<td>检测孤立页面、断链、矛盾信息</td>
+</tr>
+<tr>
+<td>"知识库状态"</td>
+<td>统计素材和页面数量</td>
+</tr>
+<tr>
+<td>"画个知识图谱"</td>
+<td>生成 Mermaid 关系图</td>
+</tr>
+</tbody>
+</table>
+<h3>支持的素材来源</h3>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th>提取方式</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网页文章</td>
+<td>自动（baoyu-url-to-markdown）</td>
+<td>需要 Chrome 调试模式</td>
+</tr>
+<tr>
+<td>微信公众号</td>
+<td>自动（wechat-article-to-markdown）</td>
+<td>需要 <code>uv</code></td>
+</tr>
+<tr>
+<td>X / Twitter</td>
+<td>自动（baoyu-url-to-markdown）</td>
+<td>需要 Chrome + 登录</td>
+</tr>
+<tr>
+<td>YouTube</td>
+<td>自动（youtube-transcript）</td>
+<td>需要 <code>uv</code></td>
+</tr>
+<tr>
+<td>PDF / Markdown / 文本</td>
+<td>直接读取</td>
+<td>无需额外依赖</td>
+</tr>
+<tr>
+<td>小红书 / 知乎</td>
+<td>手动粘贴</td>
+<td>暂不支持自动提取</td>
+</tr>
+</tbody>
+</table>
+<p>自动提取失败时，所有来源都可以回退到手动粘贴，核心流程不中断。</p>
+<h2>一键部署为在线 Wiki 网站</h2>
+<p>运行构建命令，自动将 <code>wiki/</code> 下的 Markdown 转为静态 HTML 站点：</p>
+<pre><code class="language-bash">node scripts/build-site.js
+</code></pre>
+<p>输出到 <code>docs/</code> 目录，然后推送到 GitHub，用 <strong>Cloudflare Pages</strong> 部署即可上线：</p>
+<p><strong>在线 Demo</strong>：https://kjwiki.348349.xyz/</p>
+<h3>部署步骤</h3>
+<ol>
+<li>将本仓库推送到 GitHub</li>
+<li>在 <a href="https://pages.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Pages</a> 创建项目，连接 GitHub 仓库</li>
+<li>构建命令设为 <code>node scripts/build-site.js</code>，输出目录设为 <code>docs</code></li>
+<li>之后每次 <code>git push</code>，Cloudflare 自动重新部署（约 30 秒）</li>
+</ol>
+<h3>站点功能</h3>
+<ul>
+<li><code>[[双向链接]]</code> 自动转换为可点击链接，断链标橙</li>
+<li>每个页面底部展示反向链接（谁链接到了这里）</li>
+<li>前端实时搜索</li>
+<li>Mermaid 图表渲染</li>
+<li>响应式布局（手机适配）</li>
+<li>自动按实体 / 主题 / 素材 / 综合分类索引</li>
+</ul>
+<p>详细构建说明见 <a href="make.md">make.md</a>。</p>
+<h2>知识库结构</h2>
+<pre><code>wiki/
+├── entities/           # 实体页（人物、工具、概念）
+├── topics/             # 主题页（知识领域）
+├── sources/            # 素材摘要页
+├── comparisons/        # 对比分析
+└── synthesis/          # 深度综合报告
+</code></pre>
+<p>所有内容是本地 Markdown 文件，用 <a href="https://obsidian.md/" target="_blank" rel="noopener">Obsidian</a> 打开本目录可以实时查看双向链接图谱。</p>
+<h2>致谢</h2>
+<p>核心方法论：<a href="https://karpathy.ai/" target="_blank" rel="noopener">Andrej Karpathy</a> — <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f" target="_blank" rel="noopener">llm-wiki gist</a></p>
+<hr />
+<h2>License</h2>
+<p>MIT</p>
+  </div>
+</section>
+
     <footer class="footer" id="contact">
         <div class="container">
         <div class="footer-content">

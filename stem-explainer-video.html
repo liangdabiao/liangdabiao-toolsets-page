@@ -75,6 +75,7 @@
         <div class="hero-badge">视频与动画类 · 35 star</div>
         <h1>想做一条结构准确的 STEM 科普视频？它把图和字幕分开管</h1>
         <p>STEM 科普视频生成 Skill。先生成结构严格的中文示意图，再用 MiniMax H3 以图为首帧驱动动画，最后由 Remotion 确定性叠加字幕、术语卡和标注，输出竖屏或横屏成片。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/stem-explainer-video/01.jpg" alt="想做一条结构准确的 STEM 科普视频？它把图和字幕分开管" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">35</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🎬</span><span class="stat-label">视频与动画类</span></div>
@@ -204,6 +205,488 @@
             <div class="category-content">A: 它是给 Agent 用的 Skill，不是视频生成模型；成片依赖对应的生图、视频和渲染后端。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/stem-explainer-video/02.jpg" alt="想做一条结构准确的 STEM 科普视频？它把图和字幕分开管" loading="lazy"><figcaption>截图 2</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/stem-explainer-video" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<blockquote>
+<p>用 AI 做<strong>结构准确</strong>的 STEM 科普视频。 适合Vibe知识大赏和老师课件制作短视频。</p>
+</blockquote>
+<p>给一个科学原理，产出一条<strong>图准、字对、声音清楚</strong>的讲解视频。 记住！ 这是严肃严格的科学作图和动画！</p>
+<p><strong>看效果</strong>：<a href="./examples/heart-ai/heart-ai-route.mp4"><code>examples/heart-ai/heart-ai-route.mp4</code></a>
+（28 秒竖屏成片，3 拍里只有 1 拍用了 AI 视频）</p>
+<p>B站视频： </p>
+<p>https://www.bilibili.com/video/BV1xSx96fEwp/?spm_id_from=333.788.top_right_bar_window_dynamic.content.click&amp;vd_source=86926e418c83af75f6850b5546388a79</p>
+<p>https://www.bilibili.com/video/BV1mWxX6ZEHX/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<p>安装：直接复制本 项目链接给你的AI则可以， 装 https://apiz.ai 的 apiz-cli 作为生图生视频的后端。</p>
+<hr />
+<h2>这个 skill 解决什么问题</h2>
+<p>做科普视频最容易踩的三个坑：</p>
+<table>
+<thead>
+<tr>
+<th>坑</th>
+<th>表现</th>
+<th>本 skill 怎么解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>图不准</strong></td>
+<td>剖面图画成了另一个结构，箭头方向反了</td>
+<td>底图交给最擅长画结构的中文生图模型，提示词有强制规范</td>
+</tr>
+<tr>
+<td><strong>动坏了</strong></td>
+<td>视频一生成，原图的结构和标签全变形</td>
+<td>用底图当<strong>首帧</strong>驱动动画，实测结构 100% 保真</td>
+</tr>
+<tr>
+<td><strong>字幕错字</strong></td>
+<td>AI 把中文标签改成乱码</td>
+<td>字幕完全不交给 AI，由代码确定性渲染</td>
+</tr>
+</tbody>
+</table>
+<p>还有一个大多数人会踩的坑：</p>
+<table>
+<thead>
+<tr>
+<th>坑</th>
+<th>表现</th>
+<th>本 skill 怎么解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>烧钱</strong></td>
+<td>每拍都生成 AI 视频，一集花掉十几块</td>
+<td><strong>动效分层</strong>：只有「运动本身是知识点」的拍才用 AI，其余 0 成本</td>
+</tr>
+</tbody>
+</table>
+<p>做法是把视频拆成四层，每层只干自己擅长的事：</p>
+<pre><code>第 1 层  底图    AI 生图      画出结构准确的中文示意图
+第 2 层  动画    MiniMax H3   以底图为首帧，让它动起来
+第 3 层  文字    Remotion     用代码叠加字幕/术语卡/标注
+第 4 层  旁白    apiz speak   配音
+</code></pre>
+<hr />
+<h2>快速开始</h2>
+<h3>0. 检查环境</h3>
+<pre><code class="language-bash">python scripts/lib_apiz.py
+</code></pre>
+<p>会打印 apiz 位置、鉴权状态、余额。看到「鉴权: OK」就成了。</p>
+<h3>1. 复制示例</h3>
+<pre><code class="language-bash">cp -r examples/pipe-valve my-episode
+cd my-episode
+</code></pre>
+<h3>2. 改 plan.json</h3>
+<p>这是<strong>唯一要改的文件</strong>。里面写清楚每一拍讲什么、画面长什么样、什么在动。</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;s01&quot;,
+  &quot;duration_sec&quot;: 7,
+  &quot;narration&quot;: &quot;打开你家卫生间的水龙头，水就顺着管道流出来了。&quot;,
+  &quot;caption&quot;: &quot;水龙头一开，水就顺着管道流出来了&quot;,
+  &quot;term&quot;: &quot;管道&quot;,
+  &quot;term_def&quot;: &quot;输送流体的通道&quot;,
+  &quot;diagram&quot;:   {&quot;prompt&quot;: &quot;这里写底图提示词&quot;},
+  &quot;animation&quot;: {&quot;prompt&quot;: &quot;这里写动画提示词&quot;, &quot;duration&quot;: 7}
+}
+</code></pre>
+<p>字段逐个解释见 <a href="references/plan-format.md"><code>references/plan-format.md</code></a>。</p>
+<h3>3. 跑</h3>
+<pre><code class="language-bash">python ../scripts/run_episode.py plan.json
+</code></pre>
+<p>出来 <code>out/episode.mp4</code>。</p>
+<hr />
+<h2>三个提示词怎么写</h2>
+<p>这是整个 skill 里最需要动脑的部分。三份规范都在 <code>references/</code> 里，
+写之前读一遍，能省掉大部分返工。</p>
+<h3>底图提示词：9 段结构</h3>
+<pre><code>类型    Clean flat vector Chinese science textbook diagram
+主体    a HORIZONTAL pipe running left to right, cut-open cross-section
+布局    vertical portrait, subject centered in the upper two-thirds
+风格    flat vector, textbook illustration, no 3D, no photo texture
+配色    water #2563eb, pipe walls #6b7280, valve #ef4444
+标签    bold black Chinese labels with thin leader lines: 管道, 水流, 阀门
+质量    publication-ready, clean crisp outlines, high contrast
+禁止    no watermark, no extra text, no garbled characters, nothing cropped
+背景    pure white background #FFFFFF
+</code></pre>
+<p>完整规范（10 条铁律 + 中文标签写法 + 构图规范）→
+<a href="references/diagram-rules.md"><code>references/diagram-rules.md</code></a></p>
+<p><strong>三条最容易翻车的</strong>：</p>
+<ol>
+<li><strong>中文标签要逐个点名。</strong> 写「加上适当的标签」，模型会自己发明词。
+   必须写 <code>labels: 管道, 水流, 阀门</code>。</li>
+<li><strong>竖屏会改朝向。</strong> 横管要显式写 <code>the pipe is HORIZONTAL running left to right</code>，
+   否则会被画成竖管。</li>
+<li><strong>底部要留白。</strong> 字幕要叠在下面，写 <code>generous empty margin at the bottom</code>。</li>
+</ol>
+<h3>动画提示词：三句话</h3>
+<pre><code>&lt;什么在动，怎么动&gt;，
+&lt;什么必须保持不动&gt;，
+&lt;镜头与风格约束&gt;。
+</code></pre>
+<pre><code>The blue water inside the pipe flows steadily from left to right with smooth
+continuous motion. Everything else stays perfectly static, sharp and unchanged:
+the pipe geometry, all Chinese labels 管道 水流 阀门, outlines, colors.
+Locked camera, flat vector educational animation, no distortion, no text change.
+</code></pre>
+<p><strong>「什么保持不动」这句不能省。</strong> 写了它，首帧的结构和标签实测 100% 保真。</p>
+<h3>旁白：问题驱动</h3>
+<p>不要写成「阀门是一种管道配件，用于控制流体通断的装置」——
+这是念书。改成：</p>
+<blockquote>
+<p>管道中间这个红色手轮，叫阀门。它的作用不是让水流得更快，
+而是在需要的时候把这一段管道彻底关上。</p>
+</blockquote>
+<p>完整讲稿规范（问题链、例子密度、启发点）→
+<a href="references/teaching-script.md"><code>references/teaching-script.md</code></a></p>
+<hr />
+<h2>24 个 STEM 场景模板</h2>
+<p><code>references/templates/</code> 下有 24 个现成模板，按场景编号：</p>
+<p>信号通路、实验流程、细胞结构、数据信息图、学术海报、概念信息图、
+科学史时间线、对比矩阵、截面剖视、中心辐射、层级树、循环流程、
+多子图、质粒图、机械示意、物理原理、化学结构、数学概念、图文摘要、
+实验室安全、教学海报、步骤说明、架构图、双语图。</p>
+<p>每个模板带 <code>prompt_template</code>（9 段式）、<code>variants</code>（学术/教材/信息图/3D）、
+<code>category_tips</code>（学科专属提示）、<code>accuracy_tips</code>（准确性红线）。</p>
+<p>挑模板：</p>
+<pre><code class="language-bash">python - &lt;&lt;'EOF'
+import json, glob
+for f in sorted(glob.glob('references/templates/*.json')):
+    d = json.load(open(f, encoding='utf-8'))
+    print(f&quot;{d['id']:&lt;24} {d['name']}&quot;)
+EOF
+</code></pre>
+<hr />
+<h2>成本控制：动效分层（<strong>最重要，先看这个</strong>）</h2>
+<p><strong>AI 视频只在「运动本身就是知识点」时才必要。</strong></p>
+<p>科普片里大多数镜头，观众看的是<strong>结构</strong>（这是什么、部件在哪），
+不是<strong>运动</strong>。这时候用 AI 生成视频是纯浪费 —— 花钱、耗时，
+还会把观众注意力从结构上带走。</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th><code>motion.type</code></th>
+<th>手段</th>
+<th>成本</th>
+<th>用在什么镜头</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静止层</td>
+<td><code>still</code></td>
+<td>静态底图 + 代码动效（推镜/高亮/标注）</td>
+<td><strong>0</strong></td>
+<td>结构图、剖面图、流程图、对比图</td>
+</tr>
+<tr>
+<td>精确层</td>
+<td><code>precise</code></td>
+<td>代码渲染的确定性动画</td>
+<td><strong>0</strong></td>
+<td>AI 做不了的精确状态变更</td>
+</tr>
+<tr>
+<td>AI 层</td>
+<td><code>ai</code></td>
+<td>minimax/h3 首帧驱动</td>
+<td><strong>79 积分/段</strong></td>
+<td><strong>只有</strong>运动本身是知识点时</td>
+</tr>
+</tbody>
+</table>
+<p><strong>AI 视频的合理占比：15%~30%。超过 50% 基本在浪费钱。</strong></p>
+<h3>怎么判断</h3>
+<ol>
+<li><strong>换成静态图 + 高亮框，观众还懂吗？</strong> → 懂就用 <code>still</code></li>
+<li><strong>这个运动本身是知识点吗？</strong>（流体流动 / 阀门开启 / 分子振动 / 相变 / 爆炸展开）
+   → 是才用 <code>ai</code></li>
+<li><strong>这个运动有精确起止状态吗？</strong> → 有就用 <code>precise</code></li>
+</ol>
+<h3>静止层不是「一张死图」</h3>
+<p><code>still</code> 有三种代码动效，可叠加：</p>
+<pre><code class="language-json">&quot;motion&quot;: {
+  &quot;type&quot;: &quot;still&quot;,
+  &quot;zoomTo&quot;: {&quot;x&quot;: 500, &quot;y&quot;: 220, &quot;scale&quot;: 1.25},
+  &quot;highlight&quot;: {
+    &quot;x&quot;: 500, &quot;y&quot;: 220, &quot;w&quot;: 190, &quot;h&quot;: 130,
+    &quot;label&quot;: &quot;阀门手轮&quot;, &quot;delay&quot;: 1.2, &quot;duration&quot;: 4.5,
+    &quot;color&quot;: &quot;#ef4444&quot;
+  }
+}
+</code></pre>
+<ul>
+<li><strong>推镜</strong>：把视线收到该看的地方</li>
+<li><strong>高亮框</strong>：精确指向正在讲的部件（<strong>AI 做不到这么准</strong>）</li>
+<li><strong>标注层</strong>：多个标注按旁白节奏依次出现</li>
+</ul>
+<h3>更进一步：整段代码场景（<strong>复杂科普动效，0 积分</strong>）</h3>
+<p>上面三层解决的是「一拍的动效」。当一个主题需要<strong>连续、严格按相位同步</strong>的复杂运动时
+（心动周期、振荡、循环流动、相位耦合），正确做法不是调 AI 视频参数，而是
+<strong>直接写一个 Remotion 组件，把整个场景用 SVG + <code>useCurrentFrame()</code> 画出来</strong>。</p>
+<p>样片：<strong><code>examples/heart/</code></strong> —— 心脏的复杂工作原理，12.25 秒，<strong>0 积分</strong>
+（没生图、没 AI 视频，只有 edge-tts 配音）。</p>
+<p>它做到了：</p>
+<ul>
+<li>四个腔室按心动周期<strong>搏动</strong>（心房缩、心室缩，腔变小而壁变厚）</li>
+<li>四个瓣膜<strong>按相位开合</strong>（房室瓣与半月瓣严格互斥）</li>
+<li><strong>红蓝双回路血流</strong>：蓝=缺氧血（体→右心→肺），红=含氧血（肺→左心→全身），
+  亮滴沿路径流动，射血期只走动脉、舒张期只走静脉</li>
+<li><strong>心电（ECG）滚动</strong>，R 峰对准心室收缩起点</li>
+<li>顶部<strong>实时相位标签</strong> + 底部<strong>瓣膜开/关状态面板</strong></li>
+</ul>
+<p>判断口径：</p>
+<blockquote>
+<p>运动有<strong>确定的周期相位和确定的起止状态</strong> → <strong>代码写</strong>（免费、几何永远正确）
+运动<strong>没有确定状态</strong>、纯有机质感（湍流、燃烧、粒子弥散）→ <strong>AI 生成</strong>（花钱但值得）</p>
+</blockquote>
+<p>心脏正好属于前者：房缩必先于室缩、动脉瓣必晚于房室瓣关，这些必须严格对齐，
+交给 AI 反而会让血液流向乱、收缩顺序错。</p>
+<p>源码 <code>templates/remotion-project/src/HeartCycle.tsx</code>，
+踩坑与可复用套路见 <code>examples/heart/README.md</code>。</p>
+<h3>成本对比（15 拍一集）</h3>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>AI 视频拍数</th>
+<th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>❌ 每拍都 AI</td>
+<td>15</td>
+<td><strong>≈ 12.0 元</strong></td>
+</tr>
+<tr>
+<td>✅ 分层（4 拍真需要）</td>
+<td>4</td>
+<td><strong>≈ 3.4 元</strong>（省 72%）</td>
+</tr>
+<tr>
+<td>✅ 分层（2 拍真需要）</td>
+<td>2</td>
+<td><strong>≈ 1.8 元</strong>（省 85%）</td>
+</tr>
+</tbody>
+</table>
+<h3>花钱前先算账</h3>
+<pre><code class="language-bash">python scripts/estimate_cost.py plan.json
+</code></pre>
+<p>输出总成本，并与「每拍都用 AI」对比。AI 占比过高会明确警告。</p>
+<h3>流程上的强制卡点</h3>
+<ul>
+<li><code>gen_animations.py</code> <strong>只处理</strong> <code>motion.type == 'ai'</code> 的拍，其余直接跳过</li>
+<li><code>plan_schema.py</code> 校验：<code>still</code> 却写了 <code>animation.prompt</code> → 报错（浪费）</li>
+<li><code>build_storyboard.py</code> 打印实际动效分布与成本</li>
+</ul>
+<blockquote>
+<p><strong>实战教训</strong>：本 skill 早期版本把「每拍都出 AI 视频」写死了。
+跑一个 3 拍测试就烧掉 91 积分，其中 <strong>73% 花在「静态图就够」的镜头上</strong>。</p>
+</blockquote>
+<p>详见 <a href="references/motion-layers.md"><code>references/motion-layers.md</code></a>。</p>
+<hr />
+<h2>成本明细</h2>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>单价</th>
+<th>15 拍 × 6 秒（全部 AI）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>底图</td>
+<td>6 积分/张</td>
+<td>90</td>
+</tr>
+<tr>
+<td>动画 480p</td>
+<td>79 积分/段</td>
+<td>1185</td>
+</tr>
+<tr>
+<td>配音</td>
+<td>~1 积分/句</td>
+<td>~15</td>
+</tr>
+<tr>
+<td>合计</td>
+<td></td>
+<td><strong>≈ 12.9 元</strong></td>
+</tr>
+</tbody>
+</table>
+<p>分层后通常只有 2~5 拍用 AI 视频，实际花费 <strong>≈ 2~4 元</strong>。</p>
+<blockquote>
+<p><strong>省钱的做法</strong>：先用 <code>480p</code> 跑通全片确认内容，
+再只把视频层用 <code>768P</code> 重跑一遍（底图和配音复用）：</p>
+<p><code>bash
+python ../scripts/run_episode.py plan.json --skip-diagrams --skip-narration --resolution 768P</code></p>
+</blockquote>
+<hr />
+<h2>完整命令</h2>
+<pre><code class="language-bash"># 花钱前先看账（强烈建议先跑）
+python scripts/estimate_cost.py plan.json
+
+# 一键全流程
+python scripts/run_episode.py plan.json
+
+# 分步（便于调试）
+python scripts/gen_diagrams.py    plan.json   # 底图
+python scripts/gen_animations.py  plan.json   # 动画（只处理 motion.type='ai' 的拍）
+python scripts/gen_narration.py   plan.json   # 配音
+python scripts/fit_duration.py    plan.json   # 时长对齐（视频比旁白短时循环补齐）
+python scripts/build_storyboard.py plan.json  # 组装
+python scripts/render_episode.py  plan.json   # 渲染
+python scripts/verify_media.py    plan.json --video out/episode.mp4   # 质检
+
+# 只重跑某几拍
+python scripts/gen_diagrams.py plan.json --only s03,s04
+python scripts/gen_animations.py plan.json --only s03 --force
+
+# 校验 plan
+python scripts/plan_schema.py plan.json
+</code></pre>
+<hr />
+<h2>质检会查什么</h2>
+<p><code>verify_media.py</code> 做四件事，其中第 3 条是<strong>别的工具查不出来的</strong>：</p>
+<ol>
+<li>每拍素材齐全（视频 + 音频）</li>
+<li>每拍视频时长 ≥ 旁白时长（防止「话没说完画面就切走」）</li>
+<li><strong>音频波形体检</strong> —— 把音轨切成 0.5 秒窗算 RMS，
+   检查有声窗占比 &gt; 95%、静音段都短于 2 秒
+   （⚠️ ffprobe 时长一致、媒体探测报 PASS，都<strong>查不出音轨损坏</strong>）</li>
+<li>整片音视频时长差 &lt; 0.5 秒</li>
+</ol>
+<hr />
+<h2>这个 skill <strong>不能</strong>做什么</h2>
+<p>AI 生图是<strong>模式匹配器</strong>，不是几何引擎。它能画「看起来对」，
+但画不出「真的对」。</p>
+<h3>✅ 适合交给 AI</h3>
+<p>概念示意图、流程图、剖面图、信号通路、细胞结构、教学插图、信息图</p>
+<h3>❌ 必须用代码生成</h3>
+<ul>
+<li><strong>数学严格证明图</strong>（勾股定理、几何证明、向量/矩阵图）</li>
+<li><strong>坐标图、函数图像</strong>（抛物线、正弦曲线）</li>
+<li><strong>精确构造图</strong>（内接多边形、角平分线、相似三角形）</li>
+<li><strong>精确键长角度的电路图、化学结构式</strong></li>
+<li><strong>真实实验数据图</strong>（散点/柱状/折线/热图）</li>
+</ul>
+<p>→ 这类题目：手工用 matplotlib 画好底图，命名成
+<code>assets/diagrams/&lt;拍号&gt;.png</code>，后续流程（动画/配音/渲染）<strong>完全不用改</strong>。</p>
+<p>还有一个边界：<strong>AI 对细微机械状态不敏感</strong>。
+实测让它把阀门手轮转开，手轮根本没动（其他部分全对）。
+精确的状态变更要靠代码画，不能指望 AI 改图。</p>
+<hr />
+<h2>项目结构</h2>
+<pre><code>stem-explainer-video/
+├── SKILL.md                      # 给 AI 读的工作流说明
+├── README.md                     # 本文件
+├── references/
+│   ├── diagram-rules.md          # 底图提示词规范
+│   ├── api-handbook.md           # apiz / H3 API 手册（含全部踩坑）
+│   ├── teaching-script.md        # 科普讲稿规范
+│   ├── motion-layers.md          # ★ 动效分层与成本控制
+│   ├── plan-format.md            # plan.json 字段说明
+│   └── templates/                # 24 个 STEM 场景模板
+├── scripts/
+│   ├── lib_apiz.py               # apiz 封装（图片/视频/上传/配音）
+│   ├── plan_schema.py            # plan 校验
+│   ├── estimate_cost.py          # ★ 花钱前的成本预估
+│   ├── gen_diagrams.py           # 第1层 底图
+│   ├── gen_animations.py         # 第2层 动画（只处理 motion.type='ai'）
+│   ├── gen_narration.py          # 第3层 配音
+│   ├── fit_duration.py           # 时长对齐（防止话没说完就切画面）
+│   ├── build_storyboard.py       # 第4层 组装
+│   ├── render_episode.py         # Remotion 渲染
+│   ├── verify_media.py           # 质检（含音频波形体检）
+│   └── run_episode.py            # 一键串联
+├── templates/remotion-project/   # Remotion 工程模板
+└── examples/pipe-valve/          # 完整可跑示例（3 拍，只有 1 拍用 AI 视频）
+</code></pre>
+<p><strong>自包含</strong>：整个 skill 不引用任何外部文件，所有依赖都在目录内，
+可以直接 clone 到 GitHub 使用。</p>
+<hr />
+<h2>环境要求</h2>
+<table>
+<thead>
+<tr>
+<th>依赖</th>
+<th>版本</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apiz</code> CLI</td>
+<td>—</td>
+<td>已安装并登录。Windows 上常在 <code>~/.local/bin</code>，可用 <code>APIZ_BIN</code> 指定</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.10+</td>
+<td>只用标准库，不需要 pip install</td>
+</tr>
+<tr>
+<td><code>ffmpeg</code> / <code>ffprobe</code></td>
+<td>—</td>
+<td>合成与质检</td>
+</tr>
+<tr>
+<td><code>node</code> / <code>npm</code></td>
+<td>node ≥ 20</td>
+<td>Remotion 渲染</td>
+</tr>
+<tr>
+<td>Chrome</td>
+<td>—</td>
+<td>Remotion 内核，自动探测常见安装路径</td>
+</tr>
+</tbody>
+</table>
+<p>首次渲染会自动 <code>npm install</code>（几分钟）。</p>
+<hr />
+<h2>常见问题</h2>
+<p><strong>Q: <code>apiz: command not found</code>（Windows）</strong>
+设环境变量 <code>APIZ_BIN</code>，或把 <code>~/.local/bin</code> 加进 PATH。</p>
+<p><strong>Q: 底图比例不对，全是横的</strong>
+图片模型要用 <code>--image-size "9:16"</code>，<strong>不是</strong> <code>--aspect-ratio</code>。
+脚本已处理，手工调用时注意。</p>
+<p><strong>Q: 传了首帧，但视频第一帧是纯白</strong>
+首帧必须写在 <code>content</code> 数组里并带 <code>role: "first_frame"</code>。
+放在顶层会被<strong>静默忽略</strong>。详见 <code>references/api-handbook.md</code>。</p>
+<p><strong>Q: 视频一生成，图上的中文标签全乱了</strong>
+动画提示词里加上「所有中文标签保持完全静止、不变」，并加 <code>no text change</code>。</p>
+<p><strong>Q: 画面比说的慢半拍</strong>
+<code>animation.duration</code> 和 <code>duration_sec</code> 不一致。校验脚本会报出来。</p>
+<p><strong>Q: 整片某一段没声音</strong>
+跑 <code>verify_media.py</code>，它会算波形找出静音段。</p>
+<hr />
+<h2>License</h2>
+<p>MIT</p>
+<p>致谢： https://linux.do 社区</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

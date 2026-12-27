@@ -75,6 +75,7 @@
         <div class="hero-badge">视频与动画类 · 3 star</div>
         <h1>动漫打斗总差一口气？它把 8 大流派写成提示词骨架 —— anime-action-sakuga 介绍</h1>
         <p>给可灵 Kling 4.5 Preview 用的动作片提示词 Skill：一句话创意或首帧图，产出带流派、帧率节奏、色彩铁律、碰撞分级和分镜时间轴的 15–45 秒动作短片提示词。2D 手绘 8 大流派与 3D/CG 武侠全收。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/anime-action-sakuga/01.jpg" alt="动漫打斗总差一口气？它把 8 大流派写成提示词骨架 —— anime-action-sakuga 介绍" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">3</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🎬</span><span class="stat-label">视频与动画类</span></div>
@@ -204,6 +205,619 @@
             <div class="category-content">A: 依赖可灵 Kling 4.5 Preview；2D 走手绘流派，3D 走渲染流派。（GitHub 当前 3 star，最近推送 2026-12-26。）</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/anime-action-sakuga/02.jpg" alt="动漫打斗总差一口气？它把 8 大流派写成提示词骨架 —— anime-action-sakuga 介绍" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/anime-action-sakuga/03.jpg" alt="动漫打斗总差一口气？它把 8 大流派写成提示词骨架 —— anime-action-sakuga 介绍" loading="lazy"><figcaption>截图 3</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/anime-action-sakuga/04.jpg" alt="动漫打斗总差一口气？它把 8 大流派写成提示词骨架 —— anime-action-sakuga 介绍" loading="lazy"><figcaption>截图 4</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/anime-action-sakuga" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p><strong>可灵 Kling 4.5 Preview · 2D 手绘 + 3D/CG + 真人实拍 动作片提示词 Skill</strong></p>
+<p>不是"动漫风格"或"3D 大片"几个字，而是一套能拍 15–45 秒动作片的规格：<strong>流派 + 节奏系统 + 因果账 + 色彩铁律 + 反崩坏 + 分镜时间轴</strong>。2D 手绘走「作画流派 + 帧率 + 冲击帧」；3D/CG 走「材质质感 + 碰撞分级 + 慢镜配额 + 导演语法」；真人实拍走「一镜到底 + 快慢变速 + 首帧锁脸 + 纯拟音」；风格化 3D 走「笔触质感 + 物理环境反馈 + 2D 手绘冲击帧」。</p>
+<p>另外沉淀了 <strong>10 条精选大师课</strong>（因果链 / 焦段戏 / 四行分镜卡 / 一致性总账 / 管死与放手 / 环境伏笔借力反杀 / 留白半秒 / 禁乐拟音 / 笔触级美术指令 / 单镜破格）与 <strong>7 支真人实拍 / 3D CG 大片</strong>（快慢变速 / 首帧锁脸 / 物理环境反馈 / 反转锁最后 6 秒 / 2D 冲击帧底色编码），见 <code>references/masterclass-ten-picks.md</code>、<code>references/live-action-and-cg.md</code>。</p>
+<p>-2ea44f)</p>
+<hr />
+<h2>这是什么</h2>
+<p>可灵 4.5 在 2D 手绘打斗上能跑出一拍二 / 一拍三、黑白墨水冲击帧、夸张广角透视，甚至 45 秒零剪辑 OVA 一镜到底；在 3D 上能跑出 PBR 材质、布料毛发动力学、三级碰撞与导演语法（徐克式降格快切、威亚腾空、实体奇观）；在真人实拍上能跑出《老男孩》式 45 秒走廊清场、赛博地铁末秒反转、扎导式暴雨重甲战场、古罗马神战；在风格化 3D 上能跑出零光效纯物理超能、2D 手绘冲击帧飙车与 12 镜 11 硬切的东京屋顶跑酷。</p>
+<p>但动作片有三个死穴：<strong>画风乱漂、人物崩脸、动作像 PPT 融化</strong>。本 Skill 的做法是把导演在分镜会上定的规矩写成文字，再交给模型：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">规矩</th>
+<th style="text-align: left;">一句话</th>
+<th style="text-align: left;">没有它会怎样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>动作流派</strong></td>
+<td style="text-align: left;">12 套：2D 8 流派（线条 / 着色 / 帧率 / 速度表达 / 冲击帧）+ 3D 4 流派（PBR 材质 / 光影 / 碰撞分级 / 导演语法）</td>
+<td style="text-align: left;">第 10 秒变 3D 网游</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>节奏系统</strong></td>
+<td style="text-align: left;">2D：一拍一 / 一拍二 / 一拍三 / 爆发-定格 / 零剪辑；3D：抽帧顿挫 / 降格快切 / 慢镜配额（全片 ≤2 处）</td>
+<td style="text-align: left;">全员站桩，或高速糊成一团泥</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>色彩铁律</strong></td>
+<td style="text-align: left;">2D：单焦点色 / 限定色板 + 1 荧光 / 单色底 + 黑白；3D：主题色过曝 + 色相偏移，禁黑白闪帧</td>
+<td style="text-align: left;">廉价光污染</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>碰撞分级</strong></td>
+<td style="text-align: left;">3D 专属：轻 0.05s / 重 0.1s / 大招 0.15s 抽帧 + 主题色洗屏 + 镜头反应 + 声音</td>
+<td style="text-align: left;">打斗没轻重，全程一个响度</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>反崩坏</strong></td>
+<td style="text-align: left;">角色 6 格锚点、逐镜一致性锁、武器比例锁、战损时间表</td>
+<td style="text-align: left;">换脸、换衣、匕首变巨剑</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>战斗规则</strong></td>
+<td style="text-align: left;">给战斗加一条空间 / 物理 / 行为限制</td>
+<td style="text-align: left;">打完 45 秒，什么都没记住</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>声音</strong></td>
+<td style="text-align: left;">纯拟音无 BGM 为默认；想打击感就抽空一拍</td>
+<td style="text-align: left;">动作对不上声，高潮反而不炸</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>因果账</strong></td>
+<td style="text-align: left;">每招带出下一招；打空由环境接；破坏痕迹保留并二次利用（同一道裂口 → 踹断 → 塌顶）</td>
+<td style="text-align: left;">25 个帅镜头互不相干，反复复位</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>一致性总账</strong></td>
+<td style="text-align: left;">50 个硬切靠末尾 <code>保持一致</code> 段按镜号区间写状态（谁拿什么、穿什么、往哪跑）</td>
+<td style="text-align: left;">道具易手、左右方向、衣着全乱</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>管死与放手</strong></td>
+<td style="text-align: left;">只锁风格 + 节点 + 禁止项，中段明写「自由设计每次交锋」</td>
+<td style="text-align: left;">半管半放，打戏僵硬</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>真人摄影语法</strong></td>
+<td style="text-align: left;">首帧锁脸 + 360° 环绕 + 2 次子弹时间 + 摄影规格一行写死（35mm 颗粒 / IMAX / 手持程度）</td>
+<td style="text-align: left;">换脸、串装、像廉价网络电影</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>反转经济</strong></td>
+<td style="text-align: left;">反转只给最后 6 秒；反转前 <code>配乐骤然消失，只余……</code>；<code>绝不可提前暴露</code></td>
+<td style="text-align: left;">反转写在前面，全片泄气</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>物理环境反馈</strong></td>
+<td style="text-align: left;">3D CG 禁光环星尘，算力压在柏油龟裂 / 铁皮凹陷 / 水洼飞溅 / 湿床单遮镜</td>
+<td style="text-align: left;">满屏廉价光效，塑料 AI 感</td>
+</tr>
+</tbody>
+</table>
+<p>核心八个字：<strong>先立流派，再放开打。</strong></p>
+<hr />
+<h2>19 大流派（2D 手绘 8 + 3D/风格化 4 + 真人实拍 4 + 3D CG 3）</h2>
+<p><strong>2D 手绘</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">流派</th>
+<th style="text-align: left;">一句话</th>
+<th style="text-align: left;">帧率 / 节奏</th>
+<th style="text-align: left;">典型规格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">01</td>
+<td style="text-align: left;">硬核粗线条赛璐璐</td>
+<td style="text-align: left;">粗黑描线 + 平涂硬边阴影，25 镜卡点</td>
+<td style="text-align: left;">快节奏剪辑、涂抹帧 + 速度线 + 残影</td>
+<td style="text-align: left;">45s · 25 镜</td>
+</tr>
+<tr>
+<td style="text-align: left;">02</td>
+<td style="text-align: left;">剧场版日漫</td>
+<td style="text-align: left;">漫画浓黑阴影 + 行星级破坏</td>
+<td style="text-align: left;">每 5 秒一个高潮阶段</td>
+<td style="text-align: left;">45s · 10 阶段</td>
+</tr>
+<tr>
+<td style="text-align: left;">03</td>
+<td style="text-align: left;">90s 复古 OVA</td>
+<td style="text-align: left;">锐利深墨线 + 板岩蓝暴风雪</td>
+<td style="text-align: left;">零剪辑一镜到底（Zero Cuts）</td>
+<td style="text-align: left;">45s · 5 时间块</td>
+</tr>
+<tr>
+<td style="text-align: left;">04</td>
+<td style="text-align: left;">A-1 现代番剧</td>
+<td style="text-align: left;">粗细变化黑墨线 + 紫蓝方向性流线</td>
+<td style="text-align: left;">零涂抹、一拍一高速</td>
+<td style="text-align: left;">45s · 镜号卡</td>
+</tr>
+<tr>
+<td style="text-align: left;">05</td>
+<td style="text-align: left;">Web 系表现派</td>
+<td style="text-align: left;">2000 年代末 TV，故意 off-model</td>
+<td style="text-align: left;">极端近大远小、2 帧甩镜模糊</td>
+<td style="text-align: left;">15s · 9 段</td>
+</tr>
+<tr>
+<td style="text-align: left;">06</td>
+<td style="text-align: left;">极简平涂暗黑</td>
+<td style="text-align: left;">6 暗色 hex + 1 荧光，图形化暴力</td>
+<td style="text-align: left;">一拍二 / 一拍三、1 帧涂抹 + 黑白闪帧</td>
+<td style="text-align: left;">40s · 16 镜</td>
+</tr>
+<tr>
+<td style="text-align: left;">07</td>
+<td style="text-align: left;">无描边剪纸</td>
+<td style="text-align: left;">橘底 <code>#e49750</code>，无描线无阴影</td>
+<td style="text-align: left;">爆发 3 帧 → 定格 12 帧</td>
+<td style="text-align: left;">30s · 12 镜</td>
+</tr>
+<tr>
+<td style="text-align: left;">08</td>
+<td style="text-align: left;">规则系手影戏</td>
+<td style="text-align: left;">现代番剧 + 墙面纯黑影子</td>
+<td style="text-align: left;">一拍二（每秒 12 张原画）</td>
+<td style="text-align: left;">35s · 10 段</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3D / CG 与风格化</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">流派</th>
+<th style="text-align: left;">一句话</th>
+<th style="text-align: left;">节奏 / 冲击</th>
+<th style="text-align: left;">典型规格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">09</td>
+<td style="text-align: left;">国风写实 3D 高密度动作</td>
+<td style="text-align: left;">PBR 材质 + 布料毛发动力学 + 冷暖双光源， 零黑白闪帧</td>
+<td style="text-align: left;">六字段段块；三级碰撞 0.05 / 0.1 / 0.15s 抽帧 + 主题色过曝；慢镜仅 2 处</td>
+<td style="text-align: left;">45s · 10 段</td>
+</tr>
+<tr>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">国风 3D 动作喜剧</td>
+<td style="text-align: left;">国风三维 + 微表情 + 道具梗，卡通化不失重量</td>
+<td style="text-align: left;">喜剧三拍：夸张 → 急停冷场 → 补一刀；卡通延迟受击</td>
+<td style="text-align: left;">45s · 16:9 / 3:4</td>
+</tr>
+<tr>
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">风格化 3D 武侠</td>
+<td style="text-align: left;">导演语法移植：胡金铨 / 张艺谋 / 王家卫 / 徐克</td>
+<td style="text-align: left;">每 3–4 秒一个新花样；徐克式降格快切 + 威亚腾空 + 实体奇观</td>
+<td style="text-align: left;">45s · 3:4 竖屏</td>
+</tr>
+<tr>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">3D 首尾帧桥接动作</td>
+<td style="text-align: left;">首帧起打 / 尾帧收招，三窗口写法</td>
+<td style="text-align: left;">启幕 0–3.5s 继承 → 过渡 ≥2.5s → 尾帧前 3–4s 归位</td>
+<td style="text-align: left;">45s · 首帧/尾帧</td>
+</tr>
+</tbody>
+</table>
+<p>3D 的完整卡片、导演系统八件套、六字段段块与边界见 <code>references/3d-action-and-director-system.md</code>。</p>
+<p><strong>真人实拍</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">流派</th>
+<th style="text-align: left;">一句话</th>
+<th style="text-align: left;">节奏 / 声音</th>
+<th style="text-align: left;">典型规格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">一镜到底清场</td>
+<td style="text-align: left;">45s 走廊不切镜，双锤打穿一条走廊</td>
+<td style="text-align: left;">常速 → 子弹时间 ×2 → 弹回全速；无配乐纯拟音</td>
+<td style="text-align: left;">45s · 16:9</td>
+</tr>
+<tr>
+<td style="text-align: left;">14</td>
+<td style="text-align: left;">科幻追逐反转</td>
+<td style="text-align: left;">参考图锁脸，地铁打到车顶，末 6 秒身份反转</td>
+<td style="text-align: left;">7 段秒表块；配乐骤停 + 电子心跳 + 硬切黑屏</td>
+<td style="text-align: left;">45s · 首帧图</td>
+</tr>
+<tr>
+<td style="text-align: left;">15</td>
+<td style="text-align: left;">导演风变速战场</td>
+<td style="text-align: left;">扎导《斯巴达 300》式暴雨重甲混战</td>
+<td style="text-align: left;">Speed-Ramping：泥点雨滴超慢 → 下一瞬全速</td>
+<td style="text-align: left;">45s · 16:9</td>
+</tr>
+<tr>
+<td style="text-align: left;">16</td>
+<td style="text-align: left;">真人 + CG 神战</td>
+<td style="text-align: left;">雷神 vs 熔岩神在斗兽场打到云层</td>
+<td style="text-align: left;">0–3s 开打；9 块秒表；2 次死寂</td>
+<td style="text-align: left;">45s · 首帧图</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3D CG</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">流派</th>
+<th style="text-align: left;">一句话</th>
+<th style="text-align: left;">节奏 / 冲击</th>
+<th style="text-align: left;">典型规格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">17</td>
+<td style="text-align: left;">风格化 3D + 2D 冲击帧</td>
+<td style="text-align: left;">干笔排线半调网点 3D，叠 2D 手绘冲击帧</td>
+<td style="text-align: left;">人物抽帧 / 车辆满帧；2–4 帧冲击帧按事件分底色</td>
+<td style="text-align: left;">45s · 21:9</td>
+</tr>
+<tr>
+<td style="text-align: left;">18</td>
+<td style="text-align: left;">零魔法 · 纯物理超能</td>
+<td style="text-align: left;">念力掀街，全片零光环零星尘</td>
+<td style="text-align: left;">遮挡转场藏剪辑；对撞前真空死寂 → 巨响</td>
+<td style="text-align: left;">15s · 16:9</td>
+</tr>
+<tr>
+<td style="text-align: left;">19</td>
+<td style="text-align: left;">写实 3D 跑酷追捕</td>
+<td style="text-align: left;">红挎包与蓝警服在屋顶一追一逃</td>
+<td style="text-align: left;">12 镜 11 硬切、实速零慢镜；音效逐秒卡点</td>
+<td style="text-align: left;">30s · 21:9</td>
+</tr>
+</tbody>
+</table>
+<p>真人 / 3D CG 的完整卡片、G 型秒表脚本、10 类边界与自检见 <code>references/live-action-and-cg.md</code>。</p>
+<p><strong>12 流派之外 · 3 种外挂介质</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">外挂</th>
+<th style="text-align: left;">关键词句</th>
+<th style="text-align: left;">写法</th>
+<th style="text-align: left;">范例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>2.5D 半写实</strong></td>
+<td style="text-align: left;">半写实日式动画，精细绘画感 3D 背景 + 2D 动画人物，强轮廓光</td>
+<td style="text-align: left;">四行分镜卡（动作 / 角度 / 运镜 / 特效），每镜 2–3s</td>
+<td style="text-align: left;"><code>examples/16</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>黏土定格</strong></td>
+<td style="text-align: left;">手工橡皮泥逐帧定格，12fps，可见捏塑指纹、替换面部组件</td>
+<td style="text-align: left;">六幕喜剧时间块 + 材质锁 + 独立负面提示词段 + 循环结尾</td>
+<td style="text-align: left;"><code>examples/18</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>单镜破格</strong></td>
+<td style="text-align: left;">全片同介质，仅第 N 镜改双色版画 / 单色冲击画稿</td>
+<td style="text-align: left;">镜号 + 色板 + 无文字 + <code>仅此一次，其余恢复原介质</code></td>
+<td style="text-align: left;"><code>examples/17</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>安装</h2>
+<pre><code class="language-text">Agent 请安装技能：动漫动作片（把本仓库放到 .workbuddy/skills/anime-action-sakuga/）
+</code></pre>
+<p>仓库根目录直接是 <code>SKILL.md</code>，可直接作为 WorkBuddy / Claude Code 等支持 SKILL.md 的 skill 目录使用：</p>
+<pre><code class="language-text">anime-action-sakuga/          ← 复制到 .workbuddy/skills/ 下即可
+├── SKILL.md
+├── references/
+└── examples/
+</code></pre>
+<hr />
+<h2>快速开始</h2>
+<p>装上之后，直接说：</p>
+<ul>
+<li>「按<strong>动漫动作片</strong>写一条 45 秒硬核赛璐璐双姝对决，25 镜卡点，要有黑白冲击帧」</li>
+<li>「写一条 30 秒无描边剪纸风，女主独战群敌，爆发-定格节奏」</li>
+<li>「这条角色图做首帧，写 45 秒 A-1 番剧 1v2，严禁涂抹帧，匕首比例锁死」</li>
+<li>「把这条 35 秒规则系短片改成手影戏：只能打影子、绝不能吵醒孩子」</li>
+<li>「帮我把这条 2D 打斗提示词改一下：人物糊脸 + 画风漂」</li>
+<li>「写一条 45 秒国风写实 3D 动作：雪夜驿站劫镖，双色对抗、三级碰撞、慢镜只给两处」</li>
+<li>「按徐克式写 45 秒 3D 武侠单骑冲阵：高饱和红日、降格快切、威亚腾空、零发光能量波」</li>
+<li>「这条 3D 首帧图接着打 45 秒：醉汉打蒋门神，笑点 + 五层对手情绪 + 短台词留气口」</li>
+<li>「写一条 45 秒 2D 格斗：30 个动作链，红柱豁口踹断再塌顶，焦段 10mm 鱼眼 → 180mm 长焦 → 8mm 主观」</li>
+<li>「写一条 45 秒 18 镜 2.5D 天台驱魔，用四行分镜卡，最后一张纸符一声铃音收尾」</li>
+<li>「写一条 45 秒 50 镜硬切 3D 喜剧：公爵夫人与日出赛跑，末尾加保持一致段，只第 39 镜换双色版画」</li>
+<li>「写一条 45 秒 9:16 黏土定格反转短片：六幕 + 负面提示词锁材质 + 无缝循环」</li>
+<li>「这条 3D 首尾帧图写决斗：悬钟当伏笔，借力把重锤导入战钟反杀」</li>
+<li>「写一条 45 秒手绘双雄决斗：只锁画风和 8 个升级节点，中段自由设计交锋，严禁音乐」</li>
+<li>「写一条 45 秒真人一镜到底：黑西装双锤男在旧宿舍走廊清丧尸，2 次子弹时间，无配乐纯拟音」</li>
+<li>「这条女主首帧图做 45 秒赛博地铁追逐，打到车顶飞跃，最后 6 秒反转她也是仿生人，提前暴露算失败」</li>
+<li>「写一条扎导风 45 秒暴雨重甲战场：泥点雨滴超慢、劈砍瞬间加速，360° 环绕，IMAX 质感」</li>
+<li>「写一条 15 秒零光效念力街头对决：禁光环禁星尘，用柏油龟裂、悬浮校车和纯白冲击帧表现超能」</li>
+<li>「写一条 45 秒 21:9 风格化 3D 雨夜飙车：手绘冲击帧按白/蓝/红/琥珀分事件，配 2D 胎烟与 X 光涡轮」</li>
+<li>「写一条 30 秒 3D 跑酷追捕：12 镜 11 硬切、实速零慢镜，音效逐秒卡点」</li>
+</ul>
+<p>产出固定五件套：<strong>风格卡 → 参数与成本 → 完整提示词（一段可复制）→ 样片检查点 → 改词方向</strong>。</p>
+<hr />
+<h2>示例产出｜案例 10 关键帧</h2>
+<p>案例 10「黄飞鸿式武师夜闯赌坊 · 45s 25 镜港漫夸张 1v8」的两张关键帧，用提示词直接文生图（可灵生图 4.0），未做后期，保留平台水印：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">镜 3 · 合围（360° 环绕）</th>
+<th style="text-align: center;">镜 5 · 翻桌（跷跷板物理）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>左图</strong>：黑长衫、长辫、朱砂红腰带的武师垂手立于堂心，八名墨绿短打打手四面围圈俯身逼近，老板坐在大赌桌后冷笑；全片只有灯笼的琥珀金与腰带的朱砂红两处亮点——单焦点色彩铁律一眼可验。</li>
+<li><strong>右图</strong>：单掌压桌沿，整张大赌桌如跷跷板翻转倒扣，两名打手被扣在桌下只露乱蹬的双脚，骰子、铜钱、牌九、桌布飞在半空——"让道具替人打"的夸张写法落地。</li>
+<li><strong>可复用点</strong>：两张图人物脸、服装、配色一致，可作为首帧 / 尾帧喂给视频模型，接案例 10 的 45 秒提示词跑 480p 样片。</li>
+</ul>
+<p>完整提示词见 <a href="examples/10-wong-fei-hung-casino-45s-exaggerated.md"><code>examples/10-wong-fei-hung-casino-45s-exaggerated.md</code></a>。</p>
+<h3>案例 28 首帧（真人实拍）</h3>
+<p>案例 28「黄飞鸿 · 雨夜宝芝林 · 45s 真人一镜到底」的首帧（三十出头英俊武生版，定稿），2688×1536，35mm 胶片抓拍写实提示词直出，未做后期：</p>
+<p>备选版（四十五岁老成版，同场景同光同构图，只换人物外观）：</p>
+<ul>
+<li>
+<p>换脸不换景：只改外貌段（四十五岁、细纹胡茬、旧疤、洗旧棉麻长衫），其余段落逐字不动——<strong>同一场景能稳定出双版本，靠的是把「外貌段」写成独立可替换的一块</strong>。</p>
+</li>
+<li>
+<p>一帧锁全组人：黄师傅（45 岁、细纹胡茬、耳侧垂辫、洗旧黑棉麻长衫、白袖里、褪色红腰带、右手收拢的黑油纸伞）＋ 门口教头（白衬衫背带、白手套、双手铜头短棍、冷硬表情）＋ 身后四名戴竹斗笠的灰蓝短打打手；琥珀纸灯笼 + 冷青绿雨夜天光，粗颗粒、暗角、光晕溢出，画面无任何文字。</p>
+</li>
+<li><strong>真人感靠什么</strong>：写旧的布料（肩线塌、领口磨亮、腰带毛边、布鞋泥点）＋ 皮肤微瑕（毛孔、油光、胡茬、细纹、旧疤）＋ 胶片瑕疵（粗颗粒、暗角、划痕、高光溢出、曝光不足半档）＋ 手持抓拍（轻微对焦误差、动作模糊）＋ 一句 <code>不要海报构图、不要对称摆拍、不要磨皮、不要 CG 感</code>。</li>
+<li>可直接作首帧 / 参考图喂给 Kling 4.5，接 <a href="examples/28-wong-fei-hung-baozhilin-rain-onecut-45s.md"><code>examples/28</code></a> 的 45 秒提示词跑 480p 样片；<code>严格从提供的参考图开始</code> 一句由此才成立。</li>
+</ul>
+<hr />
+<h2>它是怎么工作的（五步）</h2>
+<pre><code>一句话 + 一条规则 → 选流派（五件套）→ 定时长/画幅/镜头预算
+→ 写角色卡与反崩坏 → 写时间轴（7 种写法：A–D 基础 · E–F 大师课 · G 真人/CG 秒表脚本）→ 自检 15 + 8 + 6 项
+→ 480p 样片 → 每次只改一类变量 → 1080p 正片
+</code></pre>
+<ol>
+<li><strong>第 0 步 · 一句话 + 一条规则</strong>：<code>谁 × 和谁打 × 在哪里打 × 可视化反转</code>；再给战斗加一条限制（车厢 / 不能吵醒孩子 / 零剪辑 / 武器不能放大）。</li>
+<li><strong>第 1 步 · 选流派</strong>：2D 走「线条 / 着色 / 帧率 / 速度表达 / 冲击帧」五件套；3D 走「PBR 材质 / 双光源 / 碰撞分级 / 慢镜配额 / 导演语法」；真人实拍走「镜头模式 / 光源方向 / 慢镜配额 / 摄影规格 / 音效清单」；3D CG 走「渲染风格 / 光源 / 物理反馈 / 冲击帧规则」。</li>
+<li><strong>第 2 步 · 预算</strong>：15s / 30s / 35–40s / 45s 多镜 / 45s 一镜到底 / 45s 阶段式，各自对应镜数与单镜秒数。</li>
+<li><strong>第 3 步 · 角色卡</strong>：每角 6 格 + 2–3 个高对比锚点 + 逐镜一致性锁 + 武器比例锁 + 能力态 / 战损时间表；3D 另加状态时间表（断棒 / 裂碗 / 撕衣从第几秒起不复原）。</li>
+<li><strong>第 4 步 · 时间轴</strong>：镜号卡 / 阶段块 / 一镜到底时间块 / 规则单元 / <strong>四行分镜卡</strong> / <strong>锚点 + 自由</strong>；3D 用六字段段块；<strong>真人/CG 用秒表长脚本</strong>（总述 → 参考图绑定 → 人物/场景/规格 → 秒表块 → 摄影与音效总则 → 严格约束）；镜内走「蓄力 → 发力 → 接触 → 位移 → 追击」五拍。</li>
+<li><strong>第 5 步 · 收尾</strong>：稳定尾缀 + 全局开关 +（按需）<code>保持一致</code> 段 / 负面提示词段 / 严格约束段，再跑 15 项基础自检 + 8 项大师课自检 + 6 项真人/CG 自检。</li>
+</ol>
+<hr />
+<h2>工作流与成本</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模式</th>
+<th style="text-align: left;">分辨率</th>
+<th style="text-align: left;">用途</th>
+<th style="text-align: left;">参考成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">样片模式</td>
+<td style="text-align: left;">480p</td>
+<td style="text-align: left;">验流派、节奏、冲击帧、角色一致</td>
+<td style="text-align: left;">按秒计价，与画幅无关（可灵 2 灵感值/秒；45s ≈ 90 灵感值）</td>
+</tr>
+<tr>
+<td style="text-align: left;">正片模式</td>
+<td style="text-align: left;">1080p</td>
+<td style="text-align: left;">方向确认后交付成片</td>
+<td style="text-align: left;">同一条工作流锁定 <code>draftId</code> 后升频</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>样片只看三件事</strong>：1 秒 1 帧总览看流派是否全程一致 → 关键命中 4fps 细抽看冲击帧与角色 → 末帧看收尾与收账。</li>
+<li><strong>每轮只改一类变量</strong>：结构（拆 / 并镜、秒数）→ 色彩（焦点占比、色板）→ 表现（涂抹帧、冲击帧、惯性）。</li>
+<li>480p 样片验证通过后锁 <code>draftId</code> 升 1080p，不在样片上磨画质。</li>
+</ul>
+<hr />
+<h2>已知边界（写词时先避开）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">边界</th>
+<th style="text-align: left;">触发场景</th>
+<th style="text-align: left;">规避写法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">写"动漫风格"就漂成 3D</td>
+<td style="text-align: left;">只写泛泛风格词</td>
+<td style="text-align: left;">写全流派五件套 + 「无 3D、无写实渲染」</td>
+</tr>
+<tr>
+<td style="text-align: left;">高速糊成一团泥</td>
+<td style="text-align: left;">涂抹帧写太多</td>
+<td style="text-align: left;">写「严禁涂抹帧」或「仅允许 1 帧涂抹」+「触击瞬间恢复干净人体结构」</td>
+</tr>
+<tr>
+<td style="text-align: left;">角色 / 武器漂移</td>
+<td style="text-align: left;">角色细节多、武器长</td>
+<td style="text-align: left;">2–3 锚点 + 逐镜一致性锁 + 比例锁 + 数量锁</td>
+</tr>
+<tr>
+<td style="text-align: left;">非焦点小字乱码</td>
+<td style="text-align: left;">招牌、书页、手机屏</td>
+<td style="text-align: left;">表面只写抽象几何、格线、发光色块；结尾 <code>无画面文字</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">极速喊叫吞字</td>
+<td style="text-align: left;">大招台词压在爆炸峰值上</td>
+<td style="text-align: left;">台词前留 0.3–0.5s 气口；单句 ≤ 8–12 字；句后 0.3s 停顿</td>
+</tr>
+<tr>
+<td style="text-align: left;">大跨度首尾帧偏急</td>
+<td style="text-align: left;">换装、换场景、换体型</td>
+<td style="text-align: left;">中段留 2.5–3s 过渡 + 过渡介质 + 1 个中间态</td>
+</tr>
+<tr>
+<td style="text-align: left;">首帧自带角标 / 水印</td>
+<td style="text-align: left;">首帧图带平台角标</td>
+<td style="text-align: left;">是否处理由用户决定，默认不处理；提示词不负责擦除首帧像素</td>
+</tr>
+<tr>
+<td style="text-align: left;">3D 写实突然变 2D 漫画</td>
+<td style="text-align: left;">照搬 2D 的黑白冲击帧</td>
+<td style="text-align: left;">3D 写实只写「主题色过曝 + 色相偏移」，明确禁黑白 / 去色 / 负片 / 纯白闪屏</td>
+</tr>
+<tr>
+<td style="text-align: left;">3D 光污染 / 塑料感</td>
+<td style="text-align: left;">满屏辉光粒子、材质发蜡</td>
+<td style="text-align: left;">写 PBR 材质 + 布料毛发动力学 + 每画面一个暖色小光源；光效只从主题物发出</td>
+</tr>
+<tr>
+<td style="text-align: left;">慢镜撒满全片</td>
+<td style="text-align: left;">速度感全毁</td>
+<td style="text-align: left;">写明「全片仅 X–Ys 与 A–Bs 两处升格，其余全速」</td>
+</tr>
+<tr>
+<td style="text-align: left;">50 硬切穿帮</td>
+<td style="text-align: left;">道具易手、方向、衣着前后对不上</td>
+<td style="text-align: left;">末尾 <code>保持一致</code> 段按镜号区间写状态（<code>第 31 镜前两只鞋 / 31–47 一只 / 48 起两只</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">黏土定格发塑料</td>
+<td style="text-align: left;">光滑 3D 手办感</td>
+<td style="text-align: left;">正向「12fps + 捏塑指纹 + 替代面部组件」+ 负面提示词专杀光滑塑料</td>
+</tr>
+<tr>
+<td style="text-align: left;">动作独立不咬合</td>
+<td style="text-align: left;">帅镜头之间互不相干、反复复位</td>
+<td style="text-align: left;"><code>每次受力回弹都带出下一招</code>、<code>破坏痕迹始终保留</code>、<code>不要慢动作 / 对峙 / 回放 / 复位</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">单镜破格滥用</td>
+<td style="text-align: left;">频频换画风</td>
+<td style="text-align: left;">全片最多 1 镜，写 <code>仅第 N 镜……</code> + <code>仅此一次，其余恢复原介质</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">真人换脸 / 分身</td>
+<td style="text-align: left;">只写"男主很帅"、多人混战不锁人数</td>
+<td style="text-align: left;">首帧图 + 3 个外貌锚点 + <code>完全一致</code> + <code>无换装 / 无角色分身</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">真人塑料 AI 感</td>
+<td style="text-align: left;">满屏炫光、无材质</td>
+<td style="text-align: left;">照片级写实 + 胶片颗粒 + 物理反馈清单；<code>无血腥、无卡通感与游戏感</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">反转提前泄露</td>
+<td style="text-align: left;">反转写太早</td>
+<td style="text-align: left;">只写最后一块 + <code>绝不可提前暴露</code>；反转前 <code>配乐骤然消失</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">风格化 3D 变廉价卡通</td>
+<td style="text-align: left;">只写"3D 动画"</td>
+<td style="text-align: left;">干笔 / 排线 / 半调网点 / 墨线轮廓 / 平涂光斑 + 人物抽帧、车辆满帧</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>仓库目录</h2>
+<pre><code class="language-text">anime-action-sakuga/
+├── SKILL.md                                   # 主入口：五步出词法 + 19 流派+3 外挂速查 + 七种时间轴写法 + 15+8+6 项自检
+├── README.md                                  # 项目说明（本文件）
+├── LICENSE                                    # MIT
+├── references/
+│   ├── sakuga-style-atlas.md                  # 8 大流派完整卡片 + 帧率词典 + 涂抹帧三分法 + 色彩铁律三模式
+│   ├── sakuga-vocab.md                        # 2D 作画 / 运镜 / 受力 / 冲击 / 拟音词表与模板句
+│   ├── anti-break-and-rules.md                # 反崩坏 6 条 + 战斗规则设计 + 战损账本 + 审核替换 + 排错
+│   ├── 3d-action-and-director-system.md       # 3D/风格化 4 流派卡 + 导演系统八件套 + 碰撞分级 + 六字段段块 + 3D 边界 + 2D/3D 选型
+│   ├── masterclass-ten-picks.md               # 10 条精选大师课：因果链/焦段戏/四行卡/一致性段/管死放手/环境伏笔/留白/声轨/笔触/单镜破格
+│   ├── live-action-and-cg.md                  # 真人实拍 4 子流派 + 3D CG 3 种 + G 型秒表脚本 + 10 类边界 + 自检
+│   └── case-library.md                        # 8 个 2D 原始案例交叉拆解（规格对照 + 可抄配方）
+├── examples/
+│   ├── 01-gushan-sisters-45s-hard-cel.md              # 45s 25 镜 硬核赛璐璐
+│   ├── 02-lsn-vs-saitama-45s-theatrical.md            # 45s 10 阶段 剧场版日漫
+│   ├── 03-kratos-vs-thor-45s-ova-onecut.md            # 45s 零剪辑 OVA
+│   ├── 04-ray-vs-sung-45s-no-smear.md                 # 45s 严禁涂抹帧 1v2
+│   ├── 05-sunset-metro-15s-web-sakuga.md              # 15s Web 系表现派
+│   ├── 06-midnight-hunter-40s-limited-palette.md      # 40s 极简平涂 6+1 色
+│   ├── 07-orange-papercut-30s-burst-stop.md           # 30s 无描边剪纸
+│   ├── 08-shadow-guardian-35s-rule-silent.md          # 35s 规则系手影死斗
+│   ├── 09-choyli-fut-kid-chinatown-45s-hard-cel.md    # 45s 24 镜 蔡李佛功夫小子海外 1v3（自制案例）
+│   ├── 10-wong-fei-hung-casino-45s-exaggerated.md     # 45s 25 镜 黄飞鸿式夜闯赌坊 港漫夸张（自制案例）
+│   ├── 11-snow-station-3d-action-45s.md              # 45s 国风写实 3D 高密度动作《雪驿·铜铃劫》
+│   ├── 12-wusong-tiger-3d-comedy-45s.md              # 45s 国风 3D 动作喜剧《三碗打虎》
+│   ├── 13-wusong-jiangmenshen-3d-firstframe-45s.md   # 45s 3D 首帧桥接《醉打蒋门神》
+│   ├── 14-white-general-tsuihark-3d-wuxia-45s.md     # 45s 徐克式 3D 武侠《白袍将军·风火枪》
+│   ├── 15-street-fighter-fisheye-causality-45s.md     # 45s 30 动作链 + 焦段戏（街头霸王 春丽 vs 嘉米）
+│   ├── 16-rooftop-exorcist-25d-18shots.md              # 45s 18 镜 2.5D 四行分镜卡（天台驱魔）
+│   ├── 17-bat-duchess-3d-comedy-50cuts.md              # 45s 50 硬切 + 一致性段 + 单镜版画
+│   ├── 18-clay-pizza-stopmotion-45s.md                 # 45s 9:16 黏土定格六幕喜剧
+│   ├── 19-canyon-duel-3d-firstlast-bell-45s.md         # 45s 3D 首尾帧 + 环境伏笔反杀
+│   ├── 20-berserk-swamp-2d-free-middle-45s.md          # 45s 手绘剧场版：管死与放手
+│   ├── 21-zombies-hammer-corridor-onecut-45s.md        # 45s 真人一镜到底双锤走廊清场
+│   ├── 22-human-error-cyber-subway-reveal-45s.md       # 45s 真人科幻追逐 + 末秒反转
+│   ├── 23-snyder-rain-armor-battle-45s.md              # 45s 扎导式暴雨重甲 Speed-Ramping
+│   ├── 24-gods-of-the-arena-45s.md                     # 45s 真人+CG 古罗马神战
+│   ├── 25-telekinesis-street-zero-vfx-15s.md           # 15s 念力掀街 · 零魔法光效
+│   ├── 26-rain-bridge-harpoon-3d-2d-impact-45s.md      # 45s 风格化 3D + 2D 冲击帧雨夜飙车
+│   ├── 27-tokyo-rooftop-parkour-30s.md                 # 30s 写实 3D 跑酷 12 镜 11 硬切
+│   ├── 28-wong-fei-hung-baozhilin-rain-onecut-45s.md  # 45s 真人实拍一镜到底 黄飞鸿雨夜宝芝林（自制案例）
+└── docs/
+    └── keyframes/                                       # 案例 10 关键帧（README 展示用）
+</code></pre>
+<hr />
+<h2>资料来源</h2>
+<ul>
+<li>8 支社区 2D 案例（可灵 4.5 动作短片挑战赛与海外动画创作者社区）：见 <code>references/case-library.md</code> 与 <code>examples/01</code>–<code>08</code>。</li>
+<li>4 支 3D 动作范例与导演演出系统（碰撞分级 / 色彩铁律 / 状态时间表 / 战损账本 / 首尾帧桥接）继承自 base 项目 <strong>Kling Extreme Performance</strong>（<code>feis-kling45-preview-prompt-main</code>），已并入 <code>references/3d-action-and-director-system.md</code> 与 <code>examples/11</code>–<code>14</code>。</li>
+<li>10 条 AI 动画精选（含 6 份公开提示词中文全译）沉淀为大师课：见 <code>references/masterclass-ten-picks.md</code> 与 <code>examples/15</code>–<code>20</code>（案例 15–20 原文版权归 Skye Freeman、とうや、Alex Patrascu、Murphy、blackfalconsw 所有，仅作学习拆解引用）。</li>
+<li>可灵 Kling 4.5 Preview 模型规格与工作流：单次连续 3–45 秒、约 16,000 tokens 提示词容量、原生音画同步、480p 样片 / 1080p 正片。</li>
+<li>7 支真人实拍 / 3D CG 大片（双锤走廊 / 赛博地铁 / 扎导战场 / 斗兽场神战 / 念力掀街 / 雨夜鱼叉 / 东京跑酷）来自公众号「焚决研究室」《告别塑料 AI 感！可灵 4.5 真人打斗实测天花板》，已沉淀为 <code>references/live-action-and-cg.md</code> 与 <code>examples/21</code>–<code>27</code>（原文版权归 World Stunts、Pekosman、Be Direct Ai、daulett、mid_century_quokka_neon50、sustainable_platypus_warm79 所有，仅作学习拆解引用）。</li>
+</ul>
+<hr />
+<h2>致谢与继承</h2>
+<p>本 Skill 的架构与写作方法继承自 <a href="https://github.com/liangdabiao/kling-extreme-performance" target="_blank" rel="noopener">可灵极端表演 Kling Extreme Performance</a>（本地 base 项目 <code>feis-kling45-preview-prompt-main</code>）：2D 手绘部分重写了流派、帧率、色彩、反崩坏与案例体系；3D 部分保留并整理其导演系统八件套、碰撞分级、六字段段块与 4 支 3D 动作范例。
+同时参考了公众号文章：https://mp.weixin.qq.com/s/m_nzK87eBt7cNeqoUfNU4Q</p>
+<p>案例原文版权归各自创作者所有，此处仅作学习与拆解引用。
+特别致谢 <a href="https://linux.do" target="_blank" rel="noopener">linux.do</a> 社区的支持。</p>
+<hr />
+<h2>许可证</h2>
+<p>基于 <a href="LICENSE">MIT License</a> 开源，允许自由使用、修改与分发（含商业用途），请保留版权声明与许可声明。</p>
+<p>Copyright © 2026 Anime Action Sakuga</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

@@ -75,6 +75,7 @@
         <div class="hero-badge">视频与动画类 · 23 star</div>
         <h1>一张产品照能拍成 15 秒品牌 TVC？它按五镜骨架逐帧给你审</h1>
         <p>把一张产品照片做成 15 秒品牌 TVC 的 Skill。从 brief 判断、三条差异化创意路线，到 0–3 秒钩子、逐镜关键帧、用户逐张审图，最后用 MiniMax-H3 一条出片。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/tvc-ad/01.jpg" alt="一张产品照能拍成 15 秒品牌 TVC？它按五镜骨架逐帧给你审" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">23</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🎬</span><span class="stat-label">视频与动画类</span></div>
@@ -204,6 +205,167 @@
             <div class="category-content">A: 它是给 Agent 用的 Skill；每步产物先报批再花钱，实际生图生视频依赖对应后端。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="screenshots">
+  <h2 class="pfix-title">📸 项目截图 / 效果展示</h2>
+  <p class="pfix-sub">图片来自项目 GitHub 仓库，已转存本地，国内可直接查看</p>
+  <div class="pfix-gallery">
+    <figure class="pfix-shot"><img src="assets/readme/tvc-ad/02.jpg" alt="一张产品照能拍成 15 秒品牌 TVC？它按五镜骨架逐帧给你审" loading="lazy"><figcaption>截图 2</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/tvc-ad/03.jpg" alt="一张产品照能拍成 15 秒品牌 TVC？它按五镜骨架逐帧给你审" loading="lazy"><figcaption>截图 3</figcaption></figure>
+    <figure class="pfix-shot"><img src="assets/readme/tvc-ad/04.jpg" alt="一张产品照能拍成 15 秒品牌 TVC？它按五镜骨架逐帧给你审" loading="lazy"><figcaption>截图 4</figcaption></figure>
+  </div>
+</section>
+
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/tvc-ad" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>给大模型用的广告片拍摄 skill。你只要给一张<strong>产品照片</strong>，再说清楚卖点和调性，它就像一支广告摄制组那样工作：判断 brief → 出创意路线 → 设计 0-3 秒钩子与镜头表 → 先锁产品资产 → 逐帧拍"定妆照"给你审 → 一条 AI 视频任务合成 15 秒成片。</p>
+<blockquote>
+<p>本 skill 只教方法与规则（markdown），<strong>不带成品脚本</strong>——代码在运行时按 <a href="references/recipes-tvc.md">references/recipes-tvc.md</a> 的实战模板现写现用。</p>
+</blockquote>
+<hr />
+<h2>标准案例 · 假发 TVC（v3 流程完整实跑）</h2>
+<p>结果先行（反差反转）：开场甩发回眸的完美瞬间 → 倒回镜前戴上的过程 → "原来是假发"的认知快感 → 自信出门。七镜任务分段（0-3 钩子 / 3-7 触发落位 / 7-11 证明 / 11-15 收束落版），每镜景别机位各不相同。</p>
+<table>
+<thead>
+<tr>
+<th>kf-01 钩子·甩发回眸</th>
+<th>kf-02 镜前戴上</th>
+<th>kf-04 发丝微距</th>
+<th>kf-07 落版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>完整分镜表、素材职责声明、产品锁与实际提交的视频提示词全文见 <a href="examples/01-jia-fa/README.md">examples/01-jia-fa/</a>。</p>
+<blockquote>
+<p>视频文件不随仓库分发；以上为成片关键帧，按本 README 流程可复现。
+b站视频展示：  https://www.bilibili.com/video/BV17AkUz9EVJ/?vd_source=86926e418c83af75f6850b5546388a79
+</p>
+</blockquote>
+<hr />
+<h2>它是怎么工作的</h2>
+<p>一个广告摄制组的七步，每一步都先审后花钱：</p>
+<pre><code>① Brief 判断（免费）
+   产品/受众/单一核心主张/产品证明/必露元素/禁区；缺失最多问 3 个短问题
+
+② 创意路线（免费报批）
+   3 条机制不同的路线（结果先行/感官微距/痛点打断……），选定后展开
+
+③ 钩子与镜头表（免费报批）
+   0-3 秒钩子是硬门槛：第一帧已在事件中，禁止空镜慢推；
+   15 秒任务分段（0-3 钩子 / 3-7 触发 / 7-11 证明 / 11-15 收束），
+   逐镜九字段（景别机位/唯一动作/完成态/下一镜接口……）
+
+④ 资产锁定（15 积分）
+   产品多视图先于一切关键帧，锁定全部角度与细节
+
+⑤ 关键帧（≈15 积分/张，逐张独立生成保分辨率，逐张送审）
+   六层结构提示词，[景别·视角] 精确开头，每镜机位各不相同
+
+⑥ R2V 一条成片（15s ≈ 187 积分起，480p 小样送审）
+   素材职责声明 + 产品锁 + 五环事件链时间轴（开始→触发→变化→反馈→结束），
+   关键帧 + 时间轴交 MiniMax-H3 一条任务出完整成片
+
+⑦ 交付
+   账目 + 后期清单（Logo/Slogan/文字全部后期完成）
+</code></pre>
+<p><strong>一条 15 秒 TVC ≈ 277 积分起</strong>（480p 小样档，视镜数与参考图数量）。</p>
+<h2>15 秒任务分段——每个时段有自己的任务</h2>
+<p>好的广告有一条情绪弧线，时段之间物理逻辑连贯（极热→解渴、散件→成品），禁止无逻辑跳切：</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>叙事任务</th>
+<th>商业任务</th>
+<th>常见做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0-3s</td>
+<td>强钩子与可见变化</td>
+<td>立即连接产品/痛点/主张</td>
+<td>第一帧已在事件中；甩发/开盖/结果先行</td>
+</tr>
+<tr>
+<td>3-7s</td>
+<td>扩展情境，产品触发</td>
+<td>产品进入因果链</td>
+<td>手部交互特写，动作音效</td>
+</tr>
+<tr>
+<td>7-11s</td>
+<td>结果与证明</td>
+<td>最清楚的产品体验画面</td>
+<td>材质微距，音乐展开</td>
+</tr>
+<tr>
+<td>11-15s</td>
+<td>收束与落版</td>
+<td>回收品牌与主张</td>
+<td>回收开场母题，居中定格留白</td>
+</tr>
+</tbody>
+</table>
+<h2>几条铁律</h2>
+<ol>
+<li><strong>花钱必报批，产物必送审。</strong> 每个付费阶段的产物交用户亲自过目，"可以"才进下一步。</li>
+<li><strong>480p 当小样，通过后才报批升档</strong>——小样先行，不直接烧高清。</li>
+<li><strong>文字不描写商品外观</strong>：视频提示词里文字权重高于参考图，外观词会让模型按文字重画商品（变形根因）。逐张参考图写明素材职责（负责/不负责维度），商品外观交给参考图。</li>
+<li><strong>关键帧六层结构，[景别·视角] 开头</strong>：全局画风统一、每镜机位各不相同；禁空词（高级/震撼/8K）、禁比喻；尺度用人体锚定（与幼儿齐高/两条小臂长），裸数字会被放大。</li>
+<li><strong>人物要真人感</strong>："高端实拍质感"是空话，写不出真人。要写能看见的细节：35mm 胶片颗粒、老年斑/胡茬/碎发/起球袖口、眼角纹挤起这类生理微表情、自然抓拍不摆拍（详见 <a href="references/tvc-sop.md">tvc-sop.md</a> 真人感一节）。</li>
+<li><strong>复杂/易错产品用多角度参考图</strong>：收集多角度实拍图，逐张声明职责，每镜按内容喂最相关的 1–3 张，真实性靠参考图不靠形容词。</li>
+<li><strong>Slogan 绝不捏造</strong>；Logo 不做精准复刻，真字后期贴（ffmpeg drawtext 可代做）。</li>
+<li><strong>废片优化只修一个主修层</strong>：先列保留项，再按证据指向的唯一层出重试指令；引用只认 <code>@ImageN</code>，不写负面清单。</li>
+</ol>
+<h2>快速开始</h2>
+<p><strong>依赖</strong>：Python 3.9+、Pillow、ffmpeg（在 PATH）、apiz CLI。</p>
+<p><strong>安装 apiz CLI</strong>（图片与视频的生成入口，注册即送试用积分）：</p>
+<ol>
+<li>打开 <a href="https://apiz.ai/#/?ref=WQC38HYF" target="_blank" rel="noopener">https://apiz.ai/#/?ref=WQC38HYF</a> 注册账号；</li>
+<li>按官网指引安装 CLI，并登录你的 apiz 账号（登录后 <code>apiz account balance</code> 可查余额）。</li>
+</ol>
+<p>图片模型走 <code>apiz/gpt-image-2.6-flare</code>（≈15 积分/张），视频模型走 <code>minimax/h3</code>（480p 12 积分/秒 + 7 Context/次）。</p>
+<p><strong>安装</strong>（项目级）：</p>
+<pre><code class="language-bash">cp -r tvc-ad &lt;你的项目&gt;/.agents/skills/
+</code></pre>
+<p><strong>使用</strong>——装好后对模型说：</p>
+<pre><code>给这个产品出一条 15 秒 TVC：
+- 产品照片：（附图）
+- 产品名称：×××
+- 核心卖点：×××
+- 目标人群：×××
+- 品牌调性：×××
+- Slogan：（可选）
+</code></pre>
+<p>模型会先出 brief 判断、创意路线和镜头表给你批，批了才花钱；关键帧逐张送审，成片下载后立即给你看。</p>
+<h2>文件结构</h2>
+<pre><code>tvc-ad/
+├── README.md                    # 本文件
+├── SKILL.md                     # 给模型的流程与铁律
+├── references/
+│   ├── tvc-sop.md               # 导演执行 SOP：brief/创意/钩子/镜头表/资产/QC/复盘
+│   ├── h3-prompt.md             # 素材职责声明、产品锁、任务分段时间轴、六层关键帧
+│   └── recipes-tvc.md           # 运行时代码配方（多视图、关键帧链、15s R2V、贴字）
+└── examples/01-jia-fa/          # 标准案例：假发 TVC（分镜表+提示词全文+关键帧）
+</code></pre>
+<h2>License</h2>
+<p>代码部分 MIT。案例关键帧为 AI 生成的测试素材。</p>
+<p>感谢社区支持： https://linux.do</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

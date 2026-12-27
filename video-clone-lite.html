@@ -75,6 +75,7 @@
         <div class="hero-badge">AI 视频复刻 · 电商短视频</div>
         <h1>轻量视频复刻工具</h1>
         <p>刷到一条好视频想照着做？给它一条参考视频，自动换成你的商品和效果，产出同结构新片，过程可控可改，还不用装一堆重型组件。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/video-clone-lite/01.png" alt="轻量视频复刻工具" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">113</span><span class="stat-label">GitHub Star</span></div>
             <div class="stat-item"><span class="stat-number">🎞️</span><span class="stat-label">视频生成</span></div>
@@ -210,6 +211,119 @@
             <div class="category-content">A: 请仅用于复刻你自己有权使用的内容，注意原片版权和平台规则。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/video-clone-lite" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<blockquote>
+<p>一句话：<strong>你给我一条别人的爆款视频 + 你的产品照片（想要的话再加一张你的照片），
+我还你一条结构一模一样、但主角和产品都换成你的新视频。</strong></p>
+</blockquote>
+<hr />
+<h2>它能帮你做什么</h2>
+<p>比如你在抖音刷到一条卖精华的开箱视频卖爆了：</p>
+<pre><code>别人的视频：外国博主 → 精华泵瓶 → 15秒
+你的视频：  中国女生 → 你的口红 → 15秒（结构节奏完全一样）
+</code></pre>
+<p>不用学剪辑、不用装专业软件、不用懂任何技术。整个过程像点外卖：
+<strong>下单 → 等几分钟 → 收货</strong>。</p>
+<hr />
+<h2>使用前，你要准备的东西</h2>
+<table>
+<thead>
+<tr>
+<th>要什么</th>
+<th>干什么用</th>
+<th>大概花销</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一条你想仿的视频（链接或文件）</td>
+<td>当"模板"</td>
+<td>免费</td>
+</tr>
+<tr>
+<td>你的<strong>产品照片</strong> 1-2 张</td>
+<td>换成你的产品</td>
+<td>自己拍，免费</td>
+</tr>
+<tr>
+<td>你的<strong>出镜照片</strong> 1 张（可选）</td>
+<td>换成你本人出镜</td>
+<td>自己拍，免费</td>
+</tr>
+<tr>
+<td>两个免费账号</td>
+<td>生成视频用</td>
+<td>按量付费，见下</td>
+</tr>
+</tbody>
+</table>
+<p>费用参考（实测）：一条 <strong>15 秒</strong>的成品视频，大约 <strong>4-6 元人民币</strong>。
+先给你看 3 秒小样确认效果，满意再做完整版，不满意不花钱。</p>
+<p>https://www.bilibili.com/video/BV1a4hq6MEbK/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<h2>使用方法：</h2>
+<p>在你的 codex/workbuddy等安装本skill, 因为需要很好的效果，我优先推荐 gpt image 2.5 和 seedance 2.5 ， 对应的服务我推荐以下： </p>
+<p>https://apiz.ai/#/   gpt image 2.5和音频处理等等api</p>
+<p>https://xyq.jianying.com/cli   seedance 2.5 比较便宜的渠道</p>
+<p>https://bigmodel.cn/  GLM智谱 - 理解视频分析视频 （如果你有其他多模态api，也可以告知ai替换）</p>
+<p>（当然，你有其他渠道也是可以的，你直接告诉agent ai就可以了，它会自动帮你切换）</p>
+<hr />
+<h2>整个过程是怎样的（你只需要做三件事）</h2>
+<ol>
+<li><strong>把视频给我</strong>，说一句"照这个给我做一条，产品换成我的"。
+   我会先看懂它：几个镜头、每个镜头几秒、人物在做什么、说了什么话。</li>
+<li><strong>给我素材</strong>：产品照片（必须）、你的照片（想真人出镜就给，不给我就用 AI
+   生成一位模特）。</li>
+<li><strong>等 30 分钟左右</strong>，我会给你一条成品视频 + 一份"施工记录"
+   （每一步做了什么、花了多少钱，全都写得清清楚楚）。</li>
+</ol>
+<hr />
+<h2>这条流水线是怎么运转的（给想了解原理的你）</h2>
+<pre><code>第1步 看懂原片    AI 直接&quot;观看&quot;整段视频，输出分镜表：
+                  哪几秒是拆箱、哪几秒是特写、动作先后顺序、说了什么话
+第2步 备好新料    用 AI 画出新主角的样子、新产品的样子
+第3步 逐镜重拍    按分镜表一个镜头一个镜头生成：
+                  新主角照着原片的动作，用你的产品演一遍
+第4步 拼接成片    按原片的节奏剪好、拼好，输出成品
+</code></pre>
+<p>每一步的中间产物都保存着——<strong>哪个镜头不满意，只重做那一个</strong>，
+不用整条重来，也不重复花钱。</p>
+<hr />
+<h2>它擅长的 / 它做不到的（诚实版）</h2>
+<p><strong>擅长：</strong>
+- 带货/种草类实拍视频的同款复刻（开箱、测评、使用展示）
+- 保留爆款的节奏和"感觉"，换上你的产品和出镜人
+- 便宜、快：单条几块钱，半小时级别
+- 中途随便改：哪镜不行改哪镜</p>
+<p><strong>做不到 / 不擅长：</strong>
+- 画面质感是"AI 生成"的，比真拍摄<strong>略柔和</strong>，放大看有细节差异
+- 台词口型：模型会尽量让人物说话，但说话内容需要你亲自听验
+- 复杂图文特效类视频（花字满天飞、动画排行榜那种）目前做不了
+- 不保证 100% 成功：偶尔某个镜头生成失败，重试即可（失败不扣费）</p>
+<hr />
+<h2>常见问题</h2>
+<p><strong>Q：我的照片安全吗？</strong>
+照片只用于生成你自己的视频。不要把不希望被 AI 使用的人物照片交进来。</p>
+<p><strong>Q：生成的视频能商用吗？</strong>
+视频由第三方 AI 平台生成，商用前请确认平台条款，并确保你不冒充原视频作者。</p>
+<p><strong>Q：为什么有时候某个镜头会失败？</strong>
+AI 生成有一定失败率（平台显示约三分之一概率要重试）。脚本会自动重试，
+失败不扣费。连续失败我会停下来和你商量换方案，不会闷头乱烧钱。</p>
+<p><strong>Q：费用怎么算？</strong>
+按生成时长计费，720p 约 <strong>0.2 元/秒</strong>。一条 15 秒的片子（含重试损耗）
+通常 5 元上下。每次花钱前都会先向你报价，确认了才动手。</p>
+<hr />
+<p><em>技术细节（给 AI 看的部分）在本目录 <code>SKILL.md</code> 和 <code>references/</code> 里；
+两轮实战的完整过程记录在 <code>D:\hypit-main\测试工作\clone-run1、clone-run2</code> 的
+<code>LOG.md</code> 里。</em></p>
+<p>特别感谢 https://linux.do 社区支持</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

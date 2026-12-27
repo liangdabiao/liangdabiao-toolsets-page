@@ -62,6 +62,7 @@
         <div class="hero-badge">免费管线 + Agnes Image + edge-tts</div>
         <h1>手绘日记漫画视频生成器</h1>
         <p>Remotion Skill将中文故事文本转化为"手绘日记漫画"风格竖屏视频，采用完全免费管线（Agnes Image + edge-tts），每句子三阶段呈现：文字→黑白线稿→彩色插画。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/readme/story-handdrawn-remotion/01.gif" alt="手绘日记漫画视频生成器" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">3</span><span class="stat-label">阶段呈现</span></div>
             <div class="stat-item"><span class="stat-number">0</span><span class="stat-label">元成本</span></div>
@@ -181,6 +182,232 @@
             <div class="category-content">A: 硬切适合节奏紧凑的故事，翻页适合童话、传记等富有叙事感的内容。默认硬切，可在配置中切换。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/story-handdrawn-remotion" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>把一段 中文/英文 故事文本变成 「手绘日记漫画风」竖屏视频。Remotion技术的视频SKill. 基于 Agnes Image +edge-tts 全免费视频制作方案。</p>
+<p>核心方法论：<strong>不是把一张漂亮图配文字朗读，而是把每句故事拆成「文字 → 黑白画稿 → 彩色插画」三阶段横向擦除揭示，让一句话被画出三次。</strong></p>
+<h2>工具链</h2>
+<ul>
+<li><strong>图片</strong>：agnes（Agnes Image 2.1 Flash，默认，当前免费） / apiz CLI（<code>fal-ai/nano-banana-2</code>，付费可选）</li>
+<li><strong>字幕</strong>：默认 font 模式（MaShanZheng 字体，Remotion TextWipe 实时画） / image2 模式（仅 apiz 支持图片模型在画板上画手写体）</li>
+<li><strong>音频</strong>：MiniMax T2A v2（默认 <code>female-shaonv</code>） / edge-tts（免费 fallback）</li>
+<li><strong>切层</strong>：ffmpeg（master 切 text/bw/color 三层；font 模式下不切 text_image）</li>
+<li><strong>渲染</strong>：Remotion 4.x（React 控横向擦除 + 翻书转场）</li>
+</ul>
+<h2>快速开始</h2>
+<h2>安装</h2>
+<pre><code class="language-bash">在workbuddy，codex, claude code，直接命令要求安装skill:https://github.com/liangdabiao/story-handdrawn-remotion
+</code></pre>
+<p>安装后，技能会在 workbuddy,Claude Code 、codex 中按学科关键词自动激活，也可手动调用。</p>
+<p>例如： 利用 story-handdrawn-remotion skill 帮忙制作一个视频：  王安石变法的故事</p>
+<p>❯ story-handdrawn-remotion  ：英文教学制作： deepmind的故事</p>
+<hr />
+<h2>Demo视频演示</h2>
+<p>https://www.bilibili.com/video/BV1a23Z6jEkn/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<p>https://www.bilibili.com/video/BV1un3X6fEDk/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<p>英文：
+https://www.bilibili.com/video/BV1PoM26FErf/?vd_source=86926e418c83af75f6850b5546388a79</p>
+<h2>后端生图API选择</h2>
+<table>
+<thead>
+<tr>
+<th>后端</th>
+<th>收费</th>
+<th>中文手写体字幕</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--backend agnes</code>（默认）</td>
+<td>当前 $0/张</td>
+<td>必须用 <code>--text-mode font</code>（agnes 不会画中文）</td>
+<td>默认免费全流程</td>
+</tr>
+<tr>
+<td><code>--backend apiz</code></td>
+<td>付费</td>
+<td>可用 <code>--text-mode image2</code>（apiz 在画板上画手写体）</td>
+<td>老样板复用 / 想要图片模型真迹字幕</td>
+</tr>
+</tbody>
+</table>
+<p>不显式传 <code>--text-mode</code> 时脚本按后端自动选：agnes → font，apiz → image2。
+agnes key免费申请地址： https://agnes-ai.com/</p>
+<h2>输入模式</h2>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>适合</th>
+<th>入口脚本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>故事文本（默认）</td>
+<td>中文故事、日记、绘本</td>
+<td><code>gen_story_images.py</code></td>
+</tr>
+<tr>
+<td>上传图片</td>
+<td>已有手绘扫描件</td>
+<td><code>import_uploaded_pages.mjs</code></td>
+</tr>
+</tbody>
+</table>
+<h2>转场</h2>
+<ul>
+<li><code>--transition cut</code>（默认，硬切）</li>
+<li><code>--transition page-flip --transition-sec 0.7</code>（右下角卷页）</li>
+</ul>
+<h2>英文教学模式（<code>--lang en</code>，英语教学专用）</h2>
+<p>除了中文手绘日记风，本 skill 还支持<strong>英文教学模式</strong>，用于中小学英语教学视频制作。加 <code>--lang en</code> 后，所有文案、图片生成、旁白都按英文，生图风格从「手绘日记漫画」切换到「Oxford 英语课本教育闪卡」。</p>
+<h3>核心区别</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th><code>--lang zh</code>（默认）</th>
+<th><code>--lang en</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>风格</td>
+<td>手绘日记漫画（蜡笔色 + 记号笔轮廓）</td>
+<td>Oxford 英语课本闪卡（清爽教育插画风）</td>
+</tr>
+<tr>
+<td>图片内容</td>
+<td>纯插画（字幕由 Remotion 渲染）</td>
+<td><strong>句子 + 关键词音标 + 插画烧在同一张图上</strong></td>
+</tr>
+<tr>
+<td>字幕模式</td>
+<td>font（MaShanZheng，agnes 不画中文）</td>
+<td>image2（模型把教育文字画在图上）</td>
+</tr>
+<tr>
+<td>关键词</td>
+<td>无</td>
+<td>每句自动提取 2-4 个重点词汇，带 IPA 音标</td>
+</tr>
+<tr>
+<td>旁白语音</td>
+<td><code>zh-CN-XiaoyiNeural</code></td>
+<td><code>en-US-JennyNeural</code></td>
+</tr>
+<tr>
+<td>估时公式</td>
+<td>按字数</td>
+<td>按词数（英文朗读更慢，时间更长）</td>
+</tr>
+</tbody>
+</table>
+<h3>教育闪卡设计</h3>
+<p>英文模式下每张 master 是一张完整的教育闪卡（参考 Oxford 英语课本风格）：</p>
+<ul>
+<li><strong>顶部文字区</strong>（y=0–510）：英文句子 + 关键词 IPA 音标</li>
+<li><strong>底部插画区</strong>（y=512–1536）：与句意相关的彩色插画</li>
+<li>关键词由 <code>extract_keywords()</code> 自动提取（过滤停用词，按出现顺序去重，最多 4 个）</li>
+<li>如需手动指定关键词，在 <code>visual_plan.json</code> 里用 dict 格式覆盖：
+  <code>json
+  {
+    "01": {
+      "direction": "A rabbit in a green meadow",
+      "keywords": ["rabbit", "meadow", "hop"]
+    }
+  }</code></li>
+</ul>
+<h3>三层揭示的教学意义</h3>
+<p>英文教学闪卡仍然保留「文字 → 黑白画稿 → 彩色插画」三阶段横向擦除揭示，教学节奏明确：</p>
+<ol>
+<li><strong>文字层</strong>（text_image）：先显示句子 + 关键词音标 → 学生跟读、学发音</li>
+<li><strong>黑白层</strong>（bw）：线稿出现 → 理解句意</li>
+<li><strong>彩色层</strong>（color）：完整插画 → 视觉记忆</li>
+</ol>
+<h3>用法示例</h3>
+<pre><code class="language-bash"># 推荐：apiz 后端，文字渲染最稳（付费）
+python scripts/gen_story_images.py examples/story_en.txt --lang en --backend apiz --title &quot;English Story&quot;
+
+# 免费：agnes 后端（文字可能不完美，70% 质量即可）
+python scripts/gen_story_images.py examples/story_en.txt --lang en --title &quot;English Story&quot;
+
+# dry-run 先看 prompt 不生图
+python scripts/gen_story_images.py examples/story_en.txt --lang en --dry-run
+
+# 手动运行渲染：
+npx remotion render src/index.ts Part2 out/Part2.mp4 --scale=0.5 --crf=28 --concurrency=1 --overwrite
+</code></pre>
+<h3>英文故事写作规范</h3>
+<ul>
+<li>一句一拍，英文按 <code>. ! ? ;</code> 切句（中文按 <code>。！？；</code>）</li>
+<li>单句 ≤ 120 字符（softLimit），超长按逗号/连接词切</li>
+<li>自然段用空行分隔</li>
+<li>每句配一张闪卡 = 一个画面</li>
+</ul>
+<h3>TTS 配音</h3>
+<p>narration.yaml 加 <code>lang: en</code>，voice 自动切英文：</p>
+<pre><code class="language-yaml">lang: en
+voice: en-US-JennyNeural   # edge 默认女声；男声用 en-US-GuyNeural
+speed: 0.95                 # 教学可稍慢
+scenes:
+  - id: s01
+    text: &quot;The little rabbit hopped through the green meadow.&quot;
+  - id: s02
+    text: &quot;...&quot;
+</code></pre>
+<h3>后端选择建议</h3>
+<table>
+<thead>
+<tr>
+<th>后端</th>
+<th>英文文字渲染</th>
+<th>收费</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--backend apiz</code>（推荐）</td>
+<td>稳，句子+音标清晰</td>
+<td>付费</td>
+<td>教学闪卡首选</td>
+</tr>
+<tr>
+<td><code>--backend agnes</code>（默认）</td>
+<td>可能画满全画布覆盖文字区（已知问题）</td>
+<td>免费</td>
+<td>接受 70% 文字质量</td>
+</tr>
+</tbody>
+</table>
+<h3>常见坑</h3>
+<ul>
+<li><strong>agnes + image2 画满全画布</strong> → 用 <code>--backend apiz</code> 更稳，或接受 70%</li>
+<li><strong>IPA 音标渲染不清</strong> → 模型对音标字符渲染能力有限。可去掉关键词只保留句子（<code>visual_plan.json</code> 设 <code>"keywords": []</code>），或用 Remotion 后期叠加音标文字</li>
+<li><strong>英文分句切太碎</strong> → 手动在 story.txt 调整句号位置</li>
+<li><strong>估时太长</strong> → 配音后 <code>apply_timeline.py</code> 会用音频真实时长覆盖估时</li>
+</ul>
+<p>详细文档见 <a href="SKILL.md">SKILL.md</a> 「英文教学模式」章节。</p>
+<h2>文档导航</h2>
+<ul>
+<li>完整 pipeline：<code>references/pipeline.md</code></li>
+<li>Remotion 组件 API：<code>references/components.md</code></li>
+<li>apiz prompt 配方：<code>references/prompt-recipes.md</code></li>
+<li>守护文档（触发条件、风格 DNA、验收清单）：<code>SKILL.md</code></li>
+</ul>
+<h2>感谢</h2>
+<p>https://linux.do 社区支持
+https://github.com/gnipbao/story-to-handdrawn-video  技术参考</p>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

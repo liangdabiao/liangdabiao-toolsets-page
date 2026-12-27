@@ -62,6 +62,7 @@
         <div class="hero-badge">零代码 + Markdown驱动 + ⌘K全局搜索</div>
         <h1>Course Site 课程网站Skill</h1>
         <p>Agent Skill将任意Markdown文件夹转化为精美的零代码静态课程网站，包含课程、测验、进度追踪，支持⌘K全局搜索和AI学习路径建议。</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/course-site-skill/01.png" alt="Course Site 课程网站Skill" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item"><span class="stat-number">0</span><span class="stat-label">代码量</span></div>
             <div class="stat-item"><span class="stat-number">6</span><span class="stat-label">题/课程</span></div>
@@ -185,6 +186,73 @@
             <div class="category-content">A: 基于学生学习数据，AI动态推荐适合的学习路径，个性化提升学习效果。</div>
         </div>
     </section>
+
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/course-site-skill" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>把任何 markdown资料转为课程内容的skill，零代码地变成静态课程网站。</p>
+<h2>5 分钟上手</h2>
+<pre><code class="language-bash"># 1. 安装 skill
+cp -r course-site-skill ~/.claude/skills/
+
+# 2. 启动 AI Agent（Claude / codex / workbuddy 等），告诉它：
+&quot;用 course-site-skill 基于 ~/my-md-repo 生成一个网站&quot;
+</code></pre>
+<p>AI 会自动：
+1. 扫描 md 仓库并展示结构建议
+2. 引导你确认阶段 / 课程边界
+3. 生成 <code>phases/NN-name/MM-lesson/</code> 目录
+4. <strong>课程化</strong>：逐节课把原始 md 重写为中文专业课程格式（标题 → 学习目标 → 正文 → 小结）
+5. <strong>生成测验</strong>：逐节课生成 6 题真实 quiz（1 pre + 3 check + 2 post，中文）
+6. 构建静态网站到 <code>out/</code>
+7. 启动本地预览</p>
+<p>实际例子：</p>
+<p>https://liangdabiao.github.io/posthog-course/</p>
+<p>https://liangdabiao.github.io/workbuddy-course/</p>
+<p>http://ai-course.liangdabiao.com/</p>
+<h2>自定义品牌</h2>
+<p>编辑 <code>templates/.brand.json</code>：</p>
+<pre><code class="language-json">{
+  &quot;site&quot;: { &quot;title&quot;: &quot;My Course&quot;, ... },
+  &quot;brand&quot;: { &quot;primary&quot;: &quot;#3553ff&quot;, ... }
+}
+</code></pre>
+<p><code>bin/build.py</code> 会自动注入到所有 HTML/CSS。</p>
+<h2>输入要求</h2>
+<p>最低限度：
+- 一个目录，包含若干 <code>.md</code> 文件
+- （推荐）一个 <code>README.md</code> 作为课程总览</p>
+<p>可选：
+- 子目录结构（Skill 会自动识别为阶段）
+- 文件名前缀（<code>01-</code> / <code>phase-1-</code> / <code>P1-</code>）
+- 已有 quiz 文件</p>
+<h2>输出</h2>
+<p>一个完整的静态网站目录，可以部署到：
+- EdgeOne Pages（国内推荐）
+- cloudflare page / Vercel / Netlify（海外）
+- GitHub Pages
+- 任意 Nginx / Apache
+- 对象存储（OSS / S3）+ CDN</p>
+<h2>设计灵感来源</h2>
+<p>基于 <a href="https://aiengineeringfromscratch.com" target="_blank" rel="noopener">aiengineeringfromscratch.com</a> 的
+完整站点架构。保留了：
+- 美式蓝图风设计语言
+- ⌘K 全局搜索
+- AI 学习路径建议
+- 测验 + 进度追踪
+- 国内访问优化（无 GitHub 资源依赖）</p>
+<h2>许可</h2>
+<p>MIT</p>
+<p>感谢： https://linux.do 社区支持</p>
+<h2>详细文档</h2>
+<ul>
+<li><a href="SKILL.md">SKILL.md</a> — AI Agent 入口（包含完整工作流 + 模板规范 + 异常处理 + 图片处理 Pipeline）</li>
+</ul>
+  </div>
+</section>
 
     <footer class="footer" id="contact">
         <div class="container">

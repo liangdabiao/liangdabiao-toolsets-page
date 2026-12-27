@@ -343,6 +343,7 @@
         <div style="font-size: 4em; margin-bottom: 20px;">🎯</div>
         <h1>Simple Claude Deep Research Agent</h1>
         <p>简化版多智能体深度研究系统，一行命令即可启动专业级网络研究，无需任何编程基础</p>
+<div class="pfix-hero-media"><img class="pfix-hero-shot" src="assets/simple-claude-deep-research-agent/01.png" alt="Simple Claude Deep Research Agent" loading="eager"></div>
         <div class="hero-stats">
             <div class="stat-item">
                 <span class="stat-number">3</span>
@@ -751,6 +752,358 @@
     </section>
 
     <!-- 页脚 -->
+    
+<!-- pfix -->
+<section class="pfix-block" id="readme">
+  <h2 class="pfix-title">📖 项目说明（GitHub README 原文）</h2>
+  <p class="pfix-sub">内容来自 README，涉及命令与配置请以仓库为准 · <a href="https://github.com/liangdabiao/simple_claude_deep_research_agent" target="_blank" rel="noopener">在 GitHub 查看原文</a></p>
+  <div class="pfix-readme">
+<p>一个为 Claude Code 设计的简化版多智能体研究系统，通过并行子代理执行基于 Web 的综合性研究。</p>
+<h2>概述</h2>
+<p>本系统使用三种专门的代理类型：</p>
+<ul>
+<li><strong>研究主导代理（Research Lead Agent）</strong>：统筹研究、规划任务、委派给子代理、综合发现</li>
+<li><strong>研究子代理（Research Subagents）</strong>：使用 Web 工具并行执行专注的研究任务</li>
+<li><strong>引用代理（Citations Agent）</strong>：为研究报告添加适当的引用</li>
+</ul>
+<h2>快速开始</h2>
+<h3>使用深度研究技能</h3>
+<pre><code>deep-research 治疗抑郁症最有效的方法是什么？
+</code></pre>
+<p>或使用 @ 语法：</p>
+<pre><code>@deep-research 比较 AWS、Azure 和 Google Cloud 的市场份额
+</code></pre>
+<p><strong>重要提示</strong>：不要使用 <code>/deep-research</code> - 斜杠命令是内置命令，无法自定义。</p>
+<h3>添加引用</h3>
+<p>研究完成后，添加引用：</p>
+<pre><code>citations [粘贴您的研究报告]
+</code></pre>
+<h2>功能特性</h2>
+<h3>✅ 已实现</h3>
+<ul>
+<li><strong>三种查询类型</strong>：深度优先、广度优先、直接查询</li>
+<li><strong>并行子代理执行</strong>：2-6 个子代理同时工作</li>
+<li><strong>Web 工具集成</strong>：web_search、web_fetch、Playwright MCP</li>
+<li><strong>来源质量评估</strong>：对来源的批判性评估</li>
+<li><strong>引用生成</strong>：自动添加引用</li>
+<li><strong>灵活复杂度</strong>：从简单的事实查找到多视角分析</li>
+</ul>
+<h3>🎯 设计目标</h3>
+<ul>
+<li><strong>中等复杂度</strong>：不太简单，也不过于复杂</li>
+<li><strong>专注 Web</strong>：仅使用 Web 工具（无 GDrive、Gmail 等内部工具）</li>
+<li><strong>实用导向</strong>：专注于可靠有效的方法</li>
+<li><strong>高效执行</strong>：并行执行、工具调用预算、清晰的停止标准</li>
+</ul>
+<h2>查询类型</h2>
+<h3>1. 直接查询（Straightforward Queries）</h3>
+<p>有明确答案的简单事实查找。</p>
+<ul>
+<li><strong>示例</strong>：<code>deep-research 东京的人口是多少？</code></li>
+<li><strong>方法</strong>：1 个子代理，专注指令</li>
+<li><strong>耗时</strong>：约 1-2 分钟</li>
+</ul>
+<h3>2. 广度优先查询（Breadth-First Queries）</h3>
+<p>具有不同子主题的多部分问题。</p>
+<ul>
+<li><strong>示例</strong>：<code>deep-research 比较 AWS、Azure 和 Google Cloud</code></li>
+<li><strong>方法</strong>：3 个子代理，研究不同方面</li>
+<li><strong>耗时</strong>：约 3-5 分钟</li>
+</ul>
+<h3>3. 深度优先查询（Depth-First Queries）</h3>
+<p>需要多视角的复杂问题。</p>
+<ul>
+<li><strong>示例</strong>：<code>deep-research 治疗抑郁症最有效的方法是什么？</code></li>
+<li><strong>方法</strong>：4 个子代理，探索不同观点</li>
+<li><strong>耗时</strong>：约 5-10 分钟</li>
+</ul>
+<h2>架构</h2>
+<pre><code>用户调用: deep-research &lt;查询&gt;
+    ↓
+研究主导代理 (Research Lead Agent)
+  ├─ 分析查询
+  ├─ 确定查询类型
+  ├─ 创建研究计划
+  ├─ 并行启动 2-6 个子代理 (Task 工具)
+  │   ├─ 子代理 1 → web_search → web_fetch → 报告
+  │   ├─ 子代理 2 → web_search → web_fetch → 报告
+  │   └─ 子代理 3 → web_search → Playwright → 报告
+  └─ 综合发现 → 最终 Markdown 报告
+      ↓
+引用代理 (Citations Agent，可选)
+  └─ 为报告添加引用
+</code></pre>
+<h2>使用的工具</h2>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+<th>使用时机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>web_search</code></td>
+<td>搜索 Web</td>
+<td>初始研究</td>
+</tr>
+<tr>
+<td><code>web_fetch</code></td>
+<td>获取完整页面内容</td>
+<td>web_search 后，用于静态页面</td>
+</tr>
+<tr>
+<td><code>mcp__playwright__navigate</code></td>
+<td>加载 JavaScript 页面</td>
+<td>动态内容</td>
+</tr>
+<tr>
+<td><code>mcp__playwright__snapshot</code></td>
+<td>获取渲染内容</td>
+<td>JavaScript 重型页面</td>
+</tr>
+<tr>
+<td><code>Task</code></td>
+<td>启动子代理</td>
+<td>并行研究</td>
+</tr>
+</tbody>
+</table>
+<h2>自动使用 Playwright MCP</h2>
+<p>系统会<strong>自动检测</strong>并使用 Playwright MCP：</p>
+<h3>检测条件</h3>
+<p>当 <code>web_fetch</code> 返回以下情况时，自动切换到 Playwright：
+- 内容不完整（截断的 HTML）
+- JavaScript 占位符文本
+- "启用 JavaScript" 消息
+- 空内容或内容过短
+- 登录墙或付费墙</p>
+<h3>优先使用 Playwright 的网站</h3>
+<ul>
+<li>单页应用（React/Vue/Angular 应用）</li>
+<li>动态加载内容的新闻网站</li>
+<li>社交平台（Twitter/X、LinkedIn、Reddit）</li>
+<li>电商网站</li>
+<li>无限滚动或懒加载网站</li>
+<li>需要用户交互的页面</li>
+</ul>
+<h2>文件结构</h2>
+<pre><code>simple_claude_deep_research_agent/
+├── .claude/
+│   └── skills/
+│       ├── deep-research.md       # 主导代理技能
+│       ├── research-subagent.md   # 子代理技能
+│       └── citations.md           # 引用代理技能
+├── research_lead_agent.md         # 原始提示（参考）
+├── research_subagent.md           # 原始提示（参考）
+├── citations_agent.md             # 原始提示（参考）
+├── README.md                      # 本文件（中文版）
+└── README_en.md                   # 英文版文档
+</code></pre>
+<h2>使用示例</h2>
+<h3>示例 1：简单查询</h3>
+<pre><code>deep-research 东京当前的人口是多少？
+</code></pre>
+<p><strong>预期输出</strong>：
+- 单个子代理搜索人口数据
+- 返回当前人口及来源
+- 总耗时：约 1 分钟</p>
+<h3>示例 2：比较查询</h3>
+<pre><code>deep-research 比较 AWS、Azure 和 Google Cloud 的计算实例价格
+</code></pre>
+<p><strong>预期输出</strong>：
+- 3 个子代理，各研究一个提供商
+- 主导代理综合比较表格
+- 总耗时：约 3-5 分钟</p>
+<h3>示例 3：深度分析</h3>
+<pre><code>deep-research 2008 年金融危机的原因是什么？
+</code></pre>
+<p><strong>预期输出</strong>：
+- 4 个子代理探索：经济、监管、行为、历史视角
+- 综合性多视角分析
+- 总耗时：约 5-8 分钟</p>
+<h2>配置</h2>
+<h3>MCP 服务器设置（可选）</h3>
+<p>要为动态页面使用 Playwright MCP：</p>
+<ol>
+<li>安装 Playwright MCP 服务器（如未安装）</li>
+<li>添加到您的 Claude Code MCP 配置</li>
+<li>重启 Claude Code</li>
+</ol>
+<p>系统会在需要时自动为 JavaScript 重型页面使用 Playwright。</p>
+<h3>技能文件</h3>
+<p>技能会从 <code>.claude/skills/</code> 自动加载：
+- <code>deep-research.md</code>：主要研究协调
+- <code>research-subagent.md</code>：子代理研究逻辑
+- <code>citations.md</code>：引用添加</p>
+<h2>开发指南</h2>
+<h3>修改行为</h3>
+<p><strong>更改研究策略</strong>：编辑 <code>.claude/skills/deep-research.md</code>
+- 查询分类逻辑
+- 子代理部署规则
+- 综合方法</p>
+<p><strong>修改子代理行为</strong>：编辑 <code>.claude/skills/research-subagent.md</code>
+- 工具使用模式
+- 来源质量评估
+- 报告格式</p>
+<p><strong>修改引用</strong>：编辑 <code>.claude/skills/citations.md</code>
+- 引用样式
+- 引用规则</p>
+<h3>测试</h3>
+<ol>
+<li>编辑技能文件</li>
+<li>测试：<code>deep-research &lt;测试查询&gt;</code></li>
+<li>根据结果迭代</li>
+</ol>
+<h2>限制</h2>
+<ul>
+<li><strong>仅限 Web</strong>：仅使用 Web 工具（无 GDrive、Gmail、Slack 集成）</li>
+<li><strong>工具调用限制</strong>：每个子代理限制 20 次工具调用</li>
+<li><strong>无持久化存储</strong>：研究不在会话间缓存</li>
+<li><strong>语言</strong>：主要针对英文查询优化</li>
+</ul>
+<h2>未来增强</h2>
+<p>可能的改进方向：</p>
+<ul>
+<li>[ ] 添加更多查询类型（如时间分析、趋势检测）</li>
+<li>[ ] 实现结果缓存</li>
+<li>[ ] 添加导出格式（PDF、DOCX）</li>
+<li>[ ] 多语言支持</li>
+<li>[ ] 研究历史跟踪</li>
+</ul>
+<h2>故障排除</h2>
+<h3>"Unknown skill" 错误</h3>
+<ul>
+<li>确保技能文件在 <code>.claude/skills/</code> 中</li>
+<li>检查 YAML frontmatter 是否正确</li>
+<li>重启 Claude Code</li>
+</ul>
+<h3>子代理未启动</h3>
+<ul>
+<li>检查 Task 工具语法</li>
+<li>确保使用 <code>general-purpose</code> subagent_type</li>
+<li>验证 Claude Code 权限</li>
+</ul>
+<h3>研究质量差</h3>
+<ul>
+<li>尝试不同的查询措辞</li>
+<li>检查查询类型是否正确分类</li>
+<li>验证 web_search 是否正常工作</li>
+</ul>
+<h3>Playwright MCP 未使用</h3>
+<ul>
+<li>检查 Playwright MCP 是否已安装并配置</li>
+<li>确认页面确实需要 JavaScript 渲染</li>
+<li>查看子代理是否检测到不完整内容</li>
+</ul>
+<h2>获得最佳效果的提示</h2>
+<ol>
+<li><strong>具体明确</strong>："React 和 Vue 的优缺点是什么？" 比 "告诉我关于前端框架" 更好</li>
+<li><strong>设定上下文</strong>：如相关，包含时间限制（如 "截至 2025 年"）</li>
+<li><strong>使用适当复杂度</strong>：简单问题不需要多个子代理</li>
+<li><strong>添加引用</strong>：研究后使用引用技能以获得权威报告</li>
+<li><strong>迭代优化</strong>：根据初始结果优化查询</li>
+</ol>
+<h2>工作流程</h2>
+<h3>典型研究流程</h3>
+<ol>
+<li><strong>发起查询</strong>：使用 <code>deep-research &lt;问题&gt;</code></li>
+<li><strong>分析规划</strong>：主导代理分析查询类型和复杂度</li>
+<li><strong>并行研究</strong>：2-6 个子代理同时研究不同方面</li>
+<li><strong>综合报告</strong>：主导代理整合所有发现</li>
+<li><strong>添加引用</strong>（可选）：使用 <code>citations</code> 添加引用</li>
+</ol>
+<h3>最佳实践</h3>
+<ul>
+<li><strong>从宽泛开始</strong>：先使用广泛的查询，然后根据需要细化</li>
+<li><strong>检查来源</strong>：评估信息质量，寻找偏见和推测</li>
+<li><strong>验证事实</strong>：对关键事实进行交叉验证</li>
+<li><strong>保存结果</strong>：将重要报告保存到文件</li>
+</ul>
+<h2>技术细节</h2>
+<h3>查询分类</h3>
+<p>系统将查询分为三类：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>描述</th>
+<th>子代理数</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接查询</td>
+<td>简单事实查找</td>
+<td>1</td>
+<td>"东京人口是多少？"</td>
+</tr>
+<tr>
+<td>广度优先</td>
+<td>独立子主题</td>
+<td>3</td>
+<td>"比较 AWS、Azure、GCP"</td>
+</tr>
+<tr>
+<td>深度优先</td>
+<td>多视角</td>
+<td>4</td>
+<td>"2008 危机的原因是什么？"</td>
+</tr>
+</tbody>
+</table>
+<h3>工具调用策略</h3>
+<p><strong>静态内容</strong>：<code>web_search</code> → <code>web_fetch</code>
+- 博客、文章、文档
+- 简单 HTML 网站</p>
+<p><strong>动态内容</strong>：<code>web_search</code> → Playwright MCP
+- React/Vue/Angular 应用
+- 动态加载的网站
+- 需要交互的页面</p>
+<h3>子代理约束</h3>
+<ul>
+<li><strong>工具调用预算</strong>：3-15 次调用（取决于复杂度）</li>
+<li><strong>硬限制</strong>：最多 20 次工具调用</li>
+<li><strong>最小值</strong>：至少 3 次工具调用以进行有意义的研究</li>
+<li><strong>并行</strong>：同时使用 2+ 个 web_search 调用</li>
+</ul>
+<h2>设计理念</h2>
+<h3>为什么是中等复杂度？</h3>
+<ul>
+<li><strong>不太简单</strong>：保留核心价值（并行研究、综合）</li>
+<li><strong>不太复杂</strong>：避免边缘情况，更易维护</li>
+<li><strong>实用</strong>：专注于可靠有效的方法</li>
+</ul>
+<h3>为什么只用 Web 工具？</h3>
+<ul>
+<li><strong>通用性</strong>：任何用户无需特殊设置即可使用</li>
+<li><strong>可靠性</strong>：web_search 和 web_fetch 稳定可靠</li>
+<li><strong>充分性</strong>：覆盖大多数研究需求</li>
+</ul>
+<h3>为什么是三种查询类型？</h3>
+<ul>
+<li><strong>直接查询</strong>：简单问题不需要并行化</li>
+<li><strong>广度优先</strong>：独立主题从并行代理中受益</li>
+<li><strong>深度优先</strong>：复杂问题需要多视角</li>
+</ul>
+<h2>贡献</h2>
+<p>欢迎贡献！请随时：</p>
+<ol>
+<li>提交问题报告</li>
+<li>建议新功能</li>
+<li>提交改进请求</li>
+</ol>
+<h2>许可证</h2>
+<p>这是一个用于教育目的的演示项目。</p>
+<hr />
+<p><strong>文档版本</strong>：1.0
+<strong>最后更新</strong>：2025-12-29
+<strong>维护者</strong>：Claude Code Community</p>
+  </div>
+</section>
+
     <footer style="background: #1e293b; color: white; padding: 60px 20px; text-align: center;">
         <div style="max-width: 1200px; margin: 0 auto;">
             <h3 style="margin-bottom: 20px;">AI工具集合</h3>
