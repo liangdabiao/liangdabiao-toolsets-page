@@ -29,6 +29,13 @@
 4. 更新首页计数：`index.html` 中所有「N 款 / N 款」改为新总数。
 5. 校验：product id 无重复；`productPages` 里每个页面文件存在；本地链接 0 死链；无 `@@` 占位符残留。
 
+## 下载压缩包按钮（国内直连）
+
+- 每页 hero 里 GitHub 按钮后有一个 `<!-- dl-cta -->` 橙色按钮，指向飞书云盘 zip（匿名可下、无需登录）。
+- 数据源：`F:/all-skill-t0/_audit/attach/attach_map.json`（slug→zip）+ `upload_state.json`（zip→url/size）。
+- 批量写入/更新：`python F:/all-skill-t0/_audit/attach/inject_agents.py`（幂等，已有 `dl-cta` 的页面跳过；`--dry-run` 预演）。
+- 新增页面若没有 `dl-cta`，先确认对应仓库有 zip 并已上传，再跑一次脚本即可。
+
 ## 提交与推送
 
 ```bash
